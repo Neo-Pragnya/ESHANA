@@ -72,6 +72,19 @@ def gallery() -> str:
     return f"<table>\n" + "\n".join(rows) + "\n</table>"
 
 
+def help_groups(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """The command groups of `eshana --help`: [(group, [(command, description), ...]), ...]."""
+    groups: list[tuple[str, list[tuple[str, str]]]] = []
+    for line in text.split("\nOptions:", 1)[0].splitlines():
+        if re.match(r"^[A-Z][^:]*:$", line):
+            groups.append((line[:-1], []))
+        elif groups and (m := re.match(r"^  ([a-z][a-z-]+)\s{2,}(.+)$", line)):
+            groups[-1][1].append((m.group(1), m.group(2)))
+    if not groups:
+        raise SystemExit("eshana --help has no command groups")
+    return groups
+
+
 def reference() -> str:
     doctor = json.loads(run("doctor"))
     methods = json.loads(run("methods"))
@@ -83,12 +96,14 @@ def reference() -> str:
            "| | `op` | What it answers |", "|---|---|---|"]
     out += [f"| {OPS[o][0]} | `{o}` | {OPS[o][1]} |" for o in ops]
     out.append("\nFields of each: [docs/reference/request.md](docs/reference/request.md).\n</details>\n")
-    helptext = run("--help")
-    cmds = re.findall(r"^  ([a-z][a-z-]+)\s{2,}(.+)$", helptext.split("Commands:", 1)[1].split("Options:", 1)[0], re.M)
-    out += [f"<details>\n<summary><b>🧰 All {len([c for c in cmds if c[0] != 'help'])} CLI commands</b></summary>\n",
-            "| Command | What it does |", "|---|---|"]
-    out += [f"| `eshana {c}` | {d.strip()} |" for c, d in cmds if c != "help"]
-    out.append("\nEvery command prints one JSON envelope; `--compact` for one line. Errors print an error envelope and exit 2.\n</details>\n")
+    groups = help_groups(run("--help"))
+    n = sum(len(c) for _, c in groups)
+    out += [f"<details>\n<summary><b>🧰 All {n} commands of <code>eshana</code></b>, by group (<code>eshana --help</code>)</summary>\n",
+            "| Group | Command | What it does |", "|---|---|---|"]
+    for g, cmds in groups:
+        out += [f"| {g if i == 0 else ''} | `eshana {c}` | {d.strip()} |" for i, (c, d) in enumerate(cmds)]
+    out.append("\nThe computing commands print one JSON envelope (`--compact` for one line); errors print an error envelope and exit 2. "
+               "`eshana report`, `eshana new` and `eshana mcp` come from the Python package.\n</details>\n")
     fams = methods["families"]
     out += [f"<details>\n<summary><b>📐 All {len(fams)} method families</b> (<code>eshana methods</code>)</summary>\n",
             "| Family | Method ids |", "|---|---|"]

@@ -21,7 +21,7 @@
  "doc_pages": 69,
  "error_codes": 14,
  "expansion": "Extensible Spatiotemporal Hypersystem for Astroinformatics, Natural Cycles & Associations",
- "python_tests": 72,
+ "python_tests": 75,
  "reference_charts": 44,
  "rulesets": [
   "vedic.parashari@0.3",
@@ -30,15 +30,15 @@
   "numerology.pythagorean@0.1",
   "numerology.chaldean@0.1"
  ],
- "rust_tests": 276,
- "scenarios": 142,
- "tasks": 259,
+ "rust_tests": 278,
+ "scenarios": 145,
+ "tasks": 260,
  "tasks_by_status": {
   "implemented": 12,
   "proposed": 14,
   "released": 1,
-  "verified": 232
+  "verified": 233
  },
  "tzdb_version": "2026f",
- "version": "0.5.1"
+ "version": "0.5.2"
 }

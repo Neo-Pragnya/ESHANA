@@ -1,25 +1,28 @@
 ---
 title: "MCP server"
-description: "eshana-mcp: let an assistant or agent compute charts with the engine on your own machine, over the Model Context Protocol."
+description: "eshana mcp: let an assistant or agent compute charts with the engine on your own machine, over the Model Context Protocol."
 ---
 
 # MCP server
 
-`pip install eshana` installs `eshana-mcp`, a [Model Context Protocol](https://modelcontextprotocol.io) server that
+`eshana mcp` (part of `pip install eshana`) is a [Model Context Protocol](https://modelcontextprotocol.io) server that
 speaks newline-delimited JSON-RPC over stdio. An assistant that supports MCP can then compute positions, charts and
 calendars with the same engine as the CLI. Nothing leaves the machine: the server opens no network connection and
 writes no files.
 
 ## Register it
 
+Earlier versions installed a separate `eshana-mcp` command; it still works until 0.6.0, but new registrations
+should use `eshana mcp`.
+
 ```bash
-claude mcp add eshana -- eshana-mcp          # Claude Code
+claude mcp add eshana -- eshana mcp          # Claude Code
 ```
 
 Other clients take the same command in their stdio server settings, for example:
 
 ```json
-{ "mcpServers": { "eshana": { "command": "eshana-mcp" } } }
+{ "mcpServers": { "eshana": { "command": "eshana", "args": ["mcp"] } } }
 ```
 
 ## Tools

@@ -9,8 +9,32 @@ description: "Every eshana command and flag. Output is always one JSON envelope;
 eshana [--compact] <command> [options]
 ```
 
-`pip install eshana` installs this command (the Rust CLI, compiled into the wheel; `python -m eshana` is the same);
-`cargo build --release -p eshana-cli` builds it from source.
+`pip install eshana` installs this one command (`python -m eshana` is the same). The computing commands are the Rust
+CLI compiled into the wheel; `report`, `new` and `mcp` come from the Python package. `cargo build --release -p
+eshana-cli` builds the Rust CLI alone, which has every command except those three.
+
+## Command map
+
+`eshana --help` prints this list; `eshana <command> --help` (or `eshana help <command>`) gives a command's options.
+
+| Group | Commands |
+|---|---|
+| Charts | `eshana chart`, `eshana positions`, `eshana compare`, `eshana synastry`, `eshana matching`, `eshana human-design`, `eshana numerology`, `eshana graph` |
+| Time, calendars and events | `eshana panchanga`, `eshana calendar`, `eshana pair-calendar`, `eshana muhurta`, `eshana rise-set`, `eshana returns`, `eshana gochara`, `eshana eclipses`, `eshana ingresses`, `eshana stations`, `eshana crossings`, `eshana ephemeris`, `eshana progress`, `eshana ashtakavarga-transits` |
+| KP | `eshana kp-table`, `eshana kp-horary` |
+| Studio and assistants | `eshana report` (the HTML studio, see [HTML chart reports](../guides/html-report.md)), `eshana new` (a guided form that writes the studio file), `eshana mcp` (see [MCP server](../guides/mcp.md)) |
+| Setup and reference | `eshana doctor`, `eshana methods`, `eshana rulesets`, `eshana schema`, `eshana explain`, `eshana kernel`, `eshana request` |
+
+### Moving from the old command names
+
+Before 0.5.2 the studio and the MCP server were separate commands. They still run, print where they moved, and will
+be removed in 0.6.0:
+
+| Before | Now |
+|---|---|
+| `eshana-report …` | `eshana report …` |
+| `eshana-report new` | `eshana new` |
+| `eshana-mcp` | `eshana mcp` (for Claude Code: `claude mcp add eshana -- eshana mcp`) |
 
 `--compact` prints one line of JSON (the bytes the engine returned). Without it the JSON is indented. Every command
 sends a JSON request through the engine's single entry point; `eshana request` lets you send one yourself.

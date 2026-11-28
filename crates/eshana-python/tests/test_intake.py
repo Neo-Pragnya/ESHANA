@@ -1,4 +1,4 @@
-"""Guided chart creation (``eshana-report new``): the form waits, refuses invalid input with the engine's code while
+"""Guided chart creation (``eshana new``): the form waits, refuses invalid input with the engine's code while
 keeping what was typed, writes one chart for a valid entry, never overwrites, and the server stops afterwards."""
 import http.client
 import json

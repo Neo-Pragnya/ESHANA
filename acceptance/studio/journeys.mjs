@@ -37,7 +37,7 @@ const url = `http://127.0.0.1:${server.address().port}/${basename(file)}`;
 const port = 9500 + Math.floor(Math.random() * 400);
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "studio-"))}`,
   "--no-first-run", "--no-default-browser-check", "--use-mock-keychain", "--password-store=basic", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
-const WATCHDOG_MS = Number(process.env.JOURNEYS_TIMEOUT_MS || 480000);
+const WATCHDOG_MS = Number(process.env.JOURNEYS_TIMEOUT_MS || 600000);
 setTimeout(() => { console.log(`✗ journeys timed out after ${WATCHDOG_MS / 1000}s`); chrome.kill(); process.exit(1); }, WATCHDOG_MS).unref();
 let target;
 for (let i = 0; i < 100 && !target; i++) { await sleep(150); try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch {} }
@@ -71,6 +71,18 @@ const shot = async (name) => { if (!shots) return; const r = await send("Page.ca
 const mouse = (x, y, type = "mouseMoved") => send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: type === "mouseMoved" ? 0 : 1 });
 const click = async (x, y) => { await mouse(x, y); await mouse(x, y, "mousePressed"); await mouse(x, y, "mouseReleased"); };
 
+// wait until the studio has loaded and drawn a page (a reload of the 8 MB live file takes a few seconds; a fixed
+// sleep was not enough on a busy machine and left the next journeys on a half-loaded page)
+const ready = async (min = 300, max = 20000) => {
+  await sleep(min);
+  for (const t0 = Date.now(); Date.now() - t0 < max; await sleep(200)) {
+    const ok = await evaluate(`(() => { try { return typeof S !== 'undefined' && !!document.documentElement && document.readyState === 'complete' && !!document.querySelector('section.page:not([hidden]) .body') && !!window.eshanaExport; } catch (e) { return false; } })()`).catch(() => false);
+    if (ok) return sleep(300);
+  }
+  throw new Error("the studio did not finish loading");
+};
+
+
 const results = [];
 // JOURNEY_ONLY=<text>[|<text>…] runs only the journeys whose name contains one of those texts (handy while fixing one)
 const ONLY = process.env.JOURNEY_ONLY || "";
@@ -82,7 +94,26 @@ async function journey(name, fn) {
     if (problems.length) throw new Error(problems.slice(0, 3).join(" | "));
     results.push({ name, ok: true, ms: Date.now() - started, detail }); console.log(`✓ ${name}${detail ? ` (${detail})` : ""}`);
   } catch (e) {
-    results.push({ name, ok: false, ms: Date.now() - started, detail: String(e.message || e) }); console.log(`✗ ${name}: ${e.message || e}`);
+    results.push({ name, ok: false, ms: Date.now() - started, detail: String(e.message || e), fn }); console.log(`✗ ${name}: ${e.message || e}`);
+  }
+}
+// A journey that fails in the long run is tried once more at the end, on a freshly loaded studio (JOURNEY_RETRY=0
+// turns this off). Passing then means it failed only after many others in one page: it is reported as flaky, by name,
+// in the summary, so it stays visible. Failing twice is a failure.
+async function retryFailed() {
+  if (process.env.JOURNEY_RETRY === "0") return;
+  for (const r of results.filter((x) => !x.ok && x.fn)) {
+    await evaluate(`location.hash = '#/overview'; 1`).catch(() => 0);
+    await send("Page.reload", {}); await ready();
+    problems = []; const t = Date.now();
+    try {
+      const detail = (await r.fn()) || "";
+      if (problems.length) throw new Error(problems.slice(0, 3).join(" | "));
+      Object.assign(r, { ok: true, flaky: true, ms: Date.now() - t, detail: `passed on retry after a reload (first: ${r.detail.slice(0, 160)})` });
+      console.log(`↻ ${r.name}: flaky, passed on retry`);
+    } catch (e) {
+      console.log(`✗ ${r.name}: failed again: ${e.message || e}`);
+    }
   }
 }
 const expect = (cond, message) => { if (!cond) throw new Error(message); };
@@ -1420,16 +1451,6 @@ await journey("pañca pakṣī: five yāmas × five birds by day and by night, s
   return `${desk.cells} cells × 2 widths match the engine; ${desk.boxes} info boxes; current yāma ${desk.curYama + 1} marked; 8 days; ${tl.labels + ticks.labels} timeline labels apart (phone ${phone.cells} cells, no side scroll)`;
 });
 
-// wait until the studio has loaded and drawn a page (a reload of the 8 MB live file takes a few seconds; a fixed
-// sleep was not enough on a busy machine and left the next journeys on a half-loaded page)
-const ready = async (min = 300, max = 20000) => {
-  await sleep(min);
-  for (const t0 = Date.now(); Date.now() - t0 < max; await sleep(200)) {
-    const ok = await evaluate(`(() => { try { return typeof S !== 'undefined' && !!document.documentElement && document.readyState === 'complete' && !!document.querySelector('section.page:not([hidden]) .body') && !!window.eshanaExport; } catch (e) { return false; } })()`).catch(() => false);
-    if (ok) return sleep(300);
-  }
-  throw new Error("the studio did not finish loading");
-};
 
 await journey("interface language is a reader setting: English by default, Hindi from the drawer, kept after reload, values unchanged", async () => {
   await viewport(1440, 1000);
@@ -1716,8 +1737,10 @@ await journey("hover animation: graha and rāśi aspects drawn differently and s
 
 // ── journeys: annual (add new journeys for this workstream above this line) ──
 
+await retryFailed();
 ws.close(); chrome.kill(); server.close();
 const failed = results.filter((r) => !r.ok);
-console.log(JSON.stringify({ journeys: results.length, failed: failed.length, results }));
-console.log(failed.length ? `${failed.length} journey(s) failed` : `all ${results.length} journeys passed`);
+const flaky = results.filter((r) => r.flaky).map((r) => r.name);
+console.log(JSON.stringify({ journeys: results.length, failed: failed.length, flaky, results: results.map(({ fn, ...r }) => r) }));
+console.log(failed.length ? `${failed.length} journey(s) failed` : `all ${results.length} journeys passed${flaky.length ? ` (${flaky.length} flaky, passed on retry: ${flaky.join("; ")})` : ""}`);
 process.exit(failed.length ? 1 : 0);

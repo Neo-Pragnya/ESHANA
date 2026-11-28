@@ -1,10 +1,10 @@
-"""ESHANA as a Model Context Protocol server (BIND-05): `eshana-mcp` speaks MCP over stdio (newline-delimited
+"""ESHANA as a Model Context Protocol server (BIND-05): `eshana mcp` speaks MCP over stdio (newline-delimited
 JSON-RPC 2.0), so an assistant or an agent can compute charts with the engine on the user's own machine.
 
 Tools are thin request builders over `eshana.execute`: the engine computes, names every rule, refuses what it
 cannot know (with a stable ESH-* code) and never interprets. Nothing leaves the machine: no network, no files.
 
-    eshana-mcp                 # register it with an MCP client as a stdio server
+    eshana mcp                 # register it with an MCP client as a stdio server
 """
 from __future__ import annotations
 
@@ -189,7 +189,15 @@ def handle(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """Serve MCP over stdio until the client closes stdin."""
+    """Serve MCP over stdio until the client closes stdin (`eshana mcp`)."""
+    import argparse
+
+    p = argparse.ArgumentParser(
+        prog="eshana mcp",
+        description="Serve the ESHANA engine to AI assistants over the Model Context Protocol (newline-delimited "
+                    "JSON-RPC on stdin and stdout). Nothing leaves the machine.",
+        epilog="Register it with a client, e.g. `claude mcp add eshana -- eshana mcp`. Tools: " + ", ".join(TOOLS) + ".")
+    p.parse_args(sys.argv[1:] if argv is None else argv)
     for line in sys.stdin:
         line = line.strip()
         if not line:

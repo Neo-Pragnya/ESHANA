@@ -94,7 +94,7 @@
 <rect x="456.6" y="503.8" width="334.8" height="74.0" rx="9" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.5" filter="url(#av-04-usage-modes-shadow)"/>
 <path d="M456.6,531.8 V512.8 Q456.6,503.8 465.6,503.8 H782.4 Q791.4,503.8 791.4,512.8 V531.8 Z" fill="#B7791F"/>
 <text x="466.6" y="522.8" font-size="13" font-weight="700" style="fill:#FFFFFF">3 · HTML report</text>
-<text x="466.6" y="549.8" font-size="12.3">eshana-report ... -o chart.html</text>
+<text x="466.6" y="549.8" font-size="12.3">eshana report ... -o chart.html</text>
 <text x="466.6" y="565.8" font-size="12.3">one file, offline, printable</text>
 </g>
 <g class="nd built" data-id="nb" data-stage="0">

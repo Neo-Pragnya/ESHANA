@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "eshana"
-version = "0.5.1"
+version = "0.5.2"
 description = "ESHANA - Extensible Spatiotemporal Hypersystem for Astroinformatics, Natural Cycles & Associations. A Rust-first computation layer for celestial positions, traditions and traceable derived knowledge."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -25,8 +25,9 @@ dependencies = []
 
 [project.scripts]
 eshana = "eshana.cli:main"
-eshana-report = "eshana.report:main"
-eshana-mcp = "eshana.mcp:main"
+# deprecated aliases (print where the command moved, then run it); removed in 0.6.0
+eshana-report = "eshana.cli:report_alias"
+eshana-mcp = "eshana.cli:mcp_alias"
 
 [project.optional-dependencies]
 test = ["pytest>=8", "jsonschema>=4"]

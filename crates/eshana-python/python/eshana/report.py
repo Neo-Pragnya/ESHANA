@@ -11,9 +11,9 @@ navamsha, vargottama, gandanta) that follow fixed published rules from that temp
 
 Command line::
 
-    eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
+    eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
         --name "Example Person" -o chart.html
-    eshana chart vedic ... > vedic.json && eshana-report --from-json vedic.json -o chart.html
+    eshana chart vedic ... > vedic.json && eshana report --from-json vedic.json -o chart.html
 """
 
 from __future__ import annotations
@@ -814,9 +814,8 @@ def birth_report(ctx: Any, *, name: Optional[str] = None, gender: Optional[str] 
 
 
 def _parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="eshana-report", description="Write a self-contained, interactive HTML chart studio.",
-                                epilog="eshana-report new: open a form in the browser, wait for birth details, write the chart and stop "
-                                       "(eshana-report new --help).")
+    p = argparse.ArgumentParser(prog="eshana report", description="Write a self-contained, interactive HTML chart studio.",
+                                epilog="To be guided by a form in the browser instead, run `eshana new` (eshana new --help).")
     p.add_argument("-o", "--output", default="-", help="output .html file (default: stdout)")
     p.add_argument("--from-json", nargs="+", metavar="FILE", help="render envelopes saved from the eshana CLI instead")
     p.add_argument("--date", help="local date YYYY-MM-DD")
@@ -893,7 +892,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 with open(f, encoding="utf-8") as fh:
                     env = json.load(fh)
                 if env.get("kind") == "error":
-                    print(f"eshana-report: {f} is an error envelope: {env['error']['code']}", file=sys.stderr)
+                    print(f"eshana report: {f} is an error envelope: {env['error']['code']}", file=sys.stderr)
                     return 2
                 envs[f.rsplit("/", 1)[-1].rsplit(".", 1)[0]] = env
             page = render_html(envs, title=a.title or "ESHANA chart report",
@@ -906,7 +905,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 ctx = Context.from_local_birth(a.date, a.time, a.tz, a.lat, a.lon, a.offset_minutes, a.fold,
                                                a.uncertainty_minutes)
             else:
-                print("eshana-report: give --date (with --tz or --offset-minutes) or --utc, or --from-json",
+                print("eshana report: give --date (with --tz or --offset-minutes) or --utc, or --from-json",
                       file=sys.stderr)
                 return 2
             partner = None
@@ -933,7 +932,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                                              if a.event_lat is not None and a.event_lon is not None else None),
                                 event_tz=a.event_tz, live=a.live, locale=a.locale)
     except (EshanaError, ValueError) as e:
-        print(f"eshana-report: {e}", file=sys.stderr)
+        print(f"eshana report: {e}", file=sys.stderr)
         return 2
     if a.output == "-":
         sys.stdout.write(page)

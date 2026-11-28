@@ -152,7 +152,7 @@ const uncertainAttrs = (uncertain.derived_attributes as Any[]).filter((a) => /ra
 
   <section class="demo" id="g">
     <h2 data-reveal><span class="letter">G</span>Exported HTML chart reports</h2>
-    <p class="section-lede">One self-contained file per chart from <code>eshana-report</code>, generated from the real engine. Each opens offline, prints cleanly and carries its raw JSON.</p>
+    <p class="section-lede">One self-contained file per chart from <code>eshana report</code>, generated from the real engine. Each opens offline, prints cleanly and carries its raw JSON.</p>
     <div class="facts">
       {reports.map(([file, title, text]) => (<div class="fact"><b><a href={`${base}reports/${file}`}>{title} ↗</a></b>{text}</div>))}
     </div>

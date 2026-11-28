@@ -1,5 +1,5 @@
 /* ESHANA Studio: the live engine (ADR-013), the compare workspace and the chart playground.
-   A file made with `eshana-report --live` embeds the engine compiled to WebAssembly (#eshana-engine) and recomputes in
+   A file made with `eshana report --live` embeds the engine compiled to WebAssembly (#eshana-engine) and recomputes in
    the browser with the same execute_json as the CLI and Python; nothing is fetched. Without it the file is
    report-only: the compare workspace reads the series embedded in the file, and the playground says it needs the
    live engine. No rule lives here: every value shown comes from an engine envelope. */
@@ -64,7 +64,7 @@ function progressedFor(date) {
     if (env.kind === 'error') return { na: env.error.code + ': ' + env.error.message };
     return { lons: lonsFromPositions(env.positions), note: `age ${fix(env.calculation.age_years, 3)} years; angles by Naibod (RA)` };
   }
-  return { na: 'progressed positions for a chosen date need the live engine (eshana-report --live)' };
+  return { na: 'progressed positions for a chosen date need the live engine (eshana report --live)' };
 }
 page('compare', () => 'Compare', 'Time', (b) => {
   if (!VED) return put(b, missing('The compare workspace', 'It needs a Vedic chart.'));
@@ -100,7 +100,7 @@ page('compare', () => 'Compare', 'Time', (b) => {
    Pointer (REP-07): drag a graha round the wheel; it follows the pointer and the engine recomputes on release. */
 const PG = { lons: null, asc: null, sel: 0, undo: [], notes: {} };
 page('playground', () => 'Playground', 'Systems', (b) => {
-  if (!LIVE.present) return put(b, missing('The playground', 'It recomputes as you move grahas, which needs the live engine: make the file with eshana-report --live.'));
+  if (!LIVE.present) return put(b, missing('The playground', 'It recomputes as you move grahas, which needs the live engine: make the file with eshana report --live.'));
   if (!LIVE.ready) return put(b, LIVE.error ? missing('The playground', 'The embedded engine could not start: ' + LIVE.error) : note('Starting the engine in this page…'));
   if (!PG.lons) { PG.lons = {}; for (const g of NINE) if (GR[g]) PG.lons[g] = GR[g].lon; PG.asc = ASC; }
   const ids = Object.keys(PG.lons);

@@ -119,16 +119,16 @@ belong to one school, and readings someone wrote. ESHANA pulls them apart so eac
 
 ## ⚡ Quick start
 
-<img src="assets/readme/walkthrough-studio.svg" alt="Terminal walkthrough: pip install eshana; eshana-report writes ramana.html; eshana-report new waits for birth details in a local form and writes charts/asha-rao-1990-05-15.html" width="100%" />
+<img src="assets/readme/walkthrough-studio.svg" alt="Terminal walkthrough: pip install eshana; eshana report writes ramana.html; eshana new waits for birth details in a local form and writes charts/asha-rao-1990-05-15.html" width="100%" />
 
 ```bash
 pip install eshana
 
 # 🪐 a full chart studio in one offline HTML file (--live embeds the engine for recomputing in the page)
-eshana-report --date 1992-05-28 --time 20:05 --tz Asia/Kolkata --lat 17.385 --lon 78.487 --live -o chart.html
+eshana report --date 1992-05-28 --time 20:05 --tz Asia/Kolkata --lat 17.385 --lon 78.487 --live -o chart.html
 
 # 📝 or let a form ask for the details: it opens in your browser, writes the chart, and stops
-eshana-report new -o charts/
+eshana new -o charts/
 ```
 
 ```python
@@ -152,7 +152,7 @@ chart.to_html("chart.html")                      # the studio, from Python
 
 ## 🪐 ESHANA Studio
 
-`eshana-report` writes **one self-contained HTML file** that works as a multi-page app: no server, no network,
+`eshana report` writes **one self-contained HTML file** that works as a multi-page app: no server, no network,
 prints cleanly. With `--live` it carries the engine itself, compiled to WebAssembly, so the compare workspace and the
 playground recompute offline with exactly the same rules as Python and the CLI.
 
@@ -204,14 +204,14 @@ playground recompute offline with exactly the same rules as Python and the CLI.
 
 ## 📝 A new chart from a form
 
-`eshana-report new` is for people who would rather type the birth details than write options. It starts a one-shot
+`eshana new` is for people who would rather type the birth details than write options. It starts a one-shot
 web form on your machine, waits, and stops as soon as one valid chart is written.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor You
-    participant CLI as eshana-report new
+    participant CLI as eshana new
     participant Form as Local form (127.0.0.1 + random token)
     participant Engine as ESHANA engine
     You->>CLI: run it
@@ -234,7 +234,7 @@ sequenceDiagram
 - 🔐 Loopback only, a random token in every URL, `Host` and `Origin` checked, no external assets.
 - 🧾 Never overwrites a file (`-2`, `-3` … are added); `--library` saves the birth as a new profile revision.
 - ⏱️ `--timeout` (exit 3) and Ctrl-C (exit 130) write nothing. The path is the last line on stdout:
-  `open "$(eshana-report new)"`.
+  `open "$(eshana new)"`.
 
 ---
 
@@ -377,7 +377,7 @@ flowchart LR
     subgraph surfaces["🌍 Surfaces: render only"]
         CLI["🧰 eshana CLI"]
         PY["🐍 Python: eshana"]
-        REP["🪐 eshana-report<br/>studio + new-chart form"]
+        REP["🪐 eshana report<br/>studio + new-chart form"]
         WASM["🕸️ eshana-wasm<br/>in the browser"]
     end
     subgraph engine["⚙️ eshana-engine"]
@@ -493,43 +493,46 @@ Fields of each: [docs/reference/request.md](docs/reference/request.md).
 </details>
 
 <details>
-<summary><b>🧰 All 31 CLI commands</b></summary>
+<summary><b>🧰 All 34 commands of <code>eshana</code></b>, by group (<code>eshana --help</code>)</summary>
 
-| Command | What it does |
-|---|---|
-| `eshana positions` | Apparent geocentric positions only |
-| `eshana chart` | A Vedic (sidereal) or Western (tropical) chart |
-| `eshana human-design` | Human Design: design instant, gates, lines, channels, type, authority, profile |
-| `eshana numerology` | Name and birth-date numerology |
-| `eshana compare` | Same input under two configurations, with a diff of what changed |
-| `eshana graph` | Symbolic graph of a chart: json, mermaid, graphml, svg, drawio or chitkala |
-| `eshana panchanga` | Panchanga and day divisions (sunrise, tithi, nakshatra, yoga, karana, hora, choghadiya, rahu kalam) |
-| `eshana ashtakavarga-transits` | Transit Ashtakavarga: the natal BAV/SAV cells each graha reads, as segments between ingresses |
-| `eshana muhurta` | Muhurta windows: factor timelines over a range composed under a profile and constraints |
-| `eshana calendar` | Personal calendar: muhurta windows with tara and chandra bala from a birth, day summaries; json, csv or ics |
-| `eshana pair-calendar` | Pair calendar: windows that suit both people and the event; each window explained by both and the event |
-| `eshana progress` | Secondary progressions: a day for a year, fractional age, angles under a named method |
-| `eshana kp-table` | The KP 1-249 horary number table |
-| `eshana kp-horary` | KP horary chart: the number fixes the Ascendant; the moment and place are those of judgement |
-| `eshana matching` | Ashtakoota compatibility of two births: a = the role classical tables give the groom, b = the bride |
-| `eshana ephemeris` | Longitudes at regular steps (transit animation, progressions) |
-| `eshana ingresses` | Sign ingresses of one body between two instants |
-| `eshana stations` | Stations and retrograde intervals of one body between two instants |
-| `eshana crossings` | When a body reaches a longitude, or an aspect to it, between two instants |
-| `eshana rulesets` | Print the built-in YAML rule packs |
-| `eshana methods` | List every method family and method id the engine implements |
-| `eshana request` | Send a raw JSON request from a file, or `-` for stdin |
-| `eshana doctor` | Show the environment, providers, rule packs and error codes |
-| `eshana explain` | Explain a stable error code, e.g. ESH-LATITUDE |
-| `eshana schema` | Print the JSON Schema of the result envelope |
-| `eshana rise-set` | Rise, upper transit and set of bodies, and twilight, for local days at a place |
-| `eshana returns` | Solar, lunar or any body's returns to its natal longitude in a range, with a chart at each |
-| `eshana gochara` | Gochara: transits counted from the natal Moon and lagna, with retrograde and combustion intervals |
-| `eshana synastry` | Synastry of two births: inter-aspects, house overlays, a midpoint composite and a Davison chart |
-| `eshana eclipses` | Solar and lunar eclipses in a range: type, time of greatest eclipse, magnitude |
-| `eshana kernel` | JPL kernels: `list` the ones ESHANA knows, `verify PATH|NAME` against NAIF's checksum, `path NAME` |
+| Group | Command | What it does |
+|---|---|---|
+| Charts | `eshana chart` | A Vedic (sidereal) or Western (tropical) chart |
+|  | `eshana positions` | Apparent geocentric positions only |
+|  | `eshana compare` | Same input under two configurations, with a diff of what changed |
+|  | `eshana synastry` | Synastry of two births: inter-aspects, house overlays, a midpoint composite and a Davison chart |
+|  | `eshana matching` | Ashtakoota compatibility of two births: a = the role classical tables give the groom, b = the bride |
+|  | `eshana human-design` | Human Design: design instant, gates, lines, channels, type, authority, profile |
+|  | `eshana numerology` | Name and birth-date numerology |
+|  | `eshana graph` | Symbolic graph of a chart: json, mermaid, graphml, svg, drawio or chitkala |
+| Time, calendars and events | `eshana panchanga` | Panchanga and day divisions (sunrise, tithi, nakshatra, yoga, karana, hora, choghadiya, rahu kalam) |
+|  | `eshana calendar` | Personal calendar: muhurta windows with tara and chandra bala from a birth, day summaries; json, csv or ics |
+|  | `eshana pair-calendar` | Pair calendar: windows that suit both people and the event; each window explained by both and the event |
+|  | `eshana muhurta` | Muhurta windows: factor timelines over a range composed under a profile and constraints |
+|  | `eshana rise-set` | Rise, upper transit and set of bodies, and twilight, for local days at a place |
+|  | `eshana returns` | Solar, lunar or any body's returns to its natal longitude in a range, with a chart at each |
+|  | `eshana gochara` | Gochara: transits counted from the natal Moon and lagna, with retrograde and combustion intervals |
+|  | `eshana eclipses` | Solar and lunar eclipses in a range: type, time of greatest eclipse, magnitude |
+|  | `eshana ingresses` | Sign ingresses of one body between two instants |
+|  | `eshana stations` | Stations and retrograde intervals of one body between two instants |
+|  | `eshana crossings` | When a body reaches a longitude, or an aspect to it, between two instants |
+|  | `eshana ephemeris` | Longitudes at regular steps (transit animation, progressions) |
+|  | `eshana progress` | Secondary progressions: a day for a year, fractional age, angles under a named method |
+|  | `eshana ashtakavarga-transits` | Transit Ashtakavarga: the natal BAV/SAV cells each graha reads, as segments between ingresses |
+| KP | `eshana kp-table` | The KP 1-249 horary number table |
+|  | `eshana kp-horary` | KP horary chart: the number fixes the Ascendant; the moment and place are those of judgement |
+| Studio and assistants | `eshana report` | Write the interactive HTML chart studio for a birth (`eshana report --help`) |
+|  | `eshana new` | Open a form in the browser, take birth details, write the studio file and stop |
+|  | `eshana mcp` | Serve the engine to AI assistants over the Model Context Protocol (stdio) |
+| Setup and reference | `eshana doctor` | Show the environment, providers, rule packs and error codes |
+|  | `eshana methods` | List every method family and method id the engine implements |
+|  | `eshana rulesets` | Print the built-in YAML rule packs |
+|  | `eshana schema` | Print the JSON Schema of the result envelope |
+|  | `eshana explain` | Explain a stable error code, e.g. ESH-LATITUDE |
+|  | `eshana kernel` | JPL kernels: `list` the ones ESHANA knows, `verify PATH|NAME` against NAIF's checksum, `path NAME` |
+|  | `eshana request` | Send a raw JSON request from a file, or `-` for stdin |
 
-Every command prints one JSON envelope; `--compact` for one line. Errors print an error envelope and exit 2.
+The computing commands print one JSON envelope (`--compact` for one line); errors print an error envelope and exit 2. `eshana report`, `eshana new` and `eshana mcp` come from the Python package.
 </details>
 
 <details>
@@ -584,20 +587,23 @@ Codes are stable across versions: [docs/reference/errors.md](docs/reference/erro
 
 | You want… | Use | Example |
 |---|---|---|
-| 🪐 a chart to read, offline | `eshana-report` | `eshana-report --date … --tz … --lat … --lon … --live -o chart.html` |
-| 📝 to type details, not flags | `eshana-report new` | a local form on 127.0.0.1 that writes the chart and stops |
+| 🪐 a chart to read, offline | `eshana report` | `eshana report --date … --tz … --lat … --lon … --live -o chart.html` |
+| 📝 to type details, not flags | `eshana new` | a local form on 127.0.0.1 that writes the chart and stops |
 | 🐍 numbers in Python | `eshana` | `eshana.execute({"op": "muhurta_windows", …})` or `ChartEngine()` |
 | 🧰 JSON from a shell | `eshana` (installed with the package) | `eshana chart vedic …`, `eshana muhurta …`, `eshana kp-horary …` |
 | 🗓️ a calendar file | `personal_calendar` | `format: "ics"` for any calendar app |
 | 🕸️ the engine in a browser | `eshana-wasm` | three C functions, no bindings generator ([ADR-013](docs/adr/013-local-engine-adapter.md)) |
 
 ```bash
-pip install eshana              # Python package + the eshana, eshana-report and eshana-mcp commands
-uv tool install eshana          # or: the three commands on your PATH, in their own environment
+pip install eshana              # the Python package and the one `eshana` command
+uv tool install eshana          # or: `eshana` on your PATH for every shell, in an environment of its own
 eshana --version
+eshana --help                   # every command, grouped: charts, time and events, KP, studio, setup
 ```
 
-`eshana` from the package is the full Rust CLI, compiled into the wheel (`python -m eshana` works too).
+Everything is a subcommand of `eshana`: `eshana chart …` for JSON, `eshana report …` for the HTML studio,
+`eshana new` for the guided form, `eshana mcp` for AI assistants (`python -m eshana` works too). The computing
+commands are the Rust CLI compiled into the wheel.
 Prebuilt wheels cover macOS on Apple silicon and Linux x86_64 and aarch64 (abi3, CPython 3.9 and later); other
 platforms build from the sdist, which needs a Rust toolchain. More in [ways to use ESHANA](docs/guides/ways-to-use.md).
 
@@ -683,7 +689,7 @@ defaults to `krishnamurti` and Placidus, as KP defines it.
 <summary><b>Does anything leave my machine?</b></summary>
 
 No. The engine has no network code, a chart writes nothing to disk unless you ask it to, the studio is an offline file,
-and `eshana-report new` listens on 127.0.0.1 only. Tests check that the studio file loads nothing from the network,
+and `eshana new` listens on 127.0.0.1 only. Tests check that the studio file loads nothing from the network,
 and release-gate scenarios check that a chart writes nothing to your project or home folder and that birth data is not
 echoed to the terminal.
 </details>

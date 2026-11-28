@@ -5,7 +5,7 @@ description: "One self-contained, offline HTML app per chart: the Jyotish Chakra
 
 # ESHANA Studio (HTML chart app)
 
-`eshana-report` turns a birth request into **one interactive HTML file**, ESHANA Studio: a multi-page app. The file holds every chart and table, the raw engine
+`eshana report` turns a birth request into **one interactive HTML file**, ESHANA Studio: a multi-page app. The file holds every chart and table, the raw engine
 output, a light/dark toggle and a print layout. It makes **no network requests**, so you can email it, archive it or
 open it offline years later.
 
@@ -18,10 +18,10 @@ Examples, generated from the real engine: [full birth chart](../../examples/repo
 
 ## From the command line
 
-`eshana-report` is installed with the Python package (`pip install eshana`).
+`eshana report` is installed with the Python package (`pip install eshana`).
 
 ```bash
-eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata \
+eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata \
   --lat 28.6139 --lon 77.2090 --name "Example Person" --place "New Delhi, India" \
   -o chart.html
 ```
@@ -63,14 +63,14 @@ guessed.
 | `--theme` | `auto` | `light`, `dark` or follow the reader's system |
 | `-o` | stdout | output file |
 
-### A new chart from a form: `eshana-report new`
+### A new chart from a form: `eshana new`
 
-When you would rather type the birth details than write options, `eshana-report new` opens a form in your browser and
+When you would rather type the birth details than write options, `eshana new` opens a form in your browser and
 waits:
 
 ```bash
-eshana-report new                      # writes ./<name>-<date>.html
-eshana-report new -o charts/ --library ~/eshana-profiles.json
+eshana new                      # writes ./<name>-<date>.html
+eshana new -o charts/ --library ~/eshana-profiles.json
 ```
 
 1. The command starts a small web server on `127.0.0.1` (this machine only) at a free port, opens the form, and waits.
@@ -93,11 +93,11 @@ eshana-report new -o charts/ --library ~/eshana-profiles.json
 | `--no-browser` | off | print the form's URL instead of opening a browser (another browser on this machine can open it) |
 | `--port N` | any free | the local port |
 | `--timeout S` | `1800` | seconds to wait for a valid submission |
-| `--ayanamsha`, `--houses`, `--locale`, `--live` | as `eshana-report` | pre-selected settings on the form |
-| `--transit-days`, `--progression-years` | as `eshana-report` | passed to the report |
+| `--ayanamsha`, `--houses`, `--locale`, `--live` | as `eshana report` | pre-selected settings on the form |
+| `--transit-days`, `--progression-years` | as `eshana report` | passed to the report |
 
 The command's last line on standard output is the path, so a script can use it:
-`open "$(eshana-report new --timeout 600)"`.
+`open "$(eshana new --timeout 600)"`.
 
 ### From JSON saved by the Rust CLI
 
@@ -107,7 +107,7 @@ When you use the Rust binary, or saved envelopes earlier, render them without re
 eshana chart vedic --date 1996-12-07 --time 10:34 --tz Asia/Kolkata \
   --lat 13.0878 --lon 80.2785 --divisions 9 --dasha > vedic.json
 eshana human-design --date 1996-12-07 --time 10:34 --tz Asia/Kolkata > hd.json
-eshana-report --from-json vedic.json hd.json --title "Chennai 1996" -o chart.html
+eshana report --from-json vedic.json hd.json --title "Chennai 1996" -o chart.html
 ```
 
 ## From Python

@@ -54,7 +54,7 @@ workspace `Cargo.toml` for every release, and move the `CHANGELOG.md` entry from
 
 ```bash
 uv run --no-project --with eshana==<version> -- python -c "import eshana; print(eshana.__version__)"
-uv run --no-project --with eshana==<version> -- eshana-report --date 2000-01-01 --time 12:00 --tz UTC -o /tmp/x.html
+uv run --no-project --with eshana==<version> -- eshana report --date 2000-01-01 --time 12:00 --tz UTC -o /tmp/x.html
 ```
 
 Then record the release in `planning/backlog.json` (`BIND-06` → `released`) and regenerate `TRACKING.md`.

@@ -42,7 +42,7 @@ Feature: The Python facade and the CLI agree
     And the output contains "ESH-RANGE"
 
   Scenario: The MCP server lists its tools and computes a chart over stdio
-    When I run "eshana-mcp" with input:
+    When I run "eshana mcp" with input:
       """
       {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "acceptance", "version": "1"}}}
       {"jsonrpc": "2.0", "method": "notifications/initialized"}

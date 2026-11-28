@@ -846,6 +846,22 @@
       ]
     },
     {
+      "id": "BIND-10",
+      "area": "bind",
+      "title": "One command: the studio, the guided form and the MCP server as eshana subcommands, grouped help",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-11-28: too many separate commands (eshana, eshana-report, eshana-mcp)",
+      "evidence": "eshana report / eshana new / eshana mcp replace eshana-report, eshana-report new and eshana-mcp (old names kept as deprecated aliases that say where the command moved, removal in 0.6.0). eshana --help groups every command (Charts; Time, calendars and events; KP; Studio and assistants; Setup and reference), built from the clap definitions; Rust tests keep each command in exactly one group; test_cli_command.py checks the groups, report/new/mcp, help routing, the aliases and the CLI reference's command map; acceptance scenarios run eshana report, eshana new and eshana mcp (CLI surface counts them).",
+      "evidence_paths": [
+        "crates/eshana-cli/src/lib.rs",
+        "crates/eshana-python/python/eshana/cli.py",
+        "crates/eshana-python/tests/test_cli_command.py",
+        "acceptance/features/13_report.feature",
+        "docs/reference/cli.md"
+      ]
+    },
+    {
       "id": "RULE-01",
       "area": "bind",
       "title": "Data-driven rule packs with validator and mandatory source",

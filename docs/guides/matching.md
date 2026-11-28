@@ -7,7 +7,7 @@ description: "Eight-fold compatibility from the two Moons, out of 36 points, wit
 
 ```bash
 eshana matching --a 1990-05-15,14:30,Asia/Kolkata,28.61,77.21 --b 1992-08-20,09:15,Asia/Kolkata,19.08,72.88
-eshana-report … --partner 1992-08-20,09:15,Asia/Kolkata,19.08,72.88 -o pair.html
+eshana report … --partner 1992-08-20,09:15,Asia/Kolkata,19.08,72.88 -o pair.html
 ```
 
 ```python

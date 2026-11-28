@@ -5,8 +5,9 @@ description: "Install, make a first chart, and read the result. About five minut
 
 # Getting started
 
-Install the package; it brings three commands: `eshana` (JSON from the engine), `eshana-report` (the HTML studio)
-and `eshana-mcp` (the MCP server).
+Install the package; it brings one command, `eshana`, with everything as a subcommand: `eshana chart` and the other
+computing commands (JSON from the engine), `eshana report` (the HTML studio), `eshana new` (a guided form) and
+`eshana mcp` (the server for AI assistants). `eshana --help` lists them by group.
 
 ```bash
 pip install eshana            # into the current environment

@@ -19,7 +19,7 @@ SPECS = [Spec(
     subtitle="One Rust engine behind every surface. Calculated, derived and interpretive stay apart in the data, and every result says how it was made.",
     cols=8.2, rows=3.3,
     nodes=[
-        card("ask", "Your question", ["CLI · Python · Studio (WebAssembly)", "eshana-report new (a local form)", "one JSON request, unknown fields refused"], 0.95, 0.35, VIOLET, w=1.8),
+        card("ask", "Your question", ["CLI · Python · Studio (WebAssembly)", "eshana new (a local form)", "one JSON request, unknown fields refused"], 0.95, 0.35, VIOLET, w=1.8),
         card("time", "Civil time", ["IANA zones with historic offsets", "DST gaps and folds: errors, not guesses"], 0.95, 2.35, TEAL, w=1.8),
         card("eng", "Engine::execute_json", ["Rust · deterministic", "same answer on every surface"], 3.4, 1.35, INK, w=1.8, sub="one entry point"),
         card("eph", "Ephemeris", ["analytic (no files) or JPL SPK", "checked against DE440s and Swiss Ephemeris"], 3.4, 0.0, SLATE, w=1.8),

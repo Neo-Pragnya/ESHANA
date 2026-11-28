@@ -5,7 +5,7 @@
 //! (`cargo install`) and the `eshana` command of the Python package (`pip install eshana`), which calls [`run`]
 //! through the extension module.
 
-use clap::{Args, Parser, Subcommand};
+use clap::{Args, CommandFactory, FromArgMatches, Parser, Subcommand};
 use eshana_core::EshanaError;
 use eshana_engine::Engine;
 use serde_json::{json, Map, Value};
@@ -18,7 +18,8 @@ use std::io::Read;
     version,
     about = "ESHANA - Extensible Spatiotemporal Hypersystem for Astroinformatics, Natural Cycles & Associations",
     long_about = "Compute -> Derive -> Interpret, with provenance. Every command prints one JSON envelope.\n\
-                  Errors print an error envelope with a stable ESH-* code and exit with status 2."
+                  Errors print an error envelope with a stable ESH-* code and exit with status 2.",
+    after_help = "Run `eshana <command> --help` for a command's options. Docs: https://neo-pragnya.github.io/ESHANA/docs/"
 )]
 struct Cli {
     /// Print compact JSON instead of indented.
@@ -565,6 +566,105 @@ enum Cmd {
         /// A kernel file or a catalogue name such as de440 (verify, path)
         target: Option<String>,
     },
+    /// Write the interactive HTML chart studio for a birth (`eshana report --help`)
+    #[command(disable_help_flag = true)]
+    Report {
+        /// Options for the studio (see `eshana report --help`)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+    /// Open a form in the browser, take birth details, write the studio file and stop
+    #[command(disable_help_flag = true)]
+    New {
+        /// Options for the form (see `eshana new --help`)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+    /// Serve the engine to AI assistants over the Model Context Protocol (stdio)
+    #[command(disable_help_flag = true)]
+    Mcp {
+        /// Options for the server (see `eshana mcp --help`)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
+}
+
+/// The commands as `eshana --help` lists them: grouped by what they are for. Every subcommand must be in exactly
+/// one group (a test checks), so the help can never leave one out.
+pub const GROUPS: &[(&str, &[&str])] = &[
+    (
+        "Charts",
+        &[
+            "chart",
+            "positions",
+            "compare",
+            "synastry",
+            "matching",
+            "human-design",
+            "numerology",
+            "graph",
+        ],
+    ),
+    (
+        "Time, calendars and events",
+        &[
+            "panchanga",
+            "calendar",
+            "pair-calendar",
+            "muhurta",
+            "rise-set",
+            "returns",
+            "gochara",
+            "eclipses",
+            "ingresses",
+            "stations",
+            "crossings",
+            "ephemeris",
+            "progress",
+            "ashtakavarga-transits",
+        ],
+    ),
+    ("KP", &["kp-table", "kp-horary"]),
+    ("Studio and assistants", &["report", "new", "mcp"]),
+    (
+        "Setup and reference",
+        &[
+            "doctor", "methods", "rulesets", "schema", "explain", "kernel", "request",
+        ],
+    ),
+];
+
+/// The commands served by the Python package (`pip install eshana`); the cargo-built binary points there.
+pub const PYTHON_COMMANDS: [&str; 3] = ["report", "new", "mcp"];
+
+/// The clap command with the grouped command list as its help.
+#[must_use]
+pub fn command() -> clap::Command {
+    let cmd = Cli::command();
+    let about: std::collections::BTreeMap<String, String> = cmd
+        .get_subcommands()
+        .map(|c| {
+            (
+                c.get_name().to_string(),
+                c.get_about().map(ToString::to_string).unwrap_or_default(),
+            )
+        })
+        .collect();
+    let width = about.keys().map(String::len).max().unwrap_or(0);
+    let mut list = String::new();
+    for (group, names) in GROUPS {
+        list.push_str(&format!("{group}:\n"));
+        for n in *names {
+            list.push_str(&format!(
+                "  {n:<width$}  {}\n",
+                about.get(*n).map_or("", String::as_str)
+            ));
+        }
+        list.push('\n');
+    }
+    cmd.help_template(format!(
+        "{{about-with-newline}}\n{{usage-heading}} {{usage}}\n\n{list}Options:\n{{options}}{{after-help}}"
+    ))
 }
 
 /// `eshana kernel …`: the catalogue, a checksum check, or where a catalogue name is looked up. Offline: nothing is
@@ -699,13 +799,24 @@ where
     I: IntoIterator<Item = T>,
     T: Into<OsString> + Clone,
 {
-    let cli = match Cli::try_parse_from(args) {
+    let parsed = command()
+        .try_get_matches_from(args)
+        .and_then(|m| Cli::from_arg_matches(&m));
+    let cli = match parsed {
         Ok(c) => c,
         Err(e) => {
             let _ = e.print();
             return if e.use_stderr() { 2 } else { 0 };
         }
     };
+    if let Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } = &cli.cmd {
+        // The Python package's `eshana` runs these itself before it reaches here; this is the cargo-built binary.
+        eprintln!(
+            "eshana: this command comes with the Python package. Install it with `pip install eshana` \
+             (or `uv tool install eshana`) and run the same command with that `eshana`."
+        );
+        return 2;
+    }
     let engine = Engine::new();
     let request: Value = match &cli.cmd {
         Cmd::Positions(o) => {
@@ -955,6 +1066,7 @@ where
             return 0;
         }
         Cmd::Kernel { action, target } => return kernel_cmd(action, target.as_deref(), cli.compact),
+        Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } => unreachable!("handled above"),
     };
     let out = engine.execute_json(&strip_nulls(request).to_string());
     let v: Value = serde_json::from_str(&out).expect("engine returns JSON");
@@ -978,5 +1090,44 @@ where
         2
     } else {
         0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_command_is_in_exactly_one_help_group() {
+        let names: Vec<String> = Cli::command()
+            .get_subcommands()
+            .map(|c| c.get_name().to_string())
+            .collect();
+        let grouped: Vec<&str> = GROUPS.iter().flat_map(|(_, n)| n.iter().copied()).collect();
+        for n in &names {
+            assert_eq!(
+                grouped.iter().filter(|g| **g == n.as_str()).count(),
+                1,
+                "{n} must be in exactly one group"
+            );
+        }
+        assert_eq!(
+            grouped.len(),
+            names.len(),
+            "a group names a command that does not exist: {grouped:?}"
+        );
+        for p in PYTHON_COMMANDS {
+            assert!(names.iter().any(|n| n == p));
+        }
+    }
+
+    #[test]
+    fn help_lists_the_groups_and_python_commands_point_to_the_package() {
+        let help = command().render_help().to_string();
+        assert!(
+            help.contains("Charts:") && help.contains("Studio and assistants:") && help.contains("  report")
+        );
+        assert_eq!(run(["eshana", "mcp"]), 2);
+        assert_eq!(run(["eshana", "--version"]), 0);
     }
 }

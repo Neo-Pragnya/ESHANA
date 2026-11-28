@@ -44,3 +44,38 @@ def test_output_matches_the_rust_binary():
     ours = run(*args)
     theirs = subprocess.run([binary, *args], capture_output=True, text=True, timeout=120)
     assert ours.returncode == theirs.returncode == 0 and ours.stdout == theirs.stdout
+
+
+def test_one_command_lists_every_group_and_runs_the_studio_and_mcp(tmp_path):
+    help_ = run("--help")
+    for group in ("Charts:", "Time, calendars and events:", "KP:", "Studio and assistants:", "Setup and reference:"):
+        assert group in help_.stdout, group
+    out = tmp_path / "c.html"
+    r = run("report", "--date", "2000-01-01", "--time", "12:00", "--tz", "UTC", "--systems", "numerology", "-o", str(out))
+    assert r.returncode == 0 and out.read_text().startswith("<!doctype html>")
+    assert "usage: eshana report" in run("report", "--help").stdout
+    assert "usage: eshana report" in run("help", "report").stdout
+    assert "usage: eshana new" in run("new", "--help").stdout
+    ping = subprocess.run([sys.executable, "-m", "eshana", "mcp"], input='{"jsonrpc":"2.0","id":1,"method":"ping"}\n',
+                          capture_output=True, text=True, timeout=60)
+    assert ping.returncode == 0 and '"result": {}' in ping.stdout
+
+
+@pytest.mark.parametrize("old,new", [("eshana-report", "eshana report"), ("eshana-mcp", "eshana mcp")])
+def test_old_names_still_work_and_say_where_they_moved(old, new):
+    script = Path(sys.executable).parent / old
+    if not script.exists():
+        pytest.skip("console scripts not installed in this environment")
+    r = subprocess.run([str(script), "--help"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and f"is now `{new}`" in r.stderr and f"usage: {new}" in r.stdout
+
+
+def test_the_cli_reference_maps_every_command():
+    """docs/reference/cli.md's command map names every command `eshana --help` lists."""
+    import re
+
+    doc = (Path(__file__).resolve().parents[3] / "docs" / "reference" / "cli.md").read_text(encoding="utf-8")
+    listed = re.findall(r"^  ([a-z][a-z-]+)  ", run("--help").stdout, re.M)
+    assert len(listed) >= 30
+    missing = [c for c in listed if f"`eshana {c}`" not in doc]
+    assert not missing, f"add to the command map in docs/reference/cli.md: {missing}"

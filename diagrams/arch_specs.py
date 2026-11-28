@@ -24,7 +24,7 @@ SYSTEM = Spec(
         card("env", "Envelope (JSON)", ["calculated values, labelled", "provenance + assumptions", "interpretations: always []"], 5.6, 3.0, GREEN, w=2.0),
         card("cli", "eshana CLI", ["JSON in the terminal"], 8.3, 0.4, TEAL, w=1.6),
         card("py", "eshana (Python)", ["Chart objects", "execute(request)"], 8.3, 1.7, TEAL, w=1.6),
-        card("rep", "eshana-report", ["one HTML file, every chart"], 8.3, 3.0, AMBER, w=1.6),
+        card("rep", "eshana report", ["one HTML file, every chart"], 8.3, 3.0, AMBER, w=1.6),
     ],
     flows=[
         Flow(1, "req", "time", "A request names an instant (UTC, or civil time plus zone) and the settings used", packet="request"),
@@ -86,7 +86,7 @@ USAGE = Spec(
         card("me", "You", ["birth data, or just a date"], 0.5, 1.8, SLATE, w=1.4),
         card("cli", "1 · Terminal", ["eshana chart vedic ...", "JSON on stdout, pipe to jq"], 3.0, 0.4, TEAL, w=2.1),
         card("py", "2 · Python library", ["pip install eshana", "Chart objects, execute()"], 3.0, 1.5, TEAL, w=2.1),
-        card("rep", "3 · HTML report", ["eshana-report ... -o chart.html", "one file, offline, printable"], 3.0, 2.6, AMBER, w=2.1),
+        card("rep", "3 · HTML report", ["eshana report ... -o chart.html", "one file, offline, printable"], 3.0, 2.6, AMBER, w=2.1),
         card("nb", "4 · Notebook or app", ["chart.to_html() in place", "embed the SVG charts anywhere"], 6.2, 1.5, VIOLET, w=2.1),
         card("fut", "5 · Planned", ["Node/WASM, MCP server", "event search (AST-06)"], 6.2, 3.0, SLATE, w=2.1),
         card("eng", "Engine::execute_json", ["one entry point"], 6.2, 0.4, BLUE, w=2.1),

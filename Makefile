@@ -21,7 +21,7 @@ lint:
 	cargo clippy --workspace --exclude eshana-python --all-targets -- -D warnings
 test:
 	cargo test --workspace --exclude eshana-python
-# the engine for the browser (ADR-013), shipped in the wheel for eshana-report --live
+# the engine for the browser (ADR-013), shipped in the wheel for eshana report --live
 wasm:
 	cargo build -q -p eshana-wasm --release --target wasm32-unknown-unknown
 	mkdir -p crates/eshana-python/python/eshana/data
@@ -70,28 +70,28 @@ diagrams:
 	  --title "ESHANA architecture" --intro "Concept diagrams generated from diagrams/arch_specs.py. Press play to walk each numbered flow."
 reports: build-release
 	mkdir -p dist
-	.venv/bin/eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
+	.venv/bin/eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
 	  --name "Example Person" --place "New Delhi, India" --reference 2026-11-21T00:00:00Z \
 	  --calendar-days 14 -o examples/reports/example-birth-chart.html
-	.venv/bin/eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
+	.venv/bin/eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
 	  --name "Example Person" --place "New Delhi, India" --reference 2026-11-21T00:00:00Z \
 	  --partner 1992-08-20,09:15,Asia/Kolkata,19.076,72.8777 --title "Compatibility example" --icons glyph \
 	  --calendar-days 14 -o examples/reports/example-compatibility.html
-	.venv/bin/eshana-report --date 1990-05-15 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --name "Example Person" \
+	.venv/bin/eshana report --date 1990-05-15 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --name "Example Person" \
 	  --place "New Delhi, India (time unknown)" --title "Unknown birth time" --reference 2026-11-21T00:00:00Z \
 	  --calendar-days 14 -o examples/reports/example-unknown-time.html
-	.venv/bin/eshana-report --date 1985-11-03 --time 06:45 --tz Europe/London --lat 51.5074 --lon=-0.1278 \
+	.venv/bin/eshana report --date 1985-11-03 --time 06:45 --tz Europe/London --lat 51.5074 --lon=-0.1278 \
 	  --systems western,numerology --name "Sample Western" --place "London, UK" --theme light \
 	  -o examples/reports/example-western.html
-	.venv/bin/eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
+	.venv/bin/eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
 	  --name "Example Person" --place "New Delhi, India" --reference 2026-11-21T00:00:00Z \
 	  --partner 1992-08-20,09:15,Asia/Kolkata,19.076,72.8777 --calendar-days 31 --kp-number 100 --live \
 	  --title "The studio as an app" -o examples/reports/example-studio-app.html
 	./target/release/eshana chart vedic --date 1996-12-07 --time 10:34 --tz Asia/Kolkata --lat 13.0878 --lon 80.2785 \
 	  --divisions 9 --dasha > dist/vedic-chennai.json
-	.venv/bin/eshana-report --from-json dist/vedic-chennai.json --title "From the CLI" --place "Chennai" \
+	.venv/bin/eshana report --from-json dist/vedic-chennai.json --title "From the CLI" --place "Chennai" \
 	  -o examples/reports/example-from-cli.html
-	.venv/bin/eshana-report --date 1879-12-30 --time 01:00 --offset-minutes 321 --lat 9.9333 --lon 78.1167 \
+	.venv/bin/eshana report --date 1879-12-30 --time 01:00 --offset-minutes 321 --lat 9.9333 --lon 78.1167 \
 	  --node true --sunrise centre_unrefracted --name "Sri Ramana Maharishi" --gender male --place "Madurai, India" \
 	  --title "Reference chart" --reference 2026-11-21T00:00:00Z \
 	  --calendar-days 14 -o examples/reports/reference-ramana.html
@@ -134,7 +134,7 @@ publish:
 ACCEPTANCE_ARGS ?=
 acceptance: build-release wasm
 	cd crates/eshana-python && VIRTUAL_ENV=$(CURDIR)/.venv $(CURDIR)/.venv/bin/maturin develop -q --uv
-	ln -sf $(CURDIR)/target/release/eshana $(CURDIR)/.venv/bin/eshana
+	# .venv/bin/eshana is the package's command (the Rust CLI plus report, new and mcp), as users get it
 	ACCEPTANCE_BIN_DIR=$(CURDIR)/.venv/bin .venv/bin/python -m pytest acceptance -n auto -p no:cacheprovider $(ACCEPTANCE_ARGS)
 
 # The same against the built wheel in a fresh venv (what ships)
@@ -151,18 +151,18 @@ studio-journeys: build-release wasm
 	node acceptance/studio/wasm_parity.mjs target/wasm32-unknown-unknown/release/eshana_wasm.wasm target/release/eshana
 	cd crates/eshana-python && VIRTUAL_ENV=$(CURDIR)/.venv $(CURDIR)/.venv/bin/maturin develop -q --uv --release
 	mkdir -p target/journeys
-	.venv/bin/eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
+	.venv/bin/eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 \
 	  --name "Example Person" --place "New Delhi, India" --reference 2026-11-21T00:00:00Z \
 	  --partner "1992-08-20,09:15,Asia/Kolkata,19.076,72.8777" --calendar-days 31 --kp-number 100 --live \
 	  -o target/journeys/studio.html
 	node acceptance/studio/journeys.mjs target/journeys/studio.html $(if $(JOURNEY_SHOTS),--shots $(JOURNEY_SHOTS)/studio)
 	# the reference chart (born 1879, read today): daśās that have ended, a parivartana, a crowded chart
-	.venv/bin/eshana-report --date 1879-12-30 --time 01:00 --offset-minutes 321 --lat 9.9333 --lon 78.1167 \
+	.venv/bin/eshana report --date 1879-12-30 --time 01:00 --offset-minutes 321 --lat 9.9333 --lon 78.1167 \
 	  --node true --sunrise centre_unrefracted --name "Sri Ramana Maharishi" --gender male --place "Madurai, India" \
 	  --reference 2026-11-21T00:00:00Z -o target/journeys/ramana.html
 	node acceptance/studio/journeys.mjs target/journeys/ramana.html $(if $(JOURNEY_SHOTS),--shots $(JOURNEY_SHOTS)/ramana)
-	# guided creation: the real `eshana-report new` command, filled in by keyboard in Chrome
-	node acceptance/studio/new_chart.mjs .venv/bin/eshana-report $(if $(JOURNEY_SHOTS),--shots $(JOURNEY_SHOTS)/new)
+	# guided creation: the real `eshana new` command, filled in by keyboard in Chrome
+	node acceptance/studio/new_chart.mjs .venv/bin/eshana $(if $(JOURNEY_SHOTS),--shots $(JOURNEY_SHOTS)/new)
 site-journeys:
 	node acceptance/site/journeys.mjs website/dist --base $${SITE_BASE:-/} $(if $(JOURNEY_SHOTS),--shots $(JOURNEY_SHOTS)/site)
 

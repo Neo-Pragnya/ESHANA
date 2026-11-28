@@ -43,7 +43,7 @@ days = ChartEngine().rise_set(28.6139, 77.209, "2027-01-01", "Asia/Kolkata", day
 
 ## Agent recipes
 
-1. Register the server: `claude mcp add eshana -- eshana-mcp` (or any MCP client, see the [MCP guide](mcp.md)).
+1. Register the server: `claude mcp add eshana -- eshana mcp` (or any MCP client, see the [MCP guide](mcp.md)).
 2. Give the agent a birth with an IANA zone. Without one the tools refuse (`ESH-INPUT`) instead of assuming.
 3. Ask it to cite the `rule_version` of every value it uses, and to call `explain_derivation` when asked "why".
 4. Keep reading and calculation apart: the envelope's `interpretations` is always empty, so anything interpretive

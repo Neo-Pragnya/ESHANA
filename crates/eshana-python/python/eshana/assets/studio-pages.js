@@ -789,7 +789,7 @@ page('kp', () => 'KP', 'Systems', (b) => {
 
 /* ── KP horary (a kp_horary envelope: the number fixes the Ascendant; the moment and place are those of judgement) ── */
 page('horary', () => 'KP horary', 'Systems', (b) => {
-  const k = ENV.kp_horary; if (!k) return put(b, missing('KP horary', 'Give a horary number (1–249) when the report is made: eshana-report --kp-number N [--kp-at UTC].'));
+  const k = ENV.kp_horary; if (!k) return put(b, missing('KP horary', 'Give a horary number (1–249) when the report is made: eshana report --kp-number N [--kp-at UTC].'));
   const n = k.number, kp = k.kp;
   const cusps = Object.entries(kp.cusps).map(([hh, c]) => [hh, `${SIGN_SKT[signOf(c.cusp)]} ${inSign(c.cusp)}`, c.lords.sign_lord, c.lords.star_lord, c.lords.sub_lord, c.lords.sub_sub_lord, c.B_occupants.join(', ') || '—']);
   const pl = Object.entries(kp.planets).sort((a, bb) => GRAHA_ORDER.indexOf(a[0]) - GRAHA_ORDER.indexOf(bb[0])).map(([g, l]) => [g, l.star_lord, l.sub_lord, l.sub_sub_lord, kp.significators_planet_view[g].B_house_occupied]);
@@ -806,7 +806,7 @@ page('horary', () => 'KP horary', 'Systems', (b) => {
 /* ── Personal calendar (a personal_calendar envelope): a day grid of real buttons; arrows move, Enter or Space opens the day ── */
 let CAL_DAY = 0;
 page('calendar', () => 'Calendar', 'Time', (b) => {
-  const c = ENV.personal_calendar; if (!c) return put(b, missing('The personal calendar', 'Ask for it when the report is made: eshana-report --calendar-days N [--calendar-profile ID] [--event-lat φ --event-lon λ --event-tz ZONE].'));
+  const c = ENV.personal_calendar; if (!c) return put(b, missing('The personal calendar', 'Ask for it when the report is made: eshana report --calendar-days N [--calendar-profile ID] [--event-lat φ --event-lon λ --event-tz ZONE].'));
   const days = c.days || [], NA = v => v && v.status === 'unavailable';
   const fmtT = t => (t || '').slice(11, 16), dayLabel = d => d.date.slice(5);
   const detail = h('div', { class: 'card cal-detail', role: 'region', 'aria-live': 'polite', 'aria-label': 'Day detail' });
