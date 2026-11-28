@@ -32,7 +32,7 @@ jobs:
           version: "latest"
           enable-cache: false
 
-      - name: Build the browser engine (WebAssembly, shipped in every wheel for eshana-report --live)
+      - name: Build the browser engine (WebAssembly, shipped in every wheel for eshana report --live)
         shell: bash
         run: |
           rustup target add wasm32-unknown-unknown

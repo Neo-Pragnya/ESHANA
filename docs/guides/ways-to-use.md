@@ -12,13 +12,13 @@ numbers are identical whichever one you use.
 
 | You want to… | Use | Install |
 |---|---|---|
-| look at one chart quickly | `eshana chart vedic …` (JSON) or `eshana-report … -o chart.html` | `cargo install --path crates/eshana-cli`; `pip install eshana` |
+| look at one chart quickly | `eshana chart vedic …` (JSON) or `eshana report … -o chart.html` | `pip install eshana` (or `uv tool install eshana`) |
 | read or share a complete chart | [HTML report](html-report.md) | `pip install eshana` |
 | compute from code | Python: `ChartEngine`, `Context`, `Chart` | `pip install eshana` |
 | explore in a notebook | a `Chart` renders inline in Jupyter; [cookbook notebooks](cookbook.md) | `pip install eshana` |
 | feed another system | JSON envelopes ([schema](../reference/envelope.md)) | either |
 | compute in a browser or Node | [JavaScript and WebAssembly](javascript.md) | `bindings/js` (`make js`) |
-| let an assistant compute charts | [MCP server](mcp.md): `eshana-mcp` | `pip install eshana` |
+| let an assistant compute charts | [MCP server](mcp.md): `eshana mcp` | `pip install eshana` |
 | build it into a Rust program | `eshana-engine` crate | path or git dependency (crates.io later) |
 | see the maths behind a value | `eshana explain`, provenance in every envelope | either |
 | check the install | `eshana doctor` or `ChartEngine.info()` | either |
@@ -57,7 +57,7 @@ See the [Python guide](python.md).
 ## 3. HTML reports
 
 ```bash
-eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 -o chart.html
+eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 -o chart.html
 ```
 
 The file holds the Panchang chakra, South and North Indian charts, vargas, daśā, the Western wheel, Human Design,
@@ -90,7 +90,7 @@ A row without a time still produces a report, with the time-dependent parts list
 
 Every result is a versioned envelope ([envelope reference](../reference/envelope.md),
 [`schemas/envelope.schema.json`](../../schemas/envelope.schema.json)). Store it, diff it, or render it later with
-`eshana-report --from-json`.
+`eshana report --from-json`.
 
 ## 7. JavaScript and assistants
 

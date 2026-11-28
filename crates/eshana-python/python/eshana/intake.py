@@ -1,4 +1,4 @@
-"""Guided chart creation: ``eshana-report new``.
+"""Guided chart creation: ``eshana new``.
 
 The command starts a one-shot web form on this machine, opens it in the browser and waits. When the person submits
 birth details, the engine checks them (a time inside a daylight-saving gap or overlap, a missing zone and the like
@@ -449,9 +449,9 @@ def run(out: Path | str = ".", *, port: int = 0, open_browser: bool = True, time
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """``eshana-report new``: the command-line front of :func:`run`."""
+    """``eshana new``: the command-line front of :func:`run`."""
     import argparse
-    p = argparse.ArgumentParser(prog="eshana-report new",
+    p = argparse.ArgumentParser(prog="eshana new",
                                 description="Open a form in the browser, wait for birth details, write the chart, stop.")
     p.add_argument("-o", "--output", default=".", help="directory for the new file, or an .html path (default: .)")
     p.add_argument("--library", help="profile library file; offers to save the birth as a profile revision")
@@ -462,8 +462,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--houses", default="whole_sign", choices=HOUSES, help="pre-selected Vedic houses")
     p.add_argument("--locale", default="en", choices=LOCALES, help="pre-selected interface language")
     p.add_argument("--live", action="store_true", help="pre-tick embedding the engine")
-    p.add_argument("--transit-days", type=int, help="as in eshana-report (0 = no transits)")
-    p.add_argument("--progression-years", type=int, help="as in eshana-report (0 = none)")
+    p.add_argument("--transit-days", type=int, help="as in eshana report (0 = no transits)")
+    p.add_argument("--progression-years", type=int, help="as in eshana report (0 = none)")
     a = p.parse_args(argv)
     ropts = {k: x for k, x in {"transit_days": a.transit_days, "progression_years": a.progression_years}.items()
              if x is not None}
@@ -471,20 +471,20 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "save_profile": bool(a.library)}
 
     def ready(url: str) -> None:
-        print(f"eshana-report new: waiting for birth details at {url}", file=sys.stderr)
+        print(f"eshana new: waiting for birth details at {url}", file=sys.stderr)
         print("  (Ctrl-C to stop)", file=sys.stderr)
 
     try:
         res = run(a.output, port=a.port, open_browser=not a.no_browser, timeout=a.timeout, library=a.library,
                   defaults=defaults, report_options=ropts, on_ready=ready)
     except IntakeTimeout as e:
-        print(f"eshana-report new: {e}; nothing written", file=sys.stderr)
+        print(f"eshana new: {e}; nothing written", file=sys.stderr)
         return EXIT_TIMEOUT
     except KeyboardInterrupt:
-        print("eshana-report new: stopped; nothing written", file=sys.stderr)
+        print("eshana new: stopped; nothing written", file=sys.stderr)
         return EXIT_INTERRUPTED
     except OSError as e:
-        print(f"eshana-report new: {e}", file=sys.stderr)
+        print(f"eshana new: {e}", file=sys.stderr)
         return 2
     if res["profile"]:
         print(f"saved profile revision {res['profile']['revision']} to {a.library}", file=sys.stderr)

@@ -1,7 +1,7 @@
 """Animated terminal walkthroughs for the README (rendered by the living-diagrams skill's term_flow.py).
 
-Every line of output below was captured from a real run of eshana 0.4.0 (2026-11-24); only the URL token and port of
-`eshana-report new` are as they happened to be. Regenerate when the commands or their output change:
+Every line of output below was captured from a real run of eshana (0.4.0, renamed to the single `eshana` command in 0.5.2); only the URL token and port of
+`eshana new` are as they happened to be. Regenerate when the commands or their output change:
 
     python <Skills>/living-diagrams/scripts/term_flow.py assets/readme/src/walkthroughs.py --out assets/readme
 """
@@ -19,10 +19,10 @@ SPECS = [
         ],
         "session": [
             {"cmd": "pip install eshana", "step": 0, "out": [{"text": "Successfully installed eshana-0.4.0", "tone": "ok"}]},
-            {"cmd": "eshana-report --date 1879-12-30 --time 01:00 --offset-minutes 321 --lat 9.9333 --lon 78.1167 --name \"Sri Ramana Maharishi\" --live -o ramana.html",
+            {"cmd": "eshana report --date 1879-12-30 --time 01:00 --offset-minutes 321 --lat 9.9333 --lon 78.1167 --name \"Sri Ramana Maharishi\" --live -o ramana.html",
              "step": 1, "out": [{"text": "wrote ramana.html (6,984,061 bytes)", "tone": "ok"}]},
-            {"cmd": "eshana-report new -o charts/", "step": 2,
-             "out": ["eshana-report new: waiting for birth details at http://127.0.0.1:57316/WKmT…/",
+            {"cmd": "eshana new -o charts/", "step": 2,
+             "out": ["eshana new: waiting for birth details at http://127.0.0.1:57316/WKmT…/",
                      {"text": "  (Ctrl-C to stop)", "tone": "muted"},
                      "# the form opens in your browser; you enter the birth details",
                      {"text": "charts/asha-rao-1990-05-15.html", "tone": "ok"}]},

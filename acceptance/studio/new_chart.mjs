@@ -1,8 +1,8 @@
-// Browser journey for guided chart creation (`eshana-report new`): real Chrome, real keystrokes, the real command.
+// Browser journey for guided chart creation (`eshana new`): real Chrome, real keystrokes, the real command.
 //
-//   node acceptance/studio/new_chart.mjs <path/to/eshana-report> [--shots <dir>]
+//   node acceptance/studio/new_chart.mjs <path/to/eshana> [--shots <dir>]
 //
-// Starts `eshana-report new --no-browser` in a fresh directory and reads the form URL it prints. In Chrome: the form
+// Starts `eshana new --no-browser` in a fresh directory and reads the form URL it prints. In Chrome: the form
 // has a label for every field and fills in the browser's time zone; a submit without a date stays on the form with a
 // focused alert and keeps what was typed; a clock time inside a daylight-saving gap comes back with the engine's error
 // code; a valid entry lands on the chart studio; then the command exits 0, prints the path of the new file, and the
@@ -15,7 +15,7 @@ import { join, resolve } from "node:path";
 const args = process.argv.slice(2);
 const bin = args[0] && resolve(args[0]);
 const shots = args.includes("--shots") ? resolve(args[args.indexOf("--shots") + 1]) : null;
-if (!bin || !existsSync(bin)) { console.error("usage: new_chart.mjs <eshana-report> [--shots <dir>]"); process.exit(2); }
+if (!bin || !existsSync(bin)) { console.error("usage: new_chart.mjs <eshana> [--shots <dir>]"); process.exit(2); }
 if (shots) mkdirSync(shots, { recursive: true });
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 if (!CHROME) { console.error("Chrome not found; set CHROME=/path/to/chrome"); process.exit(2); }

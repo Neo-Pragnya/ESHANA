@@ -5,6 +5,34 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-11-28
+
+One command. Everything ESHANA does is now a subcommand of `eshana`, listed by group in `eshana --help`.
+
+### Changed
+- `eshana report …` replaces `eshana-report …`, `eshana new` replaces `eshana-report new`, and `eshana mcp` replaces
+  `eshana-mcp`. The old names still run for now: each prints where the command moved and will be removed in 0.6.0.
+  For MCP clients: `claude mcp add eshana -- eshana mcp`, or `"command": "eshana", "args": ["mcp"]`.
+- `eshana --help` groups the commands: Charts; Time, calendars and events; KP; Studio and assistants; Setup and
+  reference. `eshana help <command>` and `eshana <command> --help` give a command's options. A test keeps every
+  command in exactly one group, and another keeps the CLI reference's command map complete.
+- `eshana mcp --help` describes the server and its tools.
+- The cargo-built `eshana` lists `report`, `new` and `mcp` too, and says they come with the Python package.
+- Docs, README, site pages, notebooks, diagrams and the acceptance scenarios use the new names; the CLI reference
+  has a command map and a table of old and new names.
+
+## [0.5.1] - 2026-11-28 (TestPyPI only; its changes ship in 0.5.2)
+
+### Added
+- `pip install eshana` now provides the `eshana` command, the full CLI (`eshana --version`, `eshana chart …`,
+  every subcommand), compiled into the wheel; `python -m eshana` runs the same. Before, only `eshana-report` and
+  `eshana-mcp` came with the package and `eshana` needed `cargo install`. The Rust CLI is now a library function
+  (`eshana_cli::run`) shared by the binary and the package, so the two print the same bytes and exit codes.
+
+### Changed
+- The wheel acceptance gate runs against the wheel's own `eshana` command in a fresh environment.
+- Install docs: `uv tool install eshana` puts the three commands on the PATH for every shell.
+
 ## [0.5.0] - 2026-11-24
 
 The roadmap waves (planning/WAVES.md): time and ephemeris foundations, events and asteroids, rule packs and

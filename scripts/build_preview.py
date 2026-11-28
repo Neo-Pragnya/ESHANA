@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "preview"
-REPORT = ROOT / ".venv" / "bin" / "eshana-report"
+REPORT = ROOT / ".venv" / "bin" / "eshana report"
 REF = "2026-11-21T00:00:00Z"
 
 CHARTS = [
@@ -95,7 +95,7 @@ superscripts, also in the Nadi quadrants.</li>
 <li><b>Offline recompute</b>: in <code>studio-example.html</code>, open <i>Compare</i> and <i>Playground</i> (arrow keys
 move a graha, Ctrl/⌘+Z undoes).</li>
 <li><b>Calendar and KP horary</b>: the <i>Pañcāṅga calendar</i> and <i>KP horary</i> pages in <code>studio-example.html</code>.</li>
-<li><b>A new chart from a form</b>: in a terminal, run <code>.venv/bin/eshana-report new -o preview/</code>. A form
+<li><b>A new chart from a form</b>: in a terminal, run <code>.venv/bin/eshana new -o preview/</code>. A form
 opens; submit birth details and the chart is written to <code>preview/</code>, shown, and the command stops.</li>
 </ul>
 <h2>Website</h2>

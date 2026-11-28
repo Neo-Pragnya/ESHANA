@@ -72,7 +72,7 @@
 <path d="M137.4,258.4 V239.4 Q137.4,230.4 146.4,230.4 H412.8 Q421.8,230.4 421.8,239.4 V258.4 Z" fill="#6D28D9"/>
 <text x="147.4" y="249.4" font-size="13" font-weight="700" style="fill:#FFFFFF">Your question</text>
 <text x="147.4" y="276.4" font-size="12.3">CLI · Python · Studio (WebAssembly)</text>
-<text x="147.4" y="292.4" font-size="12.3">eshana-report new (a local form)</text>
+<text x="147.4" y="292.4" font-size="12.3">eshana new (a local form)</text>
 <text x="147.4" y="308.4" font-size="12.3">one JSON request, unknown fields</text>
 <text x="147.4" y="324.4" font-size="12.3">refused</text>
 </g>

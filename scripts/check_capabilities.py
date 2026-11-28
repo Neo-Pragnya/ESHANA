@@ -49,8 +49,8 @@ def table_ids(path: Path, section: str | None = None) -> set[str]:
 
 def cli_commands(binary: str) -> set[str]:
     out = subprocess.run([binary, "--help"], capture_output=True, text=True, check=True).stdout
-    block = out.split("Commands:", 1)[1].split("Options:", 1)[0]
-    return {line.split()[0] for line in block.splitlines() if line.strip() and line.startswith("  ")} - {"help"}
+    block = out.split("\nOptions:", 1)[0].split("\n\n", 2)[-1]  # the grouped command list between usage and options
+    return {line.split()[0] for line in block.splitlines() if line.startswith("  ") and line.strip()} - {"help"}
 
 
 def check(write: bool = False) -> list[str]:

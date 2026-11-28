@@ -5,7 +5,7 @@ Feature: Self-contained HTML chart reports
     Given a fresh project
 
   Scenario: A complete report is one offline file with every chart and the raw envelopes
-    When I run "eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --name Tester -o chart.html"
+    When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --name Tester -o chart.html"
     Then it succeeds
     And the file "chart.html" exists
     And the file "chart.html" contains "Jyotish Chakra (Graha-Nakshatra Mandala)"
@@ -27,7 +27,7 @@ Feature: Self-contained HTML chart reports
     And the file "chart.html" does not contain "XMLHttpRequest"
 
   Scenario: An unknown birth time omits what it cannot know and says why
-    When I run "eshana-report --date 1990-05-15 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 -o chart.html"
+    When I run "eshana report --date 1990-05-15 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 -o chart.html"
     Then it succeeds
     And the file "chart.html" contains "Not computed"
     And the file "chart.html" contains "ESH-TIME-UNCERTAIN"
@@ -35,24 +35,50 @@ Feature: Self-contained HTML chart reports
 
   Scenario: Saved CLI envelopes render without recomputing
     Given I have run "eshana chart vedic --date 1996-12-07 --time 10:34 --tz Asia/Kolkata --lat 13.0878 --lon 80.2785 --divisions 9 --dasha --compact > vedic.json"
-    When I run "eshana-report --from-json vedic.json --sections overview,chakra,dasha -o out.html"
+    When I run "eshana report --from-json vedic.json --sections overview,chakra,dasha -o out.html"
     Then it succeeds
     And the file "out.html" contains "Vimśottarī daśā"
     And the file "out.html" does not contain "h-western"
 
   Scenario: A partner adds the compatibility section
-    When I run "eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.61 --lon 77.21 --partner 1992-08-20,09:15,Asia/Kolkata,19.08,72.88 --reference 2026-11-21T00:00:00Z --transit-days 0 -o pair.html"
+    When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.61 --lon 77.21 --partner 1992-08-20,09:15,Asia/Kolkata,19.08,72.88 --reference 2026-11-21T00:00:00Z --transit-days 0 -o pair.html"
     Then it succeeds
     And the file "pair.html" contains "ashtakoota"
     And the file "pair.html" contains "Compatibility (Ashtakoota)"
 
   Scenario: A bad option is refused cleanly
-    When I run "eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --sections horoscope -o x.html"
+    When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --sections horoscope -o x.html"
     Then it fails cleanly
     And the output contains "unknown sections"
     And the file "x.html" does not exist
 
   Scenario: A skipped local time is refused for the whole report
-    When I run "eshana-report --date 2024-03-10 --time 02:30 --tz America/New_York --systems vedic -o x.html"
+    When I run "eshana report --date 2024-03-10 --time 02:30 --tz America/New_York --systems vedic -o x.html"
     Then it succeeds
     And the file "x.html" contains "ESH-TIME-NONEXISTENT"
+
+  Scenario: One command: eshana --help lists every command by group, including the studio and the MCP server
+    When I run "eshana --help"
+    Then it succeeds
+    And the output contains each of:
+      """
+      Charts:
+      Time, calendars and events:
+      Studio and assistants:
+      Setup and reference:
+      report
+      mcp
+      """
+
+  Scenario: eshana new explains the guided form
+    When I run "eshana new --help"
+    Then it succeeds
+    And the output contains "usage: eshana new"
+    And the output contains "--no-browser"
+
+  Scenario: The old eshana-report name still runs, and says where it moved
+    When I run "eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --systems numerology -o old.html"
+    Then it succeeds
+    And the file "old.html" exists
+    And the output contains "is now `eshana report`"
+
