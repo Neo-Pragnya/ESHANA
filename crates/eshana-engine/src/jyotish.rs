@@ -673,16 +673,16 @@ const KARAKA_REFS: [&str; 7] = ["atma", "amatya", "bhratri", "matri", "putra", "
 
 /// Resolve a graha reference (see [`Cond`]): `$g`, `lagna`, `lord:N[@ref]`, `dispositor:<ref>`, `karaka:<name>`, or
 /// a graha id. `None` when the chart cannot answer (no lagna, an absent graha).
-fn resolve(c: &VChart, g: &str, bind: Option<&str>) -> Option<String> {
+fn graha_ref(c: &VChart, g: &str, bind: Option<&str>) -> Option<String> {
     let g = subst(g, bind);
     if let Some(rest) = g.strip_prefix("lord:") {
         let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
         let n: usize = n.parse().ok()?;
-        let base = c.ref_sign(&resolve(c, from, bind)?)?;
+        let base = c.ref_sign(&graha_ref(c, from, bind)?)?;
         return Some(lord_of((base + n + 11) % 12).to_string());
     }
     if let Some(x) = g.strip_prefix("dispositor:") {
-        let x = resolve(c, x, bind)?;
+        let x = graha_ref(c, x, bind)?;
         return Some(lord_of(c.sign(&x)?).to_string());
     }
     if let Some(k) = g.strip_prefix("karaka:") {
@@ -728,7 +728,7 @@ fn expand(c: &VChart, list: &[String], bind: Option<&str>) -> Option<Vec<String>
             }
             "$seven" => SEVEN.iter().map(|x| (*x).to_string()).collect(),
             "$nine" => NINE.iter().map(|x| (*x).to_string()).collect(),
-            other => vec![resolve(c, other, bind)?],
+            other => vec![graha_ref(c, other, bind)?],
         };
         for n in names {
             if c.lon.contains_key(&n) && !out.contains(&n) {
@@ -802,9 +802,9 @@ fn target_sign(c: &VChart, to: &str, bind: Option<&str>) -> Option<usize> {
     if let Some(rest) = to.strip_prefix("house:") {
         let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
         let n: usize = n.parse().ok()?;
-        return Some((c.ref_sign(&resolve(c, from, bind)?)? + n + 11) % 12);
+        return Some((c.ref_sign(&graha_ref(c, from, bind)?)? + n + 11) % 12);
     }
-    c.sign(&resolve(c, to, bind)?)
+    c.sign(&graha_ref(c, to, bind)?)
 }
 
 /// Whether graha `g` casts graha drishti on sign `target` (the drishti pack's houses, never its own sign).
@@ -1034,8 +1034,8 @@ pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
 fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<String>) -> Option<bool> {
     Some(match cond {
         Cond::InHouse { graha, from, houses } => {
-            let g = resolve(c, graha, bind)?;
-            let from = resolve(c, from, bind)?;
+            let g = graha_ref(c, graha, bind)?;
+            let from = graha_ref(c, from, bind)?;
             let ok = houses.contains(&house_from(c.ref_sign(&from)?, c.sign(&g)?));
             if ok {
                 used.insert(g);
@@ -1043,7 +1043,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::Dignity { graha, any_of } => {
-            let g = resolve(c, graha, bind)?;
+            let g = graha_ref(c, graha, bind)?;
             let lon = *c.lon.get(&g)?;
             let ok = any_of.iter().any(|d| d == dignity(&g, lon));
             if ok {
@@ -1052,7 +1052,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::SameSign(list) => {
-            let names: Option<Vec<String>> = list.iter().map(|g| resolve(c, g, bind)).collect();
+            let names: Option<Vec<String>> = list.iter().map(|g| graha_ref(c, g, bind)).collect();
             let names = names?;
             let signs: Option<Vec<usize>> = names.iter().map(|g| c.sign(g)).collect();
             let signs = signs?;
@@ -1068,7 +1068,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             min,
             exclude,
         } => {
-            let from = &resolve(c, from, bind)?;
+            let from = &graha_ref(c, from, bind)?;
             let base = c.ref_sign(from)?;
             let hits: Vec<&str> = c
                 .grahas_present()
@@ -1087,7 +1087,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             houses,
             exclude,
         } => {
-            let from = &resolve(c, from, bind)?;
+            let from = &graha_ref(c, from, bind)?;
             let base = c.ref_sign(from)?;
             !c.grahas_present()
                 .into_iter()
@@ -1180,7 +1180,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::InSign { graha, signs, kinds } => {
-            let g = resolve(c, graha, bind)?;
+            let g = graha_ref(c, graha, bind)?;
             let sg = c.sign(&g)?;
             let ok = signs.iter().any(|x| sign_by_name(x) == Some(sg))
                 || kinds.iter().any(|k| sign_is(sg, k) == Some(true));
@@ -1199,7 +1199,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             let to_graha = if to.starts_with("house:") {
                 None
             } else {
-                resolve(c, to, bind)
+                graha_ref(c, to, bind)
             };
             let hits: Vec<String> = expand(c, by, bind)?
                 .into_iter()
@@ -1214,7 +1214,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::Combust { graha } => {
-            let g = resolve(c, graha, bind)?;
+            let g = graha_ref(c, graha, bind)?;
             let retro = c.speed.get(&g).is_some_and(|s| *s < 0.0);
             // the Sun itself and grahas without a combustion orb (the nodes) are never combust
             let ok = combust(&g, *c.lon.get(&g)?, *c.lon.get("sun")?, retro).unwrap_or(false);
@@ -1224,7 +1224,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::Retrograde { graha } => {
-            let g = resolve(c, graha, bind)?;
+            let g = graha_ref(c, graha, bind)?;
             let ok = !matches!(g.as_str(), "rahu" | "ketu") && *c.speed.get(&g)? < 0.0;
             if ok {
                 used.insert(g);
@@ -1241,7 +1241,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             any_of.iter().any(|x| x.eq_ignore_ascii_case(VARAS[v % 7]))
         }
         Cond::Nakshatra { graha, any_of, padas } => {
-            let g = resolve(c, graha, bind)?;
+            let g = graha_ref(c, graha, bind)?;
             let n = vedic::nakshatra_of(c.lon_of(&g)?);
             let ok = any_of.iter().any(|v| nakshatra_index(v) == Some(n.index))
                 && (padas.is_empty() || padas.contains(&n.pada));
@@ -1251,7 +1251,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::Degrees { graha, min, max } => {
-            let g = resolve(c, graha, bind)?;
+            let g = graha_ref(c, graha, bind)?;
             let d = norm360(c.lon_of(&g)?) % 30.0;
             let ok = d >= *min && d < *max;
             if ok && g != "lagna" {
@@ -1268,7 +1268,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             evaluate(&v, condition, bind, used)?
         }
         Cond::Vargottama { graha, division } => {
-            let g = resolve(c, graha, bind)?;
+            let g = graha_ref(c, graha, bind)?;
             let lon = c.lon_of(&g)?;
             let ok = vedic::divisional_sign(lon, division.unwrap_or(9)).ok()? == sign_of(lon);
             if ok && g != "lagna" {
@@ -1283,7 +1283,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             min,
             max,
         } => {
-            let from = resolve(c, from, bind)?;
+            let from = graha_ref(c, from, bind)?;
             let base = c.ref_sign(&from)?;
             let hits: Vec<String> = expand(c, grahas, bind)?
                 .into_iter()
@@ -1296,7 +1296,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::AllIn { grahas, from, houses } => {
-            let from = resolve(c, from, bind)?;
+            let from = graha_ref(c, from, bind)?;
             let base = c.ref_sign(&from)?;
             let gs = expand(c, grahas, bind)?;
             let ok = !gs.is_empty()
@@ -1320,7 +1320,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             length,
             all_occupied,
         } => {
-            let from = resolve(c, from, bind)?;
+            let from = graha_ref(c, from, bind)?;
             let base = c.ref_sign(&from)?;
             let span: Vec<usize> = (0..*length).map(|k| (start - 1 + k) % 12 + 1).collect();
             let gs = expand(c, grahas, bind)?;
