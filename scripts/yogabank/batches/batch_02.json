@@ -1,0 +1,746 @@
+[
+ {
+  "n": 66,
+  "file": "Bhrigu Shatka Dosha.md",
+  "title": "Bhrigu Shatka Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally treated as an objection to a wedding time when Venus falls in the sixth from the ceremony's ascendant.",
+  "caution": "",
+  "reason": "Muhurta: a test of the wedding (event) ascendant, not of a birth chart."
+ },
+ {
+  "n": 67,
+  "file": "Bhuta Anukulya.md",
+  "title": "Bhuta Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as elemental agreement between partners, favouring shared elements and fire with air, and disfavouring fire with water.",
+  "caution": "",
+  "reason": "Matching: compares two natal Moons' nakshatras."
+ },
+ {
+  "n": 68,
+  "file": "Biddhi Dravya Dhoortaamsha Yoga.md",
+  "title": "Biddhi Dravya Dhoortaamsha Yoga",
+  "status": "encoded",
+  "ids": [
+   "biddhi_dravya_dhoortaamsha"
+  ],
+  "effect": "Rao associates it with commercial intelligence and earning through knowledge, coupled with a capacity to mislead.",
+  "caution": "Difficulty retaining earnings and early family setbacks appear in the account.",
+  "reason": ""
+ },
+ {
+  "n": 69,
+  "file": "Biddhi Dravya Vaibhava Keerth Karma Yoga.md",
+  "title": "Biddhi Dravya Vaibhava Keerth Karma Yoga",
+  "status": "encoded",
+  "ids": [
+   "biddhi_dravya_vaibhava_keerthi_karma"
+  ],
+  "effect": "Rao reads it as professional reputation built on knowledge and persuasive speech, with income from several sources and commercial mediation.",
+  "caution": "Interruptions in progress and changes of occupation are part of the account.",
+  "reason": ""
+ },
+ {
+  "n": 70,
+  "file": "Biddhi Kala Baraha Moksha Yoga.md",
+  "title": "Biddhi Kala Baraha Moksha Yoga",
+  "status": "encoded",
+  "ids": [
+   "biddhi_kala_baraha_moksha"
+  ],
+  "effect": "Rao associates it with art, literature and writing turned toward publication and devotional or spiritual expression.",
+  "caution": "The narrative assigns difficulty in married life.",
+  "reason": ""
+ },
+ {
+  "n": 71,
+  "file": "Biddhi Kala Guru Vaibhava Yoga.md",
+  "title": "Biddhi Kala Guru Vaibhava Yoga",
+  "status": "encoded",
+  "ids": [
+   "biddhi_kala_guru_vaibhava"
+  ],
+  "effect": "Rao reads it as artistic learning that becomes teachable expertise, guidance and respect as a teacher of the arts.",
+  "caution": "Profit and loss may balance; a decline in position precedes recovery.",
+  "reason": ""
+ },
+ {
+  "n": 72,
+  "file": "Biddhi Vaibhava Dwaja Keerthi Yoga.md",
+  "title": "Biddhi Vaibhava Dwaja Keerthi Yoga",
+  "status": "encoded",
+  "ids": [
+   "biddhi_vaibhava_dwaja_keerthi"
+  ],
+  "effect": "Rao associates it with public distinction for knowledge shown in debate, writing or accounts, often in government work.",
+  "caution": "Property or land disputes accompany the recognition.",
+  "reason": ""
+ },
+ {
+  "n": 73,
+  "file": "Bija and Kshetra - Phaladipika.md",
+  "title": "Bija and Kshetra - Phaladipika",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "A traditional progeny calculation reading odd or even results of summed longitudes as favourable or mixed for fertility.",
+  "caution": "Preserves a historical belief; it has no diagnostic value.",
+  "reason": "Needs the sum of several grahas' longitudes reduced to the zodiac and its sign/navamsha parity; the engine cannot add longitudes."
+ },
+ {
+  "n": 74,
+  "file": "Brahma Kala Karma Keerthy Yoga.md",
+  "title": "Brahma Kala Karma Keerthy Yoga",
+  "status": "encoded",
+  "ids": [
+   "brahma_kala_karma_keerthy"
+  ],
+  "effect": "Rao associates it with recognition in an artistic profession involving art and light, with travel and work away from home.",
+  "caution": "Considerable receipts are matched by comparable losses, including sale of ancestral property.",
+  "reason": ""
+ },
+ {
+  "n": 76,
+  "file": "Brahma Yoga.md",
+  "title": "Brahma Yoga",
+  "status": "encoded",
+  "ids": [
+   "brahma_lagna_lord",
+   "brahma_raman"
+  ],
+  "effect": "Traditionally associated with learning, prosperity and continuity of fortune.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 77,
+  "file": "Brammaanda Buddhi Yoga - BNN.md",
+  "title": "Brammaanda Buddhi Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "brammaanda_buddhi_bnn"
+  ],
+  "effect": "In the BNN list, associated with learning and credentials whose professional use may be limited.",
+  "caution": "Qualifications may bring little practical benefit.",
+  "reason": ""
+ },
+ {
+  "n": 78,
+  "file": "Brighu Mangala Yoga - BNN.md",
+  "title": "Brighu Mangala Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "brighu_mangala_bnn"
+  ],
+  "effect": "In the BNN reading, Venus with Mars is read through the spouse's strength and initiative.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 79,
+  "file": "Bruhat Dhana Yoga - BNN.md",
+  "title": "Bruhat Dhana Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "bruhat_dhana_bnn"
+  ],
+  "effect": "In the BNN list, associated with large or concealed wealth.",
+  "caution": "Receiving resources and keeping them hidden are distinct themes.",
+  "reason": ""
+ },
+ {
+  "n": 80,
+  "file": "Buddhi Guru Vaibhava Raja Yoga.md",
+  "title": "Buddhi Guru Vaibhava Raja Yoga",
+  "status": "encoded",
+  "ids": [
+   "buddhi_guru_vaibhava_raja"
+  ],
+  "effect": "Rao associates it with standing and income as a preceptor, adviser or mediator through education and dignified speech.",
+  "caution": "Property disputes and later losses appear in the same account.",
+  "reason": ""
+ },
+ {
+  "n": 81,
+  "file": "Buddhi Jada Yoga.md",
+  "title": "Buddhi Jada Yoga",
+  "status": "encoded",
+  "ids": [
+   "buddhi_jada"
+  ],
+  "effect": "Raman lists it among combinations traditionally associated with slowness in learning.",
+  "caution": "A historical label; it cannot assess anyone's actual abilities.",
+  "reason": ""
+ },
+ {
+  "n": 82,
+  "file": "Buddhimaturya Yoga.md",
+  "title": "Buddhimaturya Yoga",
+  "status": "encoded",
+  "ids": [
+   "buddhimaturya"
+  ],
+  "effect": "Raman associates it with mature judgment and sound intelligence.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 83,
+  "file": "Budha Yoga.md",
+  "title": "Budha Yoga",
+  "status": "encoded",
+  "ids": [
+   "budha_raman"
+  ],
+  "effect": "Raman relates it to second-house themes such as speech, nourishment, family resources and appearance.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 84,
+  "file": "Budhaditya Yoga.md",
+  "title": "Budhaditya Yoga",
+  "status": "existing",
+  "ids": [
+   "budha_aditya"
+  ],
+  "effect": "Traditionally associated with intelligence, skill, recognised expertise and reputation.",
+  "caution": "Close combustion of Mercury is read as impairing expression.",
+  "reason": "Same-sign Sun and Mercury; the workbook's opposition variant cannot occur in a natal chart."
+ },
+ {
+  "n": 85,
+  "file": "Chakra Yoga - Nabhasa.md",
+  "title": "Chakra Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "chakra_nabhasa"
+  ],
+  "effect": "Traditionally read through the image of a wheel as sovereignty and command.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 86,
+  "file": "Chamara Yoga.md",
+  "title": "Chamara Yoga",
+  "status": "encoded",
+  "ids": [
+   "chamara",
+   "chamara_phaladipika"
+  ],
+  "effect": "Traditionally associated with scholarship, recognition by authority, patronage and a gradual growth of standing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 87,
+  "file": "Chandika Yoga.md",
+  "title": "Chandika Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Raman associates it with forceful initiative, generosity and prominence.",
+  "caution": "",
+  "reason": "Needs the navamsha dispositors of the natal 6th and 9th lords joined with the Sun in the rasi chart; the engine cannot carry D-9 rulers back to D-1."
+ },
+ {
+  "n": 88,
+  "file": "Chandra Adhi Yoga.md",
+  "title": "Chandra Adhi Yoga",
+  "status": "encoded",
+  "ids": [
+   "chandra_adhi",
+   "chandra_adhi_strict"
+  ],
+  "effect": "Traditionally associated with authority through counsel, administration or command, and support from allies.",
+  "caution": "Reliance on allies without testing their capacity.",
+  "reason": ""
+ },
+ {
+  "n": 89,
+  "file": "Chandra Mangala Yoga.md",
+  "title": "Chandra Mangala Yoga",
+  "status": "encoded",
+  "ids": [
+   "chandra_mangala_kendra"
+  ],
+  "effect": "Traditionally associated with practical enterprise, initiative and earning through decisive action.",
+  "caution": "Quick responses can turn into anger before reflection.",
+  "reason": "The textbook same-sign form is the built-in chandra_mangala; only the workbook's angular extension is new."
+ },
+ {
+  "n": 90,
+  "file": "Chandra Mouleeswara Yoga - BNN.md",
+  "title": "Chandra Mouleeswara Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "chandra_mouleeswara_bnn"
+  ],
+  "effect": "In the BNN list, given a charitable and devotional reading.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 91,
+  "file": "Chapa Yoga - House Exchange.md",
+  "title": "Chapa Yoga - House Exchange",
+  "status": "encoded",
+  "ids": [
+   "chapa_exchange"
+  ],
+  "effect": "Traditionally associated with managing assets or holding an office of trust.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 92,
+  "file": "Chapa Yoga - Nabhasa.md",
+  "title": "Chapa Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "chapa_nabhasa"
+  ],
+  "effect": "Traditionally associated with guarding secrets and changeable circumstances.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 93,
+  "file": "Chara Karaka Raja Yoga.md",
+  "title": "Chara Karaka Raja Yoga",
+  "status": "encoded",
+  "ids": [
+   "chara_karaka_raja_pvr",
+   "chara_karaka_raja_workbook"
+  ],
+  "effect": "Traditionally associated with authority, patronage and leadership informed by personal commitment.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 96,
+  "file": "Chatra Yoga.md",
+  "title": "Chatra Yoga",
+  "status": "encoded",
+  "ids": [
+   "chatra_nabhasa"
+  ],
+  "effect": "The umbrella figure is traditionally read as protection and patronage.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 97,
+  "file": "Chatussagara Yoga.md",
+  "title": "Chatussagara Yoga",
+  "status": "encoded",
+  "ids": [
+   "chatussagara"
+  ],
+  "effect": "Traditionally associated with renown and standing that reaches in all four directions.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 98,
+  "file": "Chaya Kala Vanijya Vaibhava Yoga.md",
+  "title": "Chaya Kala Vanijya Vaibhava Yoga",
+  "status": "encoded",
+  "ids": [
+   "chaya_kala_vanijya_vaibhava"
+  ],
+  "effect": "Rao associates it with commerce in a 'shadow art' such as computing, combining artistic expertise with trade.",
+  "caution": "Deceptive dealings appear as a separate risk in the narrative.",
+  "reason": ""
+ },
+ {
+  "n": 99,
+  "file": "Chaya Kirana Vaibhava Yoga.md",
+  "title": "Chaya Kirana Vaibhava Yoga",
+  "status": "encoded",
+  "ids": [
+   "chaya_kirana_vaibhava"
+  ],
+  "effect": "Rao associates it with artistic distinction and extensive travel within the family's story.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 100,
+  "file": "Chhatra Yoga - Fifth House.md",
+  "title": "Chhatra Yoga - Fifth House",
+  "status": "encoded",
+  "ids": [
+   "chhatra_fifth_phaladipika"
+  ],
+  "effect": "Traditionally associated with counsel, eloquence, learning, children and patronage.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 101,
+  "file": "Chitta Anukulya.md",
+  "title": "Chitta Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as mutual affection between partners, which the Kerala text allows to outweigh other agreements.",
+  "caution": "",
+  "reason": "Matching: a personal agreement between two people, with no chart test."
+ },
+ {
+  "n": 102,
+  "file": "Chitta Nirodha Yoga.md",
+  "title": "Chitta Nirodha Yoga",
+  "status": "encoded",
+  "ids": [
+   "chitta_nirodha_bnn"
+  ],
+  "effect": "In the BNN list, associated with restraint or control of the mind and quiet concentration.",
+  "caution": "Suppression can be mistaken for composure.",
+  "reason": ""
+ },
+ {
+  "n": 103,
+  "file": "Chola Star Remainder - Matching.md",
+  "title": "Chola Star Remainder - Matching",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A regional matching remainder drawn from both partners' birth stars, with five traditional result classes.",
+  "caution": "",
+  "reason": "Matching: combines two natal Moon stars."
+ },
+ {
+  "n": 104,
+  "file": "Chora Bana - Election.md",
+  "title": "Chora Bana - Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as the 'thief arrow' objection to an elected time, especially for departures and at night.",
+  "caution": "",
+  "reason": "Muhurta: a computation for a proposed ceremony or departure time."
+ },
+ {
+  "n": 105,
+  "file": "Dagdha Tithi Yoga.md",
+  "title": "Dagdha Tithi Yoga",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as a 'burnt' weekday-tithi pairing to avoid when choosing a time for an activity.",
+  "caution": "",
+  "reason": "Muhurta: weekday-tithi objection for an elected activity."
+ },
+ {
+  "n": 106,
+  "file": "Dainya Parivartana Yoga.md",
+  "title": "Dainya Parivartana Yoga",
+  "status": "existing",
+  "ids": [
+   "dainya_parivartana"
+  ],
+  "effect": "Traditionally read as an exchange that brings strain, obligations or uneven results through the dusthana involved.",
+  "caution": "",
+  "reason": "Exchange in which one house is the 6th, 8th or 12th."
+ },
+ {
+  "n": 107,
+  "file": "Dama Yoga.md",
+  "title": "Dama Yoga",
+  "status": "encoded",
+  "ids": [
+   "dama"
+  ],
+  "effect": "Traditionally associated with resources, reputation and generosity.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 108,
+  "file": "Danda Yoga.md",
+  "title": "Danda Yoga",
+  "status": "encoded",
+  "ids": [
+   "danda_nabhasa"
+  ],
+  "effect": "Traditionally associated with service, restraint and separation.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 109,
+  "file": "Daridra Yoga.md",
+  "title": "Daridra Yoga",
+  "status": "encoded",
+  "ids": [
+   "daridra_raman_104",
+   "daridra_raman_144",
+   "daridra_pvr_1_12",
+   "daridra_pvr_1_6",
+   "daridra_raman_145",
+   "daridra_raman_146",
+   "daridra_raman_147",
+   "daridra_pvr_173",
+   "daridra_raman_148",
+   "daridra_pvr_174",
+   "daridra_raman_149",
+   "daridra_raman_150",
+   "daridra_raman_151",
+   "daridra_pvr_175",
+   "daridra_malefic_lagna",
+   "daridra_phaladipika"
+  ],
+  "effect": "Traditionally associated with material hardship, debts and obligations exceeding gains.",
+  "caution": "Strong 2nd or 11th houses can coexist with heavy outgoings.",
+  "reason": "Raman no. 153 (lagna lord and navamsha-lagna lord in dusthanas) is not encoded: it needs the D-9 lagna lord placed in D-1."
+ },
+ {
+  "n": 110,
+  "file": "Darpa Raja Yoga.md",
+  "title": "Darpa Raja Yoga",
+  "status": "encoded",
+  "ids": [
+   "darpa_raja"
+  ],
+  "effect": "Rao associates it with administrative authority, directing work, and acquiring land and vehicles.",
+  "caution": "A sharp temper and estrangement within the family accompany the success.",
+  "reason": ""
+ },
+ {
+  "n": 111,
+  "file": "Dasha Sandhi.md",
+  "title": "Dasha Sandhi",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A Kerala matching check that flags partners whose major-period transitions fall close together.",
+  "caution": "",
+  "reason": "Matching: compares two people's dasha boundaries (also needs dasha periods)."
+ },
+ {
+  "n": 112,
+  "file": "Dasha Yoga - Wedding Star Sum.md",
+  "title": "Dasha Yoga - Wedding Star Sum",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as a wedding-time objection from the sum of the Sun's and Moon's star numbers.",
+  "caution": "",
+  "reason": "Muhurta: a test of the wedding moment."
+ },
+ {
+  "n": 113,
+  "file": "Datattreya Yoga - BNN.md",
+  "title": "Datattreya Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "datattreya_bnn"
+  ],
+  "effect": "In the BNN list, associated with learning, its communication and recognition.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 114,
+  "file": "Dattaputra Yoga.md",
+  "title": "Dattaputra Yoga",
+  "status": "encoded",
+  "ids": [
+   "dattaputra_raman_222",
+   "dattaputra_raman_223",
+   "dattaputra_phaladipika"
+  ],
+  "effect": "Traditionally associated with adoption or children who come into the family other than by birth.",
+  "caution": "A historical reading; it cannot determine how a family is formed.",
+  "reason": ""
+ },
+ {
+  "n": 115,
+  "file": "Dehakashta Yoga.md",
+  "title": "Dehakashta Yoga",
+  "status": "encoded",
+  "ids": [
+   "dehakashta"
+  ],
+  "effect": "Raman lists it as a traditional indicator of bodily hardship and discomfort.",
+  "caution": "Benefic aspect is said to modify it.",
+  "reason": ""
+ },
+ {
+  "n": 116,
+  "file": "Dehapushti Yoga.md",
+  "title": "Dehapushti Yoga",
+  "status": "encoded",
+  "ids": [
+   "dehapushti"
+  ],
+  "effect": "Raman associates it with good bodily condition and nourishment.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 117,
+  "file": "Dehasthoulya Yoga.md",
+  "title": "Dehasthoulya Yoga",
+  "status": "encoded",
+  "ids": [
+   "dehasthoulya_raman_115",
+   "dehasthoulya_raman_116"
+  ],
+  "effect": "Raman associates it with a stout or heavy build in the historical body-type tradition.",
+  "caution": "No measurement of body composition is implied.",
+  "reason": "Raman no. 114 (the lagna lord and its navamsha dispositor both in watery signs) is not encoded: it needs a D-9 ruler placed in D-1."
+ },
+ {
+  "n": 118,
+  "file": "Devendra Yoga.md",
+  "title": "Devendra Yoga",
+  "status": "encoded",
+  "ids": [
+   "devendra"
+  ],
+  "effect": "Traditionally associated with leadership and prominence.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 119,
+  "file": "Dhana Malika Yoga.md",
+  "title": "Dhana Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "dhana_malika"
+  ],
+  "effect": "Raman relates it to accumulation of wealth and a sense of duty.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 120,
+  "file": "Dhana Yoga.md",
+  "title": "Dhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "dhana_pvr_fifth_eleventh",
+   "dhana_pvr_own_lagna",
+   "dhana_raman_fifth_eleventh",
+   "dhana_raman_own_lagna"
+  ],
+  "effect": "Traditionally associated with accumulation of wealth and gains through trinal and income-house connections.",
+  "caution": "Income and the ability to retain it are separate judgments.",
+  "reason": "The general trinal-lord connection with the 2nd/11th is the built-in dhana; the Phaladipika ashtakavarga bindu comparison is not encoded (needs ashtakavarga scores)."
+ },
+ {
+  "n": 121,
+  "file": "Dharma Karmadhipati Yoga.md",
+  "title": "Dharma Karmadhipati Yoga",
+  "status": "encoded",
+  "ids": [
+   "dharma_karmadhipati",
+   "dharma_karmadhipati_bnn"
+  ],
+  "effect": "Traditionally associated with ethical leadership, authority and patronage joining principle with public action.",
+  "caution": "A public role may be protected at the expense of principle.",
+  "reason": ""
+ },
+ {
+  "n": 123,
+  "file": "Dhatrutwa Yoga.md",
+  "title": "Dhatrutwa Yoga",
+  "status": "encoded",
+  "ids": [
+   "dhatrutwa"
+  ],
+  "effect": "Raman associates it with generosity and giving.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 124,
+  "file": "Dhenu Yoga.md",
+  "title": "Dhenu Yoga",
+  "status": "encoded",
+  "ids": [
+   "dhenu_phaladipika"
+  ],
+  "effect": "Traditionally associated with stored food, accumulated assets and the ability to support others.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 125,
+  "file": "Dhoortha Yoga.md",
+  "title": "Dhoortha Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Rao uses the name for a deceptive or unscrupulous streak in narratives involving Rahu.",
+  "caution": "",
+  "reason": "Rao uses the label inside two narrative contexts (Saturn-Mercury-Rahu, Mars-Jupiter-Rahu); the note says it supplies no universal formation."
+ },
+ {
+  "n": 130,
+  "file": "Dina Porutham.md",
+  "title": "Dina Porutham",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A traditional matching test of day-to-day well-being from the count between the two partners' birth stars.",
+  "caution": "",
+  "reason": "Matching: compares two natal Moon stars."
+ },
+ {
+  "n": 131,
+  "file": "Dinamrityu Yoga.md",
+  "title": "Dinamrityu Yoga",
+  "status": "encoded",
+  "ids": [
+   "dinamrityu"
+  ],
+  "effect": "In Mantreswara's historical discussion of childhood, listed as an adverse daytime birth-star quarter.",
+  "caution": "A historical classification with no clinical use.",
+  "reason": ""
+ },
+ {
+  "n": 132,
+  "file": "Dinaroga Yoga.md",
+  "title": "Dinaroga Yoga",
+  "status": "encoded",
+  "ids": [
+   "dinaroga"
+  ],
+  "effect": "In Mantreswara's historical discussion of childhood, listed as a daytime birth-star quarter associated with illness.",
+  "caution": "A historical classification with no diagnostic use.",
+  "reason": ""
+ },
+ {
+  "n": 133,
+  "file": "Duradhara Yoga.md",
+  "title": "Duradhara Yoga",
+  "status": "existing",
+  "ids": [
+   "durudhara"
+  ],
+  "effect": "Traditionally associated with resources, independence, comforts and support from both sides.",
+  "caution": "The two sources of support may not always agree.",
+  "reason": "Grahas other than the Sun and nodes on both sides of the Moon."
+ },
+ {
+  "n": 134,
+  "file": "Durmarana Yoga.md",
+  "title": "Durmarana Yoga",
+  "status": "encoded",
+  "ids": [
+   "durmarana"
+  ],
+  "effect": "Raman places it in a historical discussion of an untoward manner of death; the chart cannot establish such an outcome.",
+  "caution": "A traditional classification, not a prediction.",
+  "reason": ""
+ },
+ {
+  "n": 135,
+  "file": "Durmuhurta.md",
+  "title": "Durmuhurta",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as an unfavourable portion of the day or night, by weekday, to avoid for an elected activity.",
+  "caution": "",
+  "reason": "Muhurta: a time-of-day objection for a proposed event."
+ }
+]

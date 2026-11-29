@@ -15,8 +15,8 @@ names its pack as `id@version`. Tables and conditions are **YAML** ([ADR-012](..
 | `vedic.core@0.3` | sign lords, dignity (exaltation, debilitation, moolatrikoṇa, own), natural and five-fold relationships, graha drishti, combustion, dig bala, naisargika bala, avasthā; Jaimini kārakas, ārūḍhas, rāśi drishti; KP; upagrahas (Sun-based, Gulika, Māndi); outer planets aspect 5th, 7th and 9th (a modern convention); optional additional aspects from a retrograde graha's shadow and from parivartana; natural and functional benefics, yogi and avayogi offsets, dagdha rāśis by tithi, Indu lagna kalās | `vedic-core.yaml` |
 | `vedic.bala@0.3` | ṣaḍbala (six components with named conventions), bhāva bala, viṃśopaka (four schemes, each summing to 20), sputa drishti in virūpas ([guide](../guides/strength.md)) | `bala.yaml` |
 | `vedic.ashtakavarga@0.2` | bhinna- and sarvāṣṭakavarga | `ashtakavarga.yaml` |
-| `vedic.panchanga@0.2` | tithi, vāra, nakṣatra, yoga, karaṇa; horā, choghaḍiyā, Rāhu kālam, Yamagaṇḍam, Gulika kālam; Tārā and Candra bala | `panchanga.yaml` |
-| `vedic.yogas@0.3` | 22 yogas (incl. four parivartana yogas) and 6 doshas as declarative conditions | `yogas.yaml` |
+| `vedic.panchanga@0.3` | tithi, vāra, nakṣatra, yoga, karaṇa, Ānandādi yoga (28 with Abhijit); horā, choghaḍiyā, Rāhu kālam, Yamagaṇḍam, Gulika kālam; Tārā and Candra bala | `panchanga.yaml` |
+| `vedic.yogas@0.4` | 340 yogas and 134 doshas as declarative conditions, each with its source; the [catalogue](yogas.md) lists them all; the [yoga and dosha bank](yoga-bank.md) lists every note it was built from | `yogas.yaml`, `yoga-bank.yaml` |
 | `vedic.matching.ashtakoota@0.2` | aṣṭakūṭa (8 kūṭas, 36 points) | `matching.yaml` |
 | `western.basic@0.1` | signs, house placement, Ptolemaic aspects | code |
 | `human_design.basic@0.1` | design instant, wheel, channels, centres, type, authority, profile, definition | code |

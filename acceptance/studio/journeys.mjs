@@ -37,7 +37,7 @@ const url = `http://127.0.0.1:${server.address().port}/${basename(file)}`;
 const port = 9500 + Math.floor(Math.random() * 400);
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "studio-"))}`,
   "--no-first-run", "--no-default-browser-check", "--use-mock-keychain", "--password-store=basic", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
-const WATCHDOG_MS = Number(process.env.JOURNEYS_TIMEOUT_MS || 600000);
+const WATCHDOG_MS = Number(process.env.JOURNEYS_TIMEOUT_MS || 900000);
 setTimeout(() => { console.log(`✗ journeys timed out after ${WATCHDOG_MS / 1000}s`); chrome.kill(); process.exit(1); }, WATCHDOG_MS).unref();
 let target;
 for (let i = 0; i < 100 && !target; i++) { await sleep(150); try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch {} }

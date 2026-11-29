@@ -1676,6 +1676,7 @@ impl Engine {
         let mut day_lord: Option<String> = None;
         let mut pc_value: Option<Value> = None;
         if feats.contains("panchanga")
+            || feats.contains("yogas")
             || feats.contains("kp")
             || feats.contains("shadbala")
             || feats.contains("bhava_bala")
@@ -1724,6 +1725,12 @@ impl Engine {
                 _ => need("kp", "KP cusps need an exact birth time and a place"),
             }
         }
+        // the weekday of birth (from sunrise) for rules that name a vāra; unknown without a place
+        let mut vc = vc;
+        vc.vara = pc_value
+            .as_ref()
+            .and_then(|p| p["vara"]["index"].as_u64())
+            .map(|v| v as usize);
         if feats.contains("yogas") {
             let pk = packs::yogas();
             let rule = packs::rule_id(&pk.id, &pk.version);

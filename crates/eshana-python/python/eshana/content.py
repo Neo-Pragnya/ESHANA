@@ -44,8 +44,8 @@ def known_factor_ids() -> set:
     ids of a full Vedic chart."""
     ids = set()
     for p in ChartEngine.rulesets()["packs"]:
-        if p["file"] == "yogas.yaml":
-            for yid in re.findall(r"^\s+- id: ([a-z0-9_]+)", p["yaml"], re.M):
+        if p["file"] in ("yogas.yaml", "yoga-bank.yaml"):
+            for yid in re.findall(r"^\s*- id: ([a-z0-9_]+)", p["yaml"], re.M):
                 ids.add(f"vedic.yogas#{yid}")
     from . import execute
     env = execute({"op": "chart", "system": "vedic", "features": ["all"], "when": {"utc": "2000-01-01T12:00:00Z"},

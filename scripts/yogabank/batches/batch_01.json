@@ -1,0 +1,726 @@
+[
+ {
+  "n": 0,
+  "file": "88th and 108th Navamsha Dosha.md",
+  "title": "88th and 108th Navamsha Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read in the source as an unfavourable lunar-quarter distance between the two partners' Moons in marriage comparison.",
+  "caution": "",
+  "reason": "Marriage matching: compares the bride's and groom's natal Moons."
+ },
+ {
+  "n": 1,
+  "file": "Abhukta Mula.md",
+  "title": "Abhukta Mula",
+  "status": "encoded",
+  "ids": [
+   "abhukta_mula"
+  ],
+  "effect": "Traditionally treated as a sensitive birth at the junction of Jyeshtha and Mula, calling for remedial rites.",
+  "caution": "Widths differ by authority; the label alone establishes no harm to parent or child.",
+  "reason": ""
+ },
+ {
+  "n": 2,
+  "file": "Adhama Yoga.md",
+  "title": "Adhama Yoga",
+  "status": "encoded",
+  "ids": [
+   "adhama"
+  ],
+  "effect": "Mantreswara grades this Sun-Moon distance as the least favoured of three groups for learning, resources and standing.",
+  "caution": "The grade describes a textual ranking, not a person's worth.",
+  "reason": ""
+ },
+ {
+  "n": 3,
+  "file": "Adi Nadi - Matching.md",
+  "title": "Adi Nadi - Matching",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as a same-nadi objection in marriage matching when both Moons fall in the Adi group.",
+  "caution": "",
+  "reason": "Marriage matching: needs both partners' Moons."
+ },
+ {
+  "n": 4,
+  "file": "Agni Bana - Election.md",
+  "title": "Agni Bana - Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as the fire arrow, one of five electional objections, unfavourable for roofing and similar works.",
+  "caution": "",
+  "reason": "Muhurta: election of a time from tithi and ascendant or solar degrees."
+ },
+ {
+  "n": 5,
+  "file": "Agni Maruta Yoga.md",
+  "title": "Agni Maruta Yoga",
+  "status": "encoded",
+  "ids": [
+   "agni_maruta_bnn"
+  ],
+  "effect": "Associated with disciplined, repeated application of effort suited to engineering, field work or competition.",
+  "caution": "Effort may escalate when a task needs rest.",
+  "reason": ""
+ },
+ {
+  "n": 6,
+  "file": "Agnivasa.md",
+  "title": "Agnivasa",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Describes where the sacred fire is held to reside on a day, for timing homa rituals.",
+  "caution": "",
+  "reason": "Muhurta: ritual timing from tithi and weekday."
+ },
+ {
+  "n": 7,
+  "file": "Akala Garjita Vrishti Dosha.md",
+  "title": "Akala Garjita Vrishti Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Listed by Raman as an electional objection when unseasonal rain with thunder occurs on the proposed day.",
+  "caution": "",
+  "reason": "Muhurta: an observed weather condition on the day of the event."
+ },
+ {
+  "n": 8,
+  "file": "Amala Yoga.md",
+  "title": "Amala Yoga",
+  "status": "encoded",
+  "ids": [
+   "amala_raman",
+   "amala_rao"
+  ],
+  "effect": "Traditionally associated with a spotless reputation and public esteem earned through steady conduct.",
+  "caution": "Acting only for visible praise.",
+  "reason": ""
+ },
+ {
+  "n": 9,
+  "file": "Amaranantha Dhana Yoga.md",
+  "title": "Amaranantha Dhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "amaranantha_dhana"
+  ],
+  "effect": "Associated by Raman with enduring, continually renewed resources.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 11,
+  "file": "Amshavatara Yoga.md",
+  "title": "Amshavatara Yoga",
+  "status": "encoded",
+  "ids": [
+   "amshavatara",
+   "amshavatara_raman"
+  ],
+  "effect": "Traditionally associated with standing, reputation and learning, as of one carrying a portion of the divine.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 13,
+  "file": "Anant Kala Sarpa Yoga.md",
+  "title": "Anant Kala Sarpa Yoga",
+  "status": "encoded",
+  "ids": [
+   "anant_kala_sarpa"
+  ],
+  "effect": "Read as the first of the twelve Kala Sarpa forms, associated with obstacles bearing on the self.",
+  "caution": "Raman treats it as one consideration among many, not an overriding one.",
+  "reason": ""
+ },
+ {
+  "n": 14,
+  "file": "Anapathya Yoga.md",
+  "title": "Anapathya Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Historically associated with difficulty concerning children.",
+  "caution": "Unsuitable as a fertility assessment.",
+  "reason": "Needs Jupiter and the 1st, 5th and 7th lords to be 'weak' with no stated test (strength judgement)."
+ },
+ {
+  "n": 15,
+  "file": "Anapha Yoga.md",
+  "title": "Anapha Yoga",
+  "status": "existing",
+  "ids": [
+   "anapha"
+  ],
+  "effect": "Associated with health, standing, independence and quiet background support.",
+  "caution": "Overlooking the work that sustains comfort.",
+  "reason": ""
+ },
+ {
+  "n": 16,
+  "file": "Andha Yoga.md",
+  "title": "Andha Yoga",
+  "status": "encoded",
+  "ids": [
+   "andha_165",
+   "andha_288",
+   "andha_289"
+  ],
+  "effect": "Historically associated with impaired sight or second-house concerns of speech and appearance.",
+  "caution": "The historical label establishes no medical diagnosis.",
+  "reason": ""
+ },
+ {
+  "n": 17,
+  "file": "Angaheena Yoga.md",
+  "title": "Angaheena Yoga",
+  "status": "encoded",
+  "ids": [
+   "angaheena"
+  ],
+  "effect": "Historically associated by Raman with bodily defect or limb impairment.",
+  "caution": "The label cannot establish any impairment.",
+  "reason": ""
+ },
+ {
+  "n": 18,
+  "file": "Annadana Yoga.md",
+  "title": "Annadana Yoga",
+  "status": "encoded",
+  "ids": [
+   "annadana"
+  ],
+  "effect": "Associated with the giving of food and generous support of others.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 19,
+  "file": "Anthya Vayasi Dhana Yoga.md",
+  "title": "Anthya Vayasi Dhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "anthya_vayasi_dhana"
+  ],
+  "effect": "Associated by Raman with wealth that comes in later life.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 20,
+  "file": "Antya Nadi - Matching.md",
+  "title": "Antya Nadi - Matching",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as a same-nadi objection in marriage matching when both Moons fall in the Antya group.",
+  "caution": "",
+  "reason": "Marriage matching: needs both partners' Moons."
+ },
+ {
+  "n": 21,
+  "file": "Apakeerti Yoga.md",
+  "title": "Apakeerti Yoga",
+  "status": "encoded",
+  "ids": [
+   "apakeerti"
+  ],
+  "effect": "Traditionally associated with loss of esteem or a damaged public name.",
+  "caution": "The placement does not establish anyone's conduct.",
+  "reason": ""
+ },
+ {
+  "n": 22,
+  "file": "Aputra Yoga - BNN.md",
+  "title": "Aputra Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "aputra_bnn_32",
+   "aputra_bnn_33"
+  ],
+  "effect": "Named in the BNN appendix as a combination associated with lack of progeny.",
+  "caution": "Cannot establish fertility or family history.",
+  "reason": ""
+ },
+ {
+  "n": 23,
+  "file": "Aputra Yoga - Raman.md",
+  "title": "Aputra Yoga - Raman",
+  "status": "encoded",
+  "ids": [
+   "aputra_raman"
+  ],
+  "effect": "Historically associated with difficulty concerning children.",
+  "caution": "A historical progeny reading, not a fertility assessment.",
+  "reason": ""
+ },
+ {
+  "n": 24,
+  "file": "Ardha Chandra Yoga.md",
+  "title": "Ardha Chandra Yoga",
+  "status": "encoded",
+  "ids": [
+   "ardha_chandra"
+  ],
+  "effect": "The half-moon figure is traditionally linked with command, patronage and an attractive bearing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 25,
+  "file": "Ardhama Yoga - Marriage Election.md",
+  "title": "Ardhama Yoga - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Listed by Raman as a supportive configuration for the moment of a marriage ceremony.",
+  "caution": "",
+  "reason": "Muhurta: a condition on the ceremony chart."
+ },
+ {
+  "n": 26,
+  "file": "Ardhayama Dosha.md",
+  "title": "Ardhayama Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Marks an unfavourable half-yama of the day to be avoided for weddings.",
+  "caution": "",
+  "reason": "Muhurta: a weekday-based interval for wedding election."
+ },
+ {
+  "n": 27,
+  "file": "Arthanariswara Yoga - BNN.md",
+  "title": "Arthanariswara Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "arthanariswara_bnn"
+  ],
+  "effect": "Named in the BNN appendix for the Sun-Moon pairing, joining public duty and household concerns.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 28,
+  "file": "Asatyavadi Yoga.md",
+  "title": "Asatyavadi Yoga",
+  "status": "encoded",
+  "ids": [
+   "asatyavadi"
+  ],
+  "effect": "Traditionally associated with untruthful speech.",
+  "caution": "The geometry cannot establish whether a person is truthful.",
+  "reason": ""
+ },
+ {
+  "n": 29,
+  "file": "Ashtakavarga Anukulya.md",
+  "title": "Ashtakavarga Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Prefers couples where each Moon sign has a relatively high bindu count in the other's lunar ashtakavarga.",
+  "caution": "",
+  "reason": "Marriage matching: cross-reads both partners' charts."
+ },
+ {
+  "n": 30,
+  "file": "Ashtalakshmi Yoga - BNN.md",
+  "title": "Ashtalakshmi Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "ashtalakshmi_bnn"
+  ],
+  "effect": "Associated in the BNN appendix with abundant resources gained through work.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 31,
+  "file": "Ashtama Lagna Dosha.md",
+  "title": "Ashtama Lagna Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "An electional objection when the ceremony lagna falls eighth from a partner's natal lagna or Moon sign.",
+  "caution": "",
+  "reason": "Muhurta: compares an event lagna with both partners' natal charts."
+ },
+ {
+  "n": 32,
+  "file": "Ashubha Yoga.md",
+  "title": "Ashubha Yoga",
+  "status": "encoded",
+  "ids": [
+   "ashubha"
+  ],
+  "effect": "Traditionally read as pressure on the native and a concern with self-interest.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 33,
+  "file": "Ashubhamala Yoga.md",
+  "title": "Ashubhamala Yoga",
+  "status": "encoded",
+  "ids": [
+   "ashubhamala_kapoor",
+   "ashubhamala_sastri"
+  ],
+  "effect": "Read as a garland of ill fortune, associated with hardship and adverse circumstances.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 34,
+  "file": "Astra Yoga.md",
+  "title": "Astra Yoga",
+  "status": "encoded",
+  "ids": [
+   "astra"
+  ],
+  "effect": "Associated with victory over opponents and capacity to work through conflict.",
+  "caution": "Also linked with quarrelsomeness.",
+  "reason": ""
+ },
+ {
+  "n": 35,
+  "file": "Asura Yoga.md",
+  "title": "Asura Yoga",
+  "status": "encoded",
+  "ids": [
+   "asura"
+  ],
+  "effect": "Associated with obstacles and changes of circumstance; the eighth-house result is adverse in tone.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 37,
+  "file": "Ava Yoga.md",
+  "title": "Ava Yoga",
+  "status": "encoded",
+  "ids": [
+   "ava"
+  ],
+  "effect": "Historically associated with vulnerability, loss of standing and unstable circumstances.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 38,
+  "file": "Aya Vyaya Anukulya.md",
+  "title": "Aya Vyaya Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Compares symbolic income and expenditure residues between partners' stars in marriage matching.",
+  "caution": "",
+  "reason": "Marriage matching: counts between both partners' nakshatras."
+ },
+ {
+  "n": 39,
+  "file": "Ayatna Griha Prapta Yoga.md",
+  "title": "Ayatna Griha Prapta Yoga",
+  "status": "encoded",
+  "ids": [
+   "ayatna_griha_prapta_189",
+   "ayatna_griha_prapta_190"
+  ],
+  "effect": "Associated with acquiring a house or property without great effort.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 40,
+  "file": "Ayatnadhanalabha Yoga.md",
+  "title": "Ayatnadhanalabha Yoga",
+  "status": "encoded",
+  "ids": [
+   "ayatnadhanalabha"
+  ],
+  "effect": "Associated with comparatively effortless acquisition of wealth.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 42,
+  "file": "BNN Profession Chain.md",
+  "title": "BNN Profession Chain",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read as tracing profession through Saturn and the grahas linked to it by element.",
+  "caution": "Assigning a profession from a single associated planet.",
+  "reason": "A reading method (follow Saturn's element-trine links), not a fixed formation with a stated test."
+ },
+ {
+  "n": 43,
+  "file": "Bahu Stree Yoga.md",
+  "title": "Bahu Stree Yoga",
+  "status": "encoded",
+  "ids": [
+   "bahu_stree",
+   "bahu_stree_alt"
+  ],
+  "effect": "Historically associated with several relationships or marriages.",
+  "caution": "Cannot establish relationship count, fidelity or conduct.",
+  "reason": ""
+ },
+ {
+  "n": 44,
+  "file": "Bahudravyarjana Yoga.md",
+  "title": "Bahudravyarjana Yoga",
+  "status": "encoded",
+  "ids": [
+   "bahudravyarjana"
+  ],
+  "effect": "Associated with the acquisition of abundant wealth.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 45,
+  "file": "Bahuputra Yoga.md",
+  "title": "Bahuputra Yoga",
+  "status": "encoded",
+  "ids": [
+   "bahuputra"
+  ],
+  "effect": "Historically associated with a large family and many children.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 46,
+  "file": "Balarishta - Phaladipika.md",
+  "title": "Balarishta - Phaladipika",
+  "status": "encoded",
+  "ids": [
+   "balarishta_phaladipika"
+  ],
+  "effect": "A historical category of affliction in the first eight years of life in Mantreswara's longevity chapter.",
+  "caution": "No clinical use; not a health or survival assessment.",
+  "reason": ""
+ },
+ {
+  "n": 47,
+  "file": "Balarishta - Rao.md",
+  "title": "Balarishta - Rao",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Rao reads a slight childhood blemish from Rahu approaching the Venus-Sun group in one case chart.",
+  "caution": "",
+  "reason": "A single worked case reading in directional (Nadi) terms; no general formation is stated."
+ },
+ {
+  "n": 48,
+  "file": "Balarishta Bhanga - Phaladipika.md",
+  "title": "Balarishta Bhanga - Phaladipika",
+  "status": "encoded",
+  "ids": [
+   "balarishta_bhanga_phaladipika"
+  ],
+  "effect": "Credited with averting the early-life adversity of Balarishta through benefic protection.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 49,
+  "file": "Balya Dhana Yoga.md",
+  "title": "Balya Dhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "balya_dhana"
+  ],
+  "effect": "Associated with wealth in childhood.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 50,
+  "file": "Bandhana Yoga.md",
+  "title": "Bandhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "bandhana"
+  ],
+  "effect": "Associated by Raman with confinement or imprisonment.",
+  "caution": "A court decision cannot be inferred from a horoscope.",
+  "reason": ""
+ },
+ {
+  "n": 51,
+  "file": "Bandhu Pujya Yoga.md",
+  "title": "Bandhu Pujya Yoga",
+  "status": "encoded",
+  "ids": [
+   "bandhu_pujya_193",
+   "bandhu_pujya_194"
+  ],
+  "effect": "Associated with being esteemed and honoured among relatives.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 52,
+  "file": "Bandhubhisthyaktha Yoga.md",
+  "title": "Bandhubhisthyaktha Yoga",
+  "status": "encoded",
+  "ids": [
+   "bandhubhisthyaktha"
+  ],
+  "effect": "Associated by Raman with estrangement from relatives.",
+  "caution": "Does not establish rejection by a particular family.",
+  "reason": ""
+ },
+ {
+  "n": 53,
+  "file": "Bhadra Mahapurusha Yoga.md",
+  "title": "Bhadra Mahapurusha Yoga",
+  "status": "existing",
+  "ids": [
+   "bhadra"
+  ],
+  "effect": "Associated with verbal ability, practical intelligence and discriminating judgement.",
+  "caution": "Arguing persuasively from a mistaken premise.",
+  "reason": ""
+ },
+ {
+  "n": 54,
+  "file": "Bhaga Chumbana Yoga.md",
+  "title": "Bhaga Chumbana Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhaga_chumbana"
+  ],
+  "effect": "A historical term concerning intimacy and sensual inclination.",
+  "caution": "Gives no evidence about anyone's preferences or consent.",
+  "reason": ""
+ },
+ {
+  "n": 55,
+  "file": "Bhagya Malika Yoga.md",
+  "title": "Bhagya Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhagya_malika"
+  ],
+  "effect": "Associated by Raman with fortune and religious commitment.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 56,
+  "file": "Bhagya Yoga.md",
+  "title": "Bhagya Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhagya_raman",
+   "bhagya_phaladipika"
+  ],
+  "effect": "Associated with fortune, patronage, teachers and religious observance.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 57,
+  "file": "Bhakoot Dosha.md",
+  "title": "Bhakoot Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Flags the 2/12, 5/9 and 6/8 Moon-sign distances between partners as difficult in marriage matching.",
+  "caution": "",
+  "reason": "Marriage matching: compares both partners' Moon signs."
+ },
+ {
+  "n": 58,
+  "file": "Bharati Yoga.md",
+  "title": "Bharati Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Associated with learning and scholarly reputation.",
+  "caution": "",
+  "reason": "Needs the navamsa dispositor of the 2nd, 5th or 11th lord as a reference, which the engine cannot express."
+ },
+ {
+  "n": 59,
+  "file": "Bharyasahavyabhichara Yoga.md",
+  "title": "Bharyasahavyabhichara Yoga",
+  "status": "encoded",
+  "ids": [
+   "bharyasahavyabhichara"
+  ],
+  "effect": "Historically associated with infidelity in marriage.",
+  "caution": "Historical allegations about a couple's private life have no evidentiary value.",
+  "reason": ""
+ },
+ {
+  "n": 60,
+  "file": "Bhaskara Yoga.md",
+  "title": "Bhaskara Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhaskara"
+  ],
+  "effect": "Associated with scholarship in music, texts or astrology.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 61,
+  "file": "Bheri Yoga.md",
+  "title": "Bheri Yoga",
+  "status": "encoded",
+  "ids": [
+   "bheri_rao",
+   "bheri_raman"
+  ],
+  "effect": "Associated with prosperity, family support, reputation and material ease.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 62,
+  "file": "Bhojana Soukhya Yoga.md",
+  "title": "Bhojana Soukhya Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhojana_soukhya"
+  ],
+  "effect": "Associated by Raman with enjoyment of good food.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 63,
+  "file": "Bhratrumooladdhanaprapti Yoga.md",
+  "title": "Bhratrumooladdhanaprapti Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhratrumooladdhanaprapti_136",
+   "bhratrumooladdhanaprapti_137"
+  ],
+  "effect": "Associated with wealth gained through siblings.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 64,
+  "file": "Bhratrusapa Sutakshaya Yoga.md",
+  "title": "Bhratrusapa Sutakshaya Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhratrusapa_sutakshaya"
+  ],
+  "effect": "Historically read as loss of children attributed to a sibling's curse.",
+  "caution": "A historical progeny reading only.",
+  "reason": ""
+ },
+ {
+  "n": 65,
+  "file": "Bhratruvriddhi Yoga.md",
+  "title": "Bhratruvriddhi Yoga",
+  "status": "encoded",
+  "ids": [
+   "bhratruvriddhi"
+  ],
+  "effect": "Associated with the prosperity and increase of siblings.",
+  "caution": "",
+  "reason": ""
+ }
+]

@@ -18,7 +18,7 @@
   "true_mula"
  ],
  "capabilities": 25,
- "doc_pages": 69,
+ "doc_pages": 71,
  "error_codes": 14,
  "expansion": "Extensible Spatiotemporal Hypersystem for Astroinformatics, Natural Cycles & Associations",
  "python_tests": 75,
@@ -30,15 +30,15 @@
   "numerology.pythagorean@0.1",
   "numerology.chaldean@0.1"
  ],
- "rust_tests": 278,
- "scenarios": 145,
- "tasks": 260,
+ "rust_tests": 282,
+ "scenarios": 146,
+ "tasks": 261,
  "tasks_by_status": {
   "implemented": 12,
   "proposed": 14,
   "released": 1,
-  "verified": 233
+  "verified": 234
  },
  "tzdb_version": "2026f",
- "version": "0.5.2"
+ "version": "0.5.3"
 }

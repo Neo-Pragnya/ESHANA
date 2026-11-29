@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
 /// Raw YAML of every built-in pack, by file name. Exposed so tools can print or diff them.
-pub const SOURCES: [(&str, &str); 13] = [
+pub const SOURCES: [(&str, &str); 14] = [
     (
         "western-dignities.yaml",
         include_str!("../rulesets/western-dignities.yaml"),
@@ -35,6 +35,7 @@ pub const SOURCES: [(&str, &str); 13] = [
     ("panchanga.yaml", include_str!("../rulesets/panchanga.yaml")),
     ("matching.yaml", include_str!("../rulesets/matching.yaml")),
     ("yogas.yaml", include_str!("../rulesets/yogas.yaml")),
+    ("yoga-bank.yaml", include_str!("../rulesets/yoga-bank.yaml")),
     ("bala.yaml", include_str!("../rulesets/bala.yaml")),
 ];
 
@@ -296,6 +297,19 @@ pub struct Panchanga {
     pub tara_favourable: Vec<String>,
     /// Favourable Chandra bala houses.
     pub chandra_bala_favourable: Vec<usize>,
+    /// Ānandādi yogas.
+    pub anandadi: Anandadi,
+}
+
+/// The Ānandādi cycle of weekday and nakshatra (Muhūrta Cintāmaṇi 1.23-26).
+#[derive(Debug, Clone, Deserialize)]
+pub struct Anandadi {
+    /// The 28 names in cycle order.
+    pub names: Vec<String>,
+    /// 28-star index of position 1, Sunday … Saturday.
+    pub weekday_start: Vec<usize>,
+    /// Nāḍīs set aside at the start (0 = the whole interval).
+    pub avoid_nadis: BTreeMap<String, u32>,
 }
 
 // ── matching ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -357,8 +371,13 @@ pub struct Matching {
 
 // ── yogas ────────────────────────────────────────────────────────────────────────────────────────────────────────
 /// A yoga condition (see the header of `yogas.yaml`).
+///
+/// Wherever a graha is named, a reference may be used instead: `lagna`, `lord:N` (the lord of the Nth house from the
+/// lagna), `lord:N@moon` or `lord:N@<graha>` (counted from another point), `dispositor:<graha>` (the lord of the
+/// sign it occupies) or `karaka:atma|amatya|bhratri|matri|putra|gnati|dara` (seven-kāraka scheme). Lists of grahas
+/// also take the sets `$benefics`, `$malefics` (natural; the Moon by its phase), `$seven` and `$nine`.
 #[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "snake_case")]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Cond {
     /// Graha in houses from a reference.
     InHouse {
@@ -441,6 +460,142 @@ pub enum Cond {
         #[serde(default)]
         from: Option<String>,
     },
+    /// A graha (or the lagna) in a sign named in `signs` (`aries` … `pisces`, Sanskrit names accepted) or of a kind
+    /// in `kinds` (`movable`, `fixed`, `dual`, `odd`, `even`, `fire`, `earth`, `air`, `water`).
+    InSign {
+        /// Graha or reference.
+        graha: String,
+        /// Sign names.
+        #[serde(default)]
+        signs: Vec<String>,
+        /// Sign kinds.
+        #[serde(default)]
+        kinds: Vec<String>,
+    },
+    /// At least `min` (default 1) of the grahas `by` cast graha drishti (the 7th and the special aspects of the
+    /// drishti pack) on `to`: a graha's sign, or `house:N` / `house:N@<ref>` (the Nth sign from the lagna or a
+    /// reference). With `or_conjunct`, sharing the sign also counts.
+    Aspects {
+        /// Aspecting grahas (names, references or sets).
+        by: Vec<String>,
+        /// Target graha, reference or house.
+        to: String,
+        /// Minimum number of aspecting grahas.
+        #[serde(default)]
+        min: Option<usize>,
+        /// Count a conjunction too.
+        #[serde(default)]
+        or_conjunct: bool,
+    },
+    /// The graha is within the combustion orb of the Sun (orbs from the core pack).
+    Combust {
+        /// Graha.
+        graha: String,
+    },
+    /// The graha moves backwards (negative speed; Rāhu and Ketu are not counted).
+    Retrograde {
+        /// Graha.
+        graha: String,
+    },
+    /// The Moon waxing (Śukla pakṣa) or waning.
+    Paksha {
+        /// true for waxing.
+        waxing: bool,
+    },
+    /// The natal tithi, 1–30 (1–15 Śukla, 16–30 Kṛṣṇa; 15 is Pūrṇimā, 30 Amāvāsyā).
+    Tithi {
+        /// Accepted tithis.
+        any_of: Vec<usize>,
+    },
+    /// The weekday of birth, counted from sunrise (`sunday` … `saturday`); needs the birth panchanga (a place).
+    Vara {
+        /// Accepted weekdays.
+        any_of: Vec<String>,
+    },
+    /// The nakshatra (1–27 or name) and optionally the pada (1–4) of a graha or the lagna.
+    Nakshatra {
+        /// Graha or reference.
+        graha: String,
+        /// Accepted nakshatras.
+        any_of: Vec<serde_norway::Value>,
+        /// Accepted padas.
+        #[serde(default)]
+        padas: Vec<usize>,
+    },
+    /// The degrees of a graha (or the lagna) within its sign lie in [min, max).
+    Degrees {
+        /// Graha or reference.
+        graha: String,
+        /// Lower bound, degrees in the sign.
+        min: f64,
+        /// Upper bound, degrees in the sign.
+        max: f64,
+    },
+    /// A condition evaluated in a divisional chart (`division` 1–60), with every graha and the lagna in its varga sign.
+    Varga {
+        /// Division number.
+        division: u32,
+        /// Condition evaluated there.
+        condition: Box<Cond>,
+    },
+    /// The graha occupies the same sign in the rāśi chart and in the division (default 9, the navāṃśa).
+    Vargottama {
+        /// Graha or reference.
+        graha: String,
+        /// Division.
+        #[serde(default)]
+        division: Option<u32>,
+    },
+    /// How many of `grahas` sit in `houses` from `from`: at least `min` (default 1) and at most `max`.
+    Count {
+        /// Grahas (names, references or sets).
+        grahas: Vec<String>,
+        /// Reference.
+        from: String,
+        /// Houses.
+        houses: Vec<usize>,
+        /// Minimum.
+        #[serde(default)]
+        min: Option<usize>,
+        /// Maximum.
+        #[serde(default)]
+        max: Option<usize>,
+    },
+    /// Every one of `grahas` sits in `houses` from `from`.
+    AllIn {
+        /// Grahas (names, references or sets).
+        grahas: Vec<String>,
+        /// Reference.
+        from: String,
+        /// Houses.
+        houses: Vec<usize>,
+    },
+    /// The number of distinct signs occupied by `grahas` is between `min` and `max` (Nābhasa saṅkhyā yogas).
+    SignCount {
+        /// Grahas (names, references or sets).
+        grahas: Vec<String>,
+        /// Minimum.
+        #[serde(default)]
+        min: Option<usize>,
+        /// Maximum.
+        #[serde(default)]
+        max: Option<usize>,
+    },
+    /// Every one of `grahas` sits in the `length` consecutive houses beginning with house `start` from `from`, and
+    /// (unless `all_occupied` is false) each of those houses holds at least one of them (Nābhasa ākṛti yogas).
+    Consecutive {
+        /// Grahas (names, references or sets).
+        grahas: Vec<String>,
+        /// Reference.
+        from: String,
+        /// First house of the span.
+        start: usize,
+        /// Number of houses.
+        length: usize,
+        /// Every house of the span occupied.
+        #[serde(default = "yes")]
+        all_occupied: bool,
+    },
     /// Every condition holds.
     AllOf(Vec<Cond>),
     /// Any condition holds.
@@ -454,6 +609,10 @@ pub enum Cond {
         /// Condition with `$g` placeholders.
         condition: Box<Cond>,
     },
+}
+
+fn yes() -> bool {
+    true
 }
 
 /// One yoga or dosha definition.
@@ -470,6 +629,12 @@ pub struct YogaDef {
     /// Condition. Written as plain YAML maps (`{in_house: {...}}`), read with singleton-map support.
     #[serde(with = "serde_norway::with::singleton_map_recursive")]
     pub when: Cond,
+    /// Where the rule comes from (book and entry), when it is not the pack's general source.
+    #[serde(default)]
+    pub source: Option<String>,
+    /// What the condition does not test (strength, cancellation, a judgement the engine leaves to the reader).
+    #[serde(default)]
+    pub note: Option<String>,
 }
 
 /// `yogas.yaml`.
@@ -566,7 +731,14 @@ pub fn bala() -> &'static Bala {
 /// `yogas.yaml`, parsed once.
 pub fn yogas() -> &'static Yogas {
     static P: OnceLock<Yogas> = OnceLock::new();
-    P.get_or_init(|| parse("yogas.yaml"))
+    P.get_or_init(|| {
+        // the original pack and the yoga bank (0.5.3) form one pack, vedic.yogas
+        let mut y: Yogas = parse("yogas.yaml");
+        let bank: Yogas = parse("yoga-bank.yaml");
+        y.yogas.extend(bank.yogas);
+        y.doshas.extend(bank.doshas);
+        y
+    })
 }
 
 /// A user's yoga pack (RULE-02): the `yogas.yaml` format, parsed with the same condition grammar, then checked: at
@@ -601,6 +773,9 @@ pub fn user_yogas(src: &str) -> Result<Yogas> {
             return Err(bad(format!("definition id '{}' appears twice", d.id)));
         }
     }
+    for d in y.yogas.iter().chain(&y.doshas) {
+        crate::jyotish::check_condition(&d.when).map_err(|m| bad(format!("definition '{}': {m}", d.id)))?;
+    }
     Ok(y)
 }
 
@@ -610,6 +785,18 @@ pub fn user_yogas(src: &str) -> Result<Yogas> {
 /// [`EshanaError::Rules`] naming the first problem.
 pub fn validate() -> Result<()> {
     let bad = |m: String| Err(EshanaError::Rules(m));
+    {
+        let y = yogas();
+        let mut seen = std::collections::BTreeSet::new();
+        for d in y.yogas.iter().chain(&y.doshas) {
+            if let Err(m) = crate::jyotish::check_condition(&d.when) {
+                return bad(format!("vedic.yogas: '{}': {m}", d.id));
+            }
+            if !seen.insert(d.id.as_str()) {
+                return bad(format!("vedic.yogas: id '{}' appears twice", d.id));
+            }
+        }
+    }
     let c = core();
     if c.sign_lords.len() != 12 {
         return bad("vedic-core: sign_lords must have 12 entries".into());

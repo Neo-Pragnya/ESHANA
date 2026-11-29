@@ -1,0 +1,473 @@
+yogas:
+  - id: biddhi_dravya_dhoortaamsha
+    name: "Biddhi Dravya Dhoortaamsha yoga"
+    category: bnn
+    rule: "Venus → Mercury → Sun → Rahu, or Venus → Rahu → Mercury → Sun (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "rahu", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 69, printed p. 98"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: biddhi_dravya_vaibhava_keerthi_karma
+    name: "Biddhi Dravya Vaibhava Keerthi Karma yoga"
+    category: bnn
+    rule: "Venus → Mercury → Sun → Saturn, or Venus → Saturn → Mercury → Sun (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "saturn", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "saturn", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "saturn", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 68, printed p. 97-98"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: biddhi_kala_baraha_moksha
+    name: "Biddhi Kala Baraha Moksha yoga"
+    category: bnn
+    rule: "Venus → Mercury → Moon → Ketu, or Venus → Ketu → Mercury → Moon (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "ketu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "ketu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "ketu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 74, printed p. 101"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: biddhi_kala_guru_vaibhava
+    name: "Biddhi Kala Guru Vaibhava yoga"
+    category: bnn
+    rule: "Venus → Mercury → Moon → Jupiter, or Venus → Jupiter → Mercury → Moon (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "jupiter", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 72, printed p. 100"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: biddhi_vaibhava_dwaja_keerthi
+    name: "Biddhi Vaibhava Dwaja Keerthi yoga"
+    category: bnn
+    rule: "Venus → Mercury → Sun → Ketu, or Venus → Ketu → Mercury → Sun (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "ketu", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "ketu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "ketu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 70, printed p. 98-99"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: brahma_kala_karma_keerthy
+    name: "Brahma Kala Karma Keerthy yoga"
+    category: bnn
+    rule: "Venus → Sun → Moon → Saturn, or Venus → Saturn → Sun → Moon (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "sun", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "saturn", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "saturn", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "saturn", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 63, printed p. 95"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: brahma_lagna_lord
+    name: "Brahma yoga (from the lagna lord)"
+    category: dhana
+    rule: "Benefics in the 4th, 10th and 11th from the lagna lord"
+    when: {"all_of": [{"count": {"grahas": ["$benefics"], "from": "lord:1", "houses": [4], "min": 1}}, {"count": {"grahas": ["$benefics"], "from": "lord:1", "houses": [10], "min": 1}}, {"count": {"grahas": ["$benefics"], "from": "lord:1", "houses": [11], "min": 1}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 87"
+    note: "Read as each of the three houses holding at least one benefic"
+  - id: brahma_raman
+    name: "Brahma yoga (Raman)"
+    category: dhana
+    rule: "Jupiter in a kendra from the 9th lord, Venus in a kendra from the 11th lord, and Mercury in a kendra from the lagna lord or the 10th lord"
+    when: {"all_of": [{"in_house": {"graha": "jupiter", "from": "lord:9", "houses": [1, 4, 7, 10]}}, {"in_house": {"graha": "venus", "from": "lord:11", "houses": [1, 4, 7, 10]}}, {"any_of": [{"in_house": {"graha": "mercury", "from": "lord:1", "houses": [1, 4, 7, 10]}}, {"in_house": {"graha": "mercury", "from": "lord:10", "houses": [1, 4, 7, 10]}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 63; Astrology Group Discussion & Study, Important Yogas, row 88"
+  - id: brammaanda_buddhi_bnn
+    name: "Brammaanda Buddhi yoga (BNN)"
+    category: bnn
+    rule: "Mercury → Rahu (connected by sign)"
+    when: {"in_house": {"graha": "rahu", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, item 22"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: brighu_mangala_bnn
+    name: "Brighu Mangala yoga (BNN)"
+    category: bnn
+    rule: "Venus → Mars (connected by sign)"
+    when: {"in_house": {"graha": "mars", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, item 14"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: bruhat_dhana_bnn
+    name: "Bruhat (Bahu) Dhana yoga (BNN)"
+    category: bnn
+    rule: "Venus → Rahu (connected by sign)"
+    when: {"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, item 7"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: buddhi_guru_vaibhava_raja
+    name: "Buddhi Guru Vaibhava Raja yoga"
+    category: bnn
+    rule: "Venus → Mercury → Sun → Jupiter, or Venus → Jupiter → Mercury → Sun (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "jupiter", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 67, printed p. 97"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: buddhimaturya
+    name: "Buddhimaturya yoga"
+    category: learning
+    rule: "The 5th lord is a natural benefic and is aspected by another benefic or occupies a benefic's sign"
+    when: {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["leo", "scorpio", "capricorn", "gemini", "aquarius", "taurus", "pisces"]}}, {"any_of": [{"aspects": {"by": ["$benefics"], "to": "lord:5"}}, {"in_sign": {"graha": "lord:5", "signs": ["taurus", "gemini", "cancer", "virgo", "libra", "sagittarius", "pisces"]}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 231"
+    note: "A benefic 5th lord is tested by the lagna sign (5th ruled by Jupiter, Venus, Mercury or the Moon); the Moon's waxing state as 5th lord is not tested"
+  - id: budha_raman
+    name: "Budha yoga (Raman)"
+    category: lunar
+    rule: "Jupiter in the lagna, the Moon in a kendra, Rahu in the 2nd from the Moon, and the Sun and Mars in the 3rd from Rahu"
+    when: {"all_of": [{"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}, {"in_house": {"graha": "rahu", "from": "moon", "houses": [2]}}, {"in_house": {"graha": "sun", "from": "rahu", "houses": [3]}}, {"in_house": {"graha": "mars", "from": "rahu", "houses": [3]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 162"
+  - id: chakra_nabhasa
+    name: "Chakra yoga (Nabhasa)"
+    category: nabhasa
+    rule: "All seven grahas in the odd houses (1, 3, 5, 7, 9, 11) from the lagna, each of the six occupied"
+    when: {"all_of": [{"all_in": {"grahas": ["$seven"], "from": "lagna", "houses": [1, 3, 5, 7, 9, 11]}}, {"occupied": {"from": "lagna", "houses": [1], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [3], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [5], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [7], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [9], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [11], "exclude": ["rahu", "ketu"]}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 48; B. V. Raman, Three Hundred Important Combinations, no. 80 (printed as Chandra yoga)"
+    note: "Each of the six odd houses is required to hold one of the seven, as in the six-alternate-houses figure"
+  - id: chamara
+    name: "Chamara yoga"
+    category: raja
+    rule: "The exalted lagna lord in a kendra aspected by Jupiter, or two benefics together in the 7th, 9th or 10th"
+    when: {"any_of": [{"all_of": [{"lord_dignity": {"house": 1, "from": "lagna", "any_of": ["exalted"]}}, {"lord_in_house": {"house": 1, "from": "lagna", "houses": [1, 4, 7, 10]}}, {"aspects": {"by": ["jupiter"], "to": "lord:1"}}]}, {"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [7], "min": 2}}, {"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [9], "min": 2}}, {"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [10], "min": 2}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 57-58"
+  - id: chamara_phaladipika
+    name: "Chamara yoga (Phaladipika, 1st house)"
+    category: bhava
+    rule: "The 1st house occupied or aspected by a benefic, and its lord uncombust in its own or exaltation sign"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [1], "min": 1}}, {"aspects": {"by": ["$benefics"], "to": "house:1"}}]}, {"not": {"combust": {"graha": "lord:1"}}}, {"lord_dignity": {"house": 1, "from": "lagna", "any_of": ["own", "exalted"]}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.44-45 (house 1)"
+    note: "The lord's placement in a 'favourable house' is not tested"
+  - id: chandra_adhi
+    name: "Adhi yoga (from the Moon)"
+    category: lunar
+    rule: "Mercury, Jupiter and Venus all in the 6th, 7th and 8th from the Moon"
+    when: {"all_in": {"grahas": ["mercury", "jupiter", "venus"], "from": "moon", "houses": [6, 7, 8]}}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.42-43; B. V. Raman, Three Hundred Important Combinations, no. 7; Astrology Group Discussion & Study, Important Yogas, row 17"
+    note: "Strength of the benefics is not tested"
+  - id: chandra_adhi_strict
+    name: "Adhi yoga (from the Moon, each house occupied)"
+    category: lunar
+    rule: "Mercury, Jupiter and Venus in the 6th, 7th and 8th from the Moon with each of the three houses holding one of them"
+    when: {"all_of": [{"all_in": {"grahas": ["mercury", "jupiter", "venus"], "from": "moon", "houses": [6, 7, 8]}}, {"count": {"grahas": ["mercury", "jupiter", "venus"], "from": "moon", "houses": [6], "min": 1}}, {"count": {"grahas": ["mercury", "jupiter", "venus"], "from": "moon", "houses": [7], "min": 1}}, {"count": {"grahas": ["mercury", "jupiter", "venus"], "from": "moon", "houses": [8], "min": 1}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.42-43, the stricter view discussed by Kapoor"
+  - id: chandra_mangala_kendra
+    name: "Chandra-Mangala yoga (workbook, angular)"
+    category: lunar
+    rule: "Mars in a kendra from the Moon (the same-sign form is the built-in chandra_mangala)"
+    when: {"in_house": {"graha": "mars", "from": "moon", "houses": [1, 4, 7, 10]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 15"
+  - id: chandra_mouleeswara_bnn
+    name: "Chandra Mouleeswara yoga (BNN)"
+    category: bnn
+    rule: "Jupiter → Moon → Ketu (connected by sign)"
+    when: {"all_of": [{"in_house": {"graha": "moon", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "ketu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}
+    source: "Planetary Combinations, BNN appendix, item 34"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: chapa_exchange
+    name: "Chapa yoga (house exchange)"
+    category: parivartana
+    rule: "The 4th and 10th lords exchange signs and the lagna lord is exalted"
+    when: {"all_of": [{"lord_in_house": {"house": 4, "from": "lagna", "houses": [10]}}, {"lord_in_house": {"house": 10, "from": "lagna", "houses": [4]}}, {"lord_dignity": {"house": 1, "from": "lagna", "any_of": ["exalted"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 30; Astrology Group Discussion & Study, Important Yogas, row 75"
+  - id: chapa_nabhasa
+    name: "Chapa yoga (Nabhasa)"
+    category: nabhasa
+    rule: "The seven grahas fill seven consecutive houses from the 10th, each occupied"
+    when: {"consecutive": {"grahas": ["$seven"], "from": "lagna", "start": 10, "length": 7, "all_occupied": true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 78; Astrology Group Discussion & Study, Important Yogas, row 46"
+  - id: chara_karaka_raja_pvr
+    name: "Chara karaka raja yoga (PVR)"
+    category: raja
+    rule: "The atmakaraka and putrakaraka in one sign, and the lagna lord and 5th lord in one sign"
+    when: {"all_of": [{"same_sign": ["karaka:atma", "karaka:putra"]}, {"same_sign": ["lord:1", "lord:5"]}]}
+    source: "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 137-138"
+    note: "Seven-karaka scheme; PVR's partial result when only one pair is joined is not encoded"
+  - id: chara_karaka_raja_workbook
+    name: "Chara karaka raja yoga (workbook)"
+    category: raja
+    rule: "The putrakaraka with the atmakaraka or in the 5th from it"
+    when: {"in_house": {"graha": "karaka:putra", "from": "karaka:atma", "houses": [1, 5]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 111"
+    note: "Seven-karaka scheme; row 112 (atmakaraka with the pitri karaka of the eight-karaka scheme) is not encoded"
+  - id: chatra_nabhasa
+    name: "Chatra yoga (Nabhasa)"
+    category: nabhasa
+    rule: "The seven grahas fill seven consecutive houses from the 7th, each occupied"
+    when: {"consecutive": {"grahas": ["$seven"], "from": "lagna", "start": 7, "length": 7, "all_occupied": true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 77; Astrology Group Discussion & Study, Important Yogas, row 45"
+  - id: chatussagara
+    name: "Chatussagara yoga"
+    category: other
+    rule: "Each of the four kendras from the lagna holds one of the seven grahas"
+    when: {"all_of": [{"occupied": {"from": "lagna", "houses": [1], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [4], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [7], "exclude": ["rahu", "ketu"]}}, {"occupied": {"from": "lagna", "houses": [10], "exclude": ["rahu", "ketu"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 8"
+  - id: chaya_kala_vanijya_vaibhava
+    name: "Chaya Kala Vanijya Vaibhava yoga"
+    category: bnn
+    rule: "Venus → Mercury → Moon → Rahu, or Venus → Rahu → Mercury → Moon (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "rahu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 73, printed p. 101"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: chaya_kirana_vaibhava
+    name: "Chaya Kirana Vaibhava yoga"
+    category: bnn
+    rule: "Venus → Sun → Moon → Rahu, or Venus → Rahu → Sun → Moon (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "sun", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "rahu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 64, printed p. 95"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: chhatra_fifth_phaladipika
+    name: "Chhatra yoga (Phaladipika, 5th house)"
+    category: bhava
+    rule: "The 5th house occupied or aspected by a benefic, and its lord uncombust in its own or exaltation sign"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [5], "min": 1}}, {"aspects": {"by": ["$benefics"], "to": "house:5"}}]}, {"not": {"combust": {"graha": "lord:5"}}}, {"lord_dignity": {"house": 5, "from": "lagna", "any_of": ["own", "exalted"]}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.44, 49 (house 5)"
+    note: "The lord's placement in a 'favourable house' is not tested"
+  - id: chitta_nirodha_bnn
+    name: "Chitta Nirodha yoga (BNN)"
+    category: bnn
+    rule: "Moon → Ketu (connected by sign)"
+    when: {"in_house": {"graha": "ketu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, item 13"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: dama
+    name: "Dama (Damini) yoga"
+    category: nabhasa
+    rule: "The seven grahas occupy exactly six signs"
+    when: {"sign_count": {"grahas": ["$seven"], "min": 6, "max": 6}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 92; Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.39; Astrology Group Discussion & Study, Important Yogas, row 28"
+  - id: danda_nabhasa
+    name: "Danda yoga (Nabhasa)"
+    category: nabhasa
+    rule: "The seven grahas fill the four houses 10, 11, 12 and 1, each occupied"
+    when: {"consecutive": {"grahas": ["$seven"], "from": "lagna", "start": 10, "length": 4, "all_occupied": true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 74; Astrology Group Discussion & Study, Important Yogas, row 42"
+  - id: darpa_raja
+    name: "Darpa Raja yoga"
+    category: bnn
+    rule: "Venus → Mercury → Sun → Mars, or Venus → Mars → Mercury → Sun (each linked by sign)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mars", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "mars", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "mars", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, contents entry 66, printed p. 96"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: datattreya_bnn
+    name: "Datattreya yoga (BNN)"
+    category: bnn
+    rule: "Jupiter → Mercury → Sun (connected by sign)"
+    when: {"all_of": [{"in_house": {"graha": "mercury", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}
+    source: "Planetary Combinations, BNN appendix, item 3"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: dattaputra_raman_222
+    name: "Dattaputra yoga (Raman 222)"
+    category: progeny
+    rule: "Mars and Saturn in the 5th, and the lagna lord in Gemini or Virgo joined or aspected by Mercury"
+    when: {"all_of": [{"in_house": {"graha": "mars", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"in_sign": {"graha": "lord:1", "signs": ["gemini", "virgo"]}}, {"aspects": {"by": ["mercury"], "to": "lord:1", "or_conjunct": true}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 222"
+  - id: dattaputra_raman_223
+    name: "Dattaputra yoga (Raman 223)"
+    category: progeny
+    rule: "The 7th lord in the 11th, the 5th lord with a benefic, and Mars or Saturn in the 5th"
+    when: {"all_of": [{"lord_in_house": {"house": 7, "from": "lagna", "houses": [11]}}, {"count": {"grahas": ["$benefics"], "from": "lord:5", "houses": [1], "min": 1}}, {"count": {"grahas": ["mars", "saturn"], "from": "lagna", "houses": [5], "min": 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 223"
+  - id: dattaputra_phaladipika
+    name: "Dattaputra yoga (Phaladipika)"
+    category: progeny
+    rule: "The 5th in Gemini, Virgo, Capricorn or Aquarius with Saturn in it or aspecting it; or the 5th lord unconnected with the lagna and 7th lords"
+    when: {"any_of": [{"all_of": [{"in_sign": {"graha": "lagna", "signs": ["aquarius", "taurus", "virgo", "libra"]}}, {"any_of": [{"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"aspects": {"by": ["saturn"], "to": "house:5"}}]}]}, {"all_of": [{"not": {"aspects": {"by": ["lord:1", "lord:7"], "to": "lord:5", "or_conjunct": true}}}, {"not": {"aspects": {"by": ["lord:5"], "to": "lord:1"}}}, {"not": {"aspects": {"by": ["lord:5"], "to": "lord:7"}}}]}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 12.8"
+    note: "The 5th sign is tested through the lagna (Aquarius, Taurus, Virgo, Libra); the Mandi alternative and the weakness of the 5th lord are not tested"
+  - id: dehapushti
+    name: "Dehapushti yoga"
+    category: bhava
+    rule: "The lagna lord in a movable sign and aspected by a benefic"
+    when: {"all_of": [{"in_sign": {"graha": "lord:1", "kinds": ["movable"]}}, {"aspects": {"by": ["$benefics"], "to": "lord:1"}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 109"
+  - id: dehasthoulya_raman_115
+    name: "Dehasthoulya yoga (Raman 115)"
+    category: bhava
+    rule: "Jupiter in the lagna, or Jupiter in a watery sign aspecting the lagna"
+    when: {"any_of": [{"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}, {"all_of": [{"in_sign": {"graha": "jupiter", "kinds": ["water"]}}, {"aspects": {"by": ["jupiter"], "to": "house:1"}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 115"
+  - id: dehasthoulya_raman_116
+    name: "Dehasthoulya yoga (Raman 116)"
+    category: bhava
+    rule: "A watery lagna holding a benefic, or the lagna lord a watery planet (Moon or Venus)"
+    when: {"any_of": [{"all_of": [{"in_sign": {"graha": "lagna", "kinds": ["water"]}}, {"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [1], "min": 1}}]}, {"in_sign": {"graha": "lagna", "signs": ["cancer", "taurus", "libra"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 116"
+    note: "Watery planets taken as the Moon and Venus (lagna in Cancer, Taurus or Libra)"
+  - id: devendra
+    name: "Devendra yoga"
+    category: raja
+    rule: "A fixed lagna, with the lagna and 11th lords exchanging signs and the 2nd and 10th lords exchanging signs"
+    when: {"all_of": [{"in_sign": {"graha": "lagna", "kinds": ["fixed"]}}, {"lord_in_house": {"house": 1, "from": "lagna", "houses": [11]}}, {"lord_in_house": {"house": 11, "from": "lagna", "houses": [1]}}, {"lord_in_house": {"house": 2, "from": "lagna", "houses": [10]}}, {"lord_in_house": {"house": 10, "from": "lagna", "houses": [2]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 55; Astrology Group Discussion & Study, Important Yogas, row 101"
+  - id: dhana_malika
+    name: "Dhana Malika yoga"
+    category: nabhasa
+    rule: "The seven grahas fill seven consecutive houses from the 2nd, each occupied"
+    when: {"consecutive": {"grahas": ["$seven"], "from": "lagna", "start": 2, "length": 7, "all_occupied": true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 33"
+  - id: dhana_pvr_fifth_eleventh
+    name: "Dhana yoga (PVR, 5th and 11th by lagna)"
+    category: dhana
+    rule: "For each lagna, the named graha in the 5th and the named grahas in the 11th (e.g. Aries: Sun in 5th; Saturn, Moon, Jupiter in 11th)"
+    when: {"any_of": [{"all_of": [{"in_sign": {"graha": "lagna", "signs": ["aries"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["taurus"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["gemini"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["cancer"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["leo"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["virgo"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["libra"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["scorpio"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["sagittarius"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["capricorn"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["aquarius"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["pisces"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [11]}}]}]}
+    source: "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 141-142; Astrology Group Discussion & Study, Important Yogas, row 147-158"
+    note: "Pisces row follows the Santhanam reading (Moon in 5th, Saturn in 11th)"
+  - id: dhana_pvr_own_lagna
+    name: "Dhana yoga (PVR, lagna lord rising)"
+    category: dhana
+    rule: "The lagna lord in the lagna, joined or aspected by each of the grahas named for that lagna (e.g. Mars rising in Aries or Scorpio with Mercury, Venus and Saturn)"
+    when: {"any_of": [{"all_of": [{"in_sign": {"graha": "lagna", "signs": ["aries", "scorpio"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mercury"], "to": "mars", "or_conjunct": true}}, {"aspects": {"by": ["venus"], "to": "mars", "or_conjunct": true}}, {"aspects": {"by": ["saturn"], "to": "mars", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["taurus", "libra"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mercury"], "to": "venus", "or_conjunct": true}}, {"aspects": {"by": ["saturn"], "to": "venus", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["gemini", "virgo"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["jupiter"], "to": "mercury", "or_conjunct": true}}, {"aspects": {"by": ["saturn"], "to": "mercury", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["cancer"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mercury"], "to": "moon", "or_conjunct": true}}, {"aspects": {"by": ["jupiter"], "to": "moon", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["leo"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mars"], "to": "sun", "or_conjunct": true}}, {"aspects": {"by": ["jupiter"], "to": "sun", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["capricorn", "aquarius"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mars"], "to": "saturn", "or_conjunct": true}}, {"aspects": {"by": ["jupiter"], "to": "saturn", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["sagittarius", "pisces"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mars"], "to": "jupiter", "or_conjunct": true}}, {"aspects": {"by": ["mercury"], "to": "jupiter", "or_conjunct": true}}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 159-170"
+  - id: dhana_raman_fifth_eleventh
+    name: "Dhana yoga (Raman 118-122)"
+    category: dhana
+    rule: "Venus own-signed in the 5th with Saturn in the 11th; or Mercury own-signed in the 5th with Moon and Mars in the 11th; or Saturn own-signed in the 5th with Mercury and Mars in the 11th; or the Sun in Leo in the 5th with Jupiter and Moon in the 11th; or Jupiter own-signed in the 5th with Mars and Moon in the 11th"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "venus", "from": "lagna", "houses": [5]}}, {"dignity": {"graha": "venus", "any_of": ["own", "moolatrikona"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_house": {"graha": "mercury", "from": "lagna", "houses": [5]}}, {"dignity": {"graha": "mercury", "any_of": ["own", "moolatrikona"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"dignity": {"graha": "saturn", "any_of": ["own", "moolatrikona"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [5]}}, {"dignity": {"graha": "sun", "any_of": ["own", "moolatrikona"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}]}, {"all_of": [{"in_house": {"graha": "jupiter", "from": "lagna", "houses": [5]}}, {"dignity": {"graha": "jupiter", "any_of": ["own", "moolatrikona"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [11]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [11]}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 118-122"
+    note: "Own sign includes moolatrikona (Leo for the Sun)"
+  - id: dhana_raman_own_lagna
+    name: "Dhana yoga (Raman 123-128)"
+    category: dhana
+    rule: "The lagna lord in its own sign in the lagna, joined or aspected by each of the grahas Raman names for that lagna"
+    when: {"any_of": [{"all_of": [{"in_sign": {"graha": "lagna", "signs": ["leo"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mars"], "to": "sun", "or_conjunct": true}}, {"aspects": {"by": ["jupiter"], "to": "sun", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["cancer"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["jupiter"], "to": "moon", "or_conjunct": true}}, {"aspects": {"by": ["mars"], "to": "moon", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["aries", "scorpio"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["moon"], "to": "mars", "or_conjunct": true}}, {"aspects": {"by": ["venus"], "to": "mars", "or_conjunct": true}}, {"aspects": {"by": ["saturn"], "to": "mars", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["gemini", "virgo"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["venus"], "to": "mercury", "or_conjunct": true}}, {"aspects": {"by": ["saturn"], "to": "mercury", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["sagittarius", "pisces"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["mars"], "to": "jupiter", "or_conjunct": true}}, {"aspects": {"by": ["mercury"], "to": "jupiter", "or_conjunct": true}}]}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["taurus", "libra"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["saturn"], "to": "venus", "or_conjunct": true}}, {"aspects": {"by": ["mercury"], "to": "venus", "or_conjunct": true}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 123-128"
+  - id: dharma_karmadhipati
+    name: "Dharma Karmadhipati yoga"
+    category: raja
+    rule: "The 9th and 10th lords conjoined, in mutual aspect (either aspecting the other) or exchanging signs"
+    when: {"any_of": [{"lords_conjoined": {"houses_a": [9], "houses_b": [10], "from": "lagna"}}, {"aspects": {"by": ["lord:9"], "to": "lord:10"}}, {"aspects": {"by": ["lord:10"], "to": "lord:9"}}, {"all_of": [{"lord_in_house": {"house": 9, "from": "lagna", "houses": [10]}}, {"lord_in_house": {"house": 10, "from": "lagna", "houses": [9]}}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 109; Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.37-38 and 7.9"
+    note: "Phaladipika's 'in a favourable house' is not tested; a single graha ruling both (Taurus lagna) is not counted"
+  - id: dharma_karmadhipati_bnn
+    name: "Dharma Karmadhipati yoga (BNN)"
+    category: bnn
+    rule: "Jupiter → Saturn (connected by sign)"
+    when: {"in_house": {"graha": "saturn", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, item 30"
+    note: "BNN connection read as same sign, trine, 2nd/12th or 7th; the order of the chain is not tested beyond the links"
+  - id: dhatrutwa
+    name: "Dhatrutwa yoga"
+    category: bhava
+    rule: "The 9th lord exalted and aspected by a benefic, with a benefic in the 9th"
+    when: {"all_of": [{"lord_dignity": {"house": 9, "from": "lagna", "any_of": ["exalted"]}}, {"aspects": {"by": ["$benefics"], "to": "lord:9"}}, {"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [9], "min": 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 243"
+  - id: dhenu_phaladipika
+    name: "Dhenu yoga (Phaladipika, 2nd house)"
+    category: bhava
+    rule: "The 2nd house occupied or aspected by a benefic, and its lord uncombust in its own or exaltation sign"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [2], "min": 1}}, {"aspects": {"by": ["$benefics"], "to": "house:2"}}]}, {"not": {"combust": {"graha": "lord:2"}}}, {"lord_dignity": {"house": 2, "from": "lagna", "any_of": ["own", "exalted"]}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.44, 46 (house 2)"
+    note: "The lord's placement in a 'favourable house' is not tested"
+doshas:
+  - id: buddhi_jada
+    name: "Buddhi Jada yoga"
+    category: learning
+    rule: "The lagna lord conjoined or aspected by a malefic, and Saturn in the 5th aspecting the lagna lord"
+    when: {"all_of": [{"aspects": {"by": ["$malefics"], "to": "lord:1", "or_conjunct": true}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"aspects": {"by": ["saturn"], "to": "lord:1"}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 233"
+  - id: daridra_raman_104
+    name: "Daridra yoga (Raman 104)"
+    category: dhana
+    rule: "The 11th lord in the 6th, 8th or 12th"
+    when: {"lord_in_house": {"house": 11, "from": "lagna", "houses": [6, 8, 12]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 104"
+  - id: daridra_raman_144
+    name: "Daridra yoga (Raman 144)"
+    category: dhana
+    rule: "The lagna and 12th lords exchange signs and the 7th lord joins or aspects one of them"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [12]}}, {"lord_in_house": {"house": 12, "from": "lagna", "houses": [1]}}, {"any_of": [{"aspects": {"by": ["lord:7"], "to": "lord:1", "or_conjunct": true}}, {"aspects": {"by": ["lord:7"], "to": "lord:12", "or_conjunct": true}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 144"
+  - id: daridra_pvr_1_12
+    name: "Daridra yoga (PVR, 1st-12th exchange)"
+    category: dhana
+    rule: "The lagna and 12th lords exchange signs and a maraka lord (2nd or 7th) joins or aspects one of them"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [12]}}, {"lord_in_house": {"house": 12, "from": "lagna", "houses": [1]}}, {"any_of": [{"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:1", "or_conjunct": true}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:12", "or_conjunct": true}}]}]}
+    source: "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 142-143; Astrology Group Discussion & Study, Important Yogas, row 171"
+  - id: daridra_pvr_1_6
+    name: "Daridra yoga (PVR, 1st-6th exchange)"
+    category: dhana
+    rule: "The lagna and 6th lords exchange signs and a maraka lord (2nd or 7th) joins or aspects one of them"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [6]}}, {"lord_in_house": {"house": 6, "from": "lagna", "houses": [1]}}, {"any_of": [{"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:1", "or_conjunct": true}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:6", "or_conjunct": true}}]}]}
+    source: "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 142-143; Astrology Group Discussion & Study, Important Yogas, row 172"
+  - id: daridra_raman_145
+    name: "Daridra yoga (Raman 145)"
+    category: dhana
+    rule: "The lagna and 6th lords exchange signs and the Moon is aspected by the 2nd or 7th lord"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [6]}}, {"lord_in_house": {"house": 6, "from": "lagna", "houses": [1]}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "moon"}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 145"
+  - id: daridra_raman_146
+    name: "Daridra yoga (Raman 146)"
+    category: dhana
+    rule: "The Moon and Ketu together in the lagna"
+    when: {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "ketu", "from": "lagna", "houses": [1]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 146"
+  - id: daridra_raman_147
+    name: "Daridra yoga (Raman 147)"
+    category: dhana
+    rule: "The lagna lord in the 8th, joined or aspected by the 2nd or 7th lord"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [8]}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:1", "or_conjunct": true}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 147"
+  - id: daridra_pvr_173
+    name: "Daridra yoga (workbook row 173)"
+    category: dhana
+    rule: "The lagna lord in the 8th with a maraka lord's contact, and Ketu in the lagna or with the Moon"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [8]}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:1", "or_conjunct": true}}, {"any_of": [{"in_house": {"graha": "ketu", "from": "lagna", "houses": [1]}}, {"same_sign": ["ketu", "moon"]}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 173"
+    note: "Maraka contact read as the 2nd or 7th lord joining or aspecting"
+  - id: daridra_raman_148
+    name: "Daridra yoga (Raman 148)"
+    category: dhana
+    rule: "The lagna lord in the 6th, 8th or 12th with a malefic, and joined or aspected by the 2nd or 7th lord"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [6, 8, 12]}}, {"count": {"grahas": ["$malefics"], "from": "lord:1", "houses": [1], "min": 1}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:1", "or_conjunct": true}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 148"
+  - id: daridra_pvr_174
+    name: "Daridra yoga (workbook row 174)"
+    category: dhana
+    rule: "The lagna lord in a dusthana with a malefic, and the 2nd lord debilitated or in an enemy's sign"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [6, 8, 12]}}, {"count": {"grahas": ["$malefics"], "from": "lord:1", "houses": [1], "min": 1}}, {"lord_dignity": {"house": 2, "from": "lagna", "any_of": ["debilitated", "enemy"]}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 174"
+  - id: daridra_raman_149
+    name: "Daridra yoga (Raman 149)"
+    category: dhana
+    rule: "The lagna lord joined with a lord of the 6th, 8th or 12th and aspected by a malefic"
+    when: {"all_of": [{"lords_conjoined": {"houses_a": [1], "houses_b": [6, 8, 12], "from": "lagna"}}, {"aspects": {"by": ["$malefics"], "to": "lord:1"}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 149"
+    note: "'Malefic aspects' read as at least one"
+  - id: daridra_raman_150
+    name: "Daridra yoga (Raman 150)"
+    category: dhana
+    rule: "The 5th lord joined with a lord of the 6th, 8th or 12th, with no benefic joining or aspecting it"
+    when: {"all_of": [{"lords_conjoined": {"houses_a": [5], "houses_b": [6, 8, 12], "from": "lagna"}}, {"not": {"aspects": {"by": ["$benefics"], "to": "lord:5", "or_conjunct": true}}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 150"
+  - id: daridra_raman_151
+    name: "Daridra yoga (Raman 151)"
+    category: dhana
+    rule: "The 5th lord in the 6th or 10th, aspected by a lord of the 2nd, 6th, 7th, 8th or 12th"
+    when: {"all_of": [{"lord_in_house": {"house": 5, "from": "lagna", "houses": [6, 10]}}, {"aspects": {"by": ["lord:2", "lord:6", "lord:7", "lord:8", "lord:12"], "to": "lord:5"}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 151"
+  - id: daridra_pvr_175
+    name: "Daridra yoga (workbook row 175)"
+    category: dhana
+    rule: "The 5th lord in the 6th and the 9th lord in the 12th, each aspected by a maraka lord (2nd or 7th)"
+    when: {"all_of": [{"lord_in_house": {"house": 5, "from": "lagna", "houses": [6]}}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [12]}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:5"}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "lord:9"}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 175"
+    note: "Read as each of the two lords receiving a maraka aspect"
+  - id: daridra_malefic_lagna
+    name: "Daridra yoga (malefics in the lagna)"
+    category: dhana
+    rule: "A natural malefic in the lagna aspected by a maraka lord (2nd or 7th), with neither the 9th nor the 10th lord in the lagna"
+    when: {"all_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [1], "min": 1}}, {"aspects": {"by": ["lord:2", "lord:7"], "to": "house:1"}}, {"not": {"lord_in_house": {"house": 9, "from": "lagna", "houses": [1]}}}, {"not": {"lord_in_house": {"house": 10, "from": "lagna", "houses": [1]}}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 176; B. V. Raman, Three Hundred Important Combinations, no. 152"
+    note: "Raman's 'malefics that do not rule the 9th or 10th' is approximated by the 9th and 10th lords' absence from the lagna; the maraka aspect is tested on the lagna sign"
+  - id: daridra_phaladipika
+    name: "Daridra yoga (Phaladipika, 11th house)"
+    category: dhana
+    rule: "The 11th house occupied or aspected by a malefic, or its lord in the 6th, 8th or 12th"
+    when: {"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [11], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:11"}}, {"lord_in_house": {"house": 11, "from": "lagna", "houses": [6, 8, 12]}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.68"
+  - id: dehakashta
+    name: "Dehakashta yoga"
+    category: arishta
+    rule: "A malefic with the lagna lord, or the lagna lord in the 8th"
+    when: {"any_of": [{"count": {"grahas": ["$malefics"], "from": "lord:1", "houses": [1], "min": 1}}, {"lord_in_house": {"house": 1, "from": "lagna", "houses": [8]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 110"
+    note: "Raman's modification by benefic aspect is not applied"
+  - id: dinamrityu
+    name: "Dinamrityu yoga"
+    category: birth_time
+    rule: "Daytime birth with the Moon in Dhanishta or Hasta pada 1, Uttara Bhadrapada or Ashlesha pada 2, or Bharani or Mula pada 4"
+    when: {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [7, 8, 9, 10, 11, 12]}}, {"any_of": [{"nakshatra": {"graha": "moon", "any_of": ["Dhanishta"], "padas": [1]}}, {"nakshatra": {"graha": "moon", "any_of": ["Hasta"], "padas": [1]}}, {"nakshatra": {"graha": "moon", "any_of": ["Uttara Bhadrapada"], "padas": [2]}}, {"nakshatra": {"graha": "moon", "any_of": ["Ashlesha"], "padas": [2]}}, {"nakshatra": {"graha": "moon", "any_of": ["Bharani"], "padas": [4]}}, {"nakshatra": {"graha": "moon", "any_of": ["Mula"], "padas": [4]}}]}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), childhood-longevity chapter"
+    note: "Daytime is approximated by the Sun in the 7th-12th from the lagna (whole sign); the verse's other exceptions are not applied"
+  - id: dinaroga
+    name: "Dinaroga yoga"
+    category: birth_time
+    rule: "Daytime birth with the Moon in Ashlesha or Uttara Bhadrapada pada 1, Bharani or Mula pada 2, Uttara Phalguni or Shravana pada 3, or Swati or Mrigashira pada 4"
+    when: {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [7, 8, 9, 10, 11, 12]}}, {"any_of": [{"nakshatra": {"graha": "moon", "any_of": ["Ashlesha"], "padas": [1]}}, {"nakshatra": {"graha": "moon", "any_of": ["Uttara Bhadrapada"], "padas": [1]}}, {"nakshatra": {"graha": "moon", "any_of": ["Bharani"], "padas": [2]}}, {"nakshatra": {"graha": "moon", "any_of": ["Mula"], "padas": [2]}}, {"nakshatra": {"graha": "moon", "any_of": ["Uttara Phalguni"], "padas": [3]}}, {"nakshatra": {"graha": "moon", "any_of": ["Shravana"], "padas": [3]}}, {"nakshatra": {"graha": "moon", "any_of": ["Swati"], "padas": [4]}}, {"nakshatra": {"graha": "moon", "any_of": ["Mrigashira"], "padas": [4]}}]}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), childhood-longevity chapter"
+    note: "Daytime is approximated by the Sun in the 7th-12th from the lagna (whole sign); the verse's other exceptions are not applied"
+  - id: durmarana
+    name: "Durmarana yoga"
+    category: arishta
+    rule: "The Moon in the 6th, 8th or 12th, aspected by the lagna lord and with Saturn or Rahu"
+    when: {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [6, 8, 12]}}, {"aspects": {"by": ["lord:1"], "to": "moon"}}, {"count": {"grahas": ["saturn", "rahu"], "from": "moon", "houses": [1], "min": 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 274"
+    note: "The Mandi alternative is not tested"

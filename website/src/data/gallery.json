@@ -74,9 +74,17 @@
       "chart": "Sri Ramana Maharishi, 30 Dec 1879"
     },
     {
+      "name": "yogas",
+      "title": "Yogas and doshas",
+      "caption": "Every yoga and dosha that holds, grouped by category, each with a one-line traditional effect; how common each one is.",
+      "image": "gallery/yogas.webp",
+      "link": "reports/reference-ramana.html#/yogas",
+      "chart": "Sri Ramana Maharishi, 30 Dec 1879"
+    },
+    {
       "name": "yoga-parivartana",
       "title": "Yogas",
-      "caption": "Each yoga present, with how it forms, strength checks, timing and its reading. Shown: the Jupiter–Saturn parivartana.",
+      "caption": "Each of the yogas present (474 rules checked), with how it forms, strength checks, timing, its source and a one-line traditional effect. Shown: the Jupiter–Saturn parivartana.",
       "image": "gallery/yoga-parivartana.webp",
       "link": "reports/reference-ramana.html#/yoga/parivartana",
       "chart": "Sri Ramana Maharishi, 30 Dec 1879"
@@ -132,7 +140,7 @@
     {
       "name": "panchanga",
       "title": "Pañcāṅga",
-      "caption": "Tithi, vāra, nakshatra, yoga and karaṇa at birth.",
+      "caption": "Tithi, vāra, nakshatra, yoga and karaṇa at birth, with the nitya and Ānandādi yogas and their readings.",
       "image": "gallery/panchanga.webp",
       "link": "reports/reference-ramana.html#/panchanga",
       "chart": "Sri Ramana Maharishi, 30 Dec 1879"

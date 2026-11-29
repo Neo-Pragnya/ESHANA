@@ -5,6 +5,38 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-11-29
+
+The yoga and dosha bank: 550 study notes on yogas and doshas, turned into rules the engine checks on every chart.
+
+### Added
+- `vedic.yogas@0.4`: 474 rules (340 yogas, 134 doshas), up from 28. From the 550 notes, 327 became new rules
+  (Nābhasa figures, Raman's numbered combinations, Phaladīpikā house yogas, Bhṛgu Nāḍī and Rao chains, Mālikā yogas,
+  Kāla Sarpa kinds, rāja, dhana, daridra, progeny, marriage and birth-time doshas), 19 matched rules the engine
+  already had, and 55 are the birth panchanga's nitya and Ānandādi yogas. Every rule names its source (book and entry) and,
+  in `note`, what it leaves untested (strength, cancellation, judgement). 106 notes describe choosing a moment, a
+  pair of charts or a transit, and 43 need data the engine does not compute; [the bank page](docs/reference/yoga-bank.md)
+  lists every note and what became of it.
+- Rule language: `in_sign`, `aspects` (graha drishti, optionally with conjunction), `combust`, `retrograde`,
+  `paksha`, `tithi`, `vara`, `nakshatra`, `degrees`, `varga` (any condition in a divisional chart), `vargottama`,
+  `count`, `all_in`, `sign_count`, `consecutive`; references `lagna`, `lord:N[@ref]`, `dispositor:<graha>`,
+  `karaka:<name>`; sets `$benefics`, `$malefics`, `$seven`, `$nine`. Unknown keys, grahas, signs, houses,
+  nakshatras and divisions are refused when a pack loads (built-in and user packs alike).
+- Ānandādi yoga in the panchanga (`vedic.panchanga@0.3`): the weekday and the Moon's star in the 28-star cycle with
+  Abhijit (Muhūrta Cintāmaṇi 1.23–26), with the portion the text sets aside.
+- Studio: each yoga and dosha that holds shows a one-line traditional effect and the difficulty it can carry
+  (paraphrased from the study notes, labelled interpretation), its source, what is not tested, and how common it is
+  (share of 480 sample births); present yogas are grouped by category; the Panchanga page shows the nitya and
+  Ānandādi yogas of the moment with their readings.
+
+- Docs: [Yogas and doshas](docs/reference/yogas.md), a catalogue of all 474 rules by category with the rule, source,
+  traditional effect and how common it is; [the yoga and dosha bank](docs/reference/yoga-bank.md), every study note and
+  what became of it; `make yoga-bank` regenerates the pack, readings and both pages. The example reports, site demo
+  data and gallery (new: the Yogas and doshas overview) are regenerated.
+
+### Fixed
+- `combust` of the Sun or a node is false rather than unknown.
+
 ## [0.5.2] - 2026-11-28
 
 One command. Everything ESHANA does is now a subcommand of `eshana`, listed by group in `eshana --help`.

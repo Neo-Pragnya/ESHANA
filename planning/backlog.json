@@ -3029,6 +3029,21 @@
       "depends_on": []
     },
     {
+      "id": "VED-15",
+      "area": "vedic",
+      "title": "Yoga and dosha bank: every computable yoga and dosha in the study notes, with a brief traditional effect",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-11-29 (Yogas & Doshas notes, 550 files)",
+      "evidence": "vedic.yogas@0.4: 474 rules (340 yogas, 134 doshas), each with its source and untested qualifiers in note; extended rule language with a semantic checker; Anandadi in vedic.panchanga@0.3. Coverage of the 550 notes: rule 327, rule (already in the engine) 19, birth panchanga 55, not a natal rule 106, not computable 43 (docs/reference/yoga-bank.md). Tests: extended_grammar_answers_known_cases, the_checker_rejects…, the_yoga_bank_loads_and_answers_known_cases, the Anandadi cycle; acceptance scenario in 14_vedic_features.feature; readings with frequency over 480 sample births.",
+      "evidence_paths": [
+        "crates/eshana-engine/rulesets/yoga-bank.yaml",
+        "crates/eshana-engine/src/jyotish.rs",
+        "scripts/yogabank/merge.py",
+        "docs/reference/yoga-bank.md"
+      ]
+    },
+    {
       "id": "REP-22",
       "title": "Vargas page: any varga full width with its own aspects, style, icons and layer switches",
       "acceptance": "Pick any varga from a menu or the gallery; it is drawn full width with aspect marks, arrows, lines and hover animation from vedic.drishti.vargas.",

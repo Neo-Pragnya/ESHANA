@@ -18,6 +18,7 @@ ChartEngine().panchanga(ctx, ayanamsha="lahiri", natal_moon_deg=271.89)["panchan
 |---|---|
 | `tithi`, `nakshatra`, `yoga`, `karana` | index, name (pakṣa for the tithi, pada and lord for the nakshatra) and when it **ends**, found by search |
 | `vara` | weekday of the Vedic day, which starts at local sunrise |
+| `anandadi` | the Ānandādi yoga of the weekday and the Moon's star (28 stars with Abhijit, Muhūrta Cintāmaṇi 1.23–26): position, name and the portion the text sets aside |
 | `sunrise`, `sunset`, `next_sunrise`, `moonrise`, `moonset` | UTC and local times; `null` when there is no event that day (polar day and night) |
 | `rahu_kalam`, `yamagandam`, `gulika_kalam` | the eighth of the daytime each weekday assigns |
 | `horas` | 24 horās (12 day, 12 night) with lords, the one containing the instant marked |
