@@ -1,4 +1,4 @@
-.PHONY: gallery help install fmt fmt-check lint test py-test verify build build-release wheel acceptance acceptance-wheel \
+.PHONY: gallery yoga-bank help install fmt fmt-check lint test py-test verify build build-release wheel acceptance acceptance-wheel \
         scan deny audit fuzz perf sbom golden accuracy demo docs-check docs-site tracking tracking-check clean \
         accuracy-suite accuracy-report reference diagrams reports dist dist-linux publish publish-test
 
@@ -96,6 +96,12 @@ reports: build-release
 	  --title "Reference chart" --reference 2026-11-21T00:00:00Z \
 	  --calendar-days 14 -o examples/reports/reference-ramana.html
 
+# The yoga and dosha bank (VED-15): rules from scripts/yogabank/batches, then frequencies, readings and the docs pages
+yoga-bank:
+	.venv/bin/python scripts/yogabank/merge.py
+	.venv/bin/python scripts/yogabank/frequency.py
+	python3 scripts/build_reading_reference.py
+	.venv/bin/python scripts/yogabank/catalogue.py
 # Website chart gallery (CHK-22): screenshots of real reports, examples/gallery/*.webp + website/src/data/gallery.json
 gallery: reports
 	node scripts/gallery.mjs

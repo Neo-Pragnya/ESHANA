@@ -367,6 +367,7 @@ pub fn panchanga(
             };
             out["vara"] =
                 json!({"index": day.weekday, "name": vara.name, "english": vara.english, "lord": vara.lord});
+            out["anandadi"] = anandadi(day.weekday, moon);
             out["sunrise"] = stamp(day.sunrise, site);
             out["sunset"] = stamp(day.sunset, site);
             out["next_sunrise"] = stamp(day.next_sunrise, site);
@@ -402,4 +403,39 @@ pub fn panchanga(
     out["sunrise_convention"] = json!(site.rising.id());
     out["rule_version"] = json!(packs::rule_id(&pk.id, &pk.version));
     Ok(out)
+}
+
+/// The Ānandādi yoga of a weekday (0 = Sunday, counted from sunrise) and a sidereal Moon: its position in the
+/// 28-member cycle, its name, and the portion Muhūrta Cintāmaṇi 1.26 sets aside.
+#[must_use]
+pub fn anandadi(weekday: usize, moon: f64) -> Value {
+    let a = &packs::panchanga().anandadi;
+    let star = crate::chakras::nakshatra28(moon);
+    let pos = (star + 28 - a.weekday_start[weekday % 7]) % 28;
+    let name = &a.names[pos];
+    let avoid = match a.avoid_nadis.get(name) {
+        Some(0) => json!("the whole interval"),
+        Some(n) => json!(format!("the first {n} nadi{}", if *n == 1 { "" } else { "s" })),
+        None => Value::Null,
+    };
+    json!({"position": pos + 1, "name": name, "moon_star_28": crate::chakras::nakshatra28_name(star),
+           "avoid": avoid, "rule": "Muhurta Cintamani 1.23-26; 28 stars with Abhijit"})
+}
+
+#[cfg(test)]
+mod anandadi_tests {
+    use super::anandadi;
+
+    #[test]
+    fn the_cycle_follows_the_notes() {
+        // Sunday + Ashwini = Ananda (1); Sunday + Anuradha = Mrityu (17); Wednesday + Ashwini = Mrityu (17);
+        // Saturday + Abhijit = position 26 - 24 + 1 ... (Chara); Monday + Mrigashira = Ananda
+        assert_eq!(anandadi(0, 1.0)["name"], "Ananda");
+        assert_eq!(anandadi(0, 16.0 * 13.333_333 + 1.0)["name"], "Mrityu");
+        assert_eq!(anandadi(3, 1.0)["name"], "Mrityu");
+        assert_eq!(anandadi(1, 4.0 * 13.333_333 + 1.0)["name"], "Ananda");
+        assert_eq!(anandadi(0, 15.0)["avoid"], "the whole interval"); // Bharani on Sunday: Kaladanda
+        assert_eq!(anandadi(0, 15.0)["name"], "Kaladanda");
+        assert_eq!(anandadi(6, 277.0)["moon_star_28"], "Abhijit");
+    }
 }

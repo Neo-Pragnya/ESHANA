@@ -27,6 +27,8 @@ pub struct VChart {
     pub asc: Option<f64>,
     /// Sidereal Midheaven.
     pub mc: Option<f64>,
+    /// Weekday of birth counted from sunrise (0 = Sunday), when the birth panchanga is known.
+    pub vara: Option<usize>,
 }
 
 impl VChart {
@@ -50,7 +52,15 @@ impl VChart {
         c
     }
     fn sign(&self, g: &str) -> Option<usize> {
-        self.lon.get(g).map(|l| sign_of(*l))
+        self.lon_of(g).map(sign_of)
+    }
+    /// Longitude of a graha or of the lagna.
+    fn lon_of(&self, g: &str) -> Option<f64> {
+        if g == "lagna" {
+            self.asc
+        } else {
+            self.lon.get(g).copied()
+        }
     }
     /// Sign index of a reference point: `lagna`, `moon`, or any graha.
     fn ref_sign(&self, from: &str) -> Option<usize> {
@@ -658,18 +668,382 @@ fn subst(g: &str, bind: Option<&str>) -> String {
     }
 }
 
+/// The seven-kāraka names, in rank order, as used by `karaka:<name>` references.
+const KARAKA_REFS: [&str; 7] = ["atma", "amatya", "bhratri", "matri", "putra", "gnati", "dara"];
+
+/// Resolve a graha reference (see [`Cond`]): `$g`, `lagna`, `lord:N[@ref]`, `dispositor:<ref>`, `karaka:<name>`, or
+/// a graha id. `None` when the chart cannot answer (no lagna, an absent graha).
+fn graha_ref(c: &VChart, g: &str, bind: Option<&str>) -> Option<String> {
+    let g = subst(g, bind);
+    if let Some(rest) = g.strip_prefix("lord:") {
+        let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
+        let n: usize = n.parse().ok()?;
+        let base = c.ref_sign(&graha_ref(c, from, bind)?)?;
+        return Some(lord_of((base + n + 11) % 12).to_string());
+    }
+    if let Some(x) = g.strip_prefix("dispositor:") {
+        let x = graha_ref(c, x, bind)?;
+        return Some(lord_of(c.sign(&x)?).to_string());
+    }
+    if let Some(k) = g.strip_prefix("karaka:") {
+        let rank = KARAKA_REFS.iter().position(|x| *x == k)?;
+        let mut v: Vec<(&str, f64)> = SEVEN
+            .iter()
+            .filter_map(|g| Some((*g, norm360(*c.lon.get(*g)?) % 30.0)))
+            .collect();
+        if v.len() < 7 {
+            return None;
+        }
+        v.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        return Some(v[rank].0.to_string());
+    }
+    Some(g)
+}
+
+/// Whether the Moon is waxing (elongation from the Sun under 180°).
+fn moon_waxing(c: &VChart) -> Option<bool> {
+    Some(norm360(c.lon.get("moon")? - c.lon.get("sun")?) < 180.0)
+}
+
+/// Expand a list of grahas, references and sets (`$benefics`, `$malefics`, `$seven`, `$nine`) into the grahas
+/// present in the chart. Natural benefics: Jupiter, Venus, Mercury and the waxing Moon; natural malefics: the Sun,
+/// Mars, Saturn, Rāhu, Ketu and the waning Moon.
+fn expand(c: &VChart, list: &[String], bind: Option<&str>) -> Option<Vec<String>> {
+    let mut out: Vec<String> = vec![];
+    for item in list {
+        let names: Vec<String> = match item.as_str() {
+            "$benefics" => {
+                let mut v = vec!["jupiter", "venus", "mercury"];
+                if moon_waxing(c) == Some(true) {
+                    v.push("moon");
+                }
+                v.into_iter().map(String::from).collect()
+            }
+            "$malefics" => {
+                let mut v = vec!["sun", "mars", "saturn", "rahu", "ketu"];
+                if moon_waxing(c) == Some(false) {
+                    v.push("moon");
+                }
+                v.into_iter().map(String::from).collect()
+            }
+            "$seven" => SEVEN.iter().map(|x| (*x).to_string()).collect(),
+            "$nine" => NINE.iter().map(|x| (*x).to_string()).collect(),
+            other => vec![graha_ref(c, other, bind)?],
+        };
+        for n in names {
+            if c.lon.contains_key(&n) && !out.contains(&n) {
+                out.push(n);
+            }
+        }
+    }
+    Some(out)
+}
+
+/// Sign index of a sign name (English or Sanskrit, any case).
+#[must_use]
+pub fn sign_by_name(name: &str) -> Option<usize> {
+    const NAMES: [&[&str]; 12] = [
+        &["aries", "mesha"],
+        &["taurus", "vrishabha", "vrishaba", "vrsabha"],
+        &["gemini", "mithuna"],
+        &["cancer", "karka", "karkata", "kataka"],
+        &["leo", "simha"],
+        &["virgo", "kanya"],
+        &["libra", "tula", "thula"],
+        &["scorpio", "vrishchika", "vrischika", "vrscika"],
+        &["sagittarius", "dhanu", "dhanus"],
+        &["capricorn", "makara"],
+        &["aquarius", "kumbha"],
+        &["pisces", "meena", "mina"],
+    ];
+    let n = name.trim().to_ascii_lowercase();
+    NAMES.iter().position(|alts| alts.contains(&n.as_str()))
+}
+
+/// Whether a sign is of a kind: `movable`, `fixed`, `dual`, `odd`, `even`, `fire`, `earth`, `air`, `water`.
+#[must_use]
+pub fn sign_is(sign: usize, kind: &str) -> Option<bool> {
+    Some(match kind {
+        "movable" | "chara" => sign % 3 == 0,
+        "fixed" | "sthira" => sign % 3 == 1,
+        "dual" | "dvisvabhava" => sign % 3 == 2,
+        "odd" => sign % 2 == 0,
+        "even" => sign % 2 == 1,
+        "fire" => sign % 4 == 0,
+        "earth" => sign % 4 == 1,
+        "air" => sign % 4 == 2,
+        "water" => sign % 4 == 3,
+        _ => return None,
+    })
+}
+
+/// Nakshatra index (0–26) from a 1-based number or a name (spaces, hyphens and case ignored).
+fn nakshatra_index(v: &serde_norway::Value) -> Option<usize> {
+    if let Some(n) = v.as_u64() {
+        return (1..=27).contains(&n).then(|| n as usize - 1);
+    }
+    let want: String = v
+        .as_str()?
+        .chars()
+        .filter(char::is_ascii_alphabetic)
+        .collect::<String>()
+        .to_ascii_lowercase();
+    vedic::NAKSHATRAS.iter().position(|n| {
+        n.chars()
+            .filter(char::is_ascii_alphabetic)
+            .collect::<String>()
+            .to_ascii_lowercase()
+            == want
+    })
+}
+
+/// Sign targeted by an aspect: `house:N` / `house:N@ref`, or the sign of a graha reference.
+fn target_sign(c: &VChart, to: &str, bind: Option<&str>) -> Option<usize> {
+    if let Some(rest) = to.strip_prefix("house:") {
+        let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
+        let n: usize = n.parse().ok()?;
+        return Some((c.ref_sign(&graha_ref(c, from, bind)?)? + n + 11) % 12);
+    }
+    c.sign(&graha_ref(c, to, bind)?)
+}
+
+/// Whether graha `g` casts graha drishti on sign `target` (the drishti pack's houses, never its own sign).
+fn casts_drishti(c: &VChart, g: &str, target: usize) -> bool {
+    c.sign(g).is_some_and(|sg| {
+        drishti_houses(g)
+            .iter()
+            .any(|(h, _)| *h != 1 && (sg + h + 11) % 12 == target)
+    })
+}
+
+/// Weekday names, 0 = Sunday.
+const VARAS: [&str; 7] = [
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+];
+
+/// Check a condition tree for names the evaluator would not understand; the message names the first problem.
+///
+/// # Errors
+/// A description of the unknown graha, reference, house, sign, kind, nakshatra, division, tithi or weekday.
+pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
+    fn graha_ok(g: &str) -> bool {
+        const KNOWN: [&str; 14] = [
+            "sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu", "uranus",
+            "neptune", "pluto", "lagna", "$g",
+        ];
+        if KNOWN.contains(&g) {
+            return true;
+        }
+        if let Some(rest) = g.strip_prefix("lord:") {
+            let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
+            return n.parse::<usize>().is_ok_and(|n| (1..=12).contains(&n)) && graha_ok(from);
+        }
+        if let Some(x) = g.strip_prefix("dispositor:") {
+            return graha_ok(x);
+        }
+        if let Some(k) = g.strip_prefix("karaka:") {
+            return KARAKA_REFS.contains(&k);
+        }
+        false
+    }
+    fn list_ok(l: &[String]) -> std::result::Result<(), String> {
+        for g in l {
+            if !(graha_ok(g) || matches!(g.as_str(), "$benefics" | "$malefics" | "$seven" | "$nine")) {
+                return Err(format!("unknown graha or set '{g}'"));
+            }
+        }
+        Ok(())
+    }
+    let g1 = |g: &str| {
+        if graha_ok(g) {
+            Ok(())
+        } else {
+            Err(format!("unknown graha or reference '{g}'"))
+        }
+    };
+    let hs = |h: &[usize]| {
+        if h.is_empty() || h.iter().any(|x| !(1..=12).contains(x)) {
+            Err(format!("houses must be 1-12: {h:?}"))
+        } else {
+            Ok(())
+        }
+    };
+    match cond {
+        Cond::InHouse { graha, from, houses } => {
+            g1(graha)?;
+            g1(from)?;
+            hs(houses)
+        }
+        Cond::Dignity { graha, any_of } => {
+            g1(graha)?;
+            for d in any_of {
+                if ![
+                    "exalted",
+                    "own",
+                    "moolatrikona",
+                    "debilitated",
+                    "friend",
+                    "neutral",
+                    "enemy",
+                ]
+                .contains(&d.as_str())
+                {
+                    return Err(format!("unknown dignity '{d}'"));
+                }
+            }
+            Ok(())
+        }
+        Cond::SameSign(l) => list_ok(l),
+        Cond::Occupied {
+            from,
+            houses,
+            exclude,
+            ..
+        }
+        | Cond::Empty {
+            from,
+            houses,
+            exclude,
+        } => {
+            g1(from)?;
+            list_ok(exclude)?;
+            hs(houses)
+        }
+        Cond::LordsConjoined {
+            houses_a,
+            houses_b,
+            from,
+        } => {
+            g1(from)?;
+            hs(houses_a)?;
+            hs(houses_b)
+        }
+        Cond::LordInHouse { house, from, houses } => {
+            g1(from)?;
+            hs(&[*house])?;
+            hs(houses)
+        }
+        Cond::LordDignity { house, from, .. } => {
+            g1(from)?;
+            hs(&[*house])
+        }
+        Cond::BetweenNodes {} | Cond::Parivartana { .. } | Cond::Paksha { .. } => Ok(()),
+        Cond::InSign { graha, signs, kinds } => {
+            g1(graha)?;
+            if signs.is_empty() && kinds.is_empty() {
+                return Err("in_sign needs signs or kinds".into());
+            }
+            for x in signs {
+                sign_by_name(x).ok_or_else(|| format!("unknown sign '{x}'"))?;
+            }
+            for k in kinds {
+                sign_is(0, k).ok_or_else(|| format!("unknown sign kind '{k}'"))?;
+            }
+            Ok(())
+        }
+        Cond::Aspects { by, to, .. } => {
+            list_ok(by)?;
+            match to.strip_prefix("house:") {
+                Some(rest) => {
+                    let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
+                    hs(&[n.parse().map_err(|_| format!("bad house in '{to}'"))?])?;
+                    g1(from)
+                }
+                None => g1(to),
+            }
+        }
+        Cond::Combust { graha } | Cond::Retrograde { graha } | Cond::Degrees { graha, .. } => g1(graha),
+        Cond::Vargottama { graha, division } => {
+            g1(graha)?;
+            match division {
+                Some(d) if !vedic::DIVISIONS.contains(d) => Err(format!("division D{d} is not implemented")),
+                _ => Ok(()),
+            }
+        }
+        Cond::Tithi { any_of } => {
+            if any_of.iter().any(|t| !(1..=30).contains(t)) {
+                Err(format!("tithis must be 1-30: {any_of:?}"))
+            } else {
+                Ok(())
+            }
+        }
+        Cond::Vara { any_of } => {
+            for v in any_of {
+                if !VARAS.contains(&v.to_ascii_lowercase().as_str()) {
+                    return Err(format!("unknown weekday '{v}'"));
+                }
+            }
+            Ok(())
+        }
+        Cond::Nakshatra { graha, any_of, padas } => {
+            g1(graha)?;
+            for v in any_of {
+                nakshatra_index(v).ok_or_else(|| format!("unknown nakshatra {v:?}"))?;
+            }
+            if padas.iter().any(|p| !(1..=4).contains(p)) {
+                return Err(format!("padas must be 1-4: {padas:?}"));
+            }
+            Ok(())
+        }
+        Cond::Varga { division, condition } => {
+            if !vedic::DIVISIONS.contains(division) {
+                return Err(format!("division D{division} is not implemented"));
+            }
+            check_condition(condition)
+        }
+        Cond::Count {
+            grahas, from, houses, ..
+        }
+        | Cond::AllIn { grahas, from, houses } => {
+            list_ok(grahas)?;
+            g1(from)?;
+            hs(houses)
+        }
+        Cond::SignCount { grahas, .. } => list_ok(grahas),
+        Cond::Consecutive {
+            grahas,
+            from,
+            start,
+            length,
+            ..
+        } => {
+            list_ok(grahas)?;
+            g1(from)?;
+            hs(&[*start])?;
+            if (1..=12).contains(length) {
+                Ok(())
+            } else {
+                Err(format!("length must be 1-12: {length}"))
+            }
+        }
+        Cond::AllOf(l) | Cond::AnyOf(l) => l.iter().try_for_each(check_condition),
+        Cond::Not(x) => check_condition(x),
+        Cond::ForEachGraha { grahas, condition } => {
+            list_ok(grahas)?;
+            check_condition(condition)
+        }
+    }
+}
+
 fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<String>) -> Option<bool> {
     Some(match cond {
         Cond::InHouse { graha, from, houses } => {
-            let g = subst(graha, bind);
-            let ok = houses.contains(&house_from(c.ref_sign(from)?, c.sign(&g)?));
+            let g = graha_ref(c, graha, bind)?;
+            let from = graha_ref(c, from, bind)?;
+            let ok = houses.contains(&house_from(c.ref_sign(&from)?, c.sign(&g)?));
             if ok {
                 used.insert(g);
             }
             ok
         }
         Cond::Dignity { graha, any_of } => {
-            let g = subst(graha, bind);
+            let g = graha_ref(c, graha, bind)?;
             let lon = *c.lon.get(&g)?;
             let ok = any_of.iter().any(|d| d == dignity(&g, lon));
             if ok {
@@ -678,11 +1052,13 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::SameSign(list) => {
-            let signs: Option<Vec<usize>> = list.iter().map(|g| c.sign(&subst(g, bind))).collect();
+            let names: Option<Vec<String>> = list.iter().map(|g| graha_ref(c, g, bind)).collect();
+            let names = names?;
+            let signs: Option<Vec<usize>> = names.iter().map(|g| c.sign(g)).collect();
             let signs = signs?;
             let ok = signs.windows(2).all(|w| w[0] == w[1]);
             if ok {
-                used.extend(list.iter().map(|g| subst(g, bind)));
+                used.extend(names.iter().filter(|g| *g != "lagna").cloned());
             }
             ok
         }
@@ -692,6 +1068,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             min,
             exclude,
         } => {
+            let from = &graha_ref(c, from, bind)?;
             let base = c.ref_sign(from)?;
             let hits: Vec<&str> = c
                 .grahas_present()
@@ -710,6 +1087,7 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             houses,
             exclude,
         } => {
+            let from = &graha_ref(c, from, bind)?;
             let base = c.ref_sign(from)?;
             !c.grahas_present()
                 .into_iter()
@@ -801,6 +1179,163 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             }
             ok
         }
+        Cond::InSign { graha, signs, kinds } => {
+            let g = graha_ref(c, graha, bind)?;
+            let sg = c.sign(&g)?;
+            let ok = signs.iter().any(|x| sign_by_name(x) == Some(sg))
+                || kinds.iter().any(|k| sign_is(sg, k) == Some(true));
+            if ok && g != "lagna" {
+                used.insert(g);
+            }
+            ok
+        }
+        Cond::Aspects {
+            by,
+            to,
+            min,
+            or_conjunct,
+        } => {
+            let target = target_sign(c, to, bind)?;
+            let to_graha = if to.starts_with("house:") {
+                None
+            } else {
+                graha_ref(c, to, bind)
+            };
+            let hits: Vec<String> = expand(c, by, bind)?
+                .into_iter()
+                .filter(|g| Some(g) != to_graha.as_ref())
+                .filter(|g| casts_drishti(c, g, target) || (*or_conjunct && c.sign(g) == Some(target)))
+                .collect();
+            let ok = hits.len() >= min.unwrap_or(1);
+            if ok {
+                used.extend(hits);
+                used.extend(to_graha.filter(|g| g != "lagna"));
+            }
+            ok
+        }
+        Cond::Combust { graha } => {
+            let g = graha_ref(c, graha, bind)?;
+            let retro = c.speed.get(&g).is_some_and(|s| *s < 0.0);
+            // the Sun itself and grahas without a combustion orb (the nodes) are never combust
+            let ok = combust(&g, *c.lon.get(&g)?, *c.lon.get("sun")?, retro).unwrap_or(false);
+            if ok {
+                used.insert(g);
+            }
+            ok
+        }
+        Cond::Retrograde { graha } => {
+            let g = graha_ref(c, graha, bind)?;
+            let ok = !matches!(g.as_str(), "rahu" | "ketu") && *c.speed.get(&g)? < 0.0;
+            if ok {
+                used.insert(g);
+            }
+            ok
+        }
+        Cond::Paksha { waxing } => moon_waxing(c)? == *waxing,
+        Cond::Tithi { any_of } => {
+            let t = (norm360(c.lon.get("moon")? - c.lon.get("sun")?) / 12.0).floor() as usize + 1;
+            any_of.contains(&t.min(30))
+        }
+        Cond::Vara { any_of } => {
+            let v = c.vara?;
+            any_of.iter().any(|x| x.eq_ignore_ascii_case(VARAS[v % 7]))
+        }
+        Cond::Nakshatra { graha, any_of, padas } => {
+            let g = graha_ref(c, graha, bind)?;
+            let n = vedic::nakshatra_of(c.lon_of(&g)?);
+            let ok = any_of.iter().any(|v| nakshatra_index(v) == Some(n.index))
+                && (padas.is_empty() || padas.contains(&n.pada));
+            if ok && g != "lagna" {
+                used.insert(g);
+            }
+            ok
+        }
+        Cond::Degrees { graha, min, max } => {
+            let g = graha_ref(c, graha, bind)?;
+            let d = norm360(c.lon_of(&g)?) % 30.0;
+            let ok = d >= *min && d < *max;
+            if ok && g != "lagna" {
+                used.insert(g);
+            }
+            ok
+        }
+        Cond::Varga { division, condition } => {
+            let mut v = varga_chart(c, *division);
+            v.vara = c.vara;
+            if c.asc.is_some() && v.asc.is_none() {
+                return None;
+            }
+            evaluate(&v, condition, bind, used)?
+        }
+        Cond::Vargottama { graha, division } => {
+            let g = graha_ref(c, graha, bind)?;
+            let lon = c.lon_of(&g)?;
+            let ok = vedic::divisional_sign(lon, division.unwrap_or(9)).ok()? == sign_of(lon);
+            if ok && g != "lagna" {
+                used.insert(g);
+            }
+            ok
+        }
+        Cond::Count {
+            grahas,
+            from,
+            houses,
+            min,
+            max,
+        } => {
+            let from = graha_ref(c, from, bind)?;
+            let base = c.ref_sign(&from)?;
+            let hits: Vec<String> = expand(c, grahas, bind)?
+                .into_iter()
+                .filter(|g| *g != from && c.sign(g).is_some_and(|s| houses.contains(&house_from(base, s))))
+                .collect();
+            let ok = hits.len() >= min.unwrap_or(1) && max.is_none_or(|m| hits.len() <= m);
+            if ok {
+                used.extend(hits);
+            }
+            ok
+        }
+        Cond::AllIn { grahas, from, houses } => {
+            let from = graha_ref(c, from, bind)?;
+            let base = c.ref_sign(&from)?;
+            let gs = expand(c, grahas, bind)?;
+            let ok = !gs.is_empty()
+                && gs
+                    .iter()
+                    .all(|g| c.sign(g).is_some_and(|s| houses.contains(&house_from(base, s))));
+            if ok {
+                used.extend(gs);
+            }
+            ok
+        }
+        Cond::SignCount { grahas, min, max } => {
+            let gs = expand(c, grahas, bind)?;
+            let n = gs.iter().filter_map(|g| c.sign(g)).collect::<BTreeSet<_>>().len();
+            n >= min.unwrap_or(1) && max.is_none_or(|m| n <= m)
+        }
+        Cond::Consecutive {
+            grahas,
+            from,
+            start,
+            length,
+            all_occupied,
+        } => {
+            let from = graha_ref(c, from, bind)?;
+            let base = c.ref_sign(&from)?;
+            let span: Vec<usize> = (0..*length).map(|k| (start - 1 + k) % 12 + 1).collect();
+            let gs = expand(c, grahas, bind)?;
+            let houses: Vec<usize> = gs
+                .iter()
+                .filter_map(|g| c.sign(g).map(|s| house_from(base, s)))
+                .collect();
+            let ok = !gs.is_empty()
+                && houses.iter().all(|h| span.contains(h))
+                && (!*all_occupied || span.iter().all(|h| houses.contains(h)));
+            if ok {
+                used.extend(gs);
+            }
+            ok
+        }
         Cond::AllOf(list) => {
             let mut ok = true;
             for x in list {
@@ -818,7 +1353,8 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
         Cond::Not(x) => !evaluate(c, x, bind, &mut BTreeSet::new())?,
         Cond::ForEachGraha { grahas, condition } => {
             let mut ok = false;
-            for g in grahas {
+            // sets ($seven, $benefics, …) and references expand to grahas first
+            for g in &expand(c, grahas, bind)? {
                 if evaluate(c, condition, Some(g), used).unwrap_or(false) {
                     ok = true;
                 }
@@ -845,6 +1381,7 @@ pub fn yogas_with(c: &VChart, pack: &packs::Yogas) -> Value {
                 let r = evaluate(c, &d.when, None, &mut used);
                 json!({
                     "id": d.id, "name": d.name, "category": d.category, "rule": d.rule,
+                    "source": d.source, "note": d.note,
                     "present": r, "evaluable": r.is_some(),
                     "grahas": if r == Some(true) { used.into_iter().collect::<Vec<_>>() } else { vec![] },
                 })
@@ -870,6 +1407,110 @@ mod tests {
         }
         c
     }
+    fn cond(y: &str) -> Cond {
+        serde_norway::with::singleton_map_recursive::deserialize(serde_norway::Deserializer::from_str(y))
+            .unwrap()
+    }
+    fn holds(c: &VChart, y: &str) -> Option<bool> {
+        let k = cond(y);
+        check_condition(&k).unwrap();
+        evaluate(c, &k, None, &mut BTreeSet::new())
+    }
+
+    #[test]
+    fn extended_grammar_answers_known_cases() {
+        // Aries lagna; Sun 10 Ar, Moon 6 Cn, Mars 28 Cp, Mercury 25 Ar, Jupiter 5 Cn, Venus 20 Pi, Saturn 20 Li
+        let c = sample();
+        let yes = |y: &str| assert_eq!(holds(&c, y), Some(true), "{y}");
+        let no = |y: &str| assert_eq!(holds(&c, y), Some(false), "{y}");
+        yes("{in_house: {graha: 'lord:10', from: lagna, houses: [7]}}"); // Saturn rules the 10th, sits in the 7th
+        yes("{in_house: {graha: 'lord:5@moon', from: lagna, houses: [10]}}"); // 5th from Cancer = Scorpio: Mars
+        yes("{same_sign: ['dispositor:moon', moon]}");
+        yes("{in_house: {graha: 'karaka:atma', from: lagna, houses: [10]}}"); // Mars 28° leads
+        yes("{in_sign: {graha: venus, signs: [Pisces]}}");
+        yes("{in_sign: {graha: lagna, kinds: [movable, fire]}}");
+        no("{in_sign: {graha: saturn, kinds: [even]}}");
+        yes("{aspects: {by: [jupiter], to: mars}}"); // 7th from Cancer
+        yes("{aspects: {by: [jupiter], to: 'house:8'}}"); // 5th from Cancer = Scorpio
+        no("{aspects: {by: [jupiter], to: 'house:9'}}");
+        yes("{aspects: {by: [$benefics], to: moon, or_conjunct: true}}"); // Jupiter with the Moon
+        yes("{count: {grahas: [$benefics], from: lagna, houses: [4], min: 2}}"); // waxing Moon and Jupiter
+        no("{combust: {graha: mercury}}"); // 15° from the Sun
+        no("{combust: {graha: sun}}");
+        no("{combust: {graha: rahu}}");
+        yes("{paksha: {waxing: true}}");
+        yes("{tithi: {any_of: [8]}}");
+        yes("{nakshatra: {graha: moon, any_of: [Pushya], padas: [1]}}");
+        yes("{nakshatra: {graha: moon, any_of: [8]}}");
+        yes("{degrees: {graha: mars, min: 27, max: 30}}");
+        yes("{varga: {division: 1, condition: {in_sign: {graha: venus, signs: [meena]}}}}");
+        yes("{sign_count: {grahas: [$nine], min: 7, max: 7}}");
+        no("{consecutive: {grahas: [$seven], from: lagna, start: 1, length: 4}}");
+        yes("{all_in: {grahas: [jupiter, moon], from: lagna, houses: [4]}}");
+        yes("{for_each_graha: {grahas: [$seven], condition: {dignity: {graha: $g, any_of: [exalted]}}}}");
+        assert_eq!(holds(&c, "{vara: {any_of: [sunday]}}"), None); // no birth weekday without a place
+        let mut d = c.clone();
+        d.vara = Some(0);
+        assert_eq!(holds(&d, "{vara: {any_of: [Sunday]}}"), Some(true));
+    }
+
+    #[test]
+    fn the_yoga_bank_loads_and_answers_known_cases() {
+        // every built-in definition passes the checker and ids are unique (packs::validate), and the bank is merged
+        crate::packs::validate().unwrap();
+        let y = yogas(&sample());
+        let all: Vec<&Value> = y["yogas"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .chain(y["doshas"].as_array().unwrap())
+            .collect();
+        assert!(all.len() > 400, "{} definitions", all.len());
+        let get = |id: &str| {
+            all.iter()
+                .find(|r| r["id"] == id)
+                .unwrap_or_else(|| panic!("{id} missing"))
+        };
+        // Sun in Aries; Venus (a benefic) alone in Pisces, the 12th from the Sun
+        assert_eq!(get("shubha_vasi")["present"], true);
+        assert_eq!(get("shubha_vasi")["grahas"], json!(["venus"]));
+        // Aries lagna: the 8th lord Mars sits in the 10th, not in the 6th, 8th or 12th
+        assert_eq!(get("sarala_viparita")["present"], false);
+        let unevaluable: Vec<&Value> = all
+            .iter()
+            .filter(|r| r["evaluable"] != true)
+            .map(|r| &r["id"])
+            .collect();
+        assert!(
+            unevaluable.is_empty(),
+            "not evaluable on a timed chart: {unevaluable:?}"
+        );
+    }
+
+    #[test]
+    fn the_checker_rejects_what_the_evaluator_would_not_understand() {
+        for bad in [
+            "{in_house: {graha: 'lord:13', from: lagna, houses: [1]}}",
+            "{in_house: {graha: jupitar, from: lagna, houses: [1]}}",
+            "{aspects: {by: [mars], to: 'house:0'}}",
+            "{in_sign: {graha: moon, signs: [ophiuchus]}}",
+            "{nakshatra: {graha: moon, any_of: [Abhijeet]}}",
+            "{varga: {division: 11, condition: {paksha: {waxing: true}}}}",
+            "{count: {grahas: [$friends], from: lagna, houses: [1]}}",
+        ] {
+            assert!(check_condition(&cond(bad)).is_err(), "{bad}");
+        }
+        assert!(
+            serde_norway::with::singleton_map_recursive::deserialize::<Cond, _>(
+                serde_norway::Deserializer::from_str(
+                    "{in_house: {graha: mars, from: lagna, houses: [1], hosues: [2]}}"
+                )
+            )
+            .is_err(),
+            "unknown fields are refused"
+        );
+    }
+
     fn sample() -> VChart {
         chart(
             &[

@@ -1,0 +1,744 @@
+[
+ {
+  "n": 338,
+  "file": "Pata Dosha - Marriage Election.md",
+  "title": "Pata Dosha - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally treated as a wedding-election objection marking the Moon's star at the end of certain daily yogas.",
+  "caution": "",
+  "reason": "Muhurta: marriage election rule judged on the ceremony time, not the natal chart."
+ },
+ {
+  "n": 339,
+  "file": "Peenasaroga Yoga.md",
+  "title": "Peenasaroga Yoga",
+  "status": "encoded",
+  "ids": [
+   "peenasaroga"
+  ],
+  "effect": "Historically associated in Raman's catalogue with complaints of the nose and nasal passages.",
+  "caution": "A historical health label; it is not evidence of any condition.",
+  "reason": ""
+ },
+ {
+  "n": 340,
+  "file": "Pisacha Grastha Yoga.md",
+  "title": "Pisacha Grastha Yoga",
+  "status": "encoded",
+  "ids": [
+   "pisacha_grastha"
+  ],
+  "effect": "Preserves a historical belief linking the configuration with possession or disturbance of the mind.",
+  "caution": "Cannot identify any medical or spiritual condition.",
+  "reason": ""
+ },
+ {
+  "n": 341,
+  "file": "Pishach Yoga.md",
+  "title": "Pishach Yoga",
+  "status": "encoded",
+  "ids": [
+   "pishach_mars_ketu",
+   "shrapit"
+  ],
+  "effect": "Read in modern usage as a troubled, restless or fearful mental atmosphere, expressed in historical spirit language.",
+  "caution": "Provides no diagnosis or evidence of possession.",
+  "reason": ""
+ },
+ {
+  "n": 342,
+  "file": "Pitri Dosha.md",
+  "title": "Pitri Dosha",
+  "status": "encoded",
+  "ids": [
+   "pitri_dosha_raaj"
+  ],
+  "effect": "Associated with ancestral themes and family obligations, read as remembering inherited duties with discernment.",
+  "caution": "Treating inherited hardship as personal guilt.",
+  "reason": ""
+ },
+ {
+  "n": 343,
+  "file": "Pitrusapa Sutakshaya Yoga.md",
+  "title": "Pitrusapa Sutakshaya Yoga",
+  "status": "encoded",
+  "ids": [
+   "pitrusapa_sutakshaya"
+  ],
+  "effect": "Historically attributed to a paternal or ancestral curse affecting progeny.",
+  "caution": "A historical religious attribution, not evidence of blame.",
+  "reason": ""
+ },
+ {
+  "n": 344,
+  "file": "Pittaroga Yoga.md",
+  "title": "Pittaroga Yoga",
+  "status": "encoded",
+  "ids": [
+   "pittaroga"
+  ],
+  "effect": "Associated in Raman's historical catalogue with bilious (pitta) complaints.",
+  "caution": "A historical health label requiring independent evidence.",
+  "reason": ""
+ },
+ {
+  "n": 345,
+  "file": "Pranihita Yoga.md",
+  "title": "Pranihita Yoga",
+  "status": "encoded",
+  "ids": [
+   "pranihita_bnn"
+  ],
+  "effect": "Glossed as concentrated, sustained thought suited to editing, analysis and calculation.",
+  "caution": "Cutting away necessary context.",
+  "reason": ""
+ },
+ {
+  "n": 346,
+  "file": "Prati Shukra - Bridal Journey.md",
+  "title": "Prati Shukra - Bridal Journey",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally an objection to a bride's journey facing Venus, with exceptions for certain journeys.",
+  "caution": "",
+  "reason": "Muhurta: journey election judged on Venus at the time of travel."
+ },
+ {
+  "n": 347,
+  "file": "Pravrajya - Lunar and Saturn Variants.md",
+  "title": "Pravrajya - Lunar and Saturn Variants",
+  "status": "encoded",
+  "ids": [
+   "pravrajya_moon_saturn_drekkana",
+   "pravrajya_moon_mars_navamsha",
+   "pravrajya_moon_lord_saturn"
+  ],
+  "effect": "Associated with renunciation, ascetic inclination and religious vocation.",
+  "caution": "The weak waning-Moon and royal-yoga modifications are separate rules.",
+  "reason": ""
+ },
+ {
+  "n": 348,
+  "file": "Pravrajya Yoga.md",
+  "title": "Pravrajya Yoga",
+  "status": "encoded",
+  "ids": [
+   "pravrajya_four_in_sign",
+   "pravrajya_tenth_lord_four",
+   "pravrajya_tenth_lord_four_total",
+   "pravrajya_moon_saturn_drekkana",
+   "pravrajya_moon_mars_navamsha",
+   "pravrajya_moon_lord_saturn"
+  ],
+  "effect": "Traditionally read as an inclination toward renunciation, austerity and contemplative commitment.",
+  "caution": "Abandoning obligations in the name of detachment.",
+  "reason": ""
+ },
+ {
+  "n": 349,
+  "file": "Pretasapa Yoga.md",
+  "title": "Pretasapa Yoga",
+  "status": "encoded",
+  "ids": [
+   "pretasapa"
+  ],
+  "effect": "Historically attributed to the displeasure of departed spirits as an obstacle to progeny.",
+  "caution": "A historical religious attribution, not a supernatural cause.",
+  "reason": ""
+ },
+ {
+  "n": 351,
+  "file": "Proficient Statesmanship - Rao.md",
+  "title": "Proficient Statesmanship - Rao",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Used by Rao in a case of public distinction and the fine arts.",
+  "caution": "",
+  "reason": "A single case example grouping planets by Nadi direction, with no general formation stated."
+ },
+ {
+  "n": 352,
+  "file": "Punarphoo Dosha.md",
+  "title": "Punarphoo Dosha",
+  "status": "encoded",
+  "ids": [
+   "punarphoo"
+  ],
+  "effect": "Associated in KP usage with postponement or repetition of engagements and marriage negotiations.",
+  "caution": "Timing cannot be read from the pair alone.",
+  "reason": ""
+ },
+ {
+  "n": 353,
+  "file": "Pushkala Yoga.md",
+  "title": "Pushkala Yoga",
+  "status": "encoded",
+  "ids": [
+   "pushkala_raman",
+   "pushkala_phaladipika"
+  ],
+  "effect": "Traditionally associated with eloquence, recognition and honour.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 354,
+  "file": "Pushya Yoga - Marriage Election.md",
+  "title": "Pushya Yoga - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Listed by Raman as a traditional support for the moment of marriage.",
+  "caution": "",
+  "reason": "Muhurta: marriage election configuration for the ceremony chart."
+ },
+ {
+  "n": 355,
+  "file": "Putra Malika Yoga.md",
+  "title": "Putra Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "putra_malika"
+  ],
+  "effect": "Related by Raman to learning, devotion and recognition.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 356,
+  "file": "Putra Sukha Yoga.md",
+  "title": "Putra Sukha Yoga",
+  "status": "encoded",
+  "ids": [
+   "putra_sukha_raman"
+  ],
+  "effect": "Traditionally associated with happiness through children.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 357,
+  "file": "Putrakalatraheena Yoga.md",
+  "title": "Putrakalatraheena Yoga",
+  "status": "encoded",
+  "ids": [
+   "putrakalatraheena"
+  ],
+  "effect": "Historically labelled as lacking spouse or children.",
+  "caution": "Cannot establish whether a person has or wants a partner or children.",
+  "reason": ""
+ },
+ {
+  "n": 358,
+  "file": "Putramooladdhana Yoga.md",
+  "title": "Putramooladdhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "putramooladdhana"
+  ],
+  "effect": "Associated with acquiring resources through children.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 359,
+  "file": "Raja Bana - Election.md",
+  "title": "Raja Bana - Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Named as the king arrow among five electional objections.",
+  "caution": "",
+  "reason": "Muhurta: bana computed for an election time."
+ },
+ {
+  "n": 360,
+  "file": "Raja Dhurandhura Yoga.md",
+  "title": "Raja Dhurandhura Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Rao's life-history profile of a rise from dependent employment to public prominence.",
+  "caution": "",
+  "reason": "The entry gives no planetary formation."
+ },
+ {
+  "n": 361,
+  "file": "Raja Sambandha Yoga.md",
+  "title": "Raja Sambandha Yoga",
+  "status": "encoded",
+  "ids": [
+   "raja_sambandha_amk_tenth_lord",
+   "raja_sambandha_amk_dispositor",
+   "raja_sambandha_ak_amk",
+   "raja_sambandha_amk_dignity",
+   "raja_sambandha_amk_trikona",
+   "raja_sambandha_amk_from_ak",
+   "raja_sambandha_ak_ninth_lord",
+   "raja_sambandha_ak_benefic",
+   "raja_sambandha_lords_1_10_exchange",
+   "raja_sambandha_moon_venus_from_ak",
+   "raja_sambandha_ak_fifth_lord",
+   "raja_sambandha_lagna_fifth_lords"
+  ],
+  "effect": "Traditionally associated with service to, patronage from or association with people in power, such as ministers and advisers.",
+  "caution": "Serving an officeholder differs from holding office.",
+  "reason": ""
+ },
+ {
+  "n": 362,
+  "file": "Raja Yoga Bhanga.md",
+  "title": "Raja Yoga Bhanga",
+  "status": "encoded",
+  "ids": [
+   "raja_yoga_bhanga_saturn",
+   "raja_yoga_bhanga_sun_libra"
+  ],
+  "effect": "Read as a disruption or loss of royal status and high position.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 363,
+  "file": "Raja Yoga.md",
+  "title": "Raja Yoga",
+  "status": "encoded",
+  "ids": [
+   "raja_kendra_trikona_sambandha",
+   "raja_yoga_lords_1_9",
+   "raja_yoga_ak_ninth_lord",
+   "raja_yoga_benefics_from_ak_lagna_lord",
+   "raja_yoga_benefics_kendra_malefics_upachaya",
+   "raja_yoga_lagna_lord_dusthana_lord_debilitated",
+   "raja_yoga_fifth_lord_with_1_or_9",
+   "raja_yoga_fifth_ninth_lords_lagna_aspect",
+   "raja_yoga_fifth_ninth_lords",
+   "raja_yoga_four_exalted_moolatrikona",
+   "raja_yoga_three_dignified_kendra",
+   "raja_yoga_digbala",
+   "raja_yoga_aquarius_venus_four_exalted",
+   "raja_yoga_moon_lagna_jupiter_venus_saturn",
+   "raja_yoga_moon_kendra_jupiter_aspect"
+  ],
+  "effect": "Traditionally associated with authority, office, public trust and patronage.",
+  "caution": "Confusing access to office with competence.",
+  "reason": ""
+ },
+ {
+  "n": 364,
+  "file": "Rajabhrashta Yoga.md",
+  "title": "Rajabhrashta Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read as a reversal or loss of public position.",
+  "caution": "",
+  "reason": "Needs the lords of the arudha lagna and the arudha of the 12th (arudha padas)."
+ },
+ {
+  "n": 365,
+  "file": "Rajalakshana Yoga.md",
+  "title": "Rajalakshana Yoga",
+  "status": "encoded",
+  "ids": [
+   "rajalakshana"
+  ],
+  "effect": "Associated with the traditional marks of distinction and a dignified bearing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 366,
+  "file": "Rajju Dosha.md",
+  "title": "Rajju Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally a matching objection when both birth stars share one body group, read as a threat to continuity of partnership.",
+  "caution": "Cannot predict a partner's death.",
+  "reason": "comparing two charts (marriage matching)"
+ },
+ {
+  "n": 367,
+  "file": "Rajju Yoga - Nabhasa.md",
+  "title": "Rajju Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "rajju_nabhasa"
+  ],
+  "effect": "Associated with movement, travel and opportunities away from home.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 369,
+  "file": "Randhra Malika Yoga.md",
+  "title": "Randhra Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "randhra_malika"
+  ],
+  "effect": "Related by Raman to instability of means.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 370,
+  "file": "Rashi Visha Ghatika.md",
+  "title": "Rashi Visha Ghatika",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as a rejected portion of the rising sign when electing a time.",
+  "caution": "",
+  "reason": "Muhurta: lagna qualification for an election time."
+ },
+ {
+  "n": 371,
+  "file": "Rasi Porutham - Moon Sign Agreement.md",
+  "title": "Rasi Porutham - Moon Sign Agreement",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally assesses Moon-sign agreement between prospective partners.",
+  "caution": "",
+  "reason": "comparing two charts (marriage matching)"
+ },
+ {
+  "n": 372,
+  "file": "Ravi Yoga - Solar and Lunar Stars.md",
+  "title": "Ravi Yoga - Solar and Lunar Stars",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally an auspicious timing yoga from the count between the Sun's and Moon's stars.",
+  "caution": "",
+  "reason": "Muhurta: auspicious-day yoga for elections."
+ },
+ {
+  "n": 373,
+  "file": "Ravi Yoga.md",
+  "title": "Ravi Yoga",
+  "status": "encoded",
+  "ids": [
+   "ravi_yoga"
+  ],
+  "effect": "Associated with learning, initiative and service to authority.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 374,
+  "file": "Rina Anukulya.md",
+  "title": "Rina Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A matching scheme of star arithmetic and star classes between prospective partners.",
+  "caution": "",
+  "reason": "comparing two charts (marriage matching)"
+ },
+ {
+  "n": 375,
+  "file": "Rishi Gotra Anukulya.md",
+  "title": "Rishi Gotra Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A matching check comparing rishi groups assigned to the two birth stars.",
+  "caution": "",
+  "reason": "comparing two charts (marriage matching)"
+ },
+ {
+  "n": 376,
+  "file": "Roga Bana - Election.md",
+  "title": "Roga Bana - Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Named as the illness arrow among five electional objections.",
+  "caution": "",
+  "reason": "Muhurta: bana computed for an election time."
+ },
+ {
+  "n": 377,
+  "file": "Rogagrastha Yoga.md",
+  "title": "Rogagrastha Yoga",
+  "status": "encoded",
+  "ids": [
+   "rogagrastha"
+  ],
+  "effect": "Associated in Raman's catalogue with a tendency to illness.",
+  "caution": "A historical label; an angular lagna lord alone does not support it.",
+  "reason": ""
+ },
+ {
+  "n": 378,
+  "file": "Ruchaka Mahapurusha Yoga.md",
+  "title": "Ruchaka Mahapurusha Yoga",
+  "status": "existing",
+  "ids": [
+   "ruchaka"
+  ],
+  "effect": "Traditionally associated with command, courage, initiative and technical skill.",
+  "caution": "Treating disagreement as a contest.",
+  "reason": ""
+ },
+ {
+  "n": 379,
+  "file": "Sada Sanchara Yoga.md",
+  "title": "Sada Sanchara Yoga",
+  "status": "encoded",
+  "ids": [
+   "sada_sanchara"
+  ],
+  "effect": "Read as mobility and frequent travel.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 380,
+  "file": "Sadhu Yoga.md",
+  "title": "Sadhu Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Traditionally associated with service and spiritual conduct.",
+  "caution": "",
+  "reason": "Needs the arudha lagna (only benefics in the 3rd and 6th from it)."
+ },
+ {
+  "n": 382,
+  "file": "Sagraha Chandra Dosha.md",
+  "title": "Sagraha Chandra Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "An electional objection when the Moon shares its sign with another planet.",
+  "caution": "",
+  "reason": "Muhurta: marriage election screen on the election Moon."
+ },
+ {
+  "n": 383,
+  "file": "Sahodareesangama Yoga.md",
+  "title": "Sahodareesangama Yoga",
+  "status": "encoded",
+  "ids": [
+   "sahodareesangama"
+  ],
+  "effect": "A historically stigmatizing label for improper relations in Raman's catalogue.",
+  "caution": "Supplies no evidence about private conduct.",
+  "reason": ""
+ },
+ {
+  "n": 384,
+  "file": "Sama Yoga.md",
+  "title": "Sama Yoga",
+  "status": "encoded",
+  "ids": [
+   "sama_yoga_phaladipika"
+  ],
+  "effect": "Graded as a middling expectation of learning, resources and standing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 385,
+  "file": "Samudra Yoga - Marriage Election.md",
+  "title": "Samudra Yoga - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Listed by Raman as a traditional support for the moment of marriage.",
+  "caution": "",
+  "reason": "Muhurta: marriage election configuration for the ceremony chart."
+ },
+ {
+  "n": 386,
+  "file": "Samudra Yoga - Nabhasa.md",
+  "title": "Samudra Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "samudra_nabhasa"
+  ],
+  "effect": "The ocean image signifies amassed resources and durable fortune.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 387,
+  "file": "Sangeeth Kala Guru Yoga - BNN.md",
+  "title": "Sangeeth Kala Guru Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "sangeeth_kala_guru_bnn"
+  ],
+  "effect": "Glossed as mastery and teaching of music, the fine arts or authorship.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 388,
+  "file": "Sanghataka Marana Yoga.md",
+  "title": "Sanghataka Marana Yoga",
+  "status": "encoded",
+  "ids": [
+   "sanghataka_marana_eighth",
+   "sanghataka_marana_eighth_lord"
+  ],
+  "effect": "A historical category of collective harm tied to multiple afflictions of the 8th.",
+  "caution": "No real event follows from these positions.",
+  "reason": ""
+ },
+ {
+  "n": 389,
+  "file": "Sanjeevani Yoga - BNN.md",
+  "title": "Sanjeevani Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "sanjeevani_bnn"
+  ],
+  "effect": "Glossed either as restorative judgment or, under the name Athi Kaama, as strong appetite for pleasure.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 390,
+  "file": "Santana Tithi - Phaladipika.md",
+  "title": "Santana Tithi - Phaladipika",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "A traditional progeny-chapter calculation of a derived lunar day.",
+  "caution": "",
+  "reason": "Needs a derived longitude (five times the Moon-Sun distance) mapped to a tithi, which the rule language cannot compute."
+ },
+ {
+  "n": 391,
+  "file": "Saptama Bhava Dosha - Rao.md",
+  "title": "Saptama Bhava Dosha - Rao",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Rao names a seventh-house blemish in a couple's case of disagreement and litigation.",
+  "caution": "",
+  "reason": "Case examples grouped by Nadi direction with no general formation."
+ },
+ {
+  "n": 392,
+  "file": "Saptashalaka Vedha - Transit.md",
+  "title": "Saptashalaka Vedha - Transit",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A transit obstruction figure on the seven-line star diagram.",
+  "caution": "",
+  "reason": "Transit of the Sun against the birth star."
+ },
+ {
+  "n": 393,
+  "file": "Sapthasankhya Sahodara Yoga.md",
+  "title": "Sapthasankhya Sahodara Yoga",
+  "status": "encoded",
+  "ids": [
+   "sapthasankhya_sahodara"
+  ],
+  "effect": "Associated in Raman's catalogue with having seven siblings.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 394,
+  "file": "Sara Yoga - Nabhasa.md",
+  "title": "Sara Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "sara_nabhasa"
+  ],
+  "effect": "The arrow image is associated in the text with hunting, custody and related work.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 395,
+  "file": "Sarala Viparita Yoga.md",
+  "title": "Sarala Viparita Yoga",
+  "status": "encoded",
+  "ids": [
+   "sarala_viparita",
+   "sarala_viparita_workbook",
+   "sarala_phaladipika"
+  ],
+  "effect": "Traditionally read as endurance, courage and resourcefulness through disruption.",
+  "caution": "Regarding an initial difficulty as proof of later gain.",
+  "reason": ""
+ },
+ {
+  "n": 396,
+  "file": "Saraswati Kalanidhi Yoga - BNN.md",
+  "title": "Saraswati Kalanidhi Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "saraswati_kalanidhi_bnn"
+  ],
+  "effect": "Associated with teaching an art precisely, education and counsel.",
+  "caution": "Letting verbal fluency outrun practice.",
+  "reason": ""
+ },
+ {
+  "n": 397,
+  "file": "Saraswati Yoga - Parashari.md",
+  "title": "Saraswati Yoga - Parashari",
+  "status": "encoded",
+  "ids": [
+   "saraswati"
+  ],
+  "effect": "Traditionally associated with learning, composition, the arts and the ability to communicate knowledge.",
+  "caution": "Treating verbal or artistic facility as proof of expertise.",
+  "reason": ""
+ },
+ {
+  "n": 398,
+  "file": "Sareera Soukhya Yoga.md",
+  "title": "Sareera Soukhya Yoga",
+  "status": "encoded",
+  "ids": [
+   "sareera_soukhya"
+  ],
+  "effect": "Associated with bodily comfort and physical well-being.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 399,
+  "file": "Sarpa Yoga - Nabhasa.md",
+  "title": "Sarpa Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "sarpa_nabhasa"
+  ],
+  "effect": "Associated in the traditional description with dependence, hardship and limited support.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 400,
+  "file": "Sarpaganda Yoga.md",
+  "title": "Sarpaganda Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "A historical serpent-related label concerning second-house matters such as speech and family resources.",
+  "caution": "",
+  "reason": "Needs Mandi (upagraha) in the 2nd with Rahu."
+ },
+ {
+  "n": 401,
+  "file": "Sarpasapa Yoga.md",
+  "title": "Sarpasapa Yoga",
+  "status": "encoded",
+  "ids": [
+   "sarpasapa_rahu_fifth_mars",
+   "sarpasapa_fifth_lord_rahu_saturn",
+   "sarpasapa_jupiter_mars_rahu_lagna",
+   "sarpasapa_rahu_fifth_mercury",
+   "sarpasapa_phaladipika"
+  ],
+  "effect": "Historically attributed to a serpent curse as an obstacle to progeny.",
+  "caution": "A historical religious attribution, not evidence of blame or medical cause.",
+  "reason": ""
+ },
+ {
+  "n": 402,
+  "file": "Sarvartha Siddhi Yoga.md",
+  "title": "Sarvartha Siddhi Yoga",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally a general success yoga from particular weekday and lunar-star pairings.",
+  "caution": "",
+  "reason": "Muhurta: weekday and star combination for elections."
+ }
+]

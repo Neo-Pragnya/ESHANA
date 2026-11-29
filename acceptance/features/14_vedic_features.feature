@@ -5,8 +5,8 @@ Feature: Vedic features from data-driven rule packs
     When I run "eshana chart vedic --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --features all --dasha --dasha-levels 3 --dasha-systems vimshottari,yogini --reference-utc 2026-11-21T00:00:00Z"
     Then it succeeds
     And the output contains "vedic.ashtakavarga@0.2"
-    And the output contains "vedic.yogas@0.3"
-    And the output contains "vedic.panchanga@0.2"
+    And the output contains "vedic.yogas@0.4"
+    And the output contains "vedic.panchanga@0.3"
     And the output contains "vedic.core@0.4"
     And the output contains "pratyantardashas"
     And the output contains "pranadasha"
@@ -53,3 +53,21 @@ Feature: Vedic features from data-driven rule packs
     And the output contains "vedic-core.yaml"
     And the output contains "ashtakavarga.yaml"
     And the output contains "matching.yaml"
+
+  Scenario: The yoga bank: every rule names its source, and the birth panchanga gives the Anandadi yoga
+    Given the file "count.py" with content:
+      """
+      import json, sys
+      env = json.load(sys.stdin)
+      attrs = {a["id"]: a["value"] for a in env["derived_attributes"]}
+      y = attrs["vedic.yogas"]
+      rules = y["yogas"] + y["doshas"]
+      with_source = sum(1 for r in rules if r.get("source"))
+      print("rules", len(rules), "with source", with_source, "present", sum(1 for r in rules if r["present"]))
+      print("anandadi", attrs["vedic.panchanga"]["anandadi"]["name"], attrs["vedic.panchanga"]["anandadi"]["position"])
+      assert len(rules) > 400 and with_source > 400
+      assert all(r["evaluable"] for r in rules)
+      """
+    When I run "eshana --compact chart vedic --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --features yogas,panchanga | python count.py"
+    Then it succeeds
+    And the output contains "anandadi Manasa 13"

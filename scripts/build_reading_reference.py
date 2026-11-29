@@ -597,8 +597,37 @@ META = {
 }
 
 
+# The ESHANA yoga and dosha study notes (0.5.3): one short traditional effect per rule in the engine's yoga bank, and the
+# panchanga and Anandadi birth yogas. Written by scripts/yogabank/merge.py from the notes; the curated entries above
+# take precedence for the ids they cover.
+BANK = Path(__file__).resolve().parent / "reading" / "yoga_bank.json"
+BANK_READ = [
+    "Judge it by the grahas that form it: their dignity, strength, combustion and navāṃśa (the checks on this page).",
+    "Read its results in the daśās and antardaśās of those grahas.",
+]
+
+
+def bank() -> tuple[dict, dict]:
+    if not BANK.exists():
+        return {}, {}
+    b = json.loads(BANK.read_text(encoding="utf-8"))
+    for k, v in b.get("yogas", {}).items():
+        if k not in YOGAS:
+            v = dict(v)
+            v.setdefault("read", BANK_READ + ([f"Not tested by the rule: {b['notes'][k]}"] if b.get("notes", {}).get(k) else []))
+            YOGAS[k] = v
+        elif v.get("caution") and "caution" not in YOGAS[k]:
+            YOGAS[k]["caution"] = v["caution"]
+    for k, pct in b.get("frequency", {}).items():
+        YOGAS.setdefault(k, {})["frequency"] = pct
+    return b.get("panchanga_yogas", {}), b.get("anandadi", {})
+
+
 def main() -> None:
-    OUT.write_text(json.dumps({"meta": META, "yogas": YOGAS, "points": POINTS, "numerology": {"numbers": NUMBERS, "roles": ROLES, "karmic_debt": KARMIC_DEBT, "lessons": LESSONS, "arrows": ARROWS, "compound": COMPOUND, "kua": KUA, "sources": NUM_SOURCES + ["Cheiro, Book of Numbers (1926), for compound numbers", "Eight Mansions feng shui practice, for the Kua number"]},
+    nitya, anandadi = bank()
+    OUT.write_text(json.dumps({"meta": META, "yogas": YOGAS, "points": POINTS,
+                                "calendar": {"panchanga_yogas": nitya, "anandadi": anandadi,
+                                             "sources": ["ESHANA yoga and dosha study notes", "Muhurta Cintamani 1.23-26"]}, "numerology": {"numbers": NUMBERS, "roles": ROLES, "karmic_debt": KARMIC_DEBT, "lessons": LESSONS, "arrows": ARROWS, "compound": COMPOUND, "kua": KUA, "sources": NUM_SOURCES + ["Cheiro, Book of Numbers (1926), for compound numbers", "Eight Mansions feng shui practice, for the Kua number"]},
                                 "sahams": {"general": SAHAM_GENERAL, "sources": SAHAM_SOURCES,
                                            "items": {k: {"signifies": s, "used_for": u} for k, (s, u) in SAHAMS.items()}},
                                 "pakshi": dict(PAKSHI, sources=PAKSHI_SOURCES)}, ensure_ascii=False, indent=1) + "\n",

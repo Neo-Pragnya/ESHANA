@@ -31,7 +31,7 @@ chart.attribute("vedic.ashtakavarga")["sarvashtakavarga"]["total"]   # 337
 | `jaimini` | `vedic.jaimini.chara_karakas`, `…arudha_padas`, `…rashi_drishti` | chara kārakas (7 and 8 schemes), kārakāṃśa, ārūḍha padas A1 (AL) to A12 (UL) | lagna for ārūḍhas |
 | `kp` | `vedic.kp` | Placidus cusps with sign, star, sub and sub-sub lords; planets' lords; significators in house view (A, B, C, D) and planet view; ruling planets | time and place |
 | `panchanga` | `vedic.panchanga` | see [pañcāṅga](panchanga.md) | place |
-| `yogas` | `vedic.yogas` | 22 yogas, including Parivartana yoga and its Mahā, Khala and Dainya kinds, and 6 doshas (Manglik from lagna, Moon and Venus; Kāla Sarpa; Grahaṇa; Shrapit) with the rule in words and the grahas that satisfied it | lagna for lagna rules |
+| `yogas` | `vedic.yogas` | 340 yogas and 134 doshas: the classic set (Pañca Mahāpuruṣa, lunar and solar yogas, rāja and dhana yogas, parivartana, Manglik, Kāla Sarpa …) and the yoga and dosha bank (Nābhasa figures, Raman's numbered combinations, Phaladīpikā house yogas, Bhṛgu Nāḍī chains, Mālikā yogas, birth-time doshas). All are listed in the [yogas and doshas catalogue](../reference/yogas.md). Each has the rule in words, its `source`, a `note` for what it leaves untested, and the grahas that satisfied it | lagna for lagna rules; the birth weekday (a place) for vāra rules |
 | `sade_sati` | `vedic.sade_sati` | Saturn over the 12th, 1st and 2nd from the natal Moon: every window with its rising, peak and setting phases, retrograde re-entries included, and whether it is active at `reference_utc` | — |
 
 ## Daśā
@@ -53,3 +53,12 @@ The full ṣaḍbala (only dig and naisargika bala are computed), Chara daśā a
 muhūrta search, praśna and Lal Kitab are tracked in [capabilities](../reference/capabilities.md).
 
 Aspects of every kind, including the optional additional aspects (retrograde shadow and parivartana), are explained in [Aspects (drishti)](aspects.md).
+
+### Yogas: what is computed and what is read
+
+The engine reports whether each rule holds and which grahas satisfied it; it never says what a yoga means. The studio
+shows, beside each yoga that holds, a one-line traditional effect and the difficulty it can carry, paraphrased from
+the ESHANA yoga and dosha study notes and labelled as interpretation, and how common the rule is (the share of 480
+sample births in which it holds: some classical house yogas hold in most charts by their own definition).
+Strength, cancellation and other judgements the books add are named in each rule's `note` and not tested.
+

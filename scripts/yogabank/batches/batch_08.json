@@ -1,0 +1,686 @@
+[
+ {
+  "n": 480,
+  "file": "Vahana Yoga.md",
+  "title": "Vahana Yoga",
+  "status": "encoded",
+  "ids": [
+   "vahana_raman_209",
+   "vahana_raman_210"
+  ],
+  "effect": "Traditionally associated with access to conveyances and vehicles.",
+  "caution": "The house test alone says nothing about the kind, cost or timing of acquisition.",
+  "reason": ""
+ },
+ {
+  "n": 481,
+  "file": "Vaidhavya Yoga.md",
+  "title": "Vaidhavya Yoga",
+  "status": "encoded",
+  "ids": [
+   "vaidhavya_bphs"
+  ],
+  "effect": "Historically read as a threat to the spouse in the marriage chapter, using widowhood terminology.",
+  "caution": "A natal Mars position cannot establish a spouse's lifespan.",
+  "reason": ""
+ },
+ {
+  "n": 483,
+  "file": "Vaidhruti Dosha.md",
+  "title": "Vaidhruti Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as an adverse factor when electing a time for an undertaking.",
+  "caution": "",
+  "reason": "Electional consideration (muhurta) for choosing a moment; no natal formation is given."
+ },
+ {
+  "n": 484,
+  "file": "Vaishya Yoga.md",
+  "title": "Vaishya Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read through a life history as a trader's profile, rising through trust and credit.",
+  "caution": "Commercial success and fair dealing are separate questions in the account.",
+  "reason": "Rao's account is a narrative profile with no explicit graha formation."
+ },
+ {
+  "n": 486,
+  "file": "Vajra Yoga - Nabhasa.md",
+  "title": "Vajra Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "vajra"
+  ],
+  "effect": "Traditionally associated with courage and better fortune in early and late life.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 488,
+  "file": "Vakchalana Yoga.md",
+  "title": "Vakchalana Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Associated with speech that misleads or deceives, in Raman's second-house series.",
+  "caution": "",
+  "reason": "Requires the second lord in a 'harsh' navamsha, a judgement term the note gives no test for."
+ },
+ {
+  "n": 489,
+  "file": "Vamsacheda Yoga.md",
+  "title": "Vamsacheda Yoga",
+  "status": "encoded",
+  "ids": [
+   "vamsacheda_raman",
+   "vamsacheda_phaladipika"
+  ],
+  "effect": "Historically read as a threat to the continuation of the family line.",
+  "caution": "No placement by itself establishes anyone's reproductive future.",
+  "reason": ""
+ },
+ {
+  "n": 490,
+  "file": "Vanchana Chora Bheethi Yoga.md",
+  "title": "Vanchana Chora Bheethi Yoga",
+  "status": "encoded",
+  "ids": [
+   "vanchana_chora_bheethi"
+  ],
+  "effect": "Associated with apprehension about deception or theft.",
+  "caution": "Says nothing about any other person's conduct.",
+  "reason": ""
+ },
+ {
+  "n": 491,
+  "file": "Vapi Yoga.md",
+  "title": "Vapi Yoga",
+  "status": "encoded",
+  "ids": [
+   "vapi"
+  ],
+  "effect": "Read through the reservoir image as collecting and retaining resources.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 492,
+  "file": "Vara Dosha.md",
+  "title": "Vara Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "An electional grading of the weekday for a particular activity.",
+  "caution": "",
+  "reason": "Electional consideration (muhurta): the weekday rule depends on the event being elected."
+ },
+ {
+  "n": 494,
+  "file": "Varishtha Yoga.md",
+  "title": "Varishtha Yoga",
+  "status": "encoded",
+  "ids": [
+   "varishtha"
+  ],
+  "effect": "Graded as the best of three expectations of learning, resources and standing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 496,
+  "file": "Varna Kuta.md",
+  "title": "Varna Kuta",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A one-point matching factor comparing the partners' Moon-sign classes, encoding a historical social hierarchy.",
+  "caution": "Measures nothing about a person's worth or aptitude.",
+  "reason": "Compatibility matching between two charts."
+ },
+ {
+  "n": 497,
+  "file": "Vasikara and Kalanka Yogas - BNN.md",
+  "title": "Vasikara and Kalanka Yogas - BNN",
+  "status": "encoded",
+  "ids": [
+   "vasikara_kalanka_bnn"
+  ],
+  "effect": "Associated with attraction and influence over others, or with reputational blemish, depending on the branch.",
+  "caution": "The source does not say which name belongs to which branch.",
+  "reason": ""
+ },
+ {
+  "n": 498,
+  "file": "Vastu Dosha - Dhanishtha Case.md",
+  "title": "Vastu Dosha - Dhanishtha Case",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "The author attributes household disharmony to defects in the home's layout, objects or colours.",
+  "caution": "",
+  "reason": "An observation about dwellings with no planetary formation given."
+ },
+ {
+  "n": 499,
+  "file": "Vasuki Kala Sarpa Yoga.md",
+  "title": "Vasuki Kala Sarpa Yoga",
+  "status": "encoded",
+  "ids": [
+   "vasuki_kala_sarpa"
+  ],
+  "effect": "One of the twelve house-named forms of Kala Sarpa, traditionally read as obstruction around siblings and effort.",
+  "caution": "Raman treats it as one factor among many, not an override.",
+  "reason": ""
+ },
+ {
+  "n": 500,
+  "file": "Vasumati Yoga.md",
+  "title": "Vasumati Yoga",
+  "status": "encoded",
+  "ids": [
+   "vasumati"
+  ],
+  "effect": "Traditionally associated with resources accumulated over time through practised skills.",
+  "caution": "Continued effort can be mistaken for assured profit.",
+  "reason": ""
+ },
+ {
+  "n": 501,
+  "file": "Vasya Porutham.md",
+  "title": "Vasya Porutham",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A two-point matching factor on ease of mutual influence and cooperation.",
+  "caution": "A directional table says nothing about consent.",
+  "reason": "Compatibility matching between two charts."
+ },
+ {
+  "n": 502,
+  "file": "Vatharoga Yoga.md",
+  "title": "Vatharoga Yoga",
+  "status": "encoded",
+  "ids": [
+   "vatharoga"
+  ],
+  "effect": "Read in historical medical astrology as a tendency to vata-type complaints.",
+  "caution": "No medical conclusion follows without independent evidence.",
+  "reason": ""
+ },
+ {
+  "n": 503,
+  "file": "Vayas Anukulya.md",
+  "title": "Vayas Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A historical classification of partners' ages, assuming an older groom.",
+  "caution": "Carries no evidential weight for an actual couple.",
+  "reason": "Compatibility matching using the partners' ages; no planetary input."
+ },
+ {
+  "n": 504,
+  "file": "Vedha Dosha.md",
+  "title": "Vedha Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A matching factor treating certain star pairs as mutually obstructing.",
+  "caution": "",
+  "reason": "Compatibility matching between two birth stars."
+ },
+ {
+  "n": 505,
+  "file": "Veena Yoga.md",
+  "title": "Veena Yoga",
+  "status": "encoded",
+  "ids": [
+   "veena"
+  ],
+  "effect": "Traditionally associated with musical skill, leadership and resources.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 506,
+  "file": "Vesi Yoga.md",
+  "title": "Vesi Yoga",
+  "status": "encoded",
+  "ids": [
+   "vesi"
+  ],
+  "effect": "Traditionally associated with composure and contentment.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 507,
+  "file": "Vichitra Saudha Prakara Yoga.md",
+  "title": "Vichitra Saudha Prakara Yoga",
+  "status": "encoded",
+  "ids": [
+   "vichitra_saudha_prakara"
+  ],
+  "effect": "Associated with distinctive or unusual buildings and dwellings.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 508,
+  "file": "Vidyut Yoga.md",
+  "title": "Vidyut Yoga",
+  "status": "encoded",
+  "ids": [
+   "vidyut"
+  ],
+  "effect": "Traditionally associated with material resources and generosity.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 509,
+  "file": "Vihanga Anukulya.md",
+  "title": "Vihanga Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A matching factor favouring partners whose birth stars fall under the same bird.",
+  "caution": "",
+  "reason": "Compatibility matching between two birth stars."
+ },
+ {
+  "n": 510,
+  "file": "Vihanga Yoga.md",
+  "title": "Vihanga Yoga",
+  "status": "encoded",
+  "ids": [
+   "vihanga"
+  ],
+  "effect": "Traditionally associated with movement and the work of a messenger.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 511,
+  "file": "Vijaya Dashami - Journey Election.md",
+  "title": "Vijaya Dashami - Journey Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "The bright tenth of Ashvina is singled out as a favoured day for departure.",
+  "caution": "",
+  "reason": "Journey election by tithi and month (muhurta)."
+ },
+ {
+  "n": 512,
+  "file": "Vijaya Yoga - Marriage Election.md",
+  "title": "Vijaya Yoga - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Listed as a traditional support for the moment of marriage.",
+  "caution": "",
+  "reason": "Marriage election: the configuration is required in the ceremony chart."
+ },
+ {
+  "n": 513,
+  "file": "Vikalangapatni Yoga.md",
+  "title": "Vikalangapatni Yoga",
+  "status": "encoded",
+  "ids": [
+   "vikalangapatni"
+  ],
+  "effect": "The historical text associates it with a physically impaired spouse.",
+  "caution": "Gives no basis for assessing a partner or rejecting a match.",
+  "reason": ""
+ },
+ {
+  "n": 514,
+  "file": "Vikrama Malika Yoga.md",
+  "title": "Vikrama Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "vikrama_malika"
+  ],
+  "effect": "Related to initiative and courageous allies.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 515,
+  "file": "Vilupta Samvatsara - Regional Election.md",
+  "title": "Vilupta Samvatsara - Regional Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treats a year in which Jupiter skips a sign without returning as unsuitable for auspicious works in one region.",
+  "caution": "",
+  "reason": "Annual transit condition of Jupiter used for elections."
+ },
+ {
+  "n": 516,
+  "file": "Vimala Viparita Yoga.md",
+  "title": "Vimala Viparita Yoga",
+  "status": "encoded",
+  "ids": [
+   "vimala_pvr",
+   "vimala_raman",
+   "vimala_phaladipika"
+  ],
+  "effect": "Traditionally associated with frugality, measured spending and independence.",
+  "caution": "An initial difficulty can be mistaken for proof of later gain.",
+  "reason": ""
+ },
+ {
+  "n": 517,
+  "file": "Viparita Raja Yoga.md",
+  "title": "Viparita Raja Yoga",
+  "status": "encoded",
+  "ids": [
+   "viparita_raja_dusthana_lords_pvr"
+  ],
+  "effect": "Traditionally read as recovery or advantage following an adverse situation.",
+  "caution": "Adversity does not always produce a reward.",
+  "reason": ""
+ },
+ {
+  "n": 518,
+  "file": "Virinchi Yoga.md",
+  "title": "Virinchi Yoga",
+  "status": "encoded",
+  "ids": [
+   "virinchi"
+  ],
+  "effect": "Associated with devotion, learning and Brahma.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 519,
+  "file": "Vish Yoga.md",
+  "title": "Vish Yoga",
+  "status": "encoded",
+  "ids": [
+   "vish_yoga"
+  ],
+  "effect": "In modern usage associated with emotional weight or pressure.",
+  "caution": "Personal experience is more informative than the poison metaphor.",
+  "reason": ""
+ },
+ {
+  "n": 520,
+  "file": "Visha Kanya Yoga.md",
+  "title": "Visha Kanya Yoga",
+  "status": "encoded",
+  "ids": [
+   "visha_kanya_bphs",
+   "visha_kanya_bphs_lagna",
+   "visha_kanya_jatakalankara"
+  ],
+  "effect": "Historical texts attach gendered fears about marriage to this name.",
+  "caution": "These texts document beliefs and give no evidence about any person.",
+  "reason": ""
+ },
+ {
+  "n": 521,
+  "file": "Visha Tithi Yoga.md",
+  "title": "Visha Tithi Yoga",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A weekday-specific lunar date treated as inauspicious for undertakings.",
+  "caution": "",
+  "reason": "Electional rule (muhurta) combining weekday and tithi."
+ },
+ {
+  "n": 522,
+  "file": "Vishaghatikala - Birth Nakshatra.md",
+  "title": "Vishaghatikala - Birth Nakshatra",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Associated in Mantreswara's childhood chapter with an adverse interval of the birth star.",
+  "caution": "Has no clinical use.",
+  "reason": "Needs the elapsed ghatis within the Moon's star and a 27-row table the digest does not give in full."
+ },
+ {
+  "n": 523,
+  "file": "Vishaprayoga Yoga.md",
+  "title": "Vishaprayoga Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Historical poison imagery attached to an afflicted second house.",
+  "caution": "Supplies no basis for an accusation or diagnosis.",
+  "reason": "Requires the second lord in a 'harsh' navamsha, a judgement term the note gives no test for."
+ },
+ {
+  "n": 524,
+  "file": "Vishdhar Kala Sarpa Yoga.md",
+  "title": "Vishdhar Kala Sarpa Yoga",
+  "status": "encoded",
+  "ids": [
+   "vishdhar_kala_sarpa"
+  ],
+  "effect": "One of the twelve house-named forms of Kala Sarpa, traditionally read as difficulty around gains and elders.",
+  "caution": "Raman treats it as one factor among many, not an override.",
+  "reason": ""
+ },
+ {
+  "n": 526,
+  "file": "Vishnu Priya Yoga - Marriage Election.md",
+  "title": "Vishnu Priya Yoga - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Listed as a traditional support for the moment of marriage.",
+  "caution": "",
+  "reason": "Marriage election: the configuration is required in the ceremony chart."
+ },
+ {
+  "n": 527,
+  "file": "Vishnu Yoga.md",
+  "title": "Vishnu Yoga",
+  "status": "encoded",
+  "ids": [
+   "vishnu"
+  ],
+  "effect": "Traditionally associated with learning, patronage and devotion.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 528,
+  "file": "Vishti Bhadra Karana.md",
+  "title": "Vishti Bhadra Karana",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "The Vishti karana is treated as an inauspicious half-tithi for undertakings.",
+  "caution": "",
+  "reason": "Electional rule (muhurta) on the karana."
+ },
+ {
+  "n": 529,
+  "file": "Vivaha Nakshatra Vedha.md",
+  "title": "Vivaha Nakshatra Vedha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treats a pierced star in the wedding chart as an objection to the marriage time.",
+  "caution": "",
+  "reason": "Marriage election using a stellar vedha diagram."
+ },
+ {
+  "n": 530,
+  "file": "Vosi Yoga.md",
+  "title": "Vosi Yoga",
+  "status": "encoded",
+  "ids": [
+   "vosi"
+  ],
+  "effect": "Traditionally associated with skill, learning and generosity.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 531,
+  "file": "Vrana Yoga.md",
+  "title": "Vrana Yoga",
+  "status": "encoded",
+  "ids": [
+   "vrana"
+  ],
+  "effect": "Discussed by Raman under wounds and injuries.",
+  "caution": "The shape alone cannot establish an injury or its circumstances.",
+  "reason": ""
+ },
+ {
+  "n": 535,
+  "file": "Vyaya Malika Yoga.md",
+  "title": "Vyaya Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "vyaya_malika"
+  ],
+  "effect": "Related to liberality and expenditure.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 536,
+  "file": "Yamaghanta - Weekday Interval.md",
+  "title": "Yamaghanta - Weekday Interval",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "An adverse interval of each weekday avoided when electing a time.",
+  "caution": "",
+  "reason": "Electional time interval (muhurta) by weekday."
+ },
+ {
+  "n": 537,
+  "file": "Yava Yoga.md",
+  "title": "Yava Yoga",
+  "status": "encoded",
+  "ids": [
+   "yava"
+  ],
+  "effect": "Traditionally associated with discipline, charity and prosperity in middle life.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 538,
+  "file": "Yogada Raja Yoga.md",
+  "title": "Yogada Raja Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Associated with the resources to exercise responsibility and authority.",
+  "caution": "Reputation can be confused with the means to act.",
+  "reason": "Needs Hora Lagna and Ghati Lagna, special lagnas the engine does not compute."
+ },
+ {
+  "n": 539,
+  "file": "Yogadhiyoga - Journey Election.md",
+  "title": "Yogadhiyoga - Journey Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Graded as increasingly favourable for a journey as more benefics occupy angles or trines.",
+  "caution": "",
+  "reason": "Journey election (departure chart)."
+ },
+ {
+  "n": 540,
+  "file": "Yogakaraka Yoga.md",
+  "title": "Yogakaraka Yoga",
+  "status": "encoded",
+  "ids": [
+   "yogakaraka"
+  ],
+  "effect": "Traditionally associated with access to authority and patronage.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 541,
+  "file": "Yogarishta.md",
+  "title": "Yogarishta",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "An age-period label in the childhood chapter for difficulties up to the twentieth year.",
+  "caution": "Has no clinical use.",
+  "reason": "An age category with no unique planetary formation stated."
+ },
+ {
+  "n": 542,
+  "file": "Yoni Porutham.md",
+  "title": "Yoni Porutham",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A four-point matching factor using animal imagery for physical affinity.",
+  "caution": "",
+  "reason": "Compatibility matching between two birth stars."
+ },
+ {
+  "n": 543,
+  "file": "Yuddha Praveena Yoga.md",
+  "title": "Yuddha Praveena Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Associated historically with martial proficiency.",
+  "caution": "",
+  "reason": "Two-step navamsha dispositor chain ending in a planet in 'its own divisions', which is not specified as a test."
+ },
+ {
+  "n": 544,
+  "file": "Yuddhatpaschaddrudha Yoga.md",
+  "title": "Yuddhatpaschaddrudha Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Associated with resolve that hardens after a confrontation.",
+  "caution": "",
+  "reason": "Requires a harsh shashtiamsha (D60 deity class), which the engine does not classify."
+ },
+ {
+  "n": 545,
+  "file": "Yuddhatpoorvadridhachitta Yoga.md",
+  "title": "Yuddhatpoorvadridhachitta Yoga",
+  "status": "encoded",
+  "ids": [
+   "yuddhatpoorvadridhachitta"
+  ],
+  "effect": "Associated with resolution before a confrontation.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 546,
+  "file": "Yuddhe Marana Yoga.md",
+  "title": "Yuddhe Marana Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "A historical war-related category associated with death in battle.",
+  "caution": "Gives no reliable prognosis.",
+  "reason": "Needs Mandi as an alternative and harsh divisions, neither of which the engine tests."
+ },
+ {
+  "n": 547,
+  "file": "Yuga Yoga.md",
+  "title": "Yuga Yoga",
+  "status": "encoded",
+  "ids": [
+   "yuga"
+  ],
+  "effect": "In the historical account associated with dependence or social separation.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 548,
+  "file": "Yukthi Samanwithavagmi Yoga.md",
+  "title": "Yukthi Samanwithavagmi Yoga",
+  "status": "encoded",
+  "ids": [
+   "yukthi_samanwithavagmi_raman_154"
+  ],
+  "effect": "Traditionally associated with reasoned, persuasive speech.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 549,
+  "file": "Yupa Yoga.md",
+  "title": "Yupa Yoga",
+  "status": "encoded",
+  "ids": [
+   "yupa"
+  ],
+  "effect": "Associated with ceremony and knowledge of ritual.",
+  "caution": "",
+  "reason": ""
+ }
+]

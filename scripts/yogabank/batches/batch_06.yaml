@@ -1,0 +1,495 @@
+yogas:
+  - id: pishach_mars_ketu
+    name: "Pishach yoga (Mars-Ketu)"
+    category: "conjunction"
+    rule: "Mars and Ketu in the same sign"
+    when: {"same_sign": ["mars", "ketu"]}
+    source: "Akshat, as reported in the note"
+    note: "The separate modern Saturn-Rahu formula of the same name is the built-in shrapit rule"
+  - id: pranihita_bnn
+    name: "Pranihita yoga (BNN)"
+    category: "bnn"
+    rule: "Mercury connected to Ketu by sign (same sign, trine, 2nd/12th or 7th)"
+    when: {"in_house": {"graha": "ketu", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, no. 19"
+  - id: pravrajya_moon_saturn_drekkana
+    name: "Pravrajya yoga (Moon in Saturn's drekkana)"
+    category: "spiritual"
+    rule: "The Moon in a drekkana of Saturn (Capricorn or Aquarius in D3), aspected in the rasi by both Saturn and Mars"
+    when: {"all_of": [{"varga": {"division": 3, "condition": {"in_sign": {"graha": "moon", "signs": ["capricorn", "aquarius"]}}}}, {"aspects": {"by": ["saturn"], "to": "moon", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["mars"], "to": "moon", "min": 1, "or_conjunct": false}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), ch. 27; Astrology Group Discussion & Study, Important Yogas, row 181"
+  - id: pravrajya_moon_mars_navamsha
+    name: "Pravrajya yoga (Moon in Mars's navamsha)"
+    category: "spiritual"
+    rule: "The Moon in a navamsha of Mars (Aries or Scorpio in D9), aspected in the rasi by Saturn"
+    when: {"all_of": [{"varga": {"division": 9, "condition": {"in_sign": {"graha": "moon", "signs": ["aries", "scorpio"]}}}}, {"aspects": {"by": ["saturn"], "to": "moon", "min": 1, "or_conjunct": false}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), ch. 27; Astrology Group Discussion & Study, Important Yogas, row 182"
+  - id: pravrajya_moon_lord_saturn
+    name: "Pravrajya yoga (Moon's dispositor aspected only by Saturn)"
+    category: "spiritual"
+    rule: "The lord of the Moon's sign is aspected by Saturn and by no other of the seven grahas"
+    when: {"all_of": [{"aspects": {"by": ["saturn"], "to": "dispositor:moon", "min": 1, "or_conjunct": false}}, {"not": {"aspects": {"by": ["sun", "moon", "mars", "mercury", "jupiter", "venus"], "to": "dispositor:moon", "min": 1, "or_conjunct": false}}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 27.4; Astrology Group Discussion & Study, Important Yogas, row 183"
+  - id: pravrajya_four_in_sign
+    name: "Pravrajya yoga (four in one sign)"
+    category: "spiritual"
+    rule: "Four or more of the seven grahas in one sign"
+    when: {"any_of": [{"count": {"grahas": ["$seven"], "from": "sun", "houses": [1], "min": 3}}, {"count": {"grahas": ["$seven"], "from": "moon", "houses": [1], "min": 3}}, {"count": {"grahas": ["$seven"], "from": "mars", "houses": [1], "min": 3}}, {"count": {"grahas": ["$seven"], "from": "mercury", "houses": [1], "min": 3}}, {"count": {"grahas": ["$seven"], "from": "jupiter", "houses": [1], "min": 3}}, {"count": {"grahas": ["$seven"], "from": "venus", "houses": [1], "min": 3}}, {"count": {"grahas": ["$seven"], "from": "saturn", "houses": [1], "min": 3}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 27.1"
+    note: "The group must be visible (not combust) and is judged by its strongest member; visibility and strength are not tested"
+  - id: pravrajya_tenth_lord_four
+    name: "Pravrajya yoga (10th lord with four)"
+    category: "spiritual"
+    rule: "The 10th lord in a kendra or trikona together with at least four other grahas"
+    when: {"all_of": [{"lord_in_house": {"house": 10, "from": "lagna", "houses": [1, 4, 5, 7, 9, 10]}}, {"count": {"grahas": ["$seven"], "from": "lord:10", "houses": [1], "min": 4}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 179; Mantreswara, Phaladipika (trans. G. S. Kapoor), 27.1"
+  - id: pravrajya_tenth_lord_four_total
+    name: "Pravrajya yoga (four including the 10th lord)"
+    category: "spiritual"
+    rule: "Four grahas in one sign including the 10th lord, placed in a kendra or trikona"
+    when: {"all_of": [{"lord_in_house": {"house": 10, "from": "lagna", "houses": [1, 4, 5, 7, 9, 10]}}, {"count": {"grahas": ["$seven"], "from": "lord:10", "houses": [1], "min": 3}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 27.8"
+    note: "The alternative of three in a favourable house is too vague to test"
+  - id: pushkala_raman
+    name: "Pushkala yoga (Raman)"
+    category: "lunar"
+    rule: "The Moon with the lagna lord; the Moon's dispositor in a kendra or a friend's sign aspects the lagna; the lagna is occupied"
+    when: {"all_of": [{"same_sign": ["moon", "lord:1"]}, {"any_of": [{"in_house": {"graha": "dispositor:moon", "from": "lagna", "houses": [1, 4, 7, 10]}}, {"dignity": {"graha": "dispositor:moon", "any_of": ["friend"]}}]}, {"aspects": {"by": ["dispositor:moon"], "to": "house:1", "min": 1, "or_conjunct": false}}, {"occupied": {"from": "lagna", "houses": [1], "min": 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 26; Astrology Group Discussion & Study, Important Yogas, row 76"
+    note: "Intimate friend (adhimitra) is approximated by natural friend; the lagna occupant's strength is not tested"
+  - id: pushkala_phaladipika
+    name: "Pushkala yoga (Phaladipika)"
+    category: "lunar"
+    rule: "The lagna lord and the Moon's sign lord together in a kendra or a friend's sign, with a graha aspecting the lagna"
+    when: {"all_of": [{"same_sign": ["lord:1", "dispositor:moon"]}, {"any_of": [{"in_house": {"graha": "lord:1", "from": "lagna", "houses": [1, 4, 7, 10]}}, {"dignity": {"graha": "lord:1", "any_of": ["friend"]}}]}, {"aspects": {"by": ["$seven"], "to": "house:1", "min": 1, "or_conjunct": false}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.19-20"
+    note: "Great friend approximated by natural friend; the aspecting planet's strength is not tested"
+  - id: putra_malika
+    name: "Putra Malika yoga"
+    category: "nabhasa"
+    rule: "The seven grahas occupy seven consecutive houses from the 5th (5th to 11th), each occupied"
+    when: {"consecutive": {"grahas": ["$seven"], "from": "lagna", "start": 5, "length": 7, "all_occupied": true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 36"
+  - id: putra_sukha_raman
+    name: "Putra Sukha yoga (Raman)"
+    category: "progeny"
+    rule: "Jupiter and Venus in the 5th; or Mercury in the 5th; or the 5th sign ruled by a benefic and occupied by a benefic"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "jupiter", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [5]}}]}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [5]}}, {"all_of": [{"any_of": [{"in_sign": {"graha": "lagna", "signs": ["capricorn", "gemini", "aquarius", "taurus", "leo", "scorpio"]}}, {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["pisces"]}}, {"paksha": {"waxing": true}}]}]}, {"count": {"grahas": ["$benefics"], "from": "lagna", "houses": [5], "min": 1}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 235"
+    note: "A benefic-ruled 5th is tested through the lagna sign (Moon-ruled 5th counts only when the Moon waxes); the Phaladipika 'well placed' variant is not encoded"
+  - id: putramooladdhana
+    name: "Putramooladdhana yoga"
+    category: "dhana"
+    rule: "The 2nd lord joined with the 5th lord or with Jupiter"
+    when: {"any_of": [{"lords_conjoined": {"houses_a": [2], "houses_b": [5], "from": "lagna"}}, {"same_sign": ["lord:2", "jupiter"]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 139"
+    note: "The 2nd lord's strength and the lagna lord's Vaiseshikamsa are not tested"
+  - id: raja_sambandha_amk_tenth_lord
+    name: "Raja Sambandha yoga (AmK and 10th lord)"
+    category: "raja"
+    rule: "The amatya karaka conjoined with or aspecting the 10th lord"
+    when: {"aspects": {"by": ["karaka:amatya"], "to": "lord:10", "min": 1, "or_conjunct": true}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 132"
+  - id: raja_sambandha_amk_dispositor
+    name: "Raja Sambandha yoga (AmK dispositor and 10th lord)"
+    category: "raja"
+    rule: "The dispositor of the amatya karaka conjoined with or aspecting the 10th lord"
+    when: {"aspects": {"by": ["dispositor:karaka:amatya"], "to": "lord:10", "min": 1, "or_conjunct": true}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 133"
+  - id: raja_sambandha_ak_amk
+    name: "Raja Sambandha yoga (AK with AmK)"
+    category: "raja"
+    rule: "The atma karaka and amatya karaka in the same sign"
+    when: {"same_sign": ["karaka:atma", "karaka:amatya"]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 134"
+  - id: raja_sambandha_amk_dignity
+    name: "Raja Sambandha yoga (AmK in own or exaltation)"
+    category: "raja"
+    rule: "The amatya karaka in its own or exaltation sign"
+    when: {"dignity": {"graha": "karaka:amatya", "any_of": ["own", "exalted"]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 135"
+  - id: raja_sambandha_amk_trikona
+    name: "Raja Sambandha yoga (AmK in a trine)"
+    category: "raja"
+    rule: "The amatya karaka in a trikona from the lagna"
+    when: {"in_house": {"graha": "karaka:amatya", "from": "lagna", "houses": [1, 5, 9]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 136"
+  - id: raja_sambandha_amk_from_ak
+    name: "Raja Sambandha yoga (AmK angular or trinal from AK)"
+    category: "raja"
+    rule: "The amatya karaka in a kendra or trikona from the atma karaka"
+    when: {"in_house": {"graha": "karaka:amatya", "from": "karaka:atma", "houses": [1, 4, 5, 7, 9, 10]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 137"
+  - id: raja_sambandha_ak_ninth_lord
+    name: "Raja Sambandha yoga (AK aspected by 9th lord)"
+    category: "raja"
+    rule: "The atma karaka in its own or exaltation sign in a kendra or trikona, aspected by the 9th lord"
+    when: {"all_of": [{"dignity": {"graha": "karaka:atma", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "karaka:atma", "from": "lagna", "houses": [1, 4, 5, 7, 9, 10]}}, {"aspects": {"by": ["lord:9"], "to": "karaka:atma", "min": 1, "or_conjunct": false}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 139"
+    note: "Rao's numbered rule instead has the AK aspect or join the 9th lord"
+  - id: raja_sambandha_ak_benefic
+    name: "Raja Sambandha yoga (AK with a benefic)"
+    category: "raja"
+    rule: "The atma karaka in the 5th, 7th, 9th or 10th together with a benefic"
+    when: {"all_of": [{"in_house": {"graha": "karaka:atma", "from": "lagna", "houses": [5, 7, 9, 10]}}, {"count": {"grahas": ["$benefics"], "from": "karaka:atma", "houses": [1], "min": 1}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 141"
+  - id: raja_sambandha_lords_1_10_exchange
+    name: "Raja Sambandha yoga (1st and 10th lords exchange)"
+    category: "raja"
+    rule: "The lagna lord in the 10th and the 10th lord in the lagna"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [10]}}, {"lord_in_house": {"house": 10, "from": "lagna", "houses": [1]}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 143"
+  - id: raja_sambandha_moon_venus_from_ak
+    name: "Raja Sambandha yoga (Moon and Venus 4th from AK)"
+    category: "raja"
+    rule: "The Moon and Venus both in the 4th from the atma karaka"
+    when: {"all_in": {"grahas": ["moon", "venus"], "from": "karaka:atma", "houses": [4]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 144"
+  - id: raja_sambandha_ak_fifth_lord
+    name: "Raja Sambandha yoga (AK with 5th lord)"
+    category: "raja"
+    rule: "The atma karaka with the 5th lord in a kendra or trikona"
+    when: {"all_of": [{"same_sign": ["karaka:atma", "lord:5"]}, {"in_house": {"graha": "karaka:atma", "from": "lagna", "houses": [1, 4, 5, 7, 9, 10]}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 145"
+  - id: raja_sambandha_lagna_fifth_lords
+    name: "Raja Sambandha yoga (1st and 5th lords)"
+    category: "raja"
+    rule: "The lagna lord with the 5th lord in a kendra or trikona"
+    when: {"all_of": [{"lords_conjoined": {"houses_a": [1], "houses_b": [5], "from": "lagna"}}, {"lord_in_house": {"house": 1, "from": "lagna", "houses": [1, 4, 5, 7, 9, 10]}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 146"
+  - id: raja_kendra_trikona_sambandha
+    name: "Raja yoga (kendra-trikona lords connected)"
+    category: "raja"
+    rule: "A kendra lord and a trikona lord (different grahas) conjoin, mutually aspect or exchange signs"
+    when: {"any_of": [{"any_of": [{"lords_conjoined": {"houses_a": [1], "houses_b": [5], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:1"], "to": "lord:5", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:5"], "to": "lord:1", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [5]}}, {"lord_in_house": {"house": 5, "from": "lagna", "houses": [1]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [1], "houses_b": [9], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:1"], "to": "lord:9", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:9"], "to": "lord:1", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [9]}}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [1]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [4], "houses_b": [1], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:4"], "to": "lord:1", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:1"], "to": "lord:4", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 4, "from": "lagna", "houses": [1]}}, {"lord_in_house": {"house": 1, "from": "lagna", "houses": [4]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [4], "houses_b": [5], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:4"], "to": "lord:5", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:5"], "to": "lord:4", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 4, "from": "lagna", "houses": [5]}}, {"lord_in_house": {"house": 5, "from": "lagna", "houses": [4]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [4], "houses_b": [9], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:4"], "to": "lord:9", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:9"], "to": "lord:4", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 4, "from": "lagna", "houses": [9]}}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [4]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [7], "houses_b": [1], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:7"], "to": "lord:1", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:1"], "to": "lord:7", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 7, "from": "lagna", "houses": [1]}}, {"lord_in_house": {"house": 1, "from": "lagna", "houses": [7]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [7], "houses_b": [5], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:7"], "to": "lord:5", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:5"], "to": "lord:7", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 7, "from": "lagna", "houses": [5]}}, {"lord_in_house": {"house": 5, "from": "lagna", "houses": [7]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [7], "houses_b": [9], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:7"], "to": "lord:9", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:9"], "to": "lord:7", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 7, "from": "lagna", "houses": [9]}}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [7]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [10], "houses_b": [1], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:10"], "to": "lord:1", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:1"], "to": "lord:10", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 10, "from": "lagna", "houses": [1]}}, {"lord_in_house": {"house": 1, "from": "lagna", "houses": [10]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [10], "houses_b": [5], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:10"], "to": "lord:5", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:5"], "to": "lord:10", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 10, "from": "lagna", "houses": [5]}}, {"lord_in_house": {"house": 5, "from": "lagna", "houses": [10]}}]}]}, {"any_of": [{"lords_conjoined": {"houses_a": [10], "houses_b": [9], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:10"], "to": "lord:9", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:9"], "to": "lord:10", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 10, "from": "lagna", "houses": [9]}}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [10]}}]}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 110; PVR Narasimha Rao (as reported in the note)"
+    note: "Conjunction alone is the built-in raja_kendra_trikona"
+  - id: raja_yoga_lords_1_9
+    name: "Raja yoga (1st and 9th lords connected)"
+    category: "raja"
+    rule: "The lagna lord and 9th lord conjoin, mutually aspect or exchange signs"
+    when: {"any_of": [{"lords_conjoined": {"houses_a": [1], "houses_b": [9], "from": "lagna"}}, {"all_of": [{"aspects": {"by": ["lord:1"], "to": "lord:9", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:9"], "to": "lord:1", "min": 1, "or_conjunct": false}}]}, {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [9]}}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [1]}}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 108"
+  - id: raja_yoga_ak_ninth_lord
+    name: "Raja yoga (AK and 9th lord)"
+    category: "raja"
+    rule: "The atma karaka and the 9th lord both in the lagna, 5th or 7th"
+    when: {"all_in": {"grahas": ["karaka:atma", "lord:9"], "from": "lagna", "houses": [1, 5, 7]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 116"
+    note: "Rao adds a benefic aspect, which is not tested"
+  - id: raja_yoga_benefics_from_ak_lagna_lord
+    name: "Raja yoga (benefics 2/4/5 from AK and lagna lord)"
+    category: "raja"
+    rule: "Benefics in the 2nd, 4th and 5th both from the atma karaka and from the lagna lord"
+    when: {"all_of": [{"count": {"grahas": ["$benefics"], "from": "karaka:atma", "houses": [2], "min": 1}}, {"count": {"grahas": ["$benefics"], "from": "karaka:atma", "houses": [4], "min": 1}}, {"count": {"grahas": ["$benefics"], "from": "karaka:atma", "houses": [5], "min": 1}}, {"count": {"grahas": ["$benefics"], "from": "lord:1", "houses": [2], "min": 1}}, {"count": {"grahas": ["$benefics"], "from": "lord:1", "houses": [4], "min": 1}}, {"count": {"grahas": ["$benefics"], "from": "lord:1", "houses": [5], "min": 1}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 117"
+  - id: raja_yoga_benefics_kendra_malefics_upachaya
+    name: "Raja yoga (benefics angular, malefics in 3/6/11)"
+    category: "raja"
+    rule: "All benefics in kendras and Sun, Mars and Saturn in the 3rd, 6th or 11th"
+    when: {"all_of": [{"all_in": {"grahas": ["$benefics"], "from": "lagna", "houses": [1, 4, 7, 10]}}, {"all_in": {"grahas": ["sun", "mars", "saturn"], "from": "lagna", "houses": [3, 6, 11]}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 118"
+    note: "The nodes are left out of the malefic set since both cannot sit in 3, 6 and 11"
+  - id: raja_yoga_lagna_lord_dusthana_lord_debilitated
+    name: "Raja yoga (dignified lagna lord, debilitated dusthana lord)"
+    category: "raja"
+    rule: "The lagna lord in own or exaltation sign aspects the lagna, and a 6th, 8th or 12th lord is debilitated"
+    when: {"all_of": [{"lord_dignity": {"house": 1, "from": "lagna", "any_of": ["own", "exalted"]}}, {"aspects": {"by": ["lord:1"], "to": "house:1", "min": 1, "or_conjunct": false}}, {"any_of": [{"lord_dignity": {"house": 6, "from": "lagna", "any_of": ["debilitated"]}}, {"lord_dignity": {"house": 8, "from": "lagna", "any_of": ["debilitated"]}}, {"lord_dignity": {"house": 12, "from": "lagna", "any_of": ["debilitated"]}}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 119"
+  - id: raja_yoga_fifth_lord_with_1_or_9
+    name: "Raja yoga (5th lord with 1st or 9th lord)"
+    category: "raja"
+    rule: "The 5th lord joins the lagna lord or the 9th lord in the 1st, 4th or 10th"
+    when: {"all_of": [{"lord_in_house": {"house": 5, "from": "lagna", "houses": [1, 4, 10]}}, {"any_of": [{"lords_conjoined": {"houses_a": [5], "houses_b": [1], "from": "lagna"}}, {"lords_conjoined": {"houses_a": [5], "houses_b": [9], "from": "lagna"}}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 120"
+  - id: raja_yoga_fifth_ninth_lords_lagna_aspect
+    name: "Raja yoga (5th-9th lords with lagna lord's aspect)"
+    category: "raja"
+    rule: "The 5th and 9th lords conjoined or in opposite signs, and the lagna lord aspects the lagna"
+    when: {"all_of": [{"any_of": [{"lords_conjoined": {"houses_a": [5], "houses_b": [9], "from": "lagna"}}, {"in_house": {"graha": "lord:9", "from": "lord:5", "houses": [7]}}]}, {"aspects": {"by": ["lord:1"], "to": "house:1", "min": 1, "or_conjunct": false}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 121"
+  - id: raja_yoga_fifth_ninth_lords
+    name: "Raja yoga (5th and 9th lords)"
+    category: "raja"
+    rule: "The 5th and 9th lords conjoined or in opposite signs (samasaptaka)"
+    when: {"any_of": [{"lords_conjoined": {"houses_a": [5], "houses_b": [9], "from": "lagna"}}, {"in_house": {"graha": "lord:9", "from": "lord:5", "houses": [7]}}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 122"
+  - id: raja_yoga_four_exalted_moolatrikona
+    name: "Raja yoga (four in exaltation or moolatrikona)"
+    category: "raja"
+    rule: "Four or more of the seven grahas in exaltation or moolatrikona"
+    when: {"any_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "venus", "any_of": ["exalted", "moolatrikona"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted", "moolatrikona"]}}]}]}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 123"
+  - id: raja_yoga_three_dignified_kendra
+    name: "Raja yoga (three dignified in angles)"
+    category: "raja"
+    rule: "At least three grahas in kendras in their own or exaltation signs"
+    when: {"any_of": [{"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "sun", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "moon", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mars", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "mercury", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}, {"all_of": [{"all_of": [{"dignity": {"graha": "jupiter", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "venus", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}, {"all_of": [{"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [1, 4, 7, 10]}}]}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 245"
+  - id: raja_yoga_digbala
+    name: "Raja yoga (directional strength)"
+    category: "raja"
+    rule: "At least two grahas in their houses of directional strength (Jupiter/Mercury 1st, Moon/Venus 4th, Saturn 7th, Sun/Mars 10th)"
+    when: {"any_of": [{"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [4]}}]}, {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [10]}}]}, {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}]}, {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}]}, {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [4]}}]}, {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [7]}}]}, {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [4]}}, {"in_house": {"graha": "mars", "from": "lagna", "houses": [10]}}]}, {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [4]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}]}, {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [4]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}]}, {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [4]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [4]}}]}, {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [4]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [7]}}]}, {"all_of": [{"in_house": {"graha": "mars", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}]}, {"all_of": [{"in_house": {"graha": "mars", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}]}, {"all_of": [{"in_house": {"graha": "mars", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [4]}}]}, {"all_of": [{"in_house": {"graha": "mars", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [7]}}]}, {"all_of": [{"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}]}, {"all_of": [{"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [4]}}]}, {"all_of": [{"in_house": {"graha": "mercury", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [7]}}]}, {"all_of": [{"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [4]}}]}, {"all_of": [{"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [7]}}]}, {"all_of": [{"in_house": {"graha": "venus", "from": "lagna", "houses": [4]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [7]}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 247"
+    note: "Directional strength is read as occupying the house of full digbala"
+  - id: raja_yoga_aquarius_venus_four_exalted
+    name: "Raja yoga (Aquarius rising, Venus in lagna)"
+    category: "raja"
+    rule: "Aquarius rising with Venus in the lagna and four grahas exalted"
+    when: {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["aquarius"]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1]}}, {"any_of": [{"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "sun", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "moon", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}, {"all_of": [{"dignity": {"graha": "mars", "any_of": ["exalted"]}}, {"dignity": {"graha": "mercury", "any_of": ["exalted"]}}, {"dignity": {"graha": "jupiter", "any_of": ["exalted"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}]}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 248"
+    note: "Freedom from adverse navamshas and shashtiamshas is not tested"
+  - id: raja_yoga_moon_lagna_jupiter_venus_saturn
+    name: "Raja yoga (Moon rising, Jupiter 4th, Venus 10th)"
+    category: "raja"
+    rule: "The Moon in the lagna, Jupiter in the 4th, Venus in the 10th and Saturn in own or exaltation sign"
+    when: {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [4]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [10]}}, {"dignity": {"graha": "saturn", "any_of": ["own", "exalted"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 249"
+  - id: raja_yoga_moon_kendra_jupiter_aspect
+    name: "Raja yoga (angular Moon aspected by Jupiter)"
+    category: "raja"
+    rule: "The Moon in the 4th, 7th or 10th aspected by Jupiter"
+    when: {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [4, 7, 10]}}, {"aspects": {"by": ["jupiter"], "to": "moon", "min": 1, "or_conjunct": false}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 251"
+    note: "The Moon's strength is not tested"
+  - id: rajalakshana
+    name: "Rajalakshana yoga"
+    category: "raja"
+    rule: "The Moon, Mercury, Jupiter and Venus all in the lagna or kendras"
+    when: {"all_in": {"grahas": ["moon", "mercury", "jupiter", "venus"], "from": "lagna", "houses": [1, 4, 7, 10]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 10"
+  - id: rajju_nabhasa
+    name: "Rajju yoga (Nabhasa)"
+    category: "nabhasa"
+    rule: "All seven grahas in movable signs"
+    when: {"all_of": [{"in_sign": {"graha": "sun", "kinds": ["movable"]}}, {"in_sign": {"graha": "moon", "kinds": ["movable"]}}, {"in_sign": {"graha": "mars", "kinds": ["movable"]}}, {"in_sign": {"graha": "mercury", "kinds": ["movable"]}}, {"in_sign": {"graha": "jupiter", "kinds": ["movable"]}}, {"in_sign": {"graha": "venus", "kinds": ["movable"]}}, {"in_sign": {"graha": "saturn", "kinds": ["movable"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 98; Astrology Group Discussion & Study, Important Yogas, row 18"
+  - id: randhra_malika
+    name: "Randhra Malika yoga"
+    category: "nabhasa"
+    rule: "The seven grahas occupy seven consecutive houses from the 8th (8th to 2nd), each occupied"
+    when: {"consecutive": {"grahas": ["$seven"], "from": "lagna", "start": 8, "length": 7, "all_occupied": true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 39"
+  - id: ravi_yoga
+    name: "Ravi yoga"
+    category: "career"
+    rule: "The Sun in the 10th, and Saturn with the 10th lord in the 3rd"
+    when: {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [10]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [3]}}, {"same_sign": ["saturn", "lord:10"]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 65; Astrology Group Discussion & Study, Important Yogas, row 103"
+  - id: sada_sanchara
+    name: "Sada Sanchara yoga"
+    category: "other"
+    rule: "The lagna lord or the lord of its sign in a movable sign"
+    when: {"any_of": [{"in_sign": {"graha": "lord:1", "kinds": ["movable"]}}, {"in_sign": {"graha": "dispositor:lord:1", "kinds": ["movable"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 117"
+  - id: sahodareesangama
+    name: "Sahodareesangama yoga"
+    category: "other"
+    rule: "Venus and the 7th lord together in the 4th, conjoined with or aspected by a malefic"
+    when: {"all_of": [{"in_house": {"graha": "venus", "from": "lagna", "houses": [4]}}, {"same_sign": ["venus", "lord:7"]}, {"aspects": {"by": ["$malefics"], "to": "venus", "min": 1, "or_conjunct": true}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 201"
+    note: "The alternative affliction by harsh shashtiamshas is not tested"
+  - id: sama_yoga_phaladipika
+    name: "Sama yoga"
+    category: "lunar"
+    rule: "The Moon in the 2nd, 5th, 8th or 11th sign from the Sun"
+    when: {"in_house": {"graha": "moon", "from": "sun", "houses": [2, 5, 8, 11]}}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.14, 18"
+  - id: samudra_nabhasa
+    name: "Samudra yoga (Nabhasa)"
+    category: "nabhasa"
+    rule: "All seven grahas in the even houses from the lagna"
+    when: {"all_in": {"grahas": ["$seven"], "from": "lagna", "houses": [2, 4, 6, 8, 10, 12]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 90; Astrology Group Discussion & Study, Important Yogas, row 49"
+  - id: sangeeth_kala_guru_bnn
+    name: "Sangeeth Kala Guru yoga (BNN)"
+    category: "bnn"
+    rule: "Moon - Mercury - Venus - Jupiter - Saturn, each linked to the next by sign"
+    when: {"all_of": [{"in_house": {"graha": "mercury", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "saturn", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}]}
+    source: "Planetary Combinations, BNN appendix, item 28"
+    note: "Also named Grantha Kala Guru yoga"
+  - id: sanjeevani_bnn
+    name: "Sanjeevani yoga (BNN)"
+    category: "bnn"
+    rule: "Jupiter linked to Venus by sign (same sign, trine, 2nd/12th or 7th)"
+    when: {"in_house": {"graha": "venus", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, items 10 and 20"
+    note: "Item 10 also names it Athi Kaama yoga"
+  - id: sapthasankhya_sahodara
+    name: "Sapthasankhya Sahodara yoga"
+    category: "bhava"
+    rule: "The 12th lord with Mars, and the Moon and Jupiter in the 3rd not joined or aspected by Venus"
+    when: {"all_of": [{"same_sign": ["lord:12", "mars"]}, {"all_in": {"grahas": ["moon", "jupiter"], "from": "lagna", "houses": [3]}}, {"not": {"aspects": {"by": ["venus"], "to": "moon", "min": 1, "or_conjunct": true}}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 181"
+  - id: sara_nabhasa
+    name: "Sara (Ishu) yoga"
+    category: "nabhasa"
+    rule: "The seven grahas occupy the four consecutive houses 4th to 7th, each occupied"
+    when: {"consecutive": {"grahas": ["$seven"], "from": "lagna", "start": 4, "length": 4, "all_occupied": true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 72; Astrology Group Discussion & Study, Important Yogas, row 40"
+  - id: sarala_viparita
+    name: "Sarala Viparita yoga"
+    category: "raja"
+    rule: "The 8th lord in the 6th, 8th or 12th"
+    when: {"lord_in_house": {"house": 8, "from": "lagna", "houses": [6, 8, 12]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 106; PVR Narasimha Rao, Vedic Astrology: An Integrated Approach, p. 133"
+  - id: sarala_viparita_workbook
+    name: "Sarala Viparita yoga (8th lord in the 8th)"
+    category: "raja"
+    rule: "The 8th lord in the 8th"
+    when: {"lord_in_house": {"house": 8, "from": "lagna", "houses": [8]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 80"
+  - id: sarala_phaladipika
+    name: "Sarala yoga (Phaladipika)"
+    category: "raja"
+    rule: "The 8th house occupied or aspected by a malefic, or its lord in the 6th, 8th or 12th"
+    when: {"any_of": [{"aspects": {"by": ["$malefics"], "to": "house:8", "min": 1, "or_conjunct": true}}, {"lord_in_house": {"house": 8, "from": "lagna", "houses": [6, 8, 12]}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57, 6.65"
+    note: "Kapoor doubts a favourable result from malefic occupation or aspect alone"
+  - id: saraswati_kalanidhi_bnn
+    name: "Saraswati or Kalanidhi yoga (BNN)"
+    category: "bnn"
+    rule: "Jupiter - Venus - Mercury, each linked to the next by sign"
+    when: {"all_of": [{"in_house": {"graha": "venus", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}]}
+    source: "Planetary Combinations, BNN appendix, no. 4"
+  - id: saraswati
+    name: "Saraswati yoga"
+    category: "learning"
+    rule: "Mercury, Jupiter and Venus in kendras, trikonas or the 2nd, with Jupiter in own, friendly or exaltation sign"
+    when: {"all_of": [{"all_in": {"grahas": ["mercury", "jupiter", "venus"], "from": "lagna", "houses": [1, 2, 4, 5, 7, 9, 10]}}, {"dignity": {"graha": "jupiter", "any_of": ["own", "friend", "exalted", "moolatrikona"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 161; Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.26-27; Astrology Group Discussion & Study, Important Yogas, row 99"
+  - id: sareera_soukhya
+    name: "Sareera Soukhya yoga"
+    category: "other"
+    rule: "The lagna lord, Jupiter or Venus in a kendra"
+    when: {"any_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [1, 4, 7, 10]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [1, 4, 7, 10]}}, {"in_house": {"graha": "venus", "from": "lagna", "houses": [1, 4, 7, 10]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 108"
+  - id: sarpa_nabhasa
+    name: "Sarpa yoga (Nabhasa)"
+    category: "nabhasa"
+    rule: "The Sun, Mars and Saturn in three different kendras"
+    when: {"all_of": [{"all_in": {"grahas": ["sun", "mars", "saturn"], "from": "lagna", "houses": [1, 4, 7, 10]}}, {"not": {"same_sign": ["sun", "mars"]}}, {"not": {"same_sign": ["sun", "saturn"]}}, {"not": {"same_sign": ["mars", "saturn"]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 102; Astrology Group Discussion & Study, Important Yogas, row 22"
+    note: "Natural malefics read as the seven-graha malefics; a benefic in an angle weakens it but is not tested"
+doshas:
+  - id: peenasaroga
+    name: "Peenasaroga yoga"
+    category: "arishta"
+    rule: "Moon in the 6th, Saturn in the 8th, a malefic in the 12th, and the lagna lord in a navamsha ruled by a malefic"
+    when: {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [6]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [8]}}, {"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [12], "min": 1}}, {"varga": {"division": 9, "condition": {"in_sign": {"graha": "lord:1", "signs": ["aries", "scorpio", "leo", "capricorn", "aquarius"]}}}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 278"
+    note: "A malefic navamsha is read as one ruled by Sun, Mars or Saturn"
+  - id: pisacha_grastha
+    name: "Pisacha Grastha yoga"
+    category: "arishta"
+    rule: "Rahu and the Moon together in the lagna, with malefics in the trines (5th and 9th)"
+    when: {"all_of": [{"in_house": {"graha": "rahu", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [1]}}, {"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [5], "min": 1}}, {"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [9], "min": 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 287"
+    note: "'Malefics in the trines' is read as a malefic in each of the 5th and 9th"
+  - id: pitri_dosha_raaj
+    name: "Pitri dosha (Raaj)"
+    category: "dosha"
+    rule: "Saturn and Rahu in the same sign or in opposite signs"
+    when: {"any_of": [{"same_sign": ["saturn", "rahu"]}, {"in_house": {"graha": "rahu", "from": "saturn", "houses": [7]}}]}
+    source: "Kapiel Raaj, as reported in the note"
+    note: "Other lineages examine the Sun, 9th house and 9th lord; those variants give no fixed test"
+  - id: pitrusapa_sutakshaya
+    name: "Pitrusapa Sutakshaya yoga"
+    category: "progeny"
+    rule: "The Sun in the 5th, either debilitated, in a Capricorn or Aquarius navamsha, or hemmed between malefics"
+    when: {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [5]}}, {"any_of": [{"dignity": {"graha": "sun", "any_of": ["debilitated"]}}, {"varga": {"division": 9, "condition": {"in_sign": {"graha": "sun", "signs": ["capricorn", "aquarius"]}}}}, {"all_of": [{"count": {"grahas": ["$malefics"], "from": "sun", "houses": [2], "min": 1}}, {"count": {"grahas": ["$malefics"], "from": "sun", "houses": [12], "min": 1}}]}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 216"
+    note: "'Between malefics' is read as malefics in the 2nd and 12th from the Sun"
+  - id: pittaroga
+    name: "Pittaroga yoga"
+    category: "arishta"
+    rule: "The Sun in the 6th with a malefic, and another malefic aspecting the Sun"
+    when: {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [6]}}, {"count": {"grahas": ["$malefics"], "from": "sun", "houses": [1], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "sun", "min": 1, "or_conjunct": false}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 279"
+  - id: pretasapa
+    name: "Pretasapa yoga"
+    category: "progeny"
+    rule: "Sun and Saturn in the 5th, the Moon in the 7th, Rahu in the lagna and Jupiter in the 12th"
+    when: {"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"in_house": {"graha": "moon", "from": "lagna", "houses": [7]}}, {"in_house": {"graha": "rahu", "from": "lagna", "houses": [1]}}, {"in_house": {"graha": "jupiter", "from": "lagna", "houses": [12]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 219"
+    note: "The Moon must be weak; its strength is not tested"
+  - id: punarphoo
+    name: "Punarphoo dosha"
+    category: "marriage"
+    rule: "Saturn and the Moon connected: same sign, Saturn's aspect on the Moon, or one in the other's nakshatra"
+    when: {"any_of": [{"aspects": {"by": ["saturn"], "to": "moon", "min": 1, "or_conjunct": true}}, {"nakshatra": {"graha": "moon", "any_of": ["Pushya", "Anuradha", "Uttara Bhadrapada"]}}, {"nakshatra": {"graha": "saturn", "any_of": ["Rohini", "Hasta", "Shravana"]}}]}
+    source: "K. S. Krishnamurti, fourth reader, p. 74 (via Rout)"
+    note: "KP significator and sub-lord analysis is not tested; stellar links read as each in the other's nakshatra"
+  - id: putrakalatraheena
+    name: "Putrakalatraheena yoga"
+    category: "progeny"
+    rule: "A waning Moon in the 5th with malefics in the lagna, 7th and 12th"
+    when: {"all_of": [{"in_house": {"graha": "moon", "from": "lagna", "houses": [5]}}, {"paksha": {"waxing": false}}, {"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [1], "min": 1}}, {"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [7], "min": 1}}, {"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [12], "min": 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 281; Mantreswara, Phaladipika (trans. G. S. Kapoor), 10.2"
+    note: "The Phaladipika's separate count of Mars and Saturn from Venus and the Moon is not encoded"
+  - id: raja_yoga_bhanga_saturn
+    name: "Raja Yoga Bhanga (exalted Saturn)"
+    category: "arishta"
+    rule: "Leo rising with Saturn exalted, and Saturn either in a debilitated navamsha or aspected by a benefic"
+    when: {"all_of": [{"in_sign": {"graha": "lagna", "signs": ["leo"]}}, {"dignity": {"graha": "saturn", "any_of": ["exalted"]}}, {"any_of": [{"varga": {"division": 9, "condition": {"dignity": {"graha": "saturn", "any_of": ["debilitated"]}}}}, {"aspects": {"by": ["$benefics"], "to": "saturn", "min": 1, "or_conjunct": false}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 298"
+    note: "Leo rising is part of the printed formulation"
+  - id: raja_yoga_bhanga_sun_libra
+    name: "Raja Yoga Bhanga (Sun at deep debility)"
+    category: "arishta"
+    rule: "The Sun in the 10th degree of Libra"
+    when: {"all_of": [{"in_sign": {"graha": "sun", "signs": ["libra"]}}, {"degrees": {"graha": "sun", "min": 9, "max": 10}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 299"
+  - id: rogagrastha
+    name: "Rogagrastha yoga"
+    category: "arishta"
+    rule: "The lagna lord in the lagna joined by the lord of the 6th, 8th or 12th"
+    when: {"all_of": [{"lord_in_house": {"house": 1, "from": "lagna", "houses": [1]}}, {"lords_conjoined": {"houses_a": [1], "houses_b": [6, 8, 12], "from": "lagna"}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 111"
+    note: "The alternative branch, a weak lagna lord in a kendra or trikona, needs a strength test and is not encoded"
+  - id: sanghataka_marana_eighth
+    name: "Sanghataka Marana yoga (malefics in the 8th)"
+    category: "arishta"
+    rule: "Two or more malefics in the 8th, with the 8th a Mars sign or a malefic there in a Mars navamsha"
+    when: {"all_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [8], "min": 2}}, {"any_of": [{"in_sign": {"graha": "lagna", "signs": ["aries", "virgo"]}}, {"any_of": [{"all_of": [{"in_house": {"graha": "sun", "from": "lagna", "houses": [8]}}, {"varga": {"division": 9, "condition": {"in_sign": {"graha": "sun", "signs": ["aries", "scorpio"]}}}}]}, {"all_of": [{"in_house": {"graha": "mars", "from": "lagna", "houses": [8]}}, {"varga": {"division": 9, "condition": {"in_sign": {"graha": "mars", "signs": ["aries", "scorpio"]}}}}]}, {"all_of": [{"in_house": {"graha": "saturn", "from": "lagna", "houses": [8]}}, {"varga": {"division": 9, "condition": {"in_sign": {"graha": "saturn", "signs": ["aries", "scorpio"]}}}}]}, {"all_of": [{"in_house": {"graha": "rahu", "from": "lagna", "houses": [8]}}, {"varga": {"division": 9, "condition": {"in_sign": {"graha": "rahu", "signs": ["aries", "scorpio"]}}}}]}, {"all_of": [{"in_house": {"graha": "ketu", "from": "lagna", "houses": [8]}}, {"varga": {"division": 9, "condition": {"in_sign": {"graha": "ketu", "signs": ["aries", "scorpio"]}}}}]}]}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 276"
+    note: "The adverse subdivisions are not tested"
+  - id: sanghataka_marana_eighth_lord
+    name: "Sanghataka Marana yoga (8th lord's aspect)"
+    category: "arishta"
+    rule: "The Sun, Rahu and Saturn each aspected by the 8th lord"
+    when: {"all_of": [{"aspects": {"by": ["lord:8"], "to": "sun", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:8"], "to": "rahu", "min": 1, "or_conjunct": false}}, {"aspects": {"by": ["lord:8"], "to": "saturn", "min": 1, "or_conjunct": false}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 277"
+    note: "The adverse divisional placement of the three is not tested"
+  - id: sarpasapa_rahu_fifth_mars
+    name: "Sarpasapa yoga (Rahu in 5th with Mars)"
+    category: "progeny"
+    rule: "Rahu in the 5th aspected by Mars, or Rahu in a 5th ruled by Mars"
+    when: {"all_of": [{"in_house": {"graha": "rahu", "from": "lagna", "houses": [5]}}, {"any_of": [{"aspects": {"by": ["mars"], "to": "rahu", "min": 1, "or_conjunct": false}}, {"in_sign": {"graha": "rahu", "signs": ["aries", "scorpio"]}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 212"
+  - id: sarpasapa_fifth_lord_rahu_saturn
+    name: "Sarpasapa yoga (5th lord with Rahu, Saturn in 5th)"
+    category: "progeny"
+    rule: "The 5th lord with Rahu, and Saturn in the 5th conjoined with or aspected by the Moon"
+    when: {"all_of": [{"same_sign": ["lord:5", "rahu"]}, {"in_house": {"graha": "saturn", "from": "lagna", "houses": [5]}}, {"aspects": {"by": ["moon"], "to": "saturn", "min": 1, "or_conjunct": true}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 213"
+  - id: sarpasapa_jupiter_mars_rahu_lagna
+    name: "Sarpasapa yoga (Jupiter with Mars, Rahu rising)"
+    category: "progeny"
+    rule: "Jupiter with Mars, Rahu in the lagna and the 5th lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"same_sign": ["jupiter", "mars"]}, {"in_house": {"graha": "rahu", "from": "lagna", "houses": [1]}}, {"lord_in_house": {"house": 5, "from": "lagna", "houses": [6, 8, 12]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 214"
+  - id: sarpasapa_rahu_fifth_mercury
+    name: "Sarpasapa yoga (Rahu in Mars's 5th with Mercury)"
+    category: "progeny"
+    rule: "Rahu in a Mars-ruled 5th, with Mercury in or aspecting the 5th"
+    when: {"all_of": [{"in_house": {"graha": "rahu", "from": "lagna", "houses": [5]}}, {"in_sign": {"graha": "rahu", "signs": ["aries", "scorpio"]}}, {"aspects": {"by": ["mercury"], "to": "house:5", "min": 1, "or_conjunct": true}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 215"
+  - id: sarpasapa_phaladipika
+    name: "Sarpasapa (Phaladipika)"
+    category: "progeny"
+    rule: "Rahu in the 5th or together with the 5th lord"
+    when: {"any_of": [{"in_house": {"graha": "rahu", "from": "lagna", "houses": [5]}}, {"same_sign": ["rahu", "lord:5"]}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 12.19-22"
+    note: "The text first requires an established 5th-house affliction, which is not tested"

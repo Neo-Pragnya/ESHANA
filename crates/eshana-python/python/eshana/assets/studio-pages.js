@@ -588,6 +588,11 @@ page('panchanga', () => 'Pañcāṅga', 'Time', (b) => {
     h('div', { class: 'grid3' }, card('Sun and Moon', facts([['Sunrise', hm(p.sunrise)], ['Sunset', hm(p.sunset)], ['Moonrise', p.moonrise ? hm(p.moonrise) : 'none that day'], ['Moonset', p.moonset ? hm(p.moonset) : 'none that day'], ['Day length', p.day_length_hours && fix(p.day_length_hours, 2) + ' h']])),
       card('Kālas', facts([['Rāhu kālam', p.rahu_kalam && `${hm(p.rahu_kalam.start)}–${hm(p.rahu_kalam.end)}`], ['Yamagaṇḍam', p.yamagandam && `${hm(p.yamagandam.start)}–${hm(p.yamagandam.end)}`], ['Gulika kālam', p.gulika_kalam && `${hm(p.gulika_kalam.start)}–${hm(p.gulika_kalam.end)}`]])),
       card('Special lagnas', facts(['bhava_lagna', 'hora_lagna', 'ghati_lagna'].filter(k => p.special_lagnas && p.special_lagnas[k]).map(k => [k.replace('_', ' '), `${SIGN_SKT[p.special_lagnas[k].sign]} ${inSign(p.special_lagnas[k].longitude_deg)}`]).concat([['Sun taken at', p.special_lagnas && p.special_lagnas.sun_taken_at]])))),
+    (() => { const rc = READ.calendar || {}, blk = (t, name, sub, eff) => h('div', {}, h('div', { class: 'stat-l' }, t), h('h4', {}, name, sub ? h('span', { class: 'muted' }, ' ' + sub) : null), eff ? h('p', {}, eff) : null);
+      return card('Yogas of the moment', h('div', { class: 'grid2' },
+        blk('Nitya yoga', p.yoga.name, `${p.yoga.index} of 27`, ((rc.panchanga_yogas || {})[p.yoga.name] || {}).effect),
+        p.anandadi ? blk('Ānandādi yoga', p.anandadi.name, `${p.anandadi.position} of 28 · Moon star ${p.anandadi.moon_star_28}`, ((rc.anandadi || {})[p.anandadi.name] || {}).effect) : null),
+        note('Readings paraphrased from the ESHANA yoga and dosha study notes; labelled interpretation.')); })(),
     p.horas ? h('div', { class: 'grid2' }, card('Horās', table(['#', 'Lord', 'From', 'To'], p.horas.map(x => [x.current ? h('b', {}, x.n + ' ◀') : x.n, glink(x.lord), hm(x.start), hm(x.end)]))),
       card('Choghaḍiyās', table(['#', 'Name', 'Quality', 'From', 'To'], p.choghadiya.map(x => [x.current ? h('b', {}, x.n + ' ◀') : x.n, `${x.name} (${x.period})`, x.quality, hm(x.start), hm(x.end)])))) : null);
 }, { blurb: 'tithi, vāra, nakshatra, yoga, karaṇa' });
@@ -683,6 +688,8 @@ const DEBIL = { sun: 6, moon: 7, mars: 3, mercury: 11, jupiter: 9, venus: 5, sat
 const NAT_BENEFIC = ['jupiter', 'venus', 'mercury', 'moon'], NAT_MALEFIC = ['sun', 'mars', 'saturn', 'rahu', 'ketu'];
 const YOGA_ALL = () => YOGAS ? YOGAS.yogas.map(y => Object.assign({ group: 'yoga' }, y)).concat(YOGAS.doshas.map(y => Object.assign({ group: 'dosha' }, y))) : [];
 const YOGA_PRESENT = () => YOGA_ALL().filter(y => y.present);
+/* how common a rule is, from the reading reference's sample of 480 births */
+const freqText = pct => pct >= 50 ? `common: holds in about ${Math.round(pct / 10)} of 10 charts` : pct >= 10 ? `holds in about ${Math.round(pct)}% of charts` : pct > 0 ? `uncommon: about ${pct < 1 ? '<1' : Math.round(pct)}% of charts` : 'rare: in none of 480 sample charts';
 const readingLabel = () => h('p', { class: 'note' }, label(READ.meta.epistemic || 'interpretation'), ' ', READ.meta.attribution || '');
 page('yogas', () => 'Yogas', 'Systems', (b) => {
   if (!YOGAS) return put(b, missing('Yogas', 'Ask for the yogas feature.'));
@@ -690,11 +697,12 @@ page('yogas', () => 'Yogas', 'Systems', (b) => {
   const tile = y => h('a', { class: 'card yoga on ' + y.group, href: '#/yoga/' + y.id },
     h('div', { class: 'yh' }, h('b', {}, y.name), h('span', { class: 'ystate' }, y.group === 'dosha' ? 'dosha' : y.category.replace(/_/g, ' '))),
     h('p', {}, (READ.yogas[y.id] || {}).summary || y.rule),
+    (READ.yogas[y.id] || {}).frequency >= 50 ? h('small', { class: 'muted' }, freqText(READ.yogas[y.id].frequency)) : null,
     h('div', { class: 'chips' }, (y.grahas || []).map(g => GR[g] ? h('span', { class: 'chip' }, dot(g), `${G[g].abbr} ${SIGN_AB[signOf(GR[g].lon)]} ${inSignDM(GR[g].lon)}`) : null)),
     h('span', { class: 'more' }, 'Read it →'));
   const ys = present.filter(y => y.group === 'yoga'), ds = present.filter(y => y.group === 'dosha');
   put(b, pageHead('yogas', 'Yogas and doshas in this chart', `${ys.length} yoga${ys.length === 1 ? '' : 's'} and ${ds.length} dosha${ds.length === 1 ? '' : 's'} hold here. Open one for how it forms in this chart, how strong it is, when it is active and what the tradition says about it.`),
-    ys.length ? h('div', {}, h('h3', { class: 'section-t' }, 'Yogas'), h('div', { class: 'ygrid' }, ys.map(tile))) : note('No yoga in the rule pack holds for this chart.'),
+    ys.length ? h('div', {}, h('h3', { class: 'section-t' }, 'Yogas'), ...[...new Set(ys.map(y => y.category))].map(cat => h('div', { class: 'ycat' }, h('h4', { class: 'ycat-t' }, cat.replace(/_/g, ' ') + ` (${ys.filter(y => y.category === cat).length})`), h('div', { class: 'ygrid' }, ys.filter(y => y.category === cat).map(tile))))) : note('No yoga in the rule pack holds for this chart.'),
     ds.length ? h('div', {}, h('h3', { class: 'section-t' }, 'Doshas'), h('div', { class: 'ygrid' }, ds.map(tile))) : null,
     h('details', { class: 'card' }, h('summary', {}, `Also checked, not present here (${absent.length})`),
       h('p', { class: 'note' }, absent.map(y => y.name + (y.present === null || y.evaluable === false ? ' (not evaluable)' : '')).join(' · ')),
@@ -738,9 +746,10 @@ page('yoga', (id) => (YOGA_ALL().find(y => y.id === id) || {}).name || 'Yoga', '
   const act = activation(gs);
   put(b, nav, pageHead('yogas', y.name, ref.summary || ''),
     h('div', { class: 'chips' }, h('span', { class: 'chip ' + (y.present ? 'ok' : 'warn') }, y.present ? 'present in this chart' : 'not present'), h('span', { class: 'chip' }, y.group),
-      h('span', { class: 'chip' }, y.category.replace(/_/g, ' ')), h('span', { class: 'chip' }, label('tradition_rule'), ' vedic.yogas')),
+      h('span', { class: 'chip' }, y.category.replace(/_/g, ' ')), h('span', { class: 'chip' }, label('tradition_rule'), ' vedic.yogas'),
+      ref.frequency != null ? h('span', { class: 'chip', title: 'Share of 480 sample births in which this rule holds' }, freqText(ref.frequency)) : null),
     h('div', { class: 'grid2' },
-      card('How it forms here', facts([['Rule', y.rule], ['Grahas', gs.length ? h('span', {}, gs.map(g => h('span', { class: 'chip' }, dot(g), G[g].en))) : '—']]),
+      card('How it forms here', facts([['Rule', y.rule], ['Grahas', gs.length ? h('span', {}, gs.map(g => h('span', { class: 'chip' }, dot(g), G[g].en))) : '—']].concat(y.source ? [['Source', y.source]] : [], y.note ? [['Not tested', y.note]] : [])),
         gs.length ? h('div', { class: 'checks' }, gs.map(g => { const c = grahaChecks(g);
           return card(null, h('h4', {}, c[0]), facts(['Position', 'Bhāva', 'Dignity', 'Strength', 'Combustion', 'Navāṃśa', 'House', 'Aspected by (+ benefic, − malefic)'].map((k2, i) => [k2, c[i + 1]]))); })) : null,
         note('The usual checks for judging a yoga (strength, combustion, navāṃśa dignity, house, benefic or malefic influence), evaluated on this chart. They inform a reading; they are not a verdict.')),
@@ -752,7 +761,8 @@ page('yoga', (id) => (YOGA_ALL().find(y => y.id === id) || {}).name || 'Yoga', '
     h('div', { class: 'grid3 reading' },
       ref.effects ? card('Traditionally associated with', h('ul', { class: 'list' }, ref.effects.map(x => h('li', {}, x)))) : null,
       ref.read ? card('How it is read', h('ul', { class: 'list' }, ref.read.map(x => h('li', {}, x)))) : null,
-      ref.cancel ? card('What weakens or cancels it', h('ul', { class: 'list' }, ref.cancel.map(x => h('li', {}, x)))) : null),
+      ref.cancel ? card('What weakens or cancels it', h('ul', { class: 'list' }, ref.cancel.map(x => h('li', {}, x)))) : null,
+      ref.caution ? card('The difficulty it can carry', h('p', {}, ref.caution)) : null),
     ref.sources ? note('Sources: ' + ref.sources.join(', ') + '.') : null, readingLabel());
 }, { hidden: true, section: 'yoga' });
 

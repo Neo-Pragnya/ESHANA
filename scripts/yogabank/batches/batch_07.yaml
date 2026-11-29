@@ -1,0 +1,286 @@
+yogas:
+  - id: satkalatra_raman
+    name: Satkalatra yoga
+    category: marriage
+    rule: "The 7th lord or Venus is conjoined with or aspected by Jupiter or Mercury"
+    when: {any_of: [{aspects: {by: [jupiter, mercury], to: 'lord:7', or_conjunct: true}}, {aspects: {by: [jupiter, mercury], to: venus, or_conjunct: true}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 239"
+  - id: satkalatra_phaladipika
+    name: Satkalatra yoga (Phaladipika)
+    category: marriage
+    rule: "The 7th lord is a natural benefic (Jupiter, Venus or Mercury); or a malefic 7th lord occupies the 7th (its own sign); or benefics occupy the 7th"
+    when: {any_of: [{in_sign: {graha: lagna, signs: [scorpio, aries, sagittarius, pisces, gemini, virgo]}}, {all_of: [{in_sign: {graha: lagna, signs: [libra, taurus, aquarius, cancer, leo]}}, {lord_in_house: {house: 7, from: lagna, houses: [7]}}]}, {count: {grahas: [$benefics], from: lagna, houses: [7], min: 1}}]}
+    source: "Mantreswara, Phaladipika, 10.6 (trans. G. S. Kapoor)"
+    note: "The strength of the benefic 7th lord is not tested; the Moon as 7th lord (Capricorn rising) is left out of both lord branches; the exception for 7th-house benefics that rule the 6th, 8th or 12th is not tested"
+  - id: satkathadisravana
+    name: Satkathadisravana yoga
+    category: bhava
+    rule: "The 3rd house is a sign of Jupiter, Venus or Mercury and receives the aspect of a benefic"
+    when: {all_of: [{in_sign: {graha: lagna, signs: [pisces, leo, aries, cancer, libra, capricorn]}}, {aspects: {by: [$benefics], to: 'house:3', min: 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 186"
+    note: "The 3rd lord's placement in a benefic division is not tested (the division is not specified); a Cancer 3rd (Moon) is not counted as a benefic sign"
+  - id: satru_malika
+    name: Satru Malika yoga
+    category: nabhasa
+    rule: "The seven grahas occupy the seven consecutive houses 6 to 12 from the lagna, one or more in each"
+    when: {consecutive: {grahas: [$seven], from: lagna, start: 6, length: 7, all_occupied: true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 37"
+  - id: shakata_nabhasa
+    name: Shakata yoga (Nabhasa)
+    category: nabhasa
+    rule: "All seven grahas in the 1st and 7th houses from the lagna, both houses occupied"
+    when: {all_of: [{all_in: {grahas: [$seven], from: lagna, houses: [1, 7]}}, {count: {grahas: [$seven], from: lagna, houses: [1], min: 1}}, {count: {grahas: [$seven], from: lagna, houses: [7], min: 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 82; P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 118-119"
+  - id: shakata_raman
+    name: Shakata yoga (lunar)
+    category: lunar
+    rule: "The Moon in the 6th, 8th or 12th from Jupiter"
+    when: {in_house: {graha: moon, from: jupiter, houses: [6, 8, 12]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 12; workbook Important Yogas, row 189"
+  - id: shakata_phaladipika
+    name: Shakata yoga (Phaladipika)
+    category: lunar
+    rule: "The Moon in the 6th, 8th or 12th from Jupiter, cancelled when the Moon is in a kendra from the lagna"
+    when: {all_of: [{in_house: {graha: moon, from: jupiter, houses: [6, 8, 12]}}, {not: {in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}}]}
+    source: "Mantreswara, Phaladipika, 6.14, 17 (trans. G. S. Kapoor)"
+  - id: shakti_chalane_vaibhava_vanijya
+    name: Shakti Chalane Vaibhava Vanijya yoga
+    category: bnn
+    rule: "Venus -> Mercury -> Moon -> Mars, or Venus -> Mars -> Mercury -> Moon, each link by sign (same sign, 2nd/12th, trine or 7th)"
+    when: {any_of: [{all_of: [{in_house: {graha: mercury, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mars, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{in_house: {graha: mars, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}]}]}
+    source: "R. G. Rao, Essence of Nadi Astrology, pp. 99-100, contents entry 71"
+  - id: shakti_nabhasa
+    name: Shakti yoga (Nabhasa)
+    category: nabhasa
+    rule: "All seven grahas in the four houses 7 to 10 from the lagna"
+    when: {all_in: {grahas: [$seven], from: lagna, houses: [7, 8, 9, 10]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 73; P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 118-119"
+  - id: shankha_raman
+    name: Shankha yoga
+    category: dhana
+    rule: "The 5th and 6th lords in mutual kendras (1, 4, 7, 10 from each other), with a strong lagna lord"
+    when: {in_house: {graha: 'lord:6', from: 'lord:5', houses: [1, 4, 7, 10]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 44; workbook Important Yogas, row 59"
+    note: "The strength of the lagna lord is not tested"
+  - id: shankha_second_form
+    name: Shankha yoga (second form)
+    category: dhana
+    rule: "The lagna lord and the 10th lord together in a movable sign, with a strong 9th lord"
+    when: {all_of: [{same_sign: ['lord:1', 'lord:10']}, {in_sign: {graha: 'lord:1', kinds: [movable]}}]}
+    source: "Workbook Important Yogas, row 60"
+    note: "The strength of the 9th lord is not tested"
+  - id: sharada
+    name: Sharada yoga
+    category: learning
+    rule: "10th lord in the 5th, Mercury in a kendra, a strong Sun in Leo, Mercury or Jupiter in a trine from the Moon, and Mars in the 11th"
+    when: {all_of: [{lord_in_house: {house: 10, from: lagna, houses: [5]}}, {in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {in_sign: {graha: sun, signs: [leo]}}, {any_of: [{in_house: {graha: mercury, from: moon, houses: [1, 5, 9]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 5, 9]}}]}, {in_house: {graha: mars, from: lagna, houses: [11]}}]}
+    source: "Workbook Important Yogas, row 95"
+    note: "The Sun's strength beyond its sign is not tested"
+  - id: shaurya
+    name: Shaurya yoga
+    category: bhava
+    rule: "The 3rd house occupied or aspected by a benefic, and its lord free from combustion in its own or exaltation sign"
+    when: {all_of: [{any_of: [{count: {grahas: [$benefics], from: lagna, houses: [3], min: 1}}, {aspects: {by: [$benefics], to: 'house:3', min: 1}}]}, {not: {combust: {graha: 'lord:3'}}}, {lord_dignity: {house: 3, from: lagna, any_of: [own, moolatrikona, exalted]}}]}
+    source: "Mantreswara, Phaladipika, 6.44, 47 (house 3, trans. G. S. Kapoor)"
+    note: "The requirement that the 3rd lord occupy a favourable house is not tested (no house list is given)"
+  - id: shiva
+    name: Shiva yoga
+    category: raja
+    rule: "5th lord in the 9th, 9th lord in the 10th and 10th lord in the 5th"
+    when: {all_of: [{lord_in_house: {house: 5, from: lagna, houses: [9]}}, {lord_in_house: {house: 9, from: lagna, houses: [10]}}, {lord_in_house: {house: 10, from: lagna, houses: [5]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 61; workbook Important Yogas, row 90"
+  - id: shringataka
+    name: Shringataka yoga
+    category: nabhasa
+    rule: "All seven grahas in the 1st, 5th and 9th houses from the lagna"
+    when: {all_in: {grahas: [$seven], from: lagna, houses: [1, 5, 9]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 86; P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 118-119"
+  - id: shubha_kartari
+    name: Shubha Kartari yoga
+    category: other
+    rule: "Benefics in both the 2nd and the 12th from the lagna"
+    when: {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [2], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [12], min: 1}}]}
+    source: "Mantreswara, Phaladipika, 6.8, 11, 13 (trans. G. S. Kapoor)"
+    note: "Encoded for the lagna; the note allows any house or graha as the hemmed reference"
+  - id: shubha_ubhayachari
+    name: Shubha Ubhayachari yoga
+    category: solar
+    rule: "Benefics (Jupiter, Venus, Mercury) in both the 2nd and the 12th from the Sun, with no malefic there; the Moon and nodes excluded"
+    when: {all_of: [{count: {grahas: [jupiter, venus, mercury], from: sun, houses: [2], min: 1}}, {count: {grahas: [jupiter, venus, mercury], from: sun, houses: [12], min: 1}}, {count: {grahas: [mars, saturn], from: sun, houses: [2, 12], min: 0, max: 0}}]}
+    source: "Mantreswara, Phaladipika, 6.8-13 (trans. G. S. Kapoor)"
+  - id: shubha_vasi
+    name: Shubha Vasi yoga
+    category: solar
+    rule: "Benefics (Jupiter, Venus, Mercury) in the 12th from the Sun, with no malefic there; the Moon and nodes excluded"
+    when: {all_of: [{count: {grahas: [jupiter, venus, mercury], from: sun, houses: [12], min: 1}}, {count: {grahas: [mars, saturn], from: sun, houses: [12], min: 0, max: 0}}]}
+    source: "Mantreswara, Phaladipika, 6.8-13 (trans. G. S. Kapoor)"
+  - id: shubha_vesi
+    name: Shubha Vesi yoga
+    category: solar
+    rule: "Benefics (Jupiter, Venus, Mercury) in the 2nd from the Sun, with no malefic there; the Moon and nodes excluded"
+    when: {all_of: [{count: {grahas: [jupiter, venus, mercury], from: sun, houses: [2], min: 1}}, {count: {grahas: [mars, saturn], from: sun, houses: [2], min: 0, max: 0}}]}
+    source: "Mantreswara, Phaladipika, 6.8-13 (trans. G. S. Kapoor)"
+  - id: shubha_rao
+    name: Shubha yoga
+    category: other
+    rule: "Benefics in the lagna, or benefics in both the 2nd and the 12th from the lagna"
+    when: {any_of: [{count: {grahas: [$benefics], from: lagna, houses: [1], min: 1}}, {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [2], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [12], min: 1}}]}]}
+    source: "Workbook Important Yogas, row 50 (Rao's two forms)"
+    note: "The workbook's flanking-only form is the same test as shubha_kartari"
+  - id: shubhamala_kapoor
+    name: Shubhamala yoga (Kapoor)
+    category: nabhasa
+    rule: "All seven grahas in the 5th, 6th and 7th houses from the lagna"
+    when: {all_in: {grahas: [$seven], from: lagna, houses: [5, 6, 7]}}
+    source: "Mantreswara, Phaladipika, 6.21-22 (trans. G. S. Kapoor)"
+  - id: shubhamala_sastri
+    name: Shubhamala yoga (Sastri)
+    category: other
+    rule: "All the benefics in the 5th, 6th and 7th houses from the lagna"
+    when: {all_in: {grahas: [$benefics], from: lagna, houses: [5, 6, 7]}}
+    source: "Mantreswara, Phaladipika, 6.21 (trans. Sastri)"
+  - id: shula_nabhasa
+    name: Shula yoga (Nabhasa)
+    category: nabhasa
+    rule: "The seven grahas occupy exactly three signs"
+    when: {sign_count: {grahas: [$seven], min: 3, max: 3}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 95; Phaladipika 6.39-41"
+    note: "Precedence of the Akriti figures (Shringataka, Hala) over this number yoga is not applied"
+  - id: special_raja_bnn
+    name: Special Raja yoga (BNN)
+    category: bnn
+    rule: "Sun -> Mars -> Jupiter -> Mercury, each link by sign (same sign, 2nd/12th, trine or 7th)"
+    when: {all_of: [{in_house: {graha: mars, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: jupiter, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}]}
+    source: "Planetary Combinations, BNN appendix, item 24"
+  - id: srikantha
+    name: Srikantha yoga
+    category: spiritual
+    rule: "The lagna lord, the Sun and the Moon each in a kendra or trikona, in an exaltation, own or friendly sign"
+    when: {all_of: [{in_house: {graha: 'lord:1', from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {graha: 'lord:1', any_of: [exalted, moolatrikona, own, friend]}}, {in_house: {graha: sun, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {graha: sun, any_of: [exalted, moolatrikona, own, friend]}}, {in_house: {graha: moon, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {graha: moon, any_of: [exalted, moolatrikona, own, friend]}}]}
+    source: "Mantreswara, Phaladipika, 6.28-29 (trans. G. S. Kapoor)"
+  - id: srinatha_phaladipika
+    name: Srinatha yoga (Phaladipika)
+    category: spiritual
+    rule: "Venus, Mercury and the 9th lord each in a kendra or trikona, in an exaltation, own or friendly sign"
+    when: {all_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {graha: venus, any_of: [exalted, moolatrikona, own, friend]}}, {in_house: {graha: mercury, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {graha: mercury, any_of: [exalted, moolatrikona, own, friend]}}, {in_house: {graha: 'lord:9', from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {graha: 'lord:9', any_of: [exalted, moolatrikona, own, friend]}}]}
+    source: "Mantreswara, Phaladipika, 6.28, 30 (trans. G. S. Kapoor)"
+  - id: srinatha_raman
+    name: Srinatha yoga
+    category: raja
+    rule: "The 7th lord exalted in the 10th, and the 9th and 10th lords in the same sign"
+    when: {all_of: [{lord_in_house: {house: 7, from: lagna, houses: [10]}}, {lord_dignity: {house: 7, from: lagna, any_of: [exalted]}}, {same_sign: ['lord:9', 'lord:10']}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 31; workbook Important Yogas, row 64"
+  - id: sukha_malika
+    name: Sukha Malika yoga
+    category: nabhasa
+    rule: "The seven grahas occupy the seven consecutive houses 4 to 10 from the lagna, one or more in each"
+    when: {consecutive: {grahas: [$seven], from: lagna, start: 4, length: 7, all_occupied: true}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 35"
+  - id: sumukha_166
+    name: Sumukha yoga
+    category: bhava
+    rule: "The 2nd lord in a kendra aspected by benefics, or benefics in the 2nd"
+    when: {any_of: [{all_of: [{lord_in_house: {house: 2, from: lagna, houses: [1, 4, 7, 10]}}, {aspects: {by: [$benefics], to: 'lord:2', min: 1}}]}, {count: {grahas: [$benefics], from: lagna, houses: [2], min: 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 166"
+    note: "Raman's no. 167 (Gopuramsa rank of the angle's ruler) is not encoded"
+  - id: susubha
+    name: Susubha yoga
+    category: bhava
+    rule: "A benefic in the 2nd from the lagna that receives no malefic aspect"
+    when: {for_each_graha: {grahas: [$benefics], condition: {all_of: [{in_house: {graha: $g, from: lagna, houses: [2]}}, {not: {aspects: {by: [$malefics], to: $g, min: 1}}}]}}}
+    source: "Mantreswara, Phaladipika, 6.8 (trans. G. S. Kapoor)"
+  - id: swaveeryaddhana_132
+    name: Swaveeryaddhana yoga (no. 132)
+    category: dhana
+    rule: "The 2nd lord in a kendra or trikona from the lagna lord; or a benefic 2nd lord exalted or in the sign of an exalted graha"
+    when: {any_of: [{in_house: {graha: 'lord:2', from: 'lord:1', houses: [1, 4, 5, 7, 9, 10]}}, {all_of: [{in_sign: {graha: lagna, signs: [aries, virgo, taurus, leo, scorpio, aquarius]}}, {any_of: [{lord_dignity: {house: 2, from: lagna, any_of: [exalted]}}, {for_each_graha: {grahas: [$nine], condition: {all_of: [{dignity: {graha: $g, any_of: [exalted]}}, {same_sign: [$g, 'lord:2']}]}}}]}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 132"
+    note: "Deep exaltation is tested only as exaltation; a Moon 2nd lord is not counted as benefic; nos. 130 and 131 (strongest graha, Vaiseshikamsa, a strong navamsha-dispositor chain) are not encoded"
+  - id: trilochana
+    name: Trilochana yoga
+    category: other
+    rule: "Sun, Moon and Mars in mutual trines (three different signs of one element)"
+    when: {all_of: [{in_house: {graha: moon, from: sun, houses: [5, 9]}}, {in_house: {graha: mars, from: sun, houses: [5, 9]}}, {in_house: {graha: mars, from: moon, houses: [5, 9]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 69; workbook Important Yogas, row 91"
+  - id: tapaswi_conjunct_aspect
+    name: Tapaswi yoga
+    category: spiritual
+    rule: "Venus, Saturn and Ketu each joined with or aspecting the other two"
+    when: {all_of: [{any_of: [{aspects: {by: [venus], to: saturn, or_conjunct: true}}, {aspects: {by: [saturn], to: venus, or_conjunct: true}}]}, {any_of: [{aspects: {by: [venus], to: ketu, or_conjunct: true}}, {aspects: {by: [ketu], to: venus, or_conjunct: true}}]}, {any_of: [{aspects: {by: [saturn], to: ketu, or_conjunct: true}}, {aspects: {by: [ketu], to: saturn, or_conjunct: true}}]}]}
+    source: "Workbook Important Yogas, row 82"
+    note: "Ketu's aspects follow the engine's drishti pack"
+  - id: tapaswi_trine
+    name: Tapaswi yoga (trine form)
+    category: spiritual
+    rule: "Venus, Saturn and Ketu in mutual trines (signs of one element)"
+    when: {all_of: [{in_house: {graha: saturn, from: venus, houses: [1, 5, 9]}}, {in_house: {graha: ketu, from: venus, houses: [1, 5, 9]}}, {in_house: {graha: ketu, from: saturn, houses: [1, 5, 9]}}]}
+    source: "Workbook Important Yogas, row 83"
+  - id: tejo_agni_bnn
+    name: Tejo Agni yoga (BNN)
+    category: bnn
+    rule: "Sun -> Mars, linked by sign (same sign, 2nd/12th, trine or 7th)"
+    when: {in_house: {graha: mars, from: sun, houses: [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix, item 5"
+  - id: ubhayachari
+    name: Ubhayachari yoga
+    category: solar
+    rule: "Grahas other than the Moon and the nodes in both the 2nd and the 12th from the Sun"
+    when: {all_of: [{occupied: {from: sun, houses: [2], exclude: [moon, rahu, ketu]}}, {occupied: {from: sun, houses: [12], exclude: [moon, rahu, ketu]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 18; workbook row 7; Phaladipika 6.8-10"
+  - id: uttama_griha
+    name: Uttama Griha yoga
+    category: bhava
+    rule: "The 4th lord with a benefic, in a kendra or trikona from the lagna"
+    when: {all_of: [{lord_in_house: {house: 4, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {count: {grahas: [$benefics], from: 'lord:4', houses: [1], min: 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 187"
+doshas:
+  - id: shankhachur_kala_sarpa
+    name: Shankhachur Kala Sarpa
+    category: dosha
+    rule: "All seven grahas between the nodes, with Rahu in the 9th and Ketu in the 3rd from the lagna"
+    when: {all_of: [{between_nodes: {}}, {in_house: {graha: rahu, from: lagna, houses: [9]}}]}
+    source: "Future Point, Match Analysis, p. 17; B. V. Raman, Three Hundred Important Combinations, Appendix I; Balarama Pandey, Kala Sarpa Yoga Shanti"
+  - id: shankhpal_kala_sarpa
+    name: Shankhpal Kala Sarpa
+    category: dosha
+    rule: "All seven grahas between the nodes, with Rahu in the 4th and Ketu in the 10th from the lagna"
+    when: {all_of: [{between_nodes: {}}, {in_house: {graha: rahu, from: lagna, houses: [4]}}]}
+    source: "Future Point, Match Analysis, p. 17; B. V. Raman, Three Hundred Important Combinations, Appendix I; Balarama Pandey, Kala Sarpa Yoga Shanti"
+  - id: sheshnag_kala_sarpa
+    name: Sheshnag Kala Sarpa
+    category: dosha
+    rule: "All seven grahas between the nodes, with Rahu in the 12th and Ketu in the 6th from the lagna"
+    when: {all_of: [{between_nodes: {}}, {in_house: {graha: rahu, from: lagna, houses: [12]}}]}
+    source: "Future Point, Match Analysis, p. 17; B. V. Raman, Three Hundred Important Combinations, Appendix I; Balarama Pandey, Kala Sarpa Yoga Shanti"
+  - id: takshak_kala_sarpa
+    name: Takshak Kala Sarpa
+    category: dosha
+    rule: "All seven grahas between the nodes, with Rahu in the 7th and Ketu in the 1st from the lagna"
+    when: {all_of: [{between_nodes: {}}, {in_house: {graha: rahu, from: lagna, houses: [7]}}]}
+    source: "Future Point, Match Analysis, p. 17; B. V. Raman, Three Hundred Important Combinations, Appendix I; Balarama Pandey, Kala Sarpa Yoga Shanti"
+  - id: sisnavyadhi
+    name: Sisnavyadhi yoga
+    category: arishta
+    rule: "Mercury, the 6th lord and the 8th lord in the lagna"
+    when: {all_of: [{in_house: {graha: mercury, from: lagna, houses: [1]}}, {in_house: {graha: 'lord:6', from: lagna, houses: [1]}}, {in_house: {graha: 'lord:8', from: lagna, houses: [1]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 266"
+  - id: sodaranasa
+    name: Sodaranasa yoga
+    category: arishta
+    rule: "Mars and the 3rd lord together in the 8th (or the 3rd, 5th or 7th), with a malefic aspect on Mars"
+    when: {all_of: [{in_house: {graha: mars, from: lagna, houses: [3, 5, 7, 8]}}, {same_sign: [mars, 'lord:3']}, {aspects: {by: [$malefics], to: mars, min: 1}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 178"
+    note: "The note does not say which body receives the malefic aspect; it is tested on Mars"
+  - id: sraddhannabhuktha
+    name: Sraddhannabhuktha yoga
+    category: arishta
+    rule: "A debilitated Saturn that rules the 2nd, or joins the 2nd lord, or aspects the 2nd house"
+    when: {all_of: [{dignity: {graha: saturn, any_of: [debilitated]}}, {any_of: [{in_sign: {graha: lagna, signs: [sagittarius, capricorn]}}, {same_sign: [saturn, 'lord:2']}, {aspects: {by: [saturn], to: 'house:2', min: 1}}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 173"
+    note: "Reads 'from debility' as applying to all three Saturn alternatives"
+  - id: swetakushta
+    name: Swetakushta yoga
+    category: arishta
+    rule: "Mars in the 2nd, Saturn in the 12th, the Moon in the lagna and the Sun in the 7th"
+    when: {all_of: [{in_house: {graha: mars, from: lagna, houses: [2]}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}, {in_house: {graha: moon, from: lagna, houses: [1]}}, {in_house: {graha: sun, from: lagna, houses: [7]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 286"

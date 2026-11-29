@@ -1,0 +1,717 @@
+[
+ {
+  "n": 136,
+  "file": "Durmukha Yoga.md",
+  "title": "Durmukha Yoga",
+  "status": "encoded",
+  "ids": [
+   "durmukha"
+  ],
+  "effect": "Traditionally associated with difficulties around speech, family resources and the face or manner one presents.",
+  "caution": "Read descriptively; a placement cannot establish appearance or character.",
+  "reason": ""
+ },
+ {
+  "n": 137,
+  "file": "Duryoga - Opposing House Lords.md",
+  "title": "Duryoga - Opposing House Lords",
+  "status": "encoded",
+  "ids": [
+   "duryoga_lords_phaladipika"
+  ],
+  "effect": "Read as a whole-chart pattern of adversity when the difficult-house lords prevail over the lords of the lagna, 4th, 9th and 10th.",
+  "caution": "A single badly placed lord does not make the pattern.",
+  "reason": ""
+ },
+ {
+  "n": 138,
+  "file": "Duryoga.md",
+  "title": "Duryoga",
+  "status": "encoded",
+  "ids": [
+   "duryoga_raman",
+   "duryoga_phaladipika"
+  ],
+  "effect": "Traditionally associated with work that receives little public recognition for the effort spent.",
+  "caution": "The house affliction and the lord's placement are separate branches to record.",
+  "reason": ""
+ },
+ {
+  "n": 139,
+  "file": "Dushkriti Yoga.md",
+  "title": "Dushkriti Yoga",
+  "status": "encoded",
+  "ids": [
+   "dushkriti"
+  ],
+  "effect": "Traditionally associated with strain, conflict or disruption in partnerships.",
+  "caution": "The two branches (affliction of the 7th and the lord's placement) should be recorded separately.",
+  "reason": ""
+ },
+ {
+  "n": 140,
+  "file": "Dvipushkara Yoga.md",
+  "title": "Dvipushkara Yoga",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as an election in which the result of an act is said to repeat twice.",
+  "caution": "",
+  "reason": "Muhurta: a weekday, bhadra tithi and nakshatra combination for choosing a moment."
+ },
+ {
+  "n": 141,
+  "file": "Dwadasa Sahodara Yoga.md",
+  "title": "Dwadasa Sahodara Yoga",
+  "status": "encoded",
+  "ids": [
+   "dwadasa_sahodara"
+  ],
+  "effect": "Traditionally read as an indication of many siblings, the named number being twelve.",
+  "caution": "A real family count cannot be inferred from the chart.",
+  "reason": ""
+ },
+ {
+  "n": 142,
+  "file": "Dwikalatra Yoga - BNN.md",
+  "title": "Dwikalatra Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "dwikalatra_bnn",
+   "dwikalatra_phaladipika"
+  ],
+  "effect": "Traditionally associated with a second marriage or union.",
+  "caution": "The texts do not count marriages or say when one occurs.",
+  "reason": ""
+ },
+ {
+  "n": 143,
+  "file": "Eka Nakshatra Dosha.md",
+  "title": "Eka Nakshatra Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read in matching as a shared birth star whose suitability depends on the particular star and its quarters.",
+  "caution": "",
+  "reason": "Matching: compares the Moon stars of two charts."
+ },
+ {
+  "n": 144,
+  "file": "Ekabhagini Yoga.md",
+  "title": "Ekabhagini Yoga",
+  "status": "encoded",
+  "ids": [
+   "ekabhagini"
+  ],
+  "effect": "Traditionally read as indicating a single sister.",
+  "caution": "Family composition cannot be inferred from the planetary assignments.",
+  "reason": ""
+ },
+ {
+  "n": 145,
+  "file": "Ekaputra Yoga.md",
+  "title": "Ekaputra Yoga",
+  "status": "encoded",
+  "ids": [
+   "ekaputra"
+  ],
+  "effect": "Traditionally labelled as indicating one child.",
+  "caution": "The condition is very broad and cannot establish family size.",
+  "reason": ""
+ },
+ {
+  "n": 146,
+  "file": "Ekargala Dosha.md",
+  "title": "Ekargala Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as an unfavourable daytime combination when choosing a moment.",
+  "caution": "",
+  "reason": "Muhurta: one of the electional tests, judged for a proposed time."
+ },
+ {
+  "n": 147,
+  "file": "Evil Spirit Combination - Rao.md",
+  "title": "Evil Spirit Combination - Rao",
+  "status": "encoded",
+  "ids": [
+   "evil_spirit_rao"
+  ],
+  "effect": "Rao uses this historical label in a case of fear and distress, tied to a Mars-Moon exchange with Venus.",
+  "caution": "The spiritual label has no clinical or diagnostic meaning.",
+  "reason": ""
+ },
+ {
+  "n": 149,
+  "file": "Gada Yoga.md",
+  "title": "Gada Yoga",
+  "status": "encoded",
+  "ids": [
+   "gada"
+  ],
+  "effect": "Traditionally associated with learning, ceremonial activity and material possessions.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 150,
+  "file": "Gaja Yoga.md",
+  "title": "Gaja Yoga",
+  "status": "encoded",
+  "ids": [
+   "gaja"
+  ],
+  "effect": "Traditionally associated with wealth and gains through the 11th house.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 151,
+  "file": "Gajakesari Yoga.md",
+  "title": "Gajakesari Yoga",
+  "status": "encoded",
+  "ids": [
+   "gaja_kesari_pvr"
+  ],
+  "effect": "Traditionally associated with renown, intelligence and respected conduct, and emotional steadiness supported by counsel.",
+  "caution": "Confidence can outrun sound judgment.",
+  "reason": "The plain angular form is the built-in gaja_kesari; the stricter PVR form is added as gaja_kesari_pvr."
+ },
+ {
+  "n": 152,
+  "file": "Galakarna Yoga.md",
+  "title": "Galakarna Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Raman relates this combination to complaints of the ears.",
+  "caution": "A medical conclusion requires independent evidence.",
+  "reason": "Needs Mandi (an upagraha) with Rahu in the 3rd, or Mars in a named shashtiamsha (Preta Puriha) that the engine cannot test."
+ },
+ {
+  "n": 153,
+  "file": "Gana Porutham.md",
+  "title": "Gana Porutham",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read in matching as a comparison of the traditional temperament classes of the two birth stars.",
+  "caution": "",
+  "reason": "Matching: compares the gana of two natal Moon stars."
+ },
+ {
+  "n": 154,
+  "file": "Ganda Moola Dosha.md",
+  "title": "Ganda Moola Dosha",
+  "status": "encoded",
+  "ids": [
+   "ganda_moola"
+  ],
+  "effect": "Traditionally treated as a sensitive birth star at a water-fire junction calling for observances.",
+  "caution": "It establishes neither harm to relatives nor incompatibility.",
+  "reason": ""
+ },
+ {
+  "n": 156,
+  "file": "Gandanta Dosha.md",
+  "title": "Gandanta Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as an unfavourable junction of sign, star or tithi, chiefly avoided when choosing a moment.",
+  "caution": "",
+  "reason": "Muhurta: Raman lists it among electional tests; the natal sign-junction reading gives no width or reference body to test."
+ },
+ {
+  "n": 157,
+  "file": "Gandharva Yoga.md",
+  "title": "Gandharva Yoga",
+  "status": "encoded",
+  "ids": [
+   "gandharva"
+  ],
+  "effect": "Traditionally associated with skill and reputation in music and the arts.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 158,
+  "file": "Garuda Yoga.md",
+  "title": "Garuda Yoga",
+  "status": "encoded",
+  "ids": [
+   "garuda"
+  ],
+  "effect": "Traditionally associated with respect, eloquence and standing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 159,
+  "file": "Gauri Yoga.md",
+  "title": "Gauri Yoga",
+  "status": "encoded",
+  "ids": [
+   "gauri_raman",
+   "gauri_phaladipika"
+  ],
+  "effect": "Traditionally associated with religious observance, family esteem and an honoured position.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 160,
+  "file": "Ghata Chakra - Journey Election.md",
+  "title": "Ghata Chakra - Journey Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as a table of obstructing Moon positions, tithis, weekdays, stars and lagnas for starting a journey.",
+  "caution": "",
+  "reason": "Journey election by reference sign."
+ },
+ {
+  "n": 161,
+  "file": "Ghatak Kala Sarpa Yoga.md",
+  "title": "Ghatak Kala Sarpa Yoga",
+  "status": "encoded",
+  "ids": [
+   "ghatak_kala_sarpa"
+  ],
+  "effect": "Traditionally read as a Kala Sarpa form bearing on career and public standing.",
+  "caution": "Raman treats it as one consideration among many, not overriding other yogas.",
+  "reason": ""
+ },
+ {
+  "n": 162,
+  "file": "Go Yoga.md",
+  "title": "Go Yoga",
+  "status": "encoded",
+  "ids": [
+   "go"
+  ],
+  "effect": "Traditionally associated with family resources, wealth and standing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 163,
+  "file": "Gochara Vedha.md",
+  "title": "Gochara Vedha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as an obstruction that blocks the good result of a favourable transit.",
+  "caution": "",
+  "reason": "Transit: a transit house paired with an obstructing transit house."
+ },
+ {
+  "n": 164,
+  "file": "Godhuli Muhurta - Marriage Election.md",
+  "title": "Godhuli Muhurta - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as the auspicious twilight interval for a wedding that relaxes several other tests.",
+  "caution": "",
+  "reason": "Muhurta: marriage election timed from local sunset."
+ },
+ {
+  "n": 165,
+  "file": "Gohanta Yoga.md",
+  "title": "Gohanta Yoga",
+  "status": "encoded",
+  "ids": [
+   "gohanta"
+  ],
+  "effect": "Raman gives an occupational reading tied to the social setting of his text.",
+  "caution": "The configuration cannot identify a person's occupation or conduct.",
+  "reason": ""
+ },
+ {
+  "n": 166,
+  "file": "Gola Yoga - Full Moon.md",
+  "title": "Gola Yoga - Full Moon",
+  "status": "encoded",
+  "ids": [
+   "gola_full_moon"
+  ],
+  "effect": "Traditionally associated with learning, respect and a fortunate standing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 167,
+  "file": "Gola Yoga.md",
+  "title": "Gola Yoga",
+  "status": "encoded",
+  "ids": [
+   "gola"
+  ],
+  "effect": "Traditionally given an austere reading of concentrated activity with limited material means.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 168,
+  "file": "Graha Maitri Kuta.md",
+  "title": "Graha Maitri Kuta",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read in matching as ease of understanding and friendship between the Moon-sign lords.",
+  "caution": "",
+  "reason": "Matching: compares the Moon-sign lords of two charts."
+ },
+ {
+  "n": 169,
+  "file": "Grahana Dosha.md",
+  "title": "Grahana Dosha",
+  "status": "existing",
+  "ids": [
+   "grahana"
+  ],
+  "effect": "Read as an eclipse-related contact bringing sensitivity to what normally goes unseen.",
+  "caution": "Uncertainty may be read as threat.",
+  "reason": ""
+ },
+ {
+  "n": 170,
+  "file": "Grahanotpata Dosha.md",
+  "title": "Grahanotpata Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as an exclusion of the eclipsed star for a period after an eclipse when choosing a moment.",
+  "caution": "",
+  "reason": "Muhurta: needs an eclipse date and star against an election Moon."
+ },
+ {
+  "n": 171,
+  "file": "Grihanasa Yoga.md",
+  "title": "Grihanasa Yoga",
+  "status": "encoded",
+  "ids": [
+   "grihanasa_191",
+   "grihanasa_192"
+  ],
+  "effect": "Traditionally associated with loss or relinquishment of house and property.",
+  "caution": "Sale, relinquishment and loss are distinct outcomes.",
+  "reason": ""
+ },
+ {
+  "n": 172,
+  "file": "Guhyaroga Yoga.md",
+  "title": "Guhyaroga Yoga",
+  "status": "encoded",
+  "ids": [
+   "guhyaroga"
+  ],
+  "effect": "Raman relates this historically to complaints of the private parts.",
+  "caution": "A medical conclusion requires independent evidence.",
+  "reason": ""
+ },
+ {
+  "n": 173,
+  "file": "Gulika and Tyajyakala - Birth Timing.md",
+  "title": "Gulika and Tyajyakala - Birth Timing",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read as an adverse birth moment when Gulika's period coincides with the day's tyajyakala.",
+  "caution": "",
+  "reason": "Needs Gulika (an upagraha) and the tyajyakala time interval, neither of which the engine computes."
+ },
+ {
+  "n": 174,
+  "file": "Guru Buddhi Moksha - Rao.md",
+  "title": "Guru Buddhi Moksha - Rao",
+  "status": "encoded",
+  "ids": [
+   "guru_buddhi_moksha_rao"
+  ],
+  "effect": "Rao reads the combination in connection with legal study and inquiry.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 175,
+  "file": "Guru Chandala Yoga.md",
+  "title": "Guru Chandala Yoga",
+  "status": "existing",
+  "ids": [
+   "guru_chandala"
+  ],
+  "effect": "Read as critical research and questioning of inherited authority.",
+  "caution": "Authority may be granted to novelty alone.",
+  "reason": ""
+ },
+ {
+  "n": 176,
+  "file": "Guru Gangadhara Yoga.md",
+  "title": "Guru Gangadhara Yoga",
+  "status": "encoded",
+  "ids": [
+   "guru_gangadhara"
+  ],
+  "effect": "Rao associates it with guiding people in distress and with piety, teaching or counselling.",
+  "caution": "Rao's account also includes disputes and periods of tight finances.",
+  "reason": ""
+ },
+ {
+  "n": 177,
+  "file": "Guru Mangala Yoga.md",
+  "title": "Guru Mangala Yoga",
+  "status": "encoded",
+  "ids": [
+   "guru_mangala",
+   "guru_mangala_bnn"
+  ],
+  "effect": "Traditionally associated with energy directed toward principles, instruction and public responsibility.",
+  "caution": "Insistence on enforcing a lesson can overwhelm others.",
+  "reason": ""
+ },
+ {
+  "n": 178,
+  "file": "Guru Pushya - Marriage Election.md",
+  "title": "Guru Pushya - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as a Thursday-Pushya combination, generally favourable but objected to for weddings.",
+  "caution": "",
+  "reason": "Muhurta: weekday and nakshatra for a marriage election."
+ },
+ {
+  "n": 179,
+  "file": "Guru Surya Yoga.md",
+  "title": "Guru Surya Yoga",
+  "status": "encoded",
+  "ids": [
+   "guru_surya"
+  ],
+  "effect": "Traditionally associated with a righteous and dignified, royal-minded outlook.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 180,
+  "file": "Guru Tara Yoga.md",
+  "title": "Guru Tara Yoga",
+  "status": "encoded",
+  "ids": [
+   "guru_tara_rao"
+  ],
+  "effect": "Rao associates it with persuasive counsel and income alongside tensions of trust in the household.",
+  "caution": "Conduct may conflict with the advice given.",
+  "reason": ""
+ },
+ {
+  "n": 181,
+  "file": "Hala Yoga.md",
+  "title": "Hala Yoga",
+  "status": "encoded",
+  "ids": [
+   "hala"
+  ],
+  "effect": "Traditionally associated with cultivation, labour and agriculture.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 182,
+  "file": "Hamsa Mahapurusha Yoga.md",
+  "title": "Hamsa Mahapurusha Yoga",
+  "status": "existing",
+  "ids": [
+   "hamsa"
+  ],
+  "effect": "Traditionally associated with learning, counsel, ethical guidance and religious esteem.",
+  "caution": "Advice may come before the circumstances are understood.",
+  "reason": ""
+ },
+ {
+  "n": 183,
+  "file": "Hara Yoga.md",
+  "title": "Hara Yoga",
+  "status": "encoded",
+  "ids": [
+   "hara"
+  ],
+  "effect": "Traditionally associated with support, learning and family resources.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 184,
+  "file": "Hari Yoga.md",
+  "title": "Hari Yoga",
+  "status": "encoded",
+  "ids": [
+   "hari"
+  ],
+  "effect": "Traditionally associated with sustenance, learning and prosperity.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 185,
+  "file": "Harihara Brahma Yoga.md",
+  "title": "Harihara Brahma Yoga",
+  "status": "encoded",
+  "ids": [
+   "harihara_brahma"
+  ],
+  "effect": "Traditionally associated with learning, truthfulness and prosperity.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 186,
+  "file": "Harsha Viparita Yoga.md",
+  "title": "Harsha Viparita Yoga",
+  "status": "encoded",
+  "ids": [
+   "harsha",
+   "harsha_workbook",
+   "harsha_phaladipika"
+  ],
+  "effect": "Traditionally associated with resilience, skill at resolving disputes and mastery over opponents.",
+  "caution": "An initial difficulty is not proof of later gain.",
+  "reason": ""
+ },
+ {
+  "n": 188,
+  "file": "Holashtaka - Regional Marriage Election.md",
+  "title": "Holashtaka - Regional Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as the eight days before Holika excluded for weddings in certain regions.",
+  "caution": "",
+  "reason": "Muhurta: a regional calendar exclusion for marriage."
+ },
+ {
+  "n": 189,
+  "file": "Homahuti Star Count.md",
+  "title": "Homahuti Star Count",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as a count of the Moon's star from the Sun's for judging the timing of a fire offering.",
+  "caution": "",
+  "reason": "Muhurta: a luminary star count used to choose a moment for homa."
+ },
+ {
+  "n": 190,
+  "file": "Hutashana Tithi Yoga.md",
+  "title": "Hutashana Tithi Yoga",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as an unfavourable weekday-tithi combination with fire imagery when choosing a moment.",
+  "caution": "",
+  "reason": "Muhurta: weekday and tithi table for elections."
+ },
+ {
+  "n": 192,
+  "file": "Indra Yoga.md",
+  "title": "Indra Yoga",
+  "status": "encoded",
+  "ids": [
+   "indra"
+  ],
+  "effect": "Traditionally associated with boldness, fame and public authority.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 193,
+  "file": "Jada Yoga.md",
+  "title": "Jada Yoga",
+  "status": "encoded",
+  "ids": [
+   "jada"
+  ],
+  "effect": "Traditionally associated with difficulties of speech or understanding.",
+  "caution": "The historical language is not an assessment of ability.",
+  "reason": ""
+ },
+ {
+  "n": 194,
+  "file": "Jaladhi Yoga.md",
+  "title": "Jaladhi Yoga",
+  "status": "encoded",
+  "ids": [
+   "jaladhi"
+  ],
+  "effect": "Traditionally associated with home, land and public works or benefaction.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 195,
+  "file": "Jamitra Dosha.md",
+  "title": "Jamitra Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as an objection when a graha occupies the 7th from the lagna or Moon of a wedding chart.",
+  "caution": "",
+  "reason": "Muhurta: marriage election chart test."
+ },
+ {
+  "n": 196,
+  "file": "Jananatpurvam Pitru Marana Yoga.md",
+  "title": "Jananatpurvam Pitru Marana Yoga",
+  "status": "encoded",
+  "ids": [
+   "jananatpurvam_pitru_marana"
+  ],
+  "effect": "A historical rule associated with birth after the father's death.",
+  "caution": "Family history, not chart geometry, establishes the chronology.",
+  "reason": ""
+ },
+ {
+  "n": 197,
+  "file": "Jara Yoga.md",
+  "title": "Jara Yoga",
+  "status": "encoded",
+  "ids": [
+   "jara"
+  ],
+  "effect": "Raman gives a historical reading of relationships outside marriage.",
+  "caution": "It does not diagnose anyone's fidelity.",
+  "reason": ""
+ },
+ {
+  "n": 198,
+  "file": "Jarajaputra Yoga.md",
+  "title": "Jarajaputra Yoga",
+  "status": "encoded",
+  "ids": [
+   "jarajaputra"
+  ],
+  "effect": "Raman gives a historical attribution concerning parentage.",
+  "caution": "A horoscope is no evidence of biological parentage.",
+  "reason": ""
+ },
+ {
+  "n": 199,
+  "file": "Jaya Yoga - Marriage Election.md",
+  "title": "Jaya Yoga - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Read as a supportive configuration for the moment of a wedding.",
+  "caution": "",
+  "reason": "Muhurta: Venus and Jupiter in the lagna of the ceremony chart."
+ },
+ {
+  "n": 200,
+  "file": "Jaya Yoga.md",
+  "title": "Jaya Yoga",
+  "status": "encoded",
+  "ids": [
+   "jaya"
+  ],
+  "effect": "Traditionally associated with victory and success over obstacles and opponents.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 201,
+  "file": "Jeevaathma Combination - Rao.md",
+  "title": "Jeevaathma Combination - Rao",
+  "status": "encoded",
+  "ids": [
+   "jeevaathma"
+  ],
+  "effect": "Rao associates the Sun-Jupiter pair with knowledge and distinction.",
+  "caution": "The pair alone leaves the occupation open.",
+  "reason": ""
+ }
+]

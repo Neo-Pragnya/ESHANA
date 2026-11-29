@@ -53,5 +53,6 @@ Read [The epistemic model](concepts/epistemic-model.md) first; everything else f
 - The big picture in diagrams: [architecture](architecture/diagrams.md). What comes next: [next steps](next-steps.md).
 - Want the guarantees? [Calculation conventions](concepts/calculation-conventions.md) and [Provenance](concepts/provenance.md).
 - Wondering how accurate it is? [Accuracy](reference/accuracy.md), measured, with the method.
+- Looking for a yoga or dosha? [All 474, with rules, sources and traditional effects](reference/yogas.md).
 - Contributing a tradition? [Rule packs](reference/rulesets.md) and the [ADRs](adr/index.md).
 - What is not done yet? The [Roadmap](roadmap.md), tracked task by task in `planning/TRACKING.md`.

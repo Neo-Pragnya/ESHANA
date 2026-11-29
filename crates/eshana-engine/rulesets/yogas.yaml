@@ -1,4 +1,4 @@
-# Rule pack: vedic.yogas@0.3
+# Rule pack: vedic.yogas@0.4 (with yoga-bank.yaml, merged into one pack)
 # Yogas and doshas as declarative conditions. Each entry states WHAT is checked; ESHANA reports whether the
 # condition holds and which grahas satisfied it. It never states what a yoga "means" (that is interpretation).
 #
@@ -16,8 +16,20 @@
 #                                                                     kind by the houses exchanged (BPHS / Phaladeepika)
 #   all_of / any_of: [conditions]      not: condition
 #   for_each_graha:  {grahas: [..], condition: <condition with graha "$g">}   one result per graha that matches
+#   in_sign:         {graha, signs: [aries..], kinds: [movable|fixed|dual|odd|even|fire|earth|air|water]}
+#   aspects:         {by: [..], to: graha | house:N | house:N@ref, min: n, or_conjunct: bool}   graha drishti
+#   combust / retrograde: {graha}        paksha: {waxing: bool}        tithi: {any_of: [1..30]}
+#   vara:            {any_of: [sunday..]}   weekday of birth from sunrise (needs a place)
+#   nakshatra:       {graha, any_of: [names or 1..27], padas: [1..4]}     degrees: {graha, min, max}
+#   varga:           {division: n, condition: <condition>}   evaluated in the divisional chart;  vargottama: {graha, division}
+#   count:           {grahas: [..], from, houses: [..], min, max}     all_in: {grahas, from, houses}
+#   sign_count:      {grahas, min, max}   distinct signs (Nabhasa sankhya)
+#   consecutive:     {grahas, from, start, length, all_occupied}     (Nabhasa akriti)
+# Graha fields also take references: lagna, lord:N, lord:N@<ref>, dispositor:<graha>, karaka:atma..dara; graha
+# lists take the sets $benefics, $malefics (natural; the Moon by its phase), $seven and $nine. Unknown keys, grahas,
+# signs, houses, nakshatras and divisions are refused when the pack loads.
 id: vedic.yogas
-version: "0.3"
+version: "0.4"
 yogas:
   - id: ruchaka
     name: Ruchaka (Pancha Mahapurusha)

@@ -1,0 +1,723 @@
+[
+ {
+  "n": 202,
+  "file": "Jyeshtha Triad - Marriage Election.md",
+  "title": "Jyeshtha Triad - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally treated as a caution when eldest-born partners marry in the month of Jyeshtha, graded by how many 'eldest' factors coincide.",
+  "caution": "Birth order and the calendar month are easily conflated with the Jyeshtha nakshatra.",
+  "reason": "Marriage election (muhurta) rule about the partners' birth order and the wedding month."
+ },
+ {
+  "n": 203,
+  "file": "KP Event Signification.md",
+  "title": "KP Event Signification",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read in KP as a test of whether a partnership event is promised through the seventh cusp sub-lord's signification of houses 2, 7 and 11.",
+  "caution": "Choosing a convenient house group after the event.",
+  "reason": "Needs KP cusp sub-lords, star-lord chains and dasha periods, which the engine does not compute."
+ },
+ {
+  "n": 204,
+  "file": "KP Period and Star-Lord Link.md",
+  "title": "KP Period and Star-Lord Link",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read in KP as combining a dasha lord's own houses with those of its star lord to judge what a period activates.",
+  "caution": "Assuming a shared star alone promises an event.",
+  "reason": "Needs dasha periods and KP sub-lord analysis, which the engine does not compute."
+ },
+ {
+  "n": 205,
+  "file": "Kahala Yoga.md",
+  "title": "Kahala Yoga",
+  "status": "encoded",
+  "ids": [
+   "kahala",
+   "kahala_row56",
+   "kahala_raman",
+   "kahala_phaladipika"
+  ],
+  "effect": "Traditionally associated with courage, boldness and command over an organisation or group.",
+  "caution": "Command can harden into stubbornness when the lagna lord is weak.",
+  "reason": ""
+ },
+ {
+  "n": 206,
+  "file": "Kaksha Anukulya.md",
+  "title": "Kaksha Anukulya",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally read as mutual agreeableness between prospective partners, judged from each Moon's sector ruler.",
+  "caution": "The two directional checks can disagree.",
+  "reason": "Marriage matching: compares the Moons of two charts."
+ },
+ {
+  "n": 207,
+  "file": "Kala Bhairava Yoga - BNN.md",
+  "title": "Kala Bhairava Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "kala_bhairava_bnn"
+  ],
+  "effect": "Associated in the Nadi list with discipline in unfamiliar work and long apprenticeship under Saturn's anchoring.",
+  "caution": "Delay may be mistaken for a curse.",
+  "reason": ""
+ },
+ {
+  "n": 208,
+  "file": "Kala Sarpa Yoga.md",
+  "title": "Kala Sarpa Yoga",
+  "status": "existing",
+  "ids": [
+   "kala_sarpa"
+  ],
+  "effect": "Read as a concentration of life's themes on one side of the nodal axis, with sustained attention to a dominant concern.",
+  "caution": "Experiences outside the dominant concern may be neglected; Raman gives it limited weight in individual charts.",
+  "reason": "The twelve house-named variants are encoded separately where they have their own notes."
+ },
+ {
+  "n": 209,
+  "file": "Kalaagni - Rao.md",
+  "title": "Kalaagni - Rao",
+  "status": "encoded",
+  "ids": [
+   "kalaagni_rao"
+  ],
+  "effect": "Rao's image joins Mars's fire with Rahu's time, read as a capacity for rapid, forceful intervention.",
+  "caution": "Readiness to act can override someone asking for restraint.",
+  "reason": ""
+ },
+ {
+  "n": 211,
+  "file": "Kalaikaraka Yoga.md",
+  "title": "Kalaikaraka Yoga",
+  "status": "encoded",
+  "ids": [
+   "kalaikaraka"
+  ],
+  "effect": "Associated by Rao with skill and recognition in the arts, including writing and the ability to teach a technique.",
+  "caution": "Artistic recognition says little about reliability in financial dealings.",
+  "reason": ""
+ },
+ {
+  "n": 212,
+  "file": "Kalanidhi Yoga - Parashari.md",
+  "title": "Kalanidhi Yoga - Parashari",
+  "status": "encoded",
+  "ids": [
+   "kalanidhi",
+   "kalanidhi_raman"
+  ],
+  "effect": "Traditionally associated with learning, accomplishment in the arts and the patronage of those in authority.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 213,
+  "file": "Kalanirdesat Putra Yoga.md",
+  "title": "Kalanirdesat Putra Yoga",
+  "status": "encoded",
+  "ids": [
+   "kalanirdesat_putra_227",
+   "kalanirdesat_putra_228"
+  ],
+  "effect": "Raman relates it to the timing of a child's birth through Jupiter, Venus and the fifth or ninth.",
+  "caution": "The positions alone do not fix any event date.",
+  "reason": ""
+ },
+ {
+  "n": 214,
+  "file": "Kalanirdesat Putranasa Yoga.md",
+  "title": "Kalanirdesat Putranasa Yoga",
+  "status": "encoded",
+  "ids": [
+   "kalanirdesat_putranasa_229",
+   "kalanirdesat_putranasa_230"
+  ],
+  "effect": "A historical category Raman associates with difficulties or loss concerning children.",
+  "caution": "It cannot establish any child's prognosis.",
+  "reason": ""
+ },
+ {
+  "n": 215,
+  "file": "Kalatra Malika Yoga.md",
+  "title": "Kalatra Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "kalatra_malika"
+  ],
+  "effect": "Raman relates this garland from the seventh to influence and standing gained through partnership.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 216,
+  "file": "Kalatramooladdhana Yoga.md",
+  "title": "Kalatramooladdhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "kalatramooladdhana"
+  ],
+  "effect": "Traditionally read as resources or wealth coming through the spouse or marriage.",
+  "caution": "Joint property and income should be kept distinct from the traditional attribution.",
+  "reason": ""
+ },
+ {
+  "n": 217,
+  "file": "Kalatrashanda Yoga.md",
+  "title": "Kalatrashanda Yoga",
+  "status": "encoded",
+  "ids": [
+   "kalatrashanda"
+  ],
+  "effect": "A historical label Raman attaches to the spouse's sexual or reproductive life.",
+  "caution": "The chart cannot establish anyone's health or sexual function.",
+  "reason": ""
+ },
+ {
+  "n": 218,
+  "file": "Kalpadruma Parijata Yoga.md",
+  "title": "Kalpadruma Parijata Yoga",
+  "status": "encoded",
+  "ids": [
+   "parijata_raman"
+  ],
+  "effect": "Traditionally associated with principled authority and support that holds across several levels of the chart.",
+  "caution": "The analysis can stop at a favourable first step.",
+  "reason": "Only Raman's rasi dispositor path is encoded; P.V.R. Narasimha Rao's four-part chain needs the navamsha host of the dispositor, which the language cannot reference."
+ },
+ {
+  "n": 219,
+  "file": "Kama Yoga.md",
+  "title": "Kama Yoga",
+  "status": "encoded",
+  "ids": [
+   "kama_phaladipika"
+  ],
+  "effect": "Mantreswara presents it through fidelity, a supportive partnership and household prosperity.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 220,
+  "file": "Kamala Yoga.md",
+  "title": "Kamala Yoga",
+  "status": "encoded",
+  "ids": [
+   "kamala"
+  ],
+  "effect": "Traditionally associated with leadership, influence and publicly visible conduct.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 222,
+  "file": "Kandaka Yoga - BNN.md",
+  "title": "Kandaka Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "kandaka_bnn"
+  ],
+  "effect": "The Nadi list associates the Mars-Rahu pair with excitability and matters of equipment or vehicles.",
+  "caution": "Difficulty may lie in an action, an instrument or a relationship.",
+  "reason": ""
+ },
+ {
+  "n": 223,
+  "file": "Kapat Yoga - BNN.md",
+  "title": "Kapat Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "kapat_bnn"
+  ],
+  "effect": "Glossed in the Nadi appendix from the perspective of one who is deceived, through the Moon-Mercury pair.",
+  "caution": "It does not mean the person practises deception.",
+  "reason": ""
+ },
+ {
+  "n": 224,
+  "file": "Kapata Yoga - Raman.md",
+  "title": "Kapata Yoga - Raman",
+  "status": "encoded",
+  "ids": [
+   "kapata_raman_202",
+   "kapata_raman_203"
+  ],
+  "effect": "Raman associates it with concealment or duplicity in dealings.",
+  "caution": "An alleged trait, not an established one.",
+  "reason": "No. 204 needs Mandi and is not encoded."
+ },
+ {
+  "n": 225,
+  "file": "Karagara Yoga.md",
+  "title": "Karagara Yoga",
+  "status": "encoded",
+  "ids": [
+   "karagara"
+  ],
+  "effect": "Traditional imagery of confinement or restriction from malefics on paired house axes.",
+  "caution": "A chart cannot establish criminal conduct or imprisonment.",
+  "reason": ""
+ },
+ {
+  "n": 226,
+  "file": "Karascheda Yoga.md",
+  "title": "Karascheda Yoga",
+  "status": "encoded",
+  "ids": [
+   "karascheda"
+  ],
+  "effect": "Historically linked with injury to the hands, a reading Raman himself questions.",
+  "caution": "The pair alone does not identify any future injury.",
+  "reason": ""
+ },
+ {
+  "n": 227,
+  "file": "Karkotak Kala Sarpa Yoga.md",
+  "title": "Karkotak Kala Sarpa Yoga",
+  "status": "encoded",
+  "ids": [
+   "karkotak_kala_sarpa"
+  ],
+  "effect": "One of twelve named Kala Sarpa forms, emphasising the eighth-second axis themes of hidden matters and resources.",
+  "caution": "Raman questions claims that it overrides other yogas.",
+  "reason": ""
+ },
+ {
+  "n": 228,
+  "file": "Karma Malika Yoga.md",
+  "title": "Karma Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "karma_malika"
+  ],
+  "effect": "Raman relates this garland from the tenth to reputation earned through work.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 229,
+  "file": "Karthari Dosha - Marriage Election.md",
+  "title": "Karthari Dosha - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as a fault when the wedding ascendant is hemmed in by malefics on both sides.",
+  "caution": "Weak, combust or debilitated enclosing grahas relieve it.",
+  "reason": "Marriage election (muhurta) rule about the ceremony ascendant."
+ },
+ {
+  "n": 230,
+  "file": "Kedara Yoga.md",
+  "title": "Kedara Yoga",
+  "status": "encoded",
+  "ids": [
+   "kedara"
+  ],
+  "effect": "Traditionally associated with cultivation, productive work and usefulness to others.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 231,
+  "file": "Kemadruma Yoga.md",
+  "title": "Kemadruma Yoga",
+  "status": "encoded",
+  "ids": [
+   "kemadruma_pvr"
+  ],
+  "effect": "A traditional image of insufficient support or resources around the Moon.",
+  "caution": "Carrying emotional labour without support.",
+  "reason": "The shorter flanks-only version (BNN, Raman) is the built-in kemadruma; only the stricter P.V.R. Narasimha Rao test is new."
+ },
+ {
+  "n": 232,
+  "file": "Kendradhipatya Dosha.md",
+  "title": "Kendradhipatya Dosha",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read as a natural benefic losing some of its beneficence when it owns an angle, especially the seventh.",
+  "caution": "Functional role depends on the benefic's other lordship.",
+  "reason": "A lordship principle that modifies interpretation; some natural benefic rules a kendra in nearly every lagna, so no distinct test is stated."
+ },
+ {
+  "n": 234,
+  "file": "Khadga Yoga.md",
+  "title": "Khadga Yoga",
+  "status": "encoded",
+  "ids": [
+   "khadga"
+  ],
+  "effect": "Traditionally associated with learning, resources and the capacity to act effectively.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 235,
+  "file": "Khala Parivartana Yoga.md",
+  "title": "Khala Parivartana Yoga",
+  "status": "existing",
+  "ids": [
+   "khala_parivartana"
+  ],
+  "effect": "Read as fluctuating fortune, with gains and setbacks through effort, communication or courage.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 236,
+  "file": "Khalwata Yoga.md",
+  "title": "Khalwata Yoga",
+  "status": "encoded",
+  "ids": [
+   "khalwata"
+  ],
+  "effect": "A historical category Raman discusses in connection with baldness.",
+  "caution": "The placement cannot determine anyone's appearance.",
+  "reason": ""
+ },
+ {
+  "n": 237,
+  "file": "Khyati Yoga.md",
+  "title": "Khyati Yoga",
+  "status": "encoded",
+  "ids": [
+   "khyati"
+  ],
+  "effect": "Mantreswara associates it with fame and recognised public responsibility.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 238,
+  "file": "Krisanga Yoga.md",
+  "title": "Krisanga Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "A historical description of a thin or lean build.",
+  "caution": "Build says little about strength, effort or health.",
+  "reason": "Needs Raman's table of 'dry' signs and grahas, which the note does not give."
+ },
+ {
+  "n": 239,
+  "file": "Krura Samyuta Dosha.md",
+  "title": "Krura Samyuta Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as a fault when the wedding star is the Sun's star or adjacent to it.",
+  "caution": "",
+  "reason": "Marriage election (muhurta) rule using the Sun's current star."
+ },
+ {
+  "n": 240,
+  "file": "Kshayaroga Yoga.md",
+  "title": "Kshayaroga Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "A historical wasting-disease category in Raman's list.",
+  "caution": "It cannot establish any illness.",
+  "reason": "Needs Mandi, an upagraha the engine does not compute."
+ },
+ {
+  "n": 241,
+  "file": "Kuhu Yoga.md",
+  "title": "Kuhu Yoga",
+  "status": "encoded",
+  "ids": [
+   "kuhu"
+  ],
+  "effect": "Traditionally read as loss of home comforts and diminished support from mother and relatives.",
+  "caution": "Branches are broad and many charts meet one.",
+  "reason": ""
+ },
+ {
+  "n": 242,
+  "file": "Kuja Mangala Dosha.md",
+  "title": "Kuja Mangala Dosha",
+  "status": "existing",
+  "ids": [
+   "manglik_lagna",
+   "manglik_moon",
+   "manglik_venus"
+  ],
+  "effect": "Traditionally associated with friction in marriage; read constructively as directness and willingness to address conflict.",
+  "caution": "Urgency may be used to overrule a partner.",
+  "reason": "Raman's southern list omits the 1st house for all three origins; the built-ins use 1, 2, 4, 7, 8, 12."
+ },
+ {
+  "n": 243,
+  "file": "Kujashtama Dosha.md",
+  "title": "Kujashtama Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as an objection when Mars is eighth from the wedding ascendant.",
+  "caution": "",
+  "reason": "Marriage election (muhurta) rule about the ceremony chart."
+ },
+ {
+  "n": 244,
+  "file": "Kulavardhana Yoga.md",
+  "title": "Kulavardhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "kulavardhana"
+  ],
+  "effect": "Traditionally associated with continuing and enhancing one's lineage or community.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 245,
+  "file": "Kulik Kala Sarpa Yoga.md",
+  "title": "Kulik Kala Sarpa Yoga",
+  "status": "encoded",
+  "ids": [
+   "kulik_kala_sarpa"
+  ],
+  "effect": "One of twelve named Kala Sarpa forms, emphasising the second-eighth axis of family resources and hidden matters.",
+  "caution": "Raman questions claims that it overrides other yogas.",
+  "reason": ""
+ },
+ {
+  "n": 246,
+  "file": "Kulika Dosha - Marriage Election.md",
+  "title": "Kulika Dosha - Marriage Election",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as an inauspicious weekday interval for beginning a wedding.",
+  "caution": "Distinct from the upagraha Gulika.",
+  "reason": "Marriage election (muhurta) rule about a weekday time interval."
+ },
+ {
+  "n": 247,
+  "file": "Kunavamsha Dosha.md",
+  "title": "Kunavamsha Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as a fault when the wedding ascendant falls in a malefic's navamsha.",
+  "caution": "",
+  "reason": "Marriage election (muhurta) rule about the ceremony ascendant."
+ },
+ {
+  "n": 248,
+  "file": "Kurma Yoga.md",
+  "title": "Kurma Yoga",
+  "status": "encoded",
+  "ids": [
+   "kurma",
+   "kurma_raman"
+  ],
+  "effect": "Traditionally associated with stability, service, fame and leadership.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 249,
+  "file": "Kushtaroga Yoga.md",
+  "title": "Kushtaroga Yoga",
+  "status": "encoded",
+  "ids": [
+   "kushtaroga_268",
+   "kushtaroga_269"
+  ],
+  "effect": "A historical skin-disease category in Raman's list.",
+  "caution": "It has no diagnostic force.",
+  "reason": ""
+ },
+ {
+  "n": 250,
+  "file": "Kusuma Yoga.md",
+  "title": "Kusuma Yoga",
+  "status": "encoded",
+  "ids": [
+   "kusuma",
+   "kusuma_raman"
+  ],
+  "effect": "Traditionally associated with community leadership, learning and generosity.",
+  "caution": "Different books give different Kusuma rules.",
+  "reason": ""
+ },
+ {
+  "n": 251,
+  "file": "Kuta Yoga - Nabhasa.md",
+  "title": "Kuta Yoga - Nabhasa",
+  "status": "encoded",
+  "ids": [
+   "kuta_nabhasa"
+  ],
+  "effect": "Traditional occupational images include forts, custody and guarding.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 252,
+  "file": "Labha Malika Yoga.md",
+  "title": "Labha Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "labha_malika"
+  ],
+  "effect": "Raman relates this garland from the eleventh to gains and social ties.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 253,
+  "file": "Lagna Malika Yoga.md",
+  "title": "Lagna Malika Yoga",
+  "status": "encoded",
+  "ids": [
+   "lagna_malika"
+  ],
+  "effect": "Raman relates this garland from the first to leadership and resources.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 254,
+  "file": "Lagnadhi Yoga.md",
+  "title": "Lagnadhi Yoga",
+  "status": "encoded",
+  "ids": [
+   "lagnadhi",
+   "lagnadhi_phaladipika"
+  ],
+  "effect": "Traditionally associated with learning, contentment and standing.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 255,
+  "file": "Lakshmi Yoga.md",
+  "title": "Lakshmi Yoga",
+  "status": "encoded",
+  "ids": [
+   "lakshmi_pvr",
+   "lakshmi_raman",
+   "lakshmi_phaladipika"
+  ],
+  "effect": "Traditionally associated with fortune, prosperity and generosity.",
+  "caution": "Inherited advantages may be taken for granted.",
+  "reason": "The built-in lakshmi (9th lord dignified in kendra or trikona) is close but omits Raman's conjunction with the lagna lord."
+ },
+ {
+  "n": 256,
+  "file": "Latta Dosha.md",
+  "title": "Latta Dosha",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated as a 'kick' from a graha to a star counted from it, objectionable for a wedding star.",
+  "caution": "",
+  "reason": "Marriage election and transit rule counting stars from grahas."
+ },
+ {
+  "n": 258,
+  "file": "Madhya Nadi - Matching.md",
+  "title": "Madhya Nadi - Matching",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Traditionally treated as unfavourable when both partners' Moons fall in the middle nadi group.",
+  "caution": "A nadi label gives no medical or hereditary diagnosis.",
+  "reason": "Marriage matching: compares two natal Moons."
+ },
+ {
+  "n": 259,
+  "file": "Madhya Vayasi Dhana Yoga.md",
+  "title": "Madhya Vayasi Dhana Yoga",
+  "status": "encoded",
+  "ids": [
+   "madhya_vayasi_dhana"
+  ],
+  "effect": "Raman associates it with wealth acquired in middle life.",
+  "caution": "No exact age follows from the title.",
+  "reason": ""
+ },
+ {
+  "n": 260,
+  "file": "Madhyama Rajju - Kerala.md",
+  "title": "Madhyama Rajju - Kerala",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "Treated in Kerala matching as a fault when both partners' stars fall in the middle rajju column.",
+  "caution": "",
+  "reason": "Marriage matching: compares two natal Moons."
+ },
+ {
+  "n": 261,
+  "file": "Maha Bhagya Yoga - BNN.md",
+  "title": "Maha Bhagya Yoga - BNN",
+  "status": "encoded",
+  "ids": [
+   "maha_bhagya_bnn"
+  ],
+  "effect": "Read in the Nadi list as fortune through the wife's earned income, via Venus and Saturn.",
+  "caution": "Whose labour produced the income matters.",
+  "reason": ""
+ },
+ {
+  "n": 262,
+  "file": "Maha Parivartana Yoga.md",
+  "title": "Maha Parivartana Yoga",
+  "status": "existing",
+  "ids": [
+   "maha_parivartana"
+  ],
+  "effect": "Traditionally associated with prosperity, status and mutually reinforcing house matters.",
+  "caution": "",
+  "reason": ""
+ },
+ {
+  "n": 263,
+  "file": "Maha Yogada Yoga.md",
+  "title": "Maha Yogada Yoga",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Read as one planet linking identity, wealth and power through the lagna, Hora Lagna and Ghati Lagna.",
+  "caution": "",
+  "reason": "Needs Hora Lagna and Ghati Lagna, special lagnas the engine does not compute."
+ },
+ {
+  "n": 264,
+  "file": "Mahabhagya Yoga - Phaladipika.md",
+  "title": "Mahabhagya Yoga - Phaladipika",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Traditionally indicates great good fortune when birth time, sex and sign parities agree.",
+  "caution": "One dignified planet cannot replace a failed parity condition.",
+  "reason": "Needs the native's sex and day or night birth, which the rule language cannot test."
+ },
+ {
+  "n": 265,
+  "file": "Mahadala - Travel Star Count.md",
+  "title": "Mahadala - Travel Star Count",
+  "status": "not_natal",
+  "ids": [],
+  "effect": "A travel star count, from the Sun's star to the Moon's, judging a moment for a journey.",
+  "caution": "",
+  "reason": "Journey election (muhurta) rule."
+ },
+ {
+  "n": 266,
+  "file": "Mahalakshmi and Narayana - Rao.md",
+  "title": "Mahalakshmi and Narayana - Rao",
+  "status": "not_computable",
+  "ids": [],
+  "effect": "Rao develops a devotional image of Lakshmi and Narayana from Jupiter, Moon and exalted Venus.",
+  "caution": "A general Moon-Venus conjunction does not reproduce the case.",
+  "reason": "A single worked example (Rama's chart) with no general rule stated."
+ },
+ {
+  "n": 267,
+  "file": "Mahapadma Kala Sarpa Yoga.md",
+  "title": "Mahapadma Kala Sarpa Yoga",
+  "status": "encoded",
+  "ids": [
+   "mahapadma_kala_sarpa"
+  ],
+  "effect": "One of twelve named Kala Sarpa forms, emphasising the sixth-twelfth axis of conflict, service and loss.",
+  "caution": "Raman questions claims that it overrides other yogas.",
+  "reason": ""
+ }
+]
