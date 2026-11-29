@@ -3,11 +3,18 @@ name: attest
 # After a version is on PyPI (SEC-03): download exactly the files PyPI serves, check them against PyPI's SHA-256,
 # write the SBOM (CycloneDX) and SHA256SUMS, attest provenance and the SBOM with GitHub's Sigstore-backed
 # attestations, and create the GitHub release with all of it attached.
-# The wheels are built and uploaded from the maintainer's machine (see docs/guides/publishing.md), so the provenance
-# records this workflow and commit observing those digests, not a build on GitHub. Verify a download with:
+# Called by release.yml after every publish (and runnable by hand for an older version). When the files were uploaded
+# from a maintainer's machine, the provenance records this workflow and commit observing those digests, not a build
+# on GitHub. Verify a download with:
 #   gh attestation verify eshana-<version>-*.whl --repo Neo-Pragnya/ESHANA
 
 on:
+  workflow_call:
+    inputs:
+      version:
+        description: "version on PyPI, e.g. 0.5.0"
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       version:

@@ -20,7 +20,7 @@ every rule is named, and **no interpretation is ever invented**.
 [![WebAssembly](https://img.shields.io/badge/studio-WebAssembly-5dade2?labelColor=1b2156)](https://github.com/Neo-Pragnya/ESHANA/blob/main/docs/adr/013-local-engine-adapter.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-58d68d?labelColor=1b2156)](https://github.com/Neo-Pragnya/ESHANA/blob/main/LICENSE)
 [![CI](https://github.com/Neo-Pragnya/ESHANA/actions/workflows/ci.yml/badge.svg)](https://github.com/Neo-Pragnya/ESHANA/actions/workflows/ci.yml)
-[![Docs site](https://github.com/Neo-Pragnya/ESHANA/actions/workflows/docs-site.yml/badge.svg)](https://neo-pragnya.github.io/ESHANA/)
+[![Release: PyPI, GitHub release and docs](https://github.com/Neo-Pragnya/ESHANA/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/Neo-Pragnya/ESHANA/actions/workflows/release.yml)
 [![Acceptance](https://img.shields.io/badge/release%20gate-122%20scenarios%20·%20PROMOTE-58d68d?labelColor=1b2156)](https://github.com/Neo-Pragnya/ESHANA/blob/main/acceptance/README.md)
 
 [**📖 Docs**](https://neo-pragnya.github.io/ESHANA/) ·

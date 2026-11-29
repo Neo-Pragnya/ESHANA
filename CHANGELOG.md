@@ -34,6 +34,12 @@ The yoga and dosha bank: 550 study notes on yogas and doshas, turned into rules 
   what became of it; `make yoga-bank` regenerates the pack, readings and both pages. The example reports, site demo
   data and gallery (new: the Yogas and doshas overview) are regenerated.
 
+- Release pipeline (`release.yml`): every merge to `main` checks the version against PyPI and GitHub, builds and
+  publishes wheels when PyPI lacks it (Linux, macOS arm64 and x86_64, Windows; trusted publishing or the `pypi`
+  environment's token), records a `pypi` deployment, creates the attested GitHub release, then deploys the docs. A
+  version published from a maintainer's machine is picked up on the next merge. Brand images for the repository's
+  social preview in `assets/brand/`.
+
 ### Fixed
 - `combust` of the Sun or a node is false rather than unknown.
 

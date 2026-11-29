@@ -1,20 +1,65 @@
 name: release
 
-# Builds abi3 wheels for Linux (x86_64, aarch64), macOS (arm64, x86_64) and Windows plus the sdist on a version tag,
-# and publishes them to PyPI with trusted publishing (OIDC): no token is stored in GitHub.
-# One-time setup on PyPI: project eshana -> Publishing -> add a GitHub publisher for this repository,
-# workflow "release.yml", environment "pypi".
-
+# One pipeline for every change that reaches main, so PyPI, the GitHub release and the docs site move together:
+#
+#   plan      the version in crates/eshana-python/pyproject.toml; is it on PyPI already, is there a GitHub release?
+#   wheels    only when PyPI does not have it: abi3 wheels for Linux (x86_64, aarch64), macOS (arm64, x86_64) and
+#             Windows, and the sdist
+#   pypi      environment "pypi" (shown under Deployments with a link to the release on PyPI): publishes the files,
+#             or, when the version was already published from a maintainer's machine, checks that it is there
+#   release   only when the GitHub release is missing: attests the files PyPI serves, attaches the SBOM and
+#             SHA256SUMS, creates v<version> (attest.yml)
+#   docs      deploys the site after PyPI has the version (docs-site.yml), so the site never shows a version that
+#             cannot be installed
+#
+# Publishing uses PyPI trusted publishing (OIDC) when it is configured for this repository (PyPI → eshana →
+# Publishing → GitHub: repository Neo-Pragnya/ESHANA, workflow release.yml, environment pypi); otherwise the
+# PYPI_API_TOKEN secret of the pypi environment. With neither, an unpublished version stops at the pypi job and says so.
 on:
   push:
-    tags: ["v*"]
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      on_pypi: ${{ steps.v.outputs.on_pypi }}
+      has_release: ${{ steps.v.outputs.has_release }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Version, PyPI and GitHub release state
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/eshana-python/pyproject.toml | head -1)
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/eshana/${version}/json")
+          on_pypi=false; [ "$code" = "200" ] && on_pypi=true
+          has_release=false; gh release view "v${version}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && has_release=true
+          {
+            echo "version=${version}"
+            echo "on_pypi=${on_pypi}"
+            echo "has_release=${has_release}"
+          } >> "$GITHUB_OUTPUT"
+          echo "eshana ${version}: on PyPI ${on_pypi}, GitHub release ${has_release}" | tee -a "$GITHUB_STEP_SUMMARY"
+
   wheels:
     name: wheels (${{ matrix.os }})
+    needs: plan
+    if: needs.plan.outputs.on_pypi != 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: true
@@ -39,7 +84,7 @@ jobs:
           cargo build -q -p eshana-wasm --release --target wasm32-unknown-unknown
           cp target/wasm32-unknown-unknown/release/eshana_wasm.wasm crates/eshana-python/python/eshana/data/eshana_engine.wasm
 
-      - name: Build (Linux, manylinux2014 via zig, both architectures)
+      - name: Build (Linux, manylinux2014 via zig, both architectures, and the sdist)
         if: runner.os == 'Linux'
         run: |
           rustup target add x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu
@@ -60,25 +105,84 @@ jobs:
           name: dist-${{ matrix.os }}
           path: dist/
 
-  publish:
-    name: publish to PyPI
-    needs: wheels
+  pypi:
+    name: PyPI
+    needs: [plan, wheels]
+    # runs after the wheels, or on its own when the version is already on PyPI (wheels skipped)
+    if: always() && needs.plan.result == 'success' && (needs.wheels.result == 'success' || needs.wheels.result == 'skipped')
     runs-on: ubuntu-latest
-    environment: pypi
+    environment:
+      name: pypi
+      url: https://pypi.org/project/eshana/${{ needs.plan.outputs.version }}/
     permissions:
-      id-token: write
+      id-token: write  # trusted publishing
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      ON_PYPI: ${{ needs.plan.outputs.on_pypi }}
     steps:
-      - name: Download
+      - name: Download the built files
+        if: env.ON_PYPI != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           path: dist
           merge-multiple: true
 
       - name: Install uv
+        if: env.ON_PYPI != 'true'
         uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081
         with:
           version: "latest"
           enable-cache: false
 
-      - name: Publish (trusted publishing)
-        run: uv publish --trusted-publishing always dist/*
+      - name: Publish (trusted publishing, or the environment's token)
+        if: env.ON_PYPI != 'true'
+        env:
+          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          ls -l dist
+          if [ -n "$PYPI_API_TOKEN" ]; then
+            uv publish --token "$PYPI_API_TOKEN" dist/*
+          else
+            uv publish --trusted-publishing always dist/* || {
+              echo "::error::PyPI refused the upload. Add a trusted publisher on PyPI (repository Neo-Pragnya/ESHANA, workflow release.yml, environment pypi) or a PYPI_API_TOKEN secret on the pypi environment."
+              exit 1; }
+          fi
+
+      - name: Wait until pip can install it
+        run: |
+          for _ in $(seq 1 60); do
+            if curl -fs "https://pypi.org/simple/eshana/" | grep -q "eshana-${VERSION}"; then
+              echo "eshana ${VERSION} is installable from PyPI" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::eshana ${VERSION} did not appear in the PyPI index"; exit 1
+
+      - name: Install and run it
+        run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q "eshana==${VERSION}"
+          /tmp/v/bin/eshana --version
+          /tmp/v/bin/eshana --compact positions --utc 2026-01-01T00:00:00Z | head -c 200; echo
+
+  release:
+    name: GitHub release
+    needs: [plan, pypi]
+    if: always() && needs.pypi.result == 'success' && needs.plan.outputs.has_release != 'true'
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/attest.yml
+    with:
+      version: ${{ needs.plan.outputs.version }}
+
+  docs:
+    name: docs site
+    needs: [plan, pypi, release]
+    if: always() && needs.pypi.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped')
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/docs-site.yml
