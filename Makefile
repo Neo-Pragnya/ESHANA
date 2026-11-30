@@ -112,6 +112,7 @@ yoga-bank:
 	.venv/bin/python scripts/yogabank/frequency.py
 	python3 scripts/build_reading_reference.py
 	.venv/bin/python scripts/yogabank/catalogue.py
+	.venv/bin/python scripts/yogabank/check_sources.py
 # Website chart gallery (CHK-22): screenshots of real reports, examples/gallery/*.webp + website/src/data/gallery.json
 gallery: reports
 	node scripts/gallery.mjs
