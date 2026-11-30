@@ -7,7 +7,7 @@ yogas:
     source: "B. V. Raman, Three Hundred Important Combinations, no. 180"
   - id: dwikalatra_bnn
     name: "Dwikalatra yoga (Venus–Mercury chain)"
-    category: bnn
+    category: marriage
     rule: "Venus linked by sign to Jupiter or to the Sun, and Mercury linked by sign to Venus (Jupiter or Sun → Venus → Mercury); linked means the same sign or the 2nd, 5th, 7th, 9th or 12th from it"
     when: {all_of: [{any_of: [{all_in: {grahas: [jupiter, venus], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [sun, venus], from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_in: {grahas: [venus, mercury], from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 25"
@@ -90,13 +90,13 @@ yogas:
     source: "B. V. Raman, Three Hundred Important Combinations, no. 97; Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.39-41"
   - id: guru_buddhi_moksha_rao
     name: "Guru Buddhi Moksha yoga"
-    category: bnn
+    category: learning
     rule: "Jupiter → Mercury → Ketu linked by sign: Mercury in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it, and Ketu so placed from Mercury"
     when: {all_of: [{all_in: {grahas: [jupiter, mercury], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [mercury, ketu], from: mercury, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "R. G. Rao, Essence of Nadi Astrology (worked case)"
   - id: guru_gangadhara
     name: "Guru Gangadhara yoga"
-    category: bnn
+    category: spiritual
     rule: "Saturn → Moon → Jupiter linked by sign: the Moon in the same sign as Saturn or in the 2nd, 5th, 7th, 9th or 12th from it, and Jupiter so placed from the Moon"
     when: {all_of: [{all_in: {grahas: [saturn, moon], from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [moon, jupiter], from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix no. 29; R. G. Rao, Essence of Nadi Astrology, pp. 35-38"
@@ -114,7 +114,7 @@ yogas:
     source: "Kapiel Raaj, Conjunctions @ The Speed of Light (2013), pp. 96-97; Mantreswara, Phaladipika (trans. G. S. Kapoor), 18.3"
   - id: guru_mangala_bnn
     name: "Guru Mangala yoga (linked by sign)"
-    category: bnn
+    category: career
     rule: "Jupiter → Mars linked by sign: Mars in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it"
     when: {all_in: {grahas: [jupiter, mars], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}
     source: "Planetary Combinations, BNN appendix no. 15"
@@ -126,7 +126,7 @@ yogas:
     source: "Astrology Group Discussion & Study, Important Yogas, row 188"
   - id: guru_tara_rao
     name: "Guru Tara yoga"
-    category: bnn
+    category: career
     rule: "Venus → Sun → Moon → Jupiter, or Venus → Jupiter → Sun → Moon, each linked to the next by sign (the same sign, or the 2nd, 5th, 7th, 9th or 12th from it)"
     when: {any_of: [{all_of: [{all_in: {grahas: [venus, sun], from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [sun, moon], from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [moon, jupiter], from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{all_in: {grahas: [venus, jupiter], from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [jupiter, sun], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [sun, moon], from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, pp. 94-95 (contents entry 62)"
@@ -217,13 +217,13 @@ yogas:
     note: "Exact exaltation degrees: Sun 10° Aries, Moon 3° Taurus, Mars 28° Capricorn, Mercury 15° Virgo, Jupiter 5° Cancer, Venus 27° Pisces, Saturn 20° Libra"
   - id: jeevaathma
     name: "Jeevaathma yoga (conjunction or opposition)"
-    category: bnn
+    category: learning
     rule: "Jupiter and the Sun in the same sign or in signs seven apart"
     when: {all_in: {grahas: [jupiter, sun], from: jupiter, houses: [1, 7]}}
     source: "R. G. Rao, Essence of Nadi Astrology, p. 156"
   - id: jeevaathma_sign_link
     name: "Jeevaathma yoga (linked by sign)"
-    category: bnn
+    category: learning
     rule: "Jupiter → Sun linked by sign: the Sun in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it"
     when: {all_in: {grahas: [jupiter, sun], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}
     source: "Planetary Combinations, BNN appendix no. 1"
@@ -264,7 +264,7 @@ doshas:
     note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: evil_spirit_rao
     name: "Evil Spirit combination"
-    category: bnn
+    category: arishta
     rule: "Mars and the Moon exchange signs (Mars in Cancer, the Moon in Aries or Scorpio) and Venus is with Mars"
     when: {all_of: [{in_sign: {graha: mars, signs: [cancer]}}, {in_sign: {graha: moon, signs: [aries, scorpio]}}, {same_sign: [mars, venus]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, p. 235"

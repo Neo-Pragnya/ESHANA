@@ -121,8 +121,9 @@ Conventions the engine applies:
   the general rule.
 - Doshas (afflictions, arishta) go under `doshas:`; everything else under `yogas:`.
 - Categories (pick one): lunar, solar, nabhasa, pancha_mahapurusha, raja, dhana, arishta, dosha, bhava (a house's
-  significations), marriage, progeny, career, learning, spiritual, bnn (Bhṛgu Nāḍī combinations), parivartana,
-  conjunction, birth_time (from tithi, nakshatra or vāra of birth), other.
+  significations), marriage, progeny, career, learning (also the arts), spiritual, parivartana, conjunction,
+  birth_time (from tithi, nakshatra or vāra of birth), other. Pick by what the combination is about, never by its
+  source: a Bhṛgu Nāḍī chain about wealth is `dhana`, one about teaching is `learning` (categories are shown to readers).
 - BNN (Bhṛgu Nāḍī) combinations "A → B → C" or "A with B" relate grahas by sign: same sign, trines (1/5/9), 2nd/12th
   and 7th count as connected. Encode a chain as `all_of` of `in_house` links, e.g. B in houses [1,2,5,7,9,12] from A,
   unless the note states a narrower relation.

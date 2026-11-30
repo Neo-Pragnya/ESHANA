@@ -54,7 +54,7 @@ yogas:
     source: "Mantreswara, Phaladipika, 6.14, 17 (trans. G. S. Kapoor)"
   - id: shakti_chalane_vaibhava_vanijya
     name: Shakti Chalane Vaibhava Vanijya yoga
-    category: bnn
+    category: career
     rule: "Venus -> Mercury -> Moon -> Mars, or Venus -> Mars -> Mercury -> Moon, each link by sign (same sign, 2nd/12th, trine or 7th)"
     when: {any_of: [{all_of: [{in_house: {graha: venus, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: moon, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mars, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{in_house: {graha: venus, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mars, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: moon, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, pp. 99-100, contents entry 71"
@@ -165,7 +165,7 @@ yogas:
     note: "Three signs of one element are Shringataka or Hala, which take precedence; the precedence of other Nabhasa figures that can fall in three signs is not applied"
   - id: special_raja_bnn
     name: Special Raja yoga
-    category: bnn
+    category: raja
     rule: "Sun -> Mars -> Jupiter -> Mercury, each link by sign (same sign, 2nd/12th, trine or 7th)"
     when: {all_of: [{in_house: {graha: sun, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mars, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: jupiter, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 24"
@@ -285,7 +285,7 @@ yogas:
     source: "Workbook Important Yogas, row 83"
   - id: tejo_agni_bnn
     name: Tejo Agni yoga
-    category: bnn
+    category: career
     rule: "Sun -> Mars, linked by sign (same sign, 2nd/12th, trine or 7th)"
     when: {all_of: [{in_house: {graha: mars, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: mars, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 5"

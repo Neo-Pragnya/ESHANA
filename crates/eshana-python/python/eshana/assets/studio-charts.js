@@ -375,7 +375,9 @@ function renderWheel(host, panel) {
   const inner = s('g', {}, rot);
   // exact-degree points on the pada ring, always: the point where each graha falls
   const pointsG = s('g', {}, inner), pointR = rashiOuter + (L.pada ? 36 : 0);
-  for (const g of GRAHA_ORDER) {
+  // drawn minor bodies first and the nine grahas last, so where an upagraha or outer planet falls on a graha the
+  // graha's dot and hover target stay on top (Upaketu a degree from Jupiter used to take Jupiter's hover)
+  for (const g of [...UPAGRAHA, ...OUTER, ...NINE]) {
     if (!GR[g]) continue; const a = angOf(GR[g].lon), [tx, ty] = pt(pointR, a);
     s('circle', { cx: tx, cy: ty, r: 5, fill: G[g].dot, stroke: '#111', 'stroke-width': 1.2, class: 'pt' }, pointsG);
     const hit = s('circle', { cx: tx, cy: ty, r: 13, class: 'pt-hit', 'data-body': g }, pointsG);

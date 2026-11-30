@@ -7,7 +7,7 @@ yogas:
     source: "Mantreswara, Phaladipika 6.14, 18 (Kapoor, pp. 62-64)"
   - id: agni_maruta_bnn
     name: Agni Maruta yoga
-    category: bnn
+    category: career
     rule: "Mars connected to Saturn (Saturn in the same sign, a trine, the 2nd/12th or the 7th from Mars)"
     when: {all_of: [{in_house: {graha: saturn, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mars, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix no. 9"
@@ -59,7 +59,7 @@ yogas:
     note: "The benefic must be a third graha, not the 1st or 2nd lord itself"
   - id: arthanariswara_bnn
     name: Arthanariswara yoga
-    category: bnn
+    category: other
     rule: "Sun connected to the Moon (Moon in the same sign, a trine, the 2nd/12th or the 7th from the Sun)"
     when: {all_of: [{in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix item 18"
@@ -72,7 +72,7 @@ yogas:
     note: "Each house of the seven-house arc is required to be occupied (one graha per house), as in the other seven-house figures"
   - id: ashtalakshmi_bnn
     name: Ashtalakshmi yoga
-    category: bnn
+    category: dhana
     rule: "Jupiter or Venus connected to Saturn, and Saturn connected to Rahu (same sign, trine, 2nd/12th or 7th)"
     when: {all_of: [{in_house: {graha: rahu, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {any_of: [{all_of: [{in_house: {graha: saturn, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: jupiter, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{in_house: {graha: saturn, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}]}]}]}
     source: "Planetary Combinations, BNN appendix item 2"
@@ -310,13 +310,13 @@ doshas:
     note: "One malefic aspect is enough; the other alternative, harsh divisional placements, is not tested"
   - id: aputra_bnn_32
     name: Aputra yoga (Sun with Rahu, Venus with Ketu)
-    category: bnn
+    category: progeny
     rule: "Chain Sun -> Rahu -> Venus -> Ketu, each linked by same sign, trine, 2nd/12th or 7th"
     when: {all_of: [{in_house: {graha: rahu, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: rahu, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: rahu, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix item 32"
   - id: aputra_bnn_33
     name: Aputra yoga (Sun with Ketu, Venus with Rahu)
-    category: bnn
+    category: progeny
     rule: "Chain Sun -> Ketu -> Venus -> Rahu, each linked by same sign, trine, 2nd/12th or 7th"
     when: {all_of: [{in_house: {graha: ketu, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: rahu, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix item 33"

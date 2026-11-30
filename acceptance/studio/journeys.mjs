@@ -281,10 +281,19 @@ await journey("strength, aṣṭakavarga and daśā show their tables", async ()
 
 await journey("hovering a graha on the chakra animates where it aspects", async () => {
   await go("#/chakra", 1600);
+  // every one of the nine grahas can be pointed at: no upagraha or outer planet's target lies over it (on one chart
+  // Upaketu, a degree from Jupiter, took Jupiter's hover)
+  const covered = await evaluate(`(() => { const bad = [];
+    for (const g of NINE) { const c = document.querySelector('#chakra svg.wheel .pt-hit[data-body=' + g + ']'); if (!c) continue;
+      c.scrollIntoView({ block: 'center' }); const b = c.getBoundingClientRect();
+      const e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      if (!e || !e.matches('.pt-hit') || !NINE.includes(e.dataset.body)) bad.push(g + ' under ' + (e ? (e.dataset && e.dataset.body) || e.tagName : 'nothing')); }
+    return bad; })()`);
+  expect(covered.length === 0, "a graha's hover target is covered on the chakra: " + covered.join(', '));
   const pos = await evaluate(`(() => { const c = document.querySelector('#chakra svg.wheel .pt-hit[data-body=jupiter]'); c.scrollIntoView({ block: 'center' }); const b = c.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()`);
   await mouse(pos[0], pos[1]); await sleep(700);
   const r = await evaluate(`(() => { const svg = document.querySelector('#chakra svg.wheel'); const f = svg.querySelector(':scope > .aflow');
-    const anim = f ? getComputedStyle(f.querySelector('.af')).animationName : null;
+    const af = f && f.querySelector('.af'), anim = af ? getComputedStyle(af).animationName : null;
     return { flow: f ? f.querySelectorAll('path.af').length : 0, dots: f ? f.querySelectorAll('.af-dot animateMotion').length : 0, anim,
       cells: svg.querySelectorAll('.centre .cell.aspected').length, lit: svg.querySelectorAll('.seg.hot[data-kind=rashi]').length }; })()`);
   const expectN = await evaluate(`aspectTargets('jupiter').length`);

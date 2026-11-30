@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""No sources in what readers see (owner's request, 2026-11-30): yoga names, rules, notes and `partial` texts in the
+"""No sources in what readers see (owner's request, 2026-11-30): yoga names, categories, rules, notes and `partial` texts in the
 rule packs, and the effect, caution and reason texts of the study-note batches, must not name a book, author,
 translator, workbook row, entry number or appendix. The `source` field stays in the packs for maintainers.
 
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SHOWN = ("name", "rule", "note", "partial")
+SHOWN = ("name", "category", "rule", "note", "partial")
 # book, author and catalogue words; "Parijata", "Bhagya" and the like are yoga names, so only titles are listed
 PATTERN = re.compile(
     r"\b(Raman|Mantreswara|Mantreshwara|Kapoor|Phala ?d[ie]e?pika|Phaladipika|Saravali|Jataka Parijata|"
