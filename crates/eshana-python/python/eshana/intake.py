@@ -23,6 +23,7 @@ Nothing leaves the machine: the form has no external assets and the server answe
 from __future__ import annotations
 
 import html
+import json
 import re
 import secrets
 import sys
@@ -34,9 +35,15 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlsplit
 
+from .places import ATTRIBUTION as PLACES_ATTRIBUTION
+from .places import countries as place_countries
+from .places import search as place_search
+from .places import zone_countries
+
 AYANAMSHAS = ("lahiri", "raman", "krishnamurti", "fagan_bradley", "yukteshwar", "jn_bhasin", "ushashashi", "sassanian",
               "deluce", "djwhal_khul", "true_citra", "true_revati", "true_pushya", "true_mula")
-HOUSES = ("whole_sign", "equal", "placidus")
+HOUSES = ("whole_sign", "equal", "placidus", "porphyry", "sripati", "koch", "regiomontanus", "campanus", "alcabitius",
+          "topocentric", "morinus", "meridian")
 LOCALES = ("en", "hi")
 FOLDS = ("reject", "earliest", "latest")
 MAX_BODY = 32 * 1024
@@ -194,7 +201,8 @@ _CSS = """
 main{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem}h1{font-size:1.6rem;margin:0 0 .25rem}
 p.lead{color:var(--mut);margin:0 0 1.5rem}fieldset{border:1px solid var(--line);border-radius:10px;background:var(--card);
 margin:0 0 1rem;padding:1rem 1.1rem}legend{font-weight:600;padding:0 .3rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem 1rem}.wide{grid-column:span 2}
+@media (max-width:30rem){.wide{grid-column:auto}}
 label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.2rem}.hint{font-size:.8rem;color:var(--mut);margin:.2rem 0 0}
 input,select{width:100%;font:inherit;padding:.45rem .55rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
 input:focus,select:focus,button:focus{outline:3px solid var(--acc);outline-offset:1px}
@@ -214,6 +222,34 @@ _JS = """
   function sync(){t.disabled=u.checked; t.required=!u.checked;}
   u.addEventListener('change',sync); sync();
   f.addEventListener('submit',function(){var b=document.getElementById('go'); b.disabled=true; b.textContent='Computing the chart\\u2026';});
+  // place finder: country + name -> the offline gazetteer on this machine; a pick fills label, coordinates and zone
+  var pc=document.getElementById('place_country'), ps=document.getElementById('place_search'),
+      pl=document.getElementById('place_hits'), pm=document.getElementById('place_search-m'),
+      url=f.getAttribute('action').replace(/chart$/,'places'), hits={}, timer=0, seq=0;
+  try{var zc=JSON.parse(document.getElementById('zone-countries').textContent), z=Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if(pc && !pc.value && zc[z]){pc.value=zc[z];}}catch(e){}
+  function fill(p){
+    document.getElementById('place_label').value=p.label;
+    document.getElementById('latitude').value=p.latitude;
+    document.getElementById('longitude').value=p.longitude;
+    tz.value=p.timezone; off.value='';
+    pm.textContent='Filled from GeoNames: '+p.label+' \\u00b7 '+p.latitude+', '+p.longitude+' \\u00b7 '+p.timezone+'. Edit any of them if the record says otherwise.';
+  }
+  function look(){
+    var q=ps.value.trim(); if(hits[q]){fill(hits[q]);return;}
+    if(q.length<2){pl.innerHTML='';return;}
+    var my=++seq;
+    fetch(url+'?q='+encodeURIComponent(q)+'&country='+encodeURIComponent(pc.value),{credentials:'same-origin'})
+      .then(function(r){return r.json();}).then(function(list){
+        if(my!==seq)return; pl.innerHTML=''; hits={};
+        list.forEach(function(p){var o=document.createElement('option'); o.value=p.label;
+          o.label=(p.matched?'('+p.matched+') ':'')+p.timezone+' \\u00b7 pop '+p.population.toLocaleString(); pl.appendChild(o); hits[p.label]=p;});
+        pm.textContent=list.length?list.length+' match'+(list.length===1?'':'es')+'; pick one to fill the coordinates and time zone.':'No place with 5,000+ people by that name here; enter the coordinates below.';
+        if(hits[ps.value.trim()]){fill(hits[ps.value.trim()]);}
+      }).catch(function(){});
+  }
+  if(ps){ps.addEventListener('input',function(){clearTimeout(timer); var q=ps.value.trim(); if(hits[q]){fill(hits[q]);return;} timer=setTimeout(look,180);});
+         pc.addEventListener('change',function(){hits={}; if(ps.value.trim().length>1){look();}});}
   var a=document.querySelector('.alert'); if(a){a.focus();}
 })();
 """
@@ -264,9 +300,13 @@ def render_form(state: _State, values: Optional[Dict[str, str]] = None, errors: 
         alert = (f'<div class="alert" role="alert" tabindex="-1"><strong>The chart was not created.</strong>{eng}'
                  + (f"<ul>{items}</ul>" if items else "") + "</div>")
     zones = "".join(f'<option value="{z}">' for z in _zones())
+    country_opts = '<option value="">Any country</option>' + "".join(
+        f'<option value="{c}">{_esc(n)}</option>' for c, n in place_countries())
     library = (f'<fieldset><legend>Profile library</legend>{chk("save_profile", "Save this birth as a profile revision")}'
                f'<p class="hint">Library file: {_esc(state.library)}. A save adds a revision; nothing is overwritten.</p>'
                f'</fieldset>') if state.library else ""
+    # built outside the f-string: an expression with a backslash in it is a syntax error before Python 3.12
+    zone_json = json.dumps(zone_countries()).replace("</", "<\\/")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>New chart · ESHANA</title>
 <style>{_CSS}</style></head><body><main>
@@ -295,10 +335,16 @@ this page then shows it and the command finishes.</p>
 </div></details>
 </fieldset>
 <fieldset><legend>Birth place</legend><div class="grid">
+<div><label for="place_country">Country</label><select id="place_country">{country_opts}</select></div>
+<div class="wide"><label for="place_search">Find the place</label>
+<input id="place_search" type="search" list="place_hits" placeholder="Type a town or city, e.g. Madurai" autocomplete="off"
+ aria-describedby="place_search-m"><datalist id="place_hits"></datalist>
+<p class="hint" id="place_search-m" aria-live="polite">Pick a match to fill the coordinates and time zone; you can still edit them.</p></div>
 {fld("place_label", "Place name", hint="Only a label; the coordinates are used")}
 {fld("latitude", "Latitude (°, north +)", "number", step="any", min="-90", max="90")}
 {fld("longitude", "Longitude (°, east +)", "number", step="any", min="-180", max="180")}
-</div><p class="hint">Without coordinates there are no houses or lagna.</p></fieldset>
+</div><p class="hint">Without coordinates there are no houses or lagna. {_esc(PLACES_ATTRIBUTION)}; places with 5,000 or more
+people, found on this machine.</p></fieldset>
 <fieldset><legend>Settings</legend><div class="grid">
 {sel("ayanamsha", "Ayanāṃśa", AYANAMSHAS)}
 {sel("houses", "Vedic houses", HOUSES)}
@@ -309,7 +355,8 @@ this page then shows it and the command finishes.</p>
 <button id="go" type="submit">Create chart</button>
 </form>
 <footer>Served only to this machine (127.0.0.1). Closing this tab does not stop the command; Ctrl-C in the terminal does.</footer>
-</main><script>{_JS}</script></body></html>"""
+</main><script type="application/json" id="zone-countries">{zone_json}</script>
+<script>{_JS}</script></body></html>"""
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -335,7 +382,7 @@ def _handler(state: _State) -> type:
             self.send_header("X-Frame-Options", "DENY")
             if strict:
                 self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; "
-                                 "script-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'")
+                                 "script-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'")
             for k, x in (headers or {}).items():
                 self.send_header(k, x)
             self.end_headers()
@@ -366,6 +413,16 @@ def _handler(state: _State) -> type:
                     self._send(303, b"", headers={"Location": f"/{state.token}/chart"})
                 else:
                     self._send(200, render_form(state).encode())
+            elif rest == "places":  # the place finder: offline gazetteer search, JSON
+                q = parse_qs(urlsplit(self.path).query)
+                try:
+                    hits = place_search((q.get("q") or [""])[0][:80], (q.get("country") or [""])[0] or None, limit=12)
+                except ValueError:
+                    hits = []
+                body = json.dumps([{"label": p.label, "name": p.name, "admin1": p.admin1, "country": p.country,
+                                    "latitude": p.latitude, "longitude": p.longitude, "timezone": p.timezone,
+                                    "population": p.population, "matched": p.matched} for p in hits], ensure_ascii=False)
+                self._send(200, body.encode(), "application/json; charset=utf-8")
             elif rest == "chart" and state.path is not None:
                 self._send(200, state.path.read_bytes(), strict=False)
                 state.served.set()

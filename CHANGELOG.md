@@ -5,6 +5,57 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-11-30
+
+### Fixed
+- `eshana report` and `eshana new` failed to start on Python 3.9, 3.10 and 3.11 with 0.5.4 (a `SyntaxError` in the
+  new place-finder form: a backslash inside an f-string expression, which only Python 3.12 and later accept). Every
+  other command was unaffected.
+
+### Added
+- A release gate for the oldest Python the package supports (`requires-python`, 3.9): `make verify` compiles every
+  module with it, and `make publish` first installs the built wheel on it, imports every module and runs the
+  commands served by Python. Run against the published 0.5.4 wheel, it reports exactly this failure.
+- The rendering-load journeys run with animations on even where the system asks for reduced motion (Windows Server
+  runners do), so the Windows job checks the animated path a desktop would run.
+
+## [0.5.4] - 2026-11-30
+
+### Fixed
+- A studio file could make the whole computer sluggish or freeze (on macOS the window server stalls and restarts)
+  while the browser itself reported nothing. Three causes, all fixed:
+  - the animated star background started another full-screen drawing loop every time the tab or window was hidden
+    and shown again; after some switching, dozens redrew the screen at once. Now there is never more than one loop,
+    it draws at most 30 frames a second at 1x pixel density, and it pauses when the tab is hidden, the window is not
+    focused, or nothing has been touched for 30 seconds (any input resumes it);
+  - every card, the sidebar and the download buttons were translucent with a backdrop blur, which the GPU had to
+    recompute every frame over the moving background (over 300 blurred layers on the yogas page); they are now
+    opaque panels, and only the top bar keeps its blur;
+  - the transit and progression play loops kept running after leaving their page; leaving a page now stops them.
+    The brand mark and page icons play a few cycles and rest instead of animating forever.
+- The docs site had the same kind of load on its home page: the hero drew two full-size canvases at full frame rate
+  and full Retina density, the four headline particle systems redrew every frame while the pointer rested anywhere in
+  the hero, and six decorative CSS animations never stopped. Now every canvas runs at most one loop at 30 frames a
+  second (the hero at 1.5x density, the ambient sky behind every page at 1x), draws nothing when off screen, hidden
+  or idle for 30 seconds, the particles stop once the letters settle, and decorative animations rest after a few
+  cycles (hover plays them again).
+
+### Added
+- Place finder, offline: `eshana places NAME [--country C]` gives a birth place's coordinates and IANA time zone from
+  a bundled gazetteer (every place with 5,000 or more people, about 70,000 in 245 countries, from GeoNames under
+  CC BY 4.0; historic names of large cities such as Madras, Bombay and Calcutta match). `eshana new` has a country
+  list (pre-selected from the browser's zone) and a town search that fills the place, coordinates and time zone.
+  `eshana report --city NAME [--country C]` does the same from the command line, filling only what was not given and
+  printing what it used; an ambiguous name is refused with the candidates.
+- `eshana report` without `-o` writes `<name>-<date>.html` in the current folder when run in a terminal (it used to
+  print the whole page on the screen); piped, it still writes to stdout.
+- All twelve house systems in `eshana report --houses/--western-houses` and the `eshana new` form.
+- The same guards for the site ("the site stays light": one loop per animated canvas after hide and show, no frames
+  after 31 s without input, no endless CSS animations), and a Windows job that runs the rendering-load journeys for
+  the studio and the site in Chrome on Windows.
+- A browser journey that guards the studio's rendering fixes: after the tab is hidden and shown four times, one sky loop runs (the
+  0.5.3 file ran five); at most a few blurred layers; play loops stop when the page is left.
+
 ## [0.5.3] - 2026-11-29
 
 The yoga and dosha bank: 550 study notes on yogas and doshas, turned into rules the engine checks on every chart.

@@ -963,6 +963,7 @@ function revolutionsSection() {
   const play = h('button', { class: 'btn', id: 'rev-play', onclick: () => {
     if (REV_PLAY) { cancelAnimationFrame(REV_PLAY); REV_PLAY = null; play.textContent = '▶ Play'; return; }
     play.textContent = '❚❚ Pause'; let last = 0;
+    onLeave(() => { if (REV_PLAY) { cancelAnimationFrame(REV_PLAY); REV_PLAY = null; } });
     const loop = ts => { if (ts - last > 120) { last = ts; REV_T += REV_STEP * 864e5; if (REV_T > t1) REV_T = t0; draw(); } REV_PLAY = requestAnimationFrame(loop); };
     REV_PLAY = requestAnimationFrame(loop);
   } }, '▶ Play');

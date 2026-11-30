@@ -23,9 +23,14 @@ if (!dist || !existsSync(join(dist, "index.html"))) {
 if (shots) mkdirSync(shots, { recursive: true });
 // the site's base path (SITE_BASE at build time); pages and assets live under it
 let base = args.includes("--base") ? args[args.indexOf("--base") + 1] : "/";
+// Git Bash on Windows rewrites a leading-slash argument such as /ESHANA/ into C:/Program Files/Git/ESHANA/; the pages
+// would then load under that prefix while their /ESHANA/ assets 404, so refuse it instead of failing every journey
+if (/^[A-Za-z]:[\\/]/.test(base)) { console.error(`--base ${base} is a Windows path: run from PowerShell or set MSYS_NO_PATHCONV=1`); process.exit(2); }
 if (!base.startsWith("/")) base = "/" + base;
 if (!base.endsWith("/")) base += "/";
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"].find(existsSync);
 if (!CHROME) { console.error("Chrome not found; set CHROME=/path/to/chrome"); process.exit(2); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -74,6 +79,9 @@ const evaluate = async (expr) => {
   return r.result?.result?.value;
 };
 await send("Runtime.enable"); await send("Page.enable");
+// the animated path is the one that can load the compositor: test it even where the OS asks for reduced motion
+// (Windows Server runners do, with system animations off), as a desktop with animations on would run it
+await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 const viewport = (width, height, mobile = false) => send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
 const go = async (hash, settle = 1400) => { await evaluate(`location.hash = ${JSON.stringify(hash)}`); await sleep(settle); };
 const shot = async (name) => { if (!shots) return; const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }); writeFileSync(join(shots, name + ".png"), Buffer.from(r.result.data, "base64")); };
@@ -81,7 +89,10 @@ const mouse = (x, y, type = "mouseMoved") => send("Input.dispatchMouseEvent", { 
 const click = async (x, y) => { await mouse(x, y); await mouse(x, y, "mousePressed"); await mouse(x, y, "mouseReleased"); };
 
 const results = [];
+// JOURNEY_ONLY=<text>[|<text>…] runs only the journeys whose name contains one of those texts
+const ONLY = process.env.JOURNEY_ONLY || "";
 async function journey(name, fn) {
+  if (ONLY && !ONLY.split("|").some((o) => name.includes(o))) return;
   const started = Date.now(); problems = [];
   try {
     const detail = (await fn()) || "";
@@ -195,6 +206,48 @@ await journey("theme toggles and is remembered", async () => {
   await shot("home-" + after);
   await evaluate(`document.getElementById('theme-toggle').click()`);
   return `${before} → ${after}`;
+});
+
+await journey("the site stays light: one loop per animation after hide and show, nothing drawn when idle, no endless CSS animations", async () => {
+  // a page that keeps redrawing, re-blurring or animating forever saturates the GPU compositor (macOS WindowServer,
+  // Windows DWM) while looking fine; this guards the home page, the heaviest one
+  try {
+    await open("/", 2500);
+    await evaluate(`(() => { window.__raf = {}; window.__ref = 0; const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = cb => raf(t => { const n = cb.name || 'anon'; window.__raf[n] = (window.__raf[n] || 0) + 1; cb(t); });
+      (function ref() { window.__ref++; raf(ref); })(); return 1; })()`);
+    for (let k = 0; k < 4; k++) {   // another tab in front, then back: the page is really hidden in between
+      const t2 = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
+      await sleep(500); await fetch(`http://127.0.0.1:${port}/json/activate/${target.id}`); await sleep(500);
+      await fetch(`http://127.0.0.1:${port}/json/close/${t2.id}`); await sleep(200);
+    }
+    await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    const wiggle = async (ms) => { const t0 = Date.now(); let k = 0; while (Date.now() - t0 < ms) { await mouse(1100 + (k++ % 30) * 6, 700); await sleep(80); } };
+    await wiggle(400); await evaluate(`window.__raf = {}; window.__ref = 0`); await wiggle(2000);
+    const busy = await evaluate(`({ raf: window.__raf, ref: window.__ref })`);
+    const loops = Object.entries(busy.raf).map(([k, v]) => [k, v / Math.max(1, busy.ref)]);
+    expect(loops.length > 0, "nothing animates while the pointer moves");
+    // each universe canvas (the hero and the ambient sky share one loop function) may run one loop; the pointer is
+    // kept away from the headline, so its particles should be at rest
+    const instances = await evaluate(`document.querySelectorAll('canvas[data-universe]').length`);
+    const total = loops.reduce((a, [, r]) => a + r, 0);
+    expect(total <= instances + 0.3, `${total.toFixed(2)} loops per frame for ${instances} animated canvases after hide and show: ${JSON.stringify(loops)}`);
+    await sleep(31000);   // no input for longer than the idle pause
+    await evaluate(`window.__raf = {}; window.__ref = 0`); await sleep(1500);
+    const idle = await evaluate(`Object.values(window.__raf).reduce((a, b) => a + b, 0)`);
+    expect(idle === 0, `${idle} animation frames were drawn after 31 s without input`);
+    // decorative animations may loop while hovered (the wheel spins under the pointer); at rest none may run forever,
+    // so the pointer leaves the page before they are counted
+    await mouse(-20, -20); await sleep(300);
+    const css = await evaluate(`({ infinite: document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity)
+        .map(a => { const e = a.effect.target; return (a.animationName || 'animation') + ' on ' + (e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.getAttribute('class') ? '.' + String(e.getAttribute('class')).trim().split(/\\s+/).join('.') : '') + (e.matches(':hover') ? ' (hovered)' : '') : '?'); }),
+      blurred: [...document.querySelectorAll('*')].filter(e => getComputedStyle(e).backdropFilter !== 'none').length })`);
+    expect(css.infinite.length === 0, `${css.infinite.length} CSS animations run forever: ${css.infinite.join(", ")}`);
+    expect(css.blurred <= 2, `${css.blurred} backdrop-blurred elements`);
+    return `${loops.map(([k, r]) => `${k} ${r.toFixed(2)}`).join(", ")} loops per frame; 0 frames when idle; ${css.blurred} blurred, no endless animations`;
+  } finally {
+    await send("Emulation.setFocusEmulationEnabled", { enabled: false });
+  }
 });
 
 await journey("reduced motion draws one still frame", async () => {

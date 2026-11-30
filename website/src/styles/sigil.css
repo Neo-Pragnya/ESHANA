@@ -63,3 +63,10 @@
 @media (prefers-reduced-motion: reduce) {
   .sigil * { animation: none !important; transition: none !important; }
 }
+
+/* Motion that never stops keeps the GPU compositor busy while someone only reads (macOS WindowServer, Windows DWM):
+   the mark and the always-live sigils play a few cycles and rest; hovering or focusing their link plays them again. */
+.sg-eshana .gb1, .sg-eshana .gb2, .sg-eshana .gb3 { animation-iteration-count: 3; }
+.sg-eshana .gb-precess { animation-iteration-count: 1; }
+.sigil.sg-live :is(.sg-spin, .sg-spin-rev, .sg-head, .sg-bindu) { animation-iteration-count: 4; }
+:is(a, .brand):is(:hover, :focus-visible) .sg-eshana :is(.gb, .gb-precess) { animation-iteration-count: infinite; }

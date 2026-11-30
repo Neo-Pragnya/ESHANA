@@ -1,6 +1,6 @@
 .PHONY: gallery yoga-bank help install fmt fmt-check lint test py-test verify build build-release wheel acceptance acceptance-wheel \
         scan deny audit fuzz perf sbom golden accuracy demo docs-check docs-site tracking tracking-check clean \
-        accuracy-suite accuracy-report reference diagrams reports dist dist-linux publish publish-test
+        accuracy-suite accuracy-report reference diagrams reports dist dist-linux publish publish-test py-compat py-compat-wheel
 
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' crates/eshana-python/pyproject.toml | head -1)
 
@@ -31,8 +31,18 @@ py-test: build-release wasm
 	cd crates/eshana-python && VIRTUAL_ENV=$(CURDIR)/.venv $(CURDIR)/.venv/bin/maturin develop -q --uv
 	ESHANA_BIN=$(CURDIR)/target/release/eshana .venv/bin/python -m pytest crates/eshana-python/tests -q
 
-# fmt + clippy (deny warnings) + every Rust test + Python tests + tracker freshness
-verify: fmt-check lint test py-test tracking-check accuracy-suite
+# The oldest Python the wheel claims (requires-python). Tests run on the dev interpreter, so syntax or import-time code
+# that only a newer Python accepts is checked here: 0.5.4 shipped an f-string that 3.9-3.11 refuse.
+PY_MIN := $(shell sed -n 's/^requires-python = ">=\(.*\)"/\1/p' crates/eshana-python/pyproject.toml | head -1)
+py-compat:
+	uv run -q --no-project --python $(PY_MIN) python -I scripts/py_compat.py
+# the built wheel in dist/ on that Python: every module imports and the Python-served commands start (before an upload)
+py-compat-wheel:
+	uv run -q --no-project --isolated --python $(PY_MIN) --no-index --find-links dist --with eshana==$(VERSION) \
+	  python -I scripts/py_compat.py --wheel
+
+# fmt + clippy (deny warnings) + every Rust test + Python tests (and compile on the oldest Python) + tracker freshness
+verify: fmt-check lint test py-compat py-test tracking-check accuracy-suite
 
 build:
 	cargo build --workspace --exclude eshana-python
@@ -128,11 +138,11 @@ dist-linux: wasm
 	cd crates/eshana-python && VIRTUAL_ENV=$(CURDIR)/.venv $(CURDIR)/.venv/bin/maturin build --release --zig \
 	  --target aarch64-unknown-linux-gnu --compatibility manylinux2014 --out ../../dist
 # Only the UV_PUBLISH_TOKEN* lines of .env are read; the token is never printed.
-publish-test:
+publish-test: py-compat-wheel
 	@set -a; eval "$$(grep -E '^UV_PUBLISH_TOKEN_TESTPYPI=' .env)"; set +a; \
 	  UV_PUBLISH_TOKEN="$$UV_PUBLISH_TOKEN_TESTPYPI" uv publish --publish-url https://test.pypi.org/legacy/ \
 	  dist/eshana-$(VERSION)*
-publish:
+publish: py-compat-wheel
 	@set -a; eval "$$(grep -E '^UV_PUBLISH_TOKEN=' .env)"; set +a; uv publish dist/eshana-$(VERSION)*
 
 # ── acceptance (capability scenarios + release gate) ─────────────────────────────────────────────────────────

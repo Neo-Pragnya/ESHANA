@@ -816,7 +816,8 @@ def birth_report(ctx: Any, *, name: Optional[str] = None, gender: Optional[str] 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="eshana report", description="Write a self-contained, interactive HTML chart studio.",
                                 epilog="To be guided by a form in the browser instead, run `eshana new` (eshana new --help).")
-    p.add_argument("-o", "--output", default="-", help="output .html file (default: stdout)")
+    p.add_argument("-o", "--output", help="output .html file, or - for stdout (default: <name>-<date>.html in this folder when "
+                                          "run in a terminal, stdout when piped)")
     p.add_argument("--from-json", nargs="+", metavar="FILE", help="render envelopes saved from the eshana CLI instead")
     p.add_argument("--date", help="local date YYYY-MM-DD")
     p.add_argument("--time", help="local time HH:MM[:SS]; omit for an unknown birth time")
@@ -827,6 +828,9 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--uncertainty-minutes", type=float)
     p.add_argument("--lat", type=float)
     p.add_argument("--lon", type=float)
+    p.add_argument("--city", help="birth place by name, from the offline gazetteer: fills --lat, --lon, --tz and --place "
+                                  "when they are not given, e.g. 'Chennai' or 'San Jose, California' (eshana places)")
+    p.add_argument("--country", help="country of --city: ISO code (IN) or name (India)")
     p.add_argument("--name", help="name (display and numerology)")
     p.add_argument("--gender", choices=["male", "female"], help="gender (shown with the name; picks the Kua number)")
     p.add_argument("--place", dest="place_label", help="place label shown in the report")
@@ -834,8 +838,9 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--ayanamsha", default="lahiri", choices=["lahiri", "raman", "krishnamurti", "fagan_bradley", "yukteshwar",
                                                             "jn_bhasin", "ushashashi", "sassanian", "deluce", "djwhal_khul",
                                                             "true_citra", "true_revati", "true_pushya", "true_mula"])
-    p.add_argument("--houses", default="whole_sign", choices=["whole_sign", "equal", "placidus"], help="Vedic houses")
-    p.add_argument("--western-houses", default="placidus", choices=["whole_sign", "equal", "placidus"])
+    from .intake import HOUSES
+    p.add_argument("--houses", default="whole_sign", choices=HOUSES, help="Vedic houses")
+    p.add_argument("--western-houses", default="placidus", choices=HOUSES)
     p.add_argument("--node", default="mean", choices=["mean", "true"])
     p.add_argument("--divisions", default=",".join(str(d) for d in ALL_DIVISIONS))
     p.add_argument("--features", default="all", help="Vedic features (comma list) or all, or none")
@@ -883,6 +888,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         from .intake import main as new_main
         return new_main(args[1:])
     a = _parser().parse_args(args)
+    if a.city:  # a place by name: fill only what was not given, and say what was used
+        from .places import find_place
+        try:
+            pl = find_place(a.city, a.country)
+        except (ValueError, LookupError) as e:
+            print(f"eshana report: {e}", file=sys.stderr)
+            return 2
+        if a.lat is None and a.lon is None:
+            a.lat, a.lon = pl.latitude, pl.longitude
+        if not (a.tz or a.offset_minutes is not None or a.utc):
+            a.tz = pl.timezone
+        a.place_label = a.place_label or pl.label
+        print(f"place: {pl.label} ({a.lat:.4f}, {a.lon:.4f}, {a.tz or 'offset given'})", file=sys.stderr)
     sections = a.sections.split(",") if a.sections else None
     defaults = {k: v for k, v in {"icons": a.icons, "chart": a.chart_style, "centre": a.centre}.items() if v}
     try:
@@ -934,12 +952,26 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except (EshanaError, ValueError) as e:
         print(f"eshana report: {e}", file=sys.stderr)
         return 2
-    if a.output == "-":
+    out = a.output
+    if out is None:
+        # in a terminal, write a file (as `eshana new` does) rather than pour megabytes of HTML onto the screen;
+        # piped (`eshana report … > x.html`, `| gzip`), stdout as before
+        if sys.stdout.isatty():
+            from pathlib import Path
+            from .intake import _slug
+            stem = f"{_slug(a.name or a.title)}-{(a.date or (a.utc or '')[:10] or 'chart')}"
+            path, k = Path(f"{stem}.html"), 2
+            while path.exists():
+                path, k = Path(f"{stem}-{k}.html"), k + 1
+            out = str(path)
+        else:
+            out = "-"
+    if out == "-":
         sys.stdout.write(page)
     else:
-        with open(a.output, "w", encoding="utf-8") as fh:
+        with open(out, "w", encoding="utf-8") as fh:
             fh.write(page)
-        print(f"wrote {a.output} ({len(page):,} bytes)", file=sys.stderr)
+        print(f"wrote {out} ({len(page):,} bytes)", file=sys.stderr)
     return 0
 
 
