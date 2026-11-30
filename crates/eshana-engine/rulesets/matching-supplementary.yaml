@@ -2,7 +2,7 @@
 # none changes the 36-point score. Nakṣatra indices are 0–26 from Aśvinī; sign indices 0–11 from Meṣa.
 # Partner `a` takes the role classical tables give the groom, `b` the bride; directional factors count from b to a.
 id: matching.supplementary
-version: "0.1"
+version: "0.2"
 
 rajju:
   # The 27 nakṣatras run up and down the body of a rope in blocks of nine: foot, waist, navel, neck, head, neck,
@@ -20,9 +20,9 @@ mahendra:
   counts: [4, 7, 10, 13, 16, 19, 22, 25]
 
 stri_dirgha:
-  # Count from b's nakṣatra to a's. Present (favourable) when the count exceeds the threshold. Some texts use 9 as a
-  # middle grade; the threshold is part of the rule id.
-  threshold: 13
+  # Count from b's nakṣatra to a's. Present (favourable) when the count exceeds the threshold: beyond the 9th, as in the
+  # owner's matching notes (some authorities accept beyond the 7th; 0.1 used 13). Same threshold as the poruthams pack.
+  threshold: 9
 
 manglik:
   houses: [1, 2, 4, 7, 8, 12]

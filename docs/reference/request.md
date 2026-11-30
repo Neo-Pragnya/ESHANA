@@ -32,6 +32,7 @@ meaning).
 | `graph` | `chart` (a chart request with `system`), `format` |
 | `panchanga` | `chart` (a chart request with `place`, sidereal), `natal_moon_deg` |
 | `matching` | `a`, `b` (chart requests) |
+| `match_scan` | `chart` (a chart request), `role` (`bride` or `groom`; both scans without it) |
 | `ephemeris` | `start_utc`, `step_days`, `count` (≤ 20 000), `bodies`, `config`, `spk_path` |
 | `ingresses` | `body`, `start_utc`, `end_utc`, `config`, `spk_path` |
 | `stations` | `body`, `start_utc` (included), `end_utc` (excluded), `tolerance_seconds` (default 1), `config`, `spk_path` |

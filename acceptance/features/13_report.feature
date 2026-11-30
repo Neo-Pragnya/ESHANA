@@ -40,11 +40,18 @@ Feature: Self-contained HTML chart reports
     And the file "out.html" contains "Vimśottarī daśā"
     And the file "out.html" does not contain "h-western"
 
-  Scenario: A partner adds the compatibility section
+  Scenario: A partner adds the pair to the matching page
     When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.61 --lon 77.21 --partner 1992-08-20,09:15,Asia/Kolkata,19.08,72.88 --reference 2026-11-21T00:00:00Z --transit-days 0 -o pair.html"
     Then it succeeds
     And the file "pair.html" contains "ashtakoota"
-    And the file "pair.html" contains "Compatibility (Ashtakoota)"
+    And the file "pair.html" contains "poruthams"
+    And the file "pair.html" contains "Matching: who this chart matches"
+
+  Scenario: Every chart says who it matches, across the 108 nakshatra padas
+    When I run "eshana report --date 1988-03-07 --time 21:00 --tz Asia/Kolkata --lat 13.08 --lon 80.27 --gender female --reference 2026-11-21T00:00:00Z --transit-days 0 -o scan.html"
+    Then it succeeds
+    And the file "scan.html" contains "match_scan"
+    And the file "scan.html" contains "same_sign_different_nakshatra"
 
   Scenario: A bad option is refused cleanly
     When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --sections horoscope -o x.html"

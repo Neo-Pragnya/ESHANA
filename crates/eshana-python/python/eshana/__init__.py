@@ -244,6 +244,16 @@ class ChartEngine:
         cfg = self._cfg(zodiac="sidereal", ayanamsha=ayanamsha)
         return execute({"op": "matching", "a": self._base(a, None, cfg), "b": self._base(b, None, cfg)})
 
+    def match_scan(self, ctx: Context, role: Optional[str] = None, ayanamsha: str = "lahiri") -> Dict[str, Any]:
+        """Who this chart matches: all 108 nakshatra padas a partner's Moon can occupy, each with the Ashtakoota
+        score (unadjusted and adjusted), the ten poruthams, the doshas with their cancellations and a verdict.
+        ``role`` is ``"bride"`` or ``"groom"`` (the person's role in the classical tables); without it both scans."""
+        cfg = self._cfg(zodiac="sidereal", ayanamsha=ayanamsha)
+        req: Dict[str, Any] = {"op": "match_scan", "chart": self._base(ctx, None, cfg)}
+        if role:
+            req["role"] = role
+        return execute(req)
+
     def ephemeris(self, start_utc: str, step_days: float, count: int, bodies: Optional[Iterable[str]] = None,
                   zodiac: str = "tropical", ayanamsha: Optional[str] = None) -> Dict[str, Any]:
         """Longitudes at regular steps: transit animation, secondary progressions (one day per year)."""

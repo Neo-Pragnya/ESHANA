@@ -22,6 +22,7 @@ pub mod lal_kitab;
 pub mod maitri;
 pub mod matching;
 pub mod matching_ext;
+pub mod match_finder;
 pub mod methods;
 pub mod muhurta;
 pub mod numerology;
