@@ -387,7 +387,7 @@ In order: finish the open review items, then the reference chart library, then t
 - [x] `ACC-06` Reference-software chart (published printout) as an accuracy fixture
 - [x] `DOC-08` Website identity: universe hero (27-nakshatra ecliptic plexus, grahas, parallax stars) and ESHANA sigil icons
 - [x] `VED-15` Yoga and dosha bank: every computable yoga and dosha in the study notes, with a brief traditional effect
-- [x] `REP-09` Studio rendering load: no stacked animation loops, no per-frame backdrop blur, play loops stop on page leave
+- [x] `REP-09` Rendering load (studio and docs site): no stacked or endless animation loops, no per-frame backdrop blur, play loops stop on page leave
 - [x] `REP-19` Offline place finder (eshana places, eshana new country + town search, eshana report --city) and report output to a file by default
 
 </details>

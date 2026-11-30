@@ -19,7 +19,12 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
     opaque panels, and only the top bar keeps its blur;
   - the transit and progression play loops kept running after leaving their page; leaving a page now stops them.
     The brand mark and page icons play a few cycles and rest instead of animating forever.
-- The docs site's ambient sky draws at 1x density and 30 frames a second and pauses when idle.
+- The docs site had the same kind of load on its home page: the hero drew two full-size canvases at full frame rate
+  and full Retina density, the four headline particle systems redrew every frame while the pointer rested anywhere in
+  the hero, and six decorative CSS animations never stopped. Now every canvas runs at most one loop at 30 frames a
+  second (the hero at 1.5x density, the ambient sky behind every page at 1x), draws nothing when off screen, hidden
+  or idle for 30 seconds, the particles stop once the letters settle, and decorative animations rest after a few
+  cycles (hover plays them again).
 
 ### Added
 - Place finder, offline: `eshana places NAME [--country C]` gives a birth place's coordinates and IANA time zone from
@@ -31,7 +36,10 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 - `eshana report` without `-o` writes `<name>-<date>.html` in the current folder when run in a terminal (it used to
   print the whole page on the screen); piped, it still writes to stdout.
 - All twelve house systems in `eshana report --houses/--western-houses` and the `eshana new` form.
-- A browser journey that guards the rendering fixes: after the tab is hidden and shown four times, one sky loop runs (the
+- The same guards for the site ("the site stays light": one loop per animated canvas after hide and show, no frames
+  after 31 s without input, no endless CSS animations), and a Windows job that runs the rendering-load journeys for
+  the studio and the site in Chrome on Windows.
+- A browser journey that guards the studio's rendering fixes: after the tab is hidden and shown four times, one sky loop runs (the
   0.5.3 file ran five); at most a few blurred layers; play loops stop when the page is left.
 
 ## [0.5.3] - 2026-11-29

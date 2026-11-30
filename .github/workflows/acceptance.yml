@@ -80,3 +80,47 @@ jobs:
         with:
           name: journey-screenshots
           path: target/journey-shots/
+
+      - name: Hand the generated studio files and the built site to the Windows run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: browser-inputs
+          path: |
+            target/journeys/studio.html
+            target/journeys/ramana.html
+            website/dist/
+
+  browser-windows:
+    # The same files in Chrome on Windows: an animation or blur that never rests saturates the compositor there (DWM)
+    # as it does on macOS (WindowServer), so the rendering-load journeys run on Windows too.
+    needs: browser
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Download the studio files and the site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: browser-inputs
+
+      - name: Studio rendering load and core pages (Chrome on Windows)
+        shell: bash
+        env:
+          JOURNEY_ONLY: "studio stays light|every page renders|the chakra draws every ring|theme toggles|transits: pick a date"
+        run: |
+          node acceptance/studio/journeys.mjs target/journeys/studio.html
+          node acceptance/studio/journeys.mjs target/journeys/ramana.html
+
+      - name: Site rendering load and core pages (Chrome on Windows)
+        shell: bash
+        env:
+          JOURNEY_ONLY: "site stays light|home hero|every page carries the ambient sky|docs render"
+        run: node acceptance/site/journeys.mjs website/dist --base /ESHANA/

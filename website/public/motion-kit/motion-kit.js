@@ -268,7 +268,7 @@
     let raf = 0;
     let visible = true;
     const loop = (time) => {
-      if (visible) draw(time);
+      if (visible && !document.hidden) draw(time);
       raf = requestAnimationFrame(loop);
     };
     resize();
@@ -556,8 +556,10 @@
         ctx.fillStyle = p.c;
         ctx.fillRect(p.x, p.y, p.s, p.s);
       }
-      if (energy / Math.max(1, parts.length) < 0.02 && pointer.x < -9000) {
-        running = false; // settled: stop the loop until the pointer comes back
+      // settled (or the tab is hidden): stop the loop; a pointer coming near the word wakes it again. It used to keep
+      // running while the pointer rested anywhere in the hero, redrawing every word on every frame
+      if (energy / Math.max(1, parts.length) < 0.02 || document.hidden) {
+        running = false;
         assembled = true;
         ctx.clearRect(0, 0, W, H);
         for (const p of parts) {
@@ -578,8 +580,10 @@
     host.addEventListener("pointermove", (e) => {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      wake();
-    });
+      // only a pointer within reach of the word can move a particle
+      const r = el.getBoundingClientRect(), reach = fontPx * (parseFloat(el.dataset.particlesRadius) || 1.15);
+      if (e.clientX > r.left - reach && e.clientX < r.right + reach && e.clientY > r.top - reach && e.clientY < r.bottom + reach) wake();
+    }, { passive: true });
     host.addEventListener("pointerleave", () => {
       pointer.x = pointer.y = -99999;
       wake();

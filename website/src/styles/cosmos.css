@@ -150,6 +150,9 @@ h2 { font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { .orbits, .wheel-card * { animation: none !important; } }
 .wheel .spin { transform-origin: 200px 200px; animation: wheel-spin 90s linear infinite; }
+/* one turn, then rest; hovering the card turns it again (an endless SVG rotation repaints every frame) */
+.wheel .spin { animation-iteration-count: 1; }
+.wheel-card:hover .wheel .spin { animation-iteration-count: infinite; }
 @keyframes wheel-spin { to { transform: rotate(360deg); } }
 
 /* doc-section sigils on the home cards read at a glance */

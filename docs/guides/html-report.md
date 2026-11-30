@@ -263,6 +263,17 @@ moves 30°, Ctrl/⌘+Z undoes, and a note can be kept per graha. Every value sho
 `synthetic_chart` operation, labelled synthetic; daśās, pañcāṅga and other factors that need a moment are listed as
 unavailable.
 
+### Motion and performance
+
+The living sky behind the pages and the small animated icons are decoration, kept cheap so a studio file can stay
+open all day without loading the computer: the sky runs one drawing loop at most, 30 frames a second at 1x pixel
+density, and stops while the tab is hidden, the window is not focused, or nothing has been touched for 30 seconds;
+cards are solid panels (no live blur over moving content); playback (transits, progressions) stops when you leave its
+page; icons animate a few cycles and on hover. To switch the sky off, untick **Living sky background** under *Show and
+style*; with the system setting *Reduce motion* (macOS) or *Animation effects* off (Windows), nothing moves at all.
+A browser journey checks this on every change, in Chrome on Linux and on Windows. Files made before 0.5.4 keep the
+old behaviour until they are made again.
+
 ## Privacy
 
 A report contains birth data. ESHANA writes it only where you tell it to and sends it nowhere. Leave out `--name` and
