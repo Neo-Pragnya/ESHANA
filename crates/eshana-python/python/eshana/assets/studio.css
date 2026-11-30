@@ -857,4 +857,7 @@ details.msel[open]>summary{border-color:var(--accent)}
 .mcell.mdim{opacity:.28}.mcell.msel{outline:2px solid var(--accent);outline-offset:1px}
 .stat.mv-excellent .stat-v,.stat.mv-good .stat-v{color:var(--good)}.stat.mv-not_advised .stat-v{color:var(--bad)}
 .mbest{margin:4px 0;padding-left:1.4em}.mbest li{margin:3px 0}
+/* the dosha table's why-columns wrap; the short columns keep to one line */
+.mdetail .mdosha td{white-space:normal;line-height:1.4}.mdetail .mdosha td:first-child,.mdetail .mdosha td:nth-child(3),.mdetail .mdosha td:last-child{white-space:nowrap}.mdetail .mdosha td:nth-child(2){min-width:16em}.mdetail .mdosha td:nth-child(4){min-width:18em}
+.mwhy{margin:10px 0 4px;padding:8px 12px;border-left:3px solid var(--line);background:var(--chip);border-radius:6px}.mwhy ul{margin:4px 0 0;padding-left:1.2em}.mwhy li{margin:3px 0;line-height:1.45}.mwhy li.mwhy-lead{font-weight:600}
 .linklike{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}

@@ -5,6 +5,20 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-11-30
+
+### Fixed
+- **Matching: a cancelled Nāḍī counts in full.** When the Nāḍī dosha is cancelled, its kūṭa now scores 8 of 8, and
+  the verdict is graded on that total. 0.5.6 and 0.5.7 kept it at 0 of 8. A cancelled Bhakūṭ or Gaṇa no longer
+  objects but keeps the score its table gives. The table's score stays beside the total: `table_total` on the
+  Aṣṭakūṭa, `table` on each dosha's kūṭa, and `restored` names the kūṭas counted in full. The pack lists the doshas
+  whose kūṭa comes back under `restore_kuta`.
+- **Matching: every verdict says why.** Each pair carries `reasons`, the deciding one first. A *not advised* pair names
+  the dosha that stands, why it formed and why each of its cancellations fails. For a Swati 1 bride and a Vishakha 4
+  groom: both Moons are in Antya nāḍī, the signs differ (Libra and Scorpio) and so do their lords (Venus and Mars). Each
+  dosha carries `detail` and `checks` (every stated cancellation, whether it holds and why). The studio shows the
+  reasons under the verdict, in the dosha table and in each pada's hover text.
+
 ## [0.5.7] - 2026-11-30
 
 ### Fixed

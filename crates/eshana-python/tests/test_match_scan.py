@@ -42,23 +42,31 @@ def test_cancellations_follow_the_stated_rules():
     v1 = find(sc, "Vishakha", 1)
     assert dosha(v1, "nadi")["present"] and dosha(v1, "nadi")["cancelled_by"] == ["same_sign_different_nakshatra"]
     assert v1["verdict"] != "not_advised"
-    # the cancellation lifts the objection, not the score: Nadi still shows 0 of 8
-    assert dosha(v1, "nadi")["kuta"] == {"score": 0.0, "max": 8.0} and v1["ashtakoota"]["kootas"]["nadi"] == 0
-    assert "adjusted" not in v1["ashtakoota"]
-    # Vishakha 4 is in Scorpio: no relief applies, the nadi dosha stands and blocks
+    # a cancelled Nadi counts in full: 8 of 8, with the table's 0 beside it
+    assert dosha(v1, "nadi")["kuta"] == {"score": 8.0, "max": 8.0, "table": 0.0}
+    assert v1["ashtakoota"]["kootas"]["nadi"] == 8 and "nadi" in v1["ashtakoota"]["restored"]
+    assert v1["ashtakoota"]["total"] == v1["ashtakoota"]["table_total"] + 8 and v1["ashtakoota"]["restored"] == ["nadi"]
+    # the Gana is cancelled too (Deva with Rakshasa, same sign), but keeps its table score
+    assert not dosha(v1, "gana")["stands"] and dosha(v1, "gana")["kuta"]["score"] == dosha(v1, "gana")["kuta"]["table"]
+    assert v1["reasons"][0].startswith("No blocking dosha stands")
+    # Vishakha 4 is in Scorpio: no relief applies, the nadi dosha stands and blocks, and the reason says why
     v4 = find(sc, "Vishakha", 4)
     assert dosha(v4, "nadi")["stands"] and v4["verdict"] == "not_advised" and "nadi" in v4["blocking"]
+    assert v4["reasons"][0].startswith("Nāḍī dosha stands") and "Libra is ruled by Venus, Scorpio by Mars" in v4["reasons"][0]
+    assert not any(c["holds"] for c in dosha(v4, "nadi")["checks"])
     # the person's own star in another pada: nadi cancelled by the different pada, but the shared rajju blocks
     s2 = find(sc, "Swati", 2)
     assert "same_nakshatra_different_pada" in dosha(s2, "nadi")["cancelled_by"]
     assert s2["blocking"] == ["rajju"] and s2["eka_nakshatra"]
+    assert s2["reasons"][0].startswith("Rajju dosha stands")
     # Rohini and Swati are a vedha pair
     assert "vedha" in find(sc, "Rohini", 1)["blocking"]
     # Punarvasu (Gemini) is 5/9 from Libra, but Mercury and Venus are mutual friends: bhakoot cancelled
     p1 = find(sc, "Punarvasu", 1)
     assert dosha(p1, "bhakoot")["cancelled_by"] == ["friendly_sign_lords"]
-    # the cancellation does not restore the 7 points: graded on the score as the tables give it
-    assert dosha(p1, "bhakoot")["kuta"]["score"] == 0 and p1["verdict"] == "good"
+    # a cancelled Bhakoot no longer objects but keeps its table score, 0 of 7
+    assert dosha(p1, "bhakoot")["kuta"] == {"score": 0.0, "max": 7.0, "table": 0.0}
+    assert p1["ashtakoota"]["total"] == p1["ashtakoota"]["table_total"]
     # Krittika 2 is in Taurus, ruled by Venus like Libra: the shared Antya nadi is cancelled by the common lord
     assert dosha(find(sc, "Krittika", 2), "nadi")["cancelled_by"] == ["same_sign_lord"]
     # Shravana 1 is in Capricorn: Saturn and Venus are friends, which does not cancel Nadi, so it stands

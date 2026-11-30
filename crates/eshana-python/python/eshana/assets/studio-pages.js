@@ -1129,8 +1129,8 @@ page('numerology', () => 'Numerology', 'Traditions', (b) => {
 
 /* Matching: with a partner, the pair; always, who this chart matches across the 108 nakṣatra padas a partner's Moon
    can occupy (engine op match_scan): the Aṣṭakūṭa score, the ten poruthams, the doshas with the rule that cancelled
-   each, and a verdict. A cancellation lifts a dosha's objection; the score stays as the tables give it. A match is not advised while a Nāḍī or Rajju dosha stands, or
-   the stars are in Vedha. */
+   each, and a verdict with its reasons. A cancelled dosha no longer objects; a cancelled Nāḍī also counts in full (the
+   table's 0 is shown beside it), while a cancelled Bhakūṭ or Gaṇa keeps its table score. A match is not advised while a Nāḍī or Rajju dosha stands, or the stars are in Vedha. */
 const VERDICT = { excellent: 'Excellent', good: 'Good', average: 'Average', low: 'Low score', not_advised: 'Not advised' };
 const PORU = { dina: 'Dina', gana: 'Gaṇa', mahendra: 'Mahendra', stree_deergha: 'Strī-dīrgha', yoni: 'Yoni', rasi: 'Rāśi', rasi_adhipati: 'Rāśi adhipati', vasya: 'Vaśya', rajju: 'Rajju', vedha: 'Vedha' };
 const DOSHA_T = { nadi: 'Nāḍī', bhakoot: 'Bhakūṭ', gana: 'Gaṇa', rajju: 'Rajju', vedha: 'Vedha' };
@@ -1141,21 +1141,31 @@ function cancelRule(rules, dosha, id) { const d = (rules || {})[dosha]; const c 
 function pairDetail(r, rules, poruRules) {
   const stat = (l, v, sub) => h('div', { class: 'stat' }, h('div', { class: 'stat-l' }, l), h('div', { class: 'stat-v' }, v), sub ? h('div', { class: 'stat-s' }, sub) : null);
   const ok = t => h('span', { class: 'ok' }, '✓ ' + t), bad = t => h('span', { class: 'warn' }, '✗ ' + t);
-  const a = r.ashtakoota;
-  const lifted = r.doshas.filter(d => d.present && !d.stands && d.kuta);
+  const a = r.ashtakoota, restored = a.restored || [];
+  const kutaText = k => k ? `${k.score} / ${k.max}` + (k.table != null && k.table !== k.score ? ` (table ${k.table})` : '') : '—';
+  // why a present dosha is cancelled, or why none of its cancellations applies
+  const cancelText = d => {
+    if (!d.present) return '—';
+    const held = (d.checks || []).filter(c => c.holds);
+    if (held.length) return held.map(c => `${cancelRule(rules, d.id, c.id)}: ${c.why}`).join('; ');
+    const fails = [...new Set((d.checks || []).map(c => c.why))];
+    return fails.length ? 'none applies: ' + fails.join('; ') : 'no stated cancellation';
+  };
   return h('div', { class: 'mdetail' },
     h('div', { class: 'stats' },
-      stat('Aṣṭakūṭa', `${a.total} / 36`, lifted.length ? lifted.map(d => `${DOSHA_T[d.id]} cancelled, still ${d.kuta.score} of ${d.kuta.max}`).join('; ') : 'classical score'),
+      stat('Aṣṭakūṭa', `${a.total} / 36`, restored.length ? `${restored.map(x => DOSHA_T[x]).join(' and ')} cancelled, counted in full (tables: ${a.table_total})` : 'as the tables give it'),
       stat('Poruthams', `${r.poruthams.agree} / 10`, 'South Indian ten'),
       stat('Verdict', VERDICT[r.verdict], r.blocking.length ? 'stands: ' + r.blocking.map(x => DOSHA_T[x]).join(', ') : 'no blocking dosha')),
-    table(['Dosha', 'Formed?', 'Kūṭa score', 'Cancelled by', 'Result'], r.doshas.map(d => [DOSHA_T[d.id] + (d.blocking ? ' *' : ''), d.present ? 'yes' : 'no',
-      d.kuta ? `${d.kuta.score} / ${d.kuta.max}` : '—',
-      d.cancelled_by.length ? d.cancelled_by.map(c => cancelRule(rules, d.id, c)).join('; ') : '—',
-      !d.present ? ok('absent') : d.stands ? bad('stands') : ok('cancelled')])),
-    note('* blocks the match while it stands. A cancellation lifts the dosha\'s objection; its kūṭa keeps the score the table gives. Bride ', moonText(r.bride_moon), ', groom ', moonText(r.groom_moon), '.'),
+    (r.reasons || []).length ? h('div', { class: 'mwhy' }, h('div', { class: 'stat-l' }, 'Why ' + VERDICT[r.verdict].toLowerCase()),
+      h('ul', {}, r.reasons.map((t, i) => h('li', { class: i === 0 ? 'mwhy-lead' : '' }, t)))) : null,
+    h('div', { class: 'mdosha' }, table(['Dosha', 'Formed?', 'Kūṭa score', 'Cancelled by', 'Result'], r.doshas.map(d => [DOSHA_T[d.id] + (d.blocking ? ' *' : ''),
+      (d.present ? 'yes' : 'no') + (d.detail ? ': ' + d.detail : ''),
+      kutaText(d.kuta), cancelText(d),
+      !d.present ? ok('absent') : d.stands ? bad('stands') : ok('cancelled')]))),
+    note('* blocks the match while it stands. A cancelled dosha no longer objects. A cancelled Nāḍī also counts in full, with the table\'s 0 beside it; a cancelled Bhakūṭ or Gaṇa keeps its table score. Bride ', moonText(r.bride_moon), ', groom ', moonText(r.groom_moon), '.'),
     r.eka_nakshatra ? note('Both Moons are in the same nakṣatra. Different padas or signs cancel the Nāḍī dosha (applied above); the star-specific exceptions some texts give for a shared star are not applied.') : null,
     h('details', {}, h('summary', {}, 'Aṣṭakūṭa and the ten poruthams'),
-      table(['Kūṭa', 'Score', 'Max'], Object.entries(a.kootas).map(([k, v]) => [k.replace('_', ' '), v, KOOTA_MAX[k]])),
+      table(['Kūṭa', 'Score', 'Max'], Object.entries(a.kootas).map(([k, v]) => [k.replace('_', ' '), restored.includes(k) ? `${v} (cancelled ${DOSHA_T[k]}; table ${r.doshas.find(d => d.id === k).kuta.table})` : v, KOOTA_MAX[k]])),
       table(['Porutham', 'Agrees', 'Rule'], r.poruthams.poruthams.map(p => [PORU[p.id], p.agrees ? ok('yes') : bad('no'), p.rule || (poruRules || {})[p.id] || '']))));
 }
 function matchFinder(scans) {
@@ -1173,7 +1183,8 @@ function matchFinder(scans) {
       card(`Who this chart matches (this chart as ${roleName})`,
         scans.length > 1 ? tabs(scans.map((x, i) => [i, x.role === 'bride' ? 'As the bride' : 'As the groom']), M.role, k => { M.role = k; M.sel = null; re(); }) : null,
         facts([['This Moon', moonText(sc.moon)], ['Partner', `each of the 108 nakṣatra padas the ${other}'s Moon can occupy`],
-          ['Not advised', 'while a Nāḍī or Rajju dosha stands (after its cancellations), or the two stars are in Vedha']]),
+          ['Not advised', 'while a Nāḍī or Rajju dosha stands (after its cancellations), or the two stars are in Vedha'],
+          ['Cancelled dosha', 'no longer objects; a cancelled Nāḍī also counts in full (8 of 8), a cancelled Bhakūṭ or Gaṇa keeps its table score']]),
         h('div', { class: 'stats' }, ['excellent', 'good', 'average', 'low', 'not_advised'].map(k => h('div', { class: 'stat mv-' + k }, h('div', { class: 'stat-l' }, VERDICT[k]), h('div', { class: 'stat-v' }, sc.summary[k]), h('div', { class: 'stat-s' }, 'padas'))))),
       card('Best matches', best.length ? h('ol', { class: 'mbest' }, best.map(r => h('li', {}, h('button', { class: 'linklike', onclick: () => pick(rows.indexOf(r)) }, `${cand(r).nakshatra} pada ${cand(r).pada}`),
         ` · ${SIGN_SKT[cand(r).sign]} · ${r.ashtakoota.total}/36 · ${r.poruthams.agree}/10 poruthams · ${VERDICT[r.verdict]}`))) : note('No pada clears the blocking doshas with 18 or more points.')),
@@ -1184,10 +1195,10 @@ function matchFinder(scans) {
             [0, 1, 2, 3].map(p => { const i = n * 4 + p, r = rows[i];
               return h('button', { class: `mcell mv-${r.verdict}${shown(r) ? '' : ' mdim'}${M.sel === i ? ' msel' : ''}`, onclick: () => pick(i),
                 'aria-label': `${r.candidate.nakshatra} pada ${r.candidate.pada}, ${SIGN_SKT[r.candidate.sign]}: ${r.ashtakoota.total} of 36, ${VERDICT[r.verdict]}`,
-                title: `${SIGN_SKT[r.candidate.sign]} · ${r.ashtakoota.total}/36 · ${r.poruthams.agree}/10 · ${VERDICT[r.verdict]}${r.blocking.length ? ' — ' + r.blocking.map(x => DOSHA_T[x]).join(', ') : ''}` },
+                title: `${SIGN_SKT[r.candidate.sign]} · ${r.ashtakoota.total}/36 · ${r.poruthams.agree}/10 · ${VERDICT[r.verdict]}${(r.reasons || []).length ? '\n' + r.reasons[0] : ''}` },
                 h('b', {}, r.ashtakoota.total), h('small', {}, r.blocking.length ? r.blocking.map(x => DOSHA_T[x]).join(' ') : SIGN_AB[r.candidate.sign]));
             })]).flat()),
-        note('Each cell is a partner whose Moon is in that nakṣatra pada: the Aṣṭakūṭa total, and the dosha that blocks it, if any (a cancelled dosha does not block). Open a cell for every factor.')),
+        note('Each cell is a partner whose Moon is in that nakṣatra pada: the Aṣṭakūṭa total, and the dosha that blocks it, if any (a cancelled dosha does not block, and a cancelled Nāḍī counts 8 of 8). Hover a cell for the reason; open it for every factor.')),
       sel ? card(`${cand(sel).nakshatra} pada ${cand(sel).pada} (${SIGN_SKT[cand(sel).sign]}) as the ${other}`, pairDetail(sel, rules, sc.poruthams),
         sel.varies_within_pada ? note(`The Aṣṭakūṭa vashya changes at 15° inside this pada: ${sel.varies_within_pada.total_low} to ${sel.varies_within_pada.total_high}; the lower is used.`) : null) : null,
       h('details', { class: 'card' }, h('summary', {}, 'The doshas and their stated cancellations'),
@@ -1203,7 +1214,8 @@ page('matching', () => 'Matching', 'Traditions', (b) => {
   if (MATCH) {
     const k = MATCH.ashtakoota, roles = MATCH.roles || { groom: 'a', bride: 'b' };
     out.push(card(`With the partner (groom: ${roles.groom}, bride: ${roles.bride})`,
-      h('div', { class: 'stats' }, k.kootas.map(x => h('div', { class: 'stat' }, h('div', { class: 'stat-l' }, x.koota.replace('_', ' ')), h('div', { class: 'stat-v' }, `${x.score}/${x.max}`), bar(x.score, x.max)))),
+      h('div', { class: 'stats' }, k.kootas.map(x => { const P = MATCH.poruthams, v = P && P.ashtakoota.kootas[x.koota] != null ? P.ashtakoota.kootas[x.koota] : x.score;
+        return h('div', { class: 'stat' }, h('div', { class: 'stat-l' }, x.koota.replace('_', ' ')), h('div', { class: 'stat-v' }, `${v}/${x.max}`), bar(v, x.max), v !== x.score ? h('div', { class: 'stat-s' }, `cancelled; table ${x.score}`) : null); })),
       MATCH.poruthams ? pairDetail(MATCH.poruthams, MSCAN && MSCAN.scans[0].doshas) : null,
       facts([['Manglik (groom)', (MATCH.manglik.a || []).filter(x => x.present).map(x => x.id).join(', ') || 'none'], ['Manglik (bride)', (MATCH.manglik.b || []).filter(x => x.present).map(x => x.id).join(', ') || 'none'], ['Rule packs', [k.rule_version, MATCH.poruthams_rule].filter(Boolean).join(', ')]])));
   }

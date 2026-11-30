@@ -246,8 +246,8 @@ class ChartEngine:
 
     def match_scan(self, ctx: Context, role: Optional[str] = None, ayanamsha: str = "lahiri") -> Dict[str, Any]:
         """Who this chart matches: all 108 nakshatra padas a partner's Moon can occupy, each with the Ashtakoota
-        score, the ten poruthams, the doshas with their cancellations (a cancellation lifts the objection, not the
-        score) and a verdict.
+        score, the ten poruthams, the doshas with each cancellation checked (a cancelled Nadi counts 8 of 8, the
+        table's 0 kept beside it; a cancelled Bhakoot or Gana keeps its table score), a verdict and the reasons for it.
         ``role`` is ``"bride"`` or ``"groom"`` (the person's role in the classical tables); without it both scans."""
         cfg = self._cfg(zodiac="sidereal", ayanamsha=ayanamsha)
         req: Dict[str, Any] = {"op": "match_scan", "chart": self._base(ctx, None, cfg)}

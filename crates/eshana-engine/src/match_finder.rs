@@ -1,7 +1,8 @@
 //! Who a chart matches: the ten poruthams, the doshas a match is screened for (Nadi, Bhakoot, Gana, Rajju, Vedha) with
-//! their stated cancellations, the Aṣṭakūṭa score, and a verdict, for one pair of Moons or for every one of
-//! the 108 nakṣatra padas a partner's Moon can occupy. Tables: `rulesets/matching-poruthams.yaml`, with the
-//! Aṣṭakūṭa pack (`matching.yaml`) and the supplementary pack (Rajju groups, Vedha pairs, Mahendra counts).
+//! their stated cancellations, the Aṣṭakūṭa score (a cancelled Nāḍī counted in full), and a verdict with its
+//! reasons, for one pair of Moons or for every one of the 108 nakṣatra padas a partner's Moon can occupy. Tables:
+//! `rulesets/matching-poruthams.yaml`, with the Aṣṭakūṭa pack (`matching.yaml`) and the supplementary pack (Rajju
+//! groups, Vedha pairs, Mahendra counts).
 //!
 //! Roles follow the classical tables: counts run from the bride's Moon nakṣatra (or sign) to the groom's.
 
@@ -78,6 +79,9 @@ pub struct Pack {
     pub poruthams: BTreeMap<String, PoruthamRule>,
     /// Doshas and cancellations.
     pub doshas: BTreeMap<String, DoshaRule>,
+    /// Doshas whose kūṭa counts in full once the dosha is cancelled (Nāḍī).
+    #[serde(default)]
+    pub restore_kuta: Vec<String>,
     /// Doshas that make a match not advised while uncancelled.
     pub blocking: Vec<String>,
     /// Grades, highest first.
@@ -116,6 +120,12 @@ pub fn pack() -> &'static Pack {
             p.grades.windows(2).all(|w| w[0].min > w[1].min),
             "grades high to low"
         );
+        for k in &p.restore_kuta {
+            assert!(
+                ["nadi", "bhakoot", "gana"].contains(&k.as_str()),
+                "restore_kuta {k}: only a dosha with a kūṭa"
+            );
+        }
         p
     })
 }
@@ -236,9 +246,78 @@ fn grade(total: f64) -> &'static str {
         .map_or("low", |g| g.grade.as_str())
 }
 
-/// One pair, everything: the Aṣṭakūṭa score, the ten poruthams, each dosha with the cancellations that apply, and the
-/// verdict. A cancellation lifts a dosha's objection but leaves the score as the tables give it: a cancelled Nāḍī still
-/// scores 0 of 8.
+/// How a grade reads with its range, for the verdict's reason ("good (25 or more, under 33)").
+fn grade_range(g: &str) -> String {
+    let gs = &pack().grades;
+    let i = gs.iter().position(|x| x.grade == g).unwrap_or(gs.len() - 1);
+    let min = gs[i].min;
+    match (i, min > 0.0) {
+        (0, _) => format!("{g} ({} or more)", num(min)),
+        (_, true) => format!("{g} ({} or more, under {})", num(min), num(gs[i - 1].min)),
+        (_, false) => format!("{g} (under {})", num(gs[i - 1].min)),
+    }
+}
+
+/// A score as it reads: 28, 17.5.
+fn num(x: f64) -> String {
+    if x.fract() == 0.0 {
+        format!("{x:.0}")
+    } else {
+        format!("{x}")
+    }
+}
+
+/// "a", "a and b", "a, b and c".
+fn join_and(xs: &[String]) -> String {
+    match xs.len() {
+        0 => String::new(),
+        1 => xs[0].clone(),
+        n => format!("{} and {}", xs[..n - 1].join(", "), xs[n - 1]),
+    }
+}
+
+/// A graha id as a name ("venus" → "Venus").
+fn graha_name(id: &str) -> String {
+    let mut c = id.chars();
+    c.next()
+        .map(|f| f.to_uppercase().chain(c).collect())
+        .unwrap_or_default()
+}
+
+/// The display name of a nāḍī, gaṇa or rajju id from the packs.
+fn label(id: &str) -> &str {
+    match id {
+        "adi" => "Ādi",
+        "madhya" => "Madhya",
+        "antya" => "Antya",
+        "deva" => "Deva",
+        "manushya" => "Manuṣya",
+        "rakshasa" => "Rākṣasa",
+        "pada" => "Pāda (foot)",
+        "kati" => "Kaṭi (waist)",
+        "nabhi" => "Nābhi (navel)",
+        "kantha" => "Kaṇṭha (neck)",
+        "shiras" => "Śiras (head)",
+        other => other,
+    }
+}
+
+/// The display name of a dosha.
+fn dosha_name(id: &str) -> &str {
+    match id {
+        "nadi" => "Nāḍī",
+        "bhakoot" => "Bhakūṭ",
+        "gana" => "Gaṇa",
+        "rajju" => "Rajju",
+        "vedha" => "Vedha",
+        other => other,
+    }
+}
+
+/// One pair, everything: the Aṣṭakūṭa score, the ten poruthams, each dosha with why it formed and each of its
+/// cancellations checked (with why it holds or fails), the verdict and the reasons for it. A cancelled dosha no longer
+/// objects. A cancelled Nāḍī (the pack's `restore_kuta`) also counts in full, 8 of 8 with the table's 0 kept beside it;
+/// a cancelled Bhakūṭ or Gaṇa keeps the score its table gives.
 #[must_use]
 pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
     let p = pack();
@@ -286,48 +365,267 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
             _ => false,
         }
     };
-    let kuta = |id: &str| -> Value {
+    let sn = |s: usize| crate::astro::SIGNS[s % 12];
+    let (kb, kg) = (vedic::NAKSHATRAS[nb.index], vedic::NAKSHATRAS[ng.index]);
+    // the two stars as a phrase, bride first: "Swati and Vishakha", or "Swati" when they share one
+    let stars = if same_star {
+        kb.to_string()
+    } else {
+        format!("{kb} and {kg}")
+    };
+    // why a dosha is, or is not, formed
+    let detail = |id: &str| -> String {
         match id {
-            "nadi" | "bhakoot" | "gana" => json!({"score": score(id), "max": m.max[id]}),
-            _ => Value::Null,
+            "nadi" => {
+                let (a, b) = (m.nadi[nb.index].as_str(), m.nadi[ng.index].as_str());
+                if a == b {
+                    format!("both Moons are in {} nāḍī ({stars})", label(a))
+                } else {
+                    format!("{kb} is {} nāḍī, {kg} {}", label(a), label(b))
+                }
+            }
+            "bhakoot" => {
+                if sg == sb {
+                    format!("both Moons are in {}", sn(sb))
+                } else {
+                    let (x, y) = (count12(sb, sg), count12(sg, sb));
+                    format!(
+                        "the Moon signs are {}/{} from each other ({} and {})",
+                        x.min(y),
+                        x.max(y),
+                        sn(sb),
+                        sn(sg)
+                    )
+                }
+            }
+            "gana" => format!(
+                "{} ({kb}) with {} ({kg})",
+                label(&m.gana[nb.index]),
+                label(&m.gana[ng.index])
+            ),
+            "rajju" => {
+                let (a, b) = (rajju_of(nb.index), rajju_of(ng.index));
+                if a == b {
+                    format!("both Moons are in the {} rajju ({stars})", label(a))
+                } else {
+                    format!("{kb} is in the {} rajju, {kg} in the {}", label(a), label(b))
+                }
+            }
+            "vedha" if in_vedha(ng.index, nb.index) => format!("{stars} are a vedha pair"),
+            "vedha" => format!("{stars} are not a vedha pair"),
+            _ => String::new(),
         }
     };
+    let relation = |a: &str, b: &str| match natural_relation(a, b) {
+        "friend" => "a friend",
+        "enemy" => "an enemy",
+        _ => "neutral",
+    };
+    // why a stated cancellation holds for this pair, or why it fails
+    let why = |id: &str, h: bool| -> String {
+        match (id, h) {
+            ("same_sign_different_nakshatra", true) => {
+                format!("both Moons are in {}, in different nakṣatras ({stars})", sn(sb))
+            }
+            ("same_sign_different_nakshatra", false) if sg != sb => {
+                format!("the Moon signs differ ({} and {})", sn(sb), sn(sg))
+            }
+            ("same_sign_different_nakshatra", false) => format!("both Moons are in one nakṣatra ({kb})"),
+            ("same_nakshatra_different_sign", true) => {
+                format!("both Moons are in {kb}, one in {} and one in {}", sn(sb), sn(sg))
+            }
+            ("same_nakshatra_different_sign" | "same_nakshatra_different_pada", false) if !same_star => {
+                format!("the nakṣatras differ ({stars})")
+            }
+            ("same_nakshatra_different_sign", false) => format!("both Moons are in one sign ({})", sn(sb)),
+            ("same_nakshatra_different_pada", true) => {
+                format!("both Moons are in {kb}, in padas {} and {}", nb.pada, ng.pada)
+            }
+            ("same_nakshatra_different_pada", false) => format!("both Moons are in {kb} pada {}", nb.pada),
+            ("same_sign_lord", true) => {
+                format!("{} and {} are both ruled by {}", sn(sb), sn(sg), graha_name(lb))
+            }
+            ("same_sign_lord" | "friendly_sign_lords", false) if sg == sb => {
+                format!("both Moons are in one sign ({}), not two signs", sn(sb))
+            }
+            ("same_sign_lord", false) => format!(
+                "{} is ruled by {}, {} by {}",
+                sn(sb),
+                graha_name(lb),
+                sn(sg),
+                graha_name(lg)
+            ),
+            ("friendly_sign_lords", true) => format!(
+                "{} and {} count each other friends",
+                graha_name(lb),
+                graha_name(lg)
+            ),
+            ("friendly_sign_lords", false) if lg == lb => {
+                format!("one graha, {}, rules both signs", graha_name(lb))
+            }
+            ("friendly_sign_lords", false) => format!(
+                "{} counts {} {}, and {} counts {} {}",
+                graha_name(lb),
+                graha_name(lg),
+                relation(lb, lg),
+                graha_name(lg),
+                graha_name(lb),
+                relation(lg, lb)
+            ),
+            ("four_poruthams", true) => "rāśi adhipati, rāśi, dina and mahendra all agree".into(),
+            ("four_poruthams", false) => {
+                let fails: Vec<String> = [
+                    ("rasi_adhipati", "rāśi adhipati"),
+                    ("rasi", "rāśi"),
+                    ("dina", "dina"),
+                    ("mahendra", "mahendra"),
+                ]
+                .iter()
+                .filter(|(x, _)| !agrees(x))
+                .map(|(_, t)| (*t).to_string())
+                .collect();
+                let verb = if fails.len() == 1 { "does" } else { "do" };
+                format!("{} {verb} not agree", join_and(&fails))
+            }
+            _ => id.replace('_', " "),
+        }
+    };
+    // the kūṭa scores as counted: the table's, with a cancelled Nāḍī (restore_kuta) counted in full
+    let mut kootas: serde_json::Map<String, Value> = k["kootas"]
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .map(|x| (x["koota"].as_str().unwrap_or("").to_string(), x["score"].clone()))
+                .collect()
+        })
+        .unwrap_or_default();
+    let table_total = k["total"].as_f64().unwrap_or(0.0);
+    let mut total = table_total;
+    let mut restored = vec![];
     let mut doshas = vec![];
     let mut blocking = vec![];
+    let (mut blocks_why, mut lifted_why, mut lowers_why) = (vec![], vec![], vec![]);
     for (id, d) in &p.doshas {
         let is = present(id);
-        let cancelled_by: Vec<&str> = if is {
+        let name = dosha_name(id);
+        let because = detail(id);
+        let checks: Vec<(String, bool, String)> = if is {
             d.cancellations
                 .iter()
-                .filter(|c| holds(&c.id))
-                .map(|c| c.id.as_str())
+                .map(|c| {
+                    let h = holds(&c.id);
+                    (c.id.clone(), h, why(&c.id, h))
+                })
                 .collect()
         } else {
             vec![]
         };
+        let cancelled_by: Vec<&str> = checks.iter().filter(|c| c.1).map(|c| c.0.as_str()).collect();
         let stands = is && cancelled_by.is_empty();
-        if stands && p.blocking.contains(id) {
-            blocking.push(id.clone());
+        let blocks = p.blocking.contains(id);
+        let kuta = if matches!(id.as_str(), "nadi" | "bhakoot" | "gana") {
+            let (table, max) = (score(id), m.max[id]);
+            let counted = if is && !stands && p.restore_kuta.contains(id) {
+                max
+            } else {
+                table
+            };
+            if counted > table {
+                total += counted - table;
+                kootas.insert(id.clone(), json!(counted));
+                restored.push(id.clone());
+            }
+            json!({"score": counted, "max": max, "table": table})
+        } else {
+            Value::Null
+        };
+        if stands {
+            // each distinct reason a cancellation fails, in the pack's order
+            let mut fails: Vec<String> = vec![];
+            for c in &checks {
+                if !fails.contains(&c.2) {
+                    fails.push(c.2.clone());
+                }
+            }
+            let line = if fails.is_empty() {
+                format!("{name} dosha stands: {because}, which has no stated cancellation.")
+            } else {
+                format!(
+                    "{name} dosha stands: {because}. None of its cancellations applies: {}.",
+                    fails.join("; ")
+                )
+            };
+            if blocks {
+                blocking.push(id.clone());
+                blocks_why.push(line);
+            } else {
+                let k = &kuta;
+                lowers_why.push(format!(
+                    "{line} It does not block the match; its kūṭa scores {} of {}.",
+                    num(k["score"].as_f64().unwrap_or(0.0)),
+                    num(k["max"].as_f64().unwrap_or(0.0))
+                ));
+            }
+        } else if is {
+            let by: Vec<String> = checks.iter().filter(|c| c.1).map(|c| c.2.clone()).collect();
+            let (sc, mx, tb) = (
+                num(kuta["score"].as_f64().unwrap_or(0.0)),
+                num(kuta["max"].as_f64().unwrap_or(0.0)),
+                num(kuta["table"].as_f64().unwrap_or(0.0)),
+            );
+            let points = if kuta.is_null() {
+                String::new()
+            } else if restored.contains(id) {
+                format!(" Its kūṭa counts {sc} of {mx} (the table gives {tb}).")
+            } else {
+                format!(" It no longer objects, but its kūṭa keeps the table's {sc} of {mx}.")
+            };
+            lifted_why.push(format!(
+                "{name} dosha cancelled: {because}, but {}.{points}",
+                by.join("; ")
+            ));
         }
-        // a cancellation lifts the dosha's objection; its kūṭa keeps the score the table gives
-        doshas.push(
-            json!({"id": id, "rule": d.rule, "present": is, "cancelled_by": cancelled_by,
-                           "stands": stands, "blocking": p.blocking.contains(id), "kuta": kuta(id)}),
-        );
+        doshas.push(json!({
+            "id": id, "rule": d.rule, "present": is, "detail": because,
+            "checks": checks.iter().map(|c| json!({"id": c.0, "holds": c.1, "why": c.2})).collect::<Vec<_>>(),
+            "cancelled_by": cancelled_by, "stands": stands, "blocking": blocks, "kuta": kuta,
+        }));
     }
-    let total = k["total"].as_f64().unwrap_or(0.0);
     let verdict = if blocking.is_empty() {
         grade(total)
     } else {
         "not_advised"
     };
+    // the reasons for the verdict, the deciding one first
+    let mut reasons = vec![];
+    if blocking.is_empty() {
+        let counted = if restored.is_empty() {
+            String::new()
+        } else {
+            let names: Vec<String> = restored.iter().map(|x| dosha_name(x).to_string()).collect();
+            format!(", counting the cancelled {} in full", join_and(&names))
+        };
+        reasons.push(format!(
+            "No blocking dosha stands, so the match is graded by its score: {} of 36{counted}, which is {}.",
+            num(total),
+            grade_range(verdict)
+        ));
+    } else {
+        reasons.extend(blocks_why);
+        reasons.push(format!(
+            "A blocking dosha that stands makes the match not advised, whatever the score ({} of 36).",
+            num(total)
+        ));
+    }
+    reasons.extend(lifted_why);
+    reasons.extend(lowers_why);
     json!({
-        "ashtakoota": {"total": total, "max": 36,
-                       "kootas": k["kootas"].as_array().map(|a| a.iter().map(|x| (x["koota"].as_str().unwrap_or("").to_string(), x["score"].clone())).collect::<serde_json::Map<_, _>>())},
+        "ashtakoota": {"total": total, "table_total": table_total, "max": 36, "kootas": kootas, "restored": restored},
         "poruthams": por,
         "doshas": doshas,
         "blocking": blocking,
         "verdict": verdict,
+        "reasons": reasons,
         // both Moons in one nakṣatra: the Nāḍī relief for different padas or signs is applied above; the star-specific
         // exceptions some texts give for a shared star are not
         "eka_nakshatra": same_star,
@@ -394,11 +692,12 @@ pub fn partner_scan(moon: f64, role: Role) -> Value {
         "candidates": rows,
         "summary": summary,
         "blocking": p.blocking,
+        "restore_kuta": p.restore_kuta,
         "poruthams": p.poruthams.iter().map(|(id, x)| (id.clone(), json!(x.rule))).collect::<serde_json::Map<_, _>>(),
         "grades": p.grades.iter().map(|g| json!({"min": g.min, "grade": g.grade})).collect::<Vec<_>>(),
         "doshas": p.doshas.iter().map(|(id, d)| (id.clone(), json!({"rule": d.rule, "cancellations": d.cancellations.iter().map(|c| json!({"id": c.id, "rule": c.rule})).collect::<Vec<_>>()}))).collect::<serde_json::Map<_, _>>(),
         "rule_version": [rule(), crate::matching_ext::rule(), packs::rule_id(&packs::matching().id, &packs::matching().version)],
-        "note": "Each partner nakṣatra pada stands for every birth with the Moon there. Counts run from the bride's Moon to the groom's. A cancelled dosha no longer blocks the match, but its kūṭa keeps the score the tables give: a cancelled Nāḍī still scores 0 of 8.",
+        "note": "Each partner nakṣatra pada stands for every birth with the Moon there. Counts run from the bride's Moon to the groom's. A cancelled dosha no longer objects. A cancelled Nāḍī also counts in full, 8 of 8 (the table's 0 is kept beside it as table); a cancelled Bhakūṭ or Gaṇa keeps the score its table gives. Each candidate gives the reasons for its verdict.",
     })
 }
 
@@ -463,11 +762,17 @@ mod tests {
                 .contains(&json!("same_nakshatra_different_pada")),
             "{by}"
         );
-        // the cancellation lifts the objection; the score still shows 0 of 8
+        // the cancellation lifts the objection and the kūṭa counts in full; the table's 0 is kept beside it
         assert_eq!(dosha(&v, "nadi")["stands"], false);
-        assert_eq!(dosha(&v, "nadi")["kuta"], json!({"score": 0.0, "max": 8.0}));
-        assert_eq!(v["ashtakoota"]["kootas"]["nadi"], json!(0.0));
-        assert!(v["ashtakoota"].get("adjusted").is_none());
+        assert_eq!(
+            dosha(&v, "nadi")["kuta"],
+            json!({"score": 8.0, "max": 8.0, "table": 0.0})
+        );
+        assert_eq!(v["ashtakoota"]["kootas"]["nadi"], json!(8.0));
+        assert!(v["ashtakoota"]["restored"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("nadi")));
     }
 
     #[test]
@@ -507,13 +812,91 @@ mod tests {
     }
 
     #[test]
-    fn the_verdict_is_graded_on_the_unchanged_score() {
-        // Swati 1 and Vishakha 1: Nadi cancelled, so not blocked; graded on the score with Nadi at 0
+    fn a_cancelled_nadi_counts_in_full_and_the_verdict_says_why() {
+        // bride Swati 1, groom Vishakha 1, both Libra: Nadi (both Antya) and Gana (Deva with Rakshasa) are cancelled by
+        // the same sign with different nakshatras; only the Nadi's 8 points come back, the Gana keeps its table score
         let v = evaluate_pair(at(15, 1), at(14, 1));
         assert!(v["blocking"].as_array().unwrap().is_empty(), "{}", v["blocking"]);
-        let total = v["ashtakoota"]["total"].as_f64().unwrap();
+        let a = &v["ashtakoota"];
+        let (total, table) = (a["total"].as_f64().unwrap(), a["table_total"].as_f64().unwrap());
+        assert_eq!(total, table + 8.0);
+        assert_eq!(a["restored"], json!(["nadi"]));
+        let g = dosha(&v, "gana");
+        assert_eq!(g["stands"], false);
+        assert_eq!(g["kuta"]["score"], g["kuta"]["table"]);
         assert_eq!(v["verdict"], grade(total));
-        assert!(total <= 28.0);
+        let reasons: Vec<&str> = v["reasons"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|x| x.as_str().unwrap())
+            .collect();
+        assert!(reasons[0].starts_with("No blocking dosha stands"), "{reasons:?}");
+        assert!(
+            reasons[0].contains("counting the cancelled Nāḍī in full"),
+            "{reasons:?}"
+        );
+        assert!(
+            reasons.iter().any(|r| r.starts_with("Nāḍī dosha cancelled")
+                && r.contains("both Moons are in Libra")
+                && r.contains("8 of 8 (the table gives 0)")),
+            "{reasons:?}"
+        );
+        assert!(
+            reasons
+                .iter()
+                .any(|r| r.starts_with("Gaṇa dosha cancelled") && r.contains("keeps the table's")),
+            "{reasons:?}"
+        );
+        // a cancelled Bhakoot keeps its 0 of 7: groom Ardra (Gemini), bride Swati (Libra), 5/9, Mercury and Venus friends
+        let v = evaluate_pair(at(5, 1), at(14, 1));
+        let b = dosha(&v, "bhakoot");
+        assert_eq!(b["cancelled_by"], json!(["friendly_sign_lords"]));
+        assert_eq!(b["kuta"], json!({"score": 0.0, "max": 7.0, "table": 0.0}));
+        assert!(!v["ashtakoota"]["restored"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("bhakoot")));
+    }
+
+    #[test]
+    fn a_not_advised_pair_names_the_dosha_and_why_no_cancellation_applies() {
+        // bride Swati 1 (Libra), groom Vishakha 4 (Scorpio): both Antya, different signs, different lords
+        let v = evaluate_pair(at(15, 4), at(14, 1));
+        assert_eq!(v["verdict"], "not_advised");
+        let n = dosha(&v, "nadi");
+        assert_eq!(n["stands"], true);
+        assert_eq!(n["kuta"], json!({"score": 0.0, "max": 8.0, "table": 0.0}));
+        assert_eq!(n["checks"].as_array().unwrap().len(), 4);
+        assert!(n["checks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|c| c["holds"] == false));
+        let first = v["reasons"][0].as_str().unwrap();
+        assert!(
+            first.starts_with("Nāḍī dosha stands: both Moons are in Antya nāḍī"),
+            "{first}"
+        );
+        assert!(
+            first.contains("Libra is ruled by Venus, Scorpio by Mars"),
+            "{first}"
+        );
+        // the same star in another pada: Nadi cancelled, the shared rajju blocks, and the reason says which poruthams fail
+        let v = evaluate_pair(at(14, 2), at(14, 1));
+        assert_eq!(v["blocking"], json!(["rajju"]));
+        let first = v["reasons"][0].as_str().unwrap();
+        assert!(
+            first.starts_with("Rajju dosha stands") && first.contains("dina and mahendra do not agree"),
+            "{first}"
+        );
+        // Vedha has no stated cancellation, and says so
+        let v = evaluate_pair(at(3, 1), at(14, 1)); // groom Rohini, bride Swati
+        assert!(v["reasons"].as_array().unwrap().iter().any(|r| r
+            .as_str()
+            .unwrap()
+            .starts_with("Vedha dosha stands")
+            && r.as_str().unwrap().contains("no stated cancellation")));
     }
 
     #[test]

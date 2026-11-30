@@ -30,7 +30,7 @@
   "numerology.pythagorean@0.1",
   "numerology.chaldean@0.1"
  ],
- "rust_tests": 295,
+ "rust_tests": 296,
  "scenarios": 149,
  "tasks": 266,
  "tasks_by_status": {
@@ -40,5 +40,5 @@
   "verified": 239
  },
  "tzdb_version": "2026f",
- "version": "0.5.7"
+ "version": "0.5.8"
 }
