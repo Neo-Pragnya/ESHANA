@@ -1,0 +1,83 @@
+# Rule pack: vedic.matching.poruthams@0.1
+# The ten poruthams of South Indian matching, the doshas a match is screened for, the stated cancellations of those
+# doshas, and how a match is graded. Read with the Ashtakoota pack (vedic.matching.ashtakoota) and the supplementary
+# pack (Rajju groups, Vedha pairs, Mahendra counts). Counts are inclusive along the 27 nakshatras, from the bride's
+# Moon nakshatra to the groom's; signs are counted the same way from the bride's Moon sign.
+id: vedic.matching.poruthams
+version: "0.1"
+
+poruthams:
+  dina:
+    rule: "Count from the bride's nakshatra to the groom's; the remainder after dividing by 9 is 2, 4, 6, 8 or 0"
+    pass_remainders: [0, 2, 4, 6, 8]
+  gana:
+    rule: "The same gana, or Deva with Manushya; any pairing of Rakshasa with Deva or Manushya fails"
+  mahendra:
+    rule: "The count from the bride's nakshatra to the groom's is 4, 7, 10, 13, 16, 19, 22 or 25"
+  stree_deergha:
+    rule: "The groom's nakshatra is beyond the 9th from the bride's (some authorities accept beyond the 7th)"
+    beyond: 9
+  yoni:
+    rule: "The two yoni animals score at least 2 of 4 (an enemy pair, 0, is yoni dosha)"
+    min_score: 2
+  rasi:
+    rule: "The groom's Moon sign is the same as the bride's, or 7th to 12th from it (2nd to 6th from the bride's fails)"
+    pass_positions: [1, 7, 8, 9, 10, 11, 12]
+  rasi_adhipati:
+    rule: "The two Moon-sign lords are the same graha, or neither counts the other an enemy (natural friendship)"
+  vasya:
+    rule: "One partner's Moon sign is listed as amenable to the other's"
+    # sign (0 = Aries) -> the signs amenable to it
+    amenable: [[4, 7], [3, 6], [5], [7, 8], [6], [11, 2], [9, 5], [3], [11], [0, 10], [0], [9]]
+  rajju:
+    rule: "The two nakshatras are in different rajjus (foot, waist, navel, neck, head)"
+  vedha:
+    rule: "The two nakshatras are not a vedha (obstructing) pair"
+
+# Doshas and the stated conditions that cancel them. A cancelled dosha is shown with the rule that cancelled it, and in
+# the adjusted Ashtakoota score its kuta counts in full; the unadjusted score is always shown beside it.
+doshas:
+  nadi:
+    rule: "Both Moon nakshatras in the same nadi (Adi, Madhya or Antya)"
+    cancellations:
+      - id: same_sign_different_nakshatra
+        rule: "The same Moon sign, with different nakshatras"
+      - id: same_nakshatra_different_sign
+        rule: "The same nakshatra falling in different Moon signs (a nakshatra that spans two signs)"
+      - id: same_nakshatra_different_pada
+        rule: "The same nakshatra in different padas"
+      - id: same_sign_lord
+        rule: "Different Moon signs ruled by the same graha"
+      - id: friendly_sign_lords
+        rule: "The two Moon-sign lords are natural friends of each other"
+  bhakoot:
+    rule: "The Moon signs 2/12, 5/9 or 6/8 from each other"
+    cancellations:
+      - id: same_sign_lord
+        rule: "Both Moon signs ruled by the same graha"
+      - id: friendly_sign_lords
+        rule: "The two Moon-sign lords are natural friends of each other"
+  gana:
+    rule: "Rakshasa with Deva or Manushya (an Ashtakoota gana score of 1 or 0)"
+    cancellations:
+      - id: same_sign_different_nakshatra
+        rule: "The same Moon sign, with different nakshatras"
+      - id: same_nakshatra_different_sign
+        rule: "The same nakshatra falling in different Moon signs"
+  rajju:
+    rule: "Both Moon nakshatras in the same rajju"
+    cancellations:
+      - id: four_poruthams
+        rule: "Rasi adhipati (graha maitri), rasi, dina and mahendra poruthams all agree"
+  vedha:
+    rule: "The two Moon nakshatras are a vedha pair"
+    cancellations: []
+
+# A match is not advised while an uncancelled dosha listed here remains; otherwise it is graded by the adjusted
+# Ashtakoota total.
+blocking: [nadi, rajju, vedha]
+grades:
+  - {min: 33, grade: excellent}
+  - {min: 25, grade: good}
+  - {min: 18, grade: average}
+  - {min: 0, grade: low}

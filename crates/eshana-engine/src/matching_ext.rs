@@ -334,7 +334,7 @@ mod tests {
         assert_eq!(f[2]["present"], true);
         let g = moon_factors(deg(0), deg(3));
         assert_eq!(g[2]["count_from_b"], 25);
-        // Strī-dīrgha: count 4 is not > 13; reversed 25 is
+        // Strī-dīrgha: count 4 is not beyond 9; reversed 25 is
         assert_eq!(f[3]["present"], false);
         assert_eq!(g[3]["present"], true);
         // symmetric ones agree in both orders

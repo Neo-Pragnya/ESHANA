@@ -14,7 +14,7 @@
   "properties": {
     "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "kind": {
-      "enum": ["positions", "computed_chart", "human_design", "numerology_analysis", "method_comparison", "symbolic_graph", "symbolic_graph_export", "info", "error", "panchanga", "matching", "ephemeris", "ingresses", "stations", "crossings", "methods", "kp_table", "kp_horary", "ashtakavarga_transits", "muhurta_windows", "personal_calendar", "pair_calendar", "progressions", "synthetic_chart", "rulesets"]
+      "enum": ["positions", "computed_chart", "human_design", "numerology_analysis", "method_comparison", "symbolic_graph", "symbolic_graph_export", "info", "error", "panchanga", "matching", "match_scan", "ephemeris", "ingresses", "stations", "crossings", "methods", "kp_table", "kp_horary", "ashtakavarga_transits", "muhurta_windows", "personal_calendar", "pair_calendar", "progressions", "synthetic_chart", "rulesets"]
     },
     "error": {
       "type": "object",

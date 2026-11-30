@@ -1783,6 +1783,37 @@ await journey("the studio stays light: one sky loop at 30 fps or less, even afte
   }
 });
 
+await journey("matching: who this chart matches across all 108 nakṣatra padas, with the cancellations that applied", async () => {
+  await viewport(1280, 1000);
+  await go("#/matching", 1500);
+  await evaluate(`document.querySelector('.mgrid').scrollIntoView({ block: 'start' }), 1`); await sleep(200);
+  await shot("matching-grid");
+  const r = await evaluate(`({ cells: document.querySelectorAll('.mgrid .mcell').length,
+    blocked: document.querySelectorAll('.mgrid .mcell.mv-not_advised').length,
+    best: document.querySelectorAll('.mbest li').length,
+    labelled: [...document.querySelectorAll('.mgrid .mcell')].every(c => /pada [1-4].*of 36/.test(c.getAttribute('aria-label') || '')),
+    summary: [...document.querySelectorAll('.stat[class*="mv-"] .stat-v')].map(e => +e.textContent) })`);
+  expect(r.cells === 108, `${r.cells} pada cells, not 108`);
+  expect(r.labelled, "a pada cell has no spoken label");
+  expect(r.summary.reduce((a, b) => a + b, 0) === 108, "the verdict counts do not add up to 108: " + r.summary);
+  expect(r.blocked === r.summary[4], `${r.blocked} cells marked not advised, the summary says ${r.summary[4]}`);
+  expect(r.best > 0, "no best matches listed");
+  // open the best match: its doshas, each cancellation named by its rule, the ten poruthams
+  await evaluate(`document.querySelector('.mbest .linklike').click(), 1`); await sleep(400);
+  const d = await evaluate(`(() => { const box = document.querySelector('.mdetail'); if (!box) return null;
+    const rows = [...box.querySelectorAll('table')[0].querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => td.textContent));
+    return { doshas: rows.length, cancelled: rows.filter(x => /cancelled/.test(x[3])).map(x => x[2]), poruthams: box.querySelectorAll('table')[2].querySelectorAll('tbody tr').length }; })()`);
+  await shot("matching-finder");
+  expect(d && d.doshas === 5, "the detail does not list the five doshas: " + JSON.stringify(d));
+  expect(d.poruthams === 10, "the detail does not list the ten poruthams");
+  expect(d.cancelled.every(t => t.length > 12 && !/_/.test(t)), "a cancellation is not named by its rule: " + d.cancelled);
+  // the filter dims everything that is not advisable
+  await evaluate(`[...document.querySelectorAll('.tab')].find(t => /Advisable/.test(t.textContent)).click(), 1`); await sleep(300);
+  const dim = await evaluate(`document.querySelectorAll('.mgrid .mcell.mdim').length`);
+  expect(dim >= r.blocked, `the advisable filter dims ${dim} cells, fewer than the ${r.blocked} not advised`);
+  return `${r.cells} padas: ${r.summary.join('/')} (excellent/good/average/low/not advised); ${r.best} best matches; ${d.cancelled.length} cancellation(s) on the best`;
+});
+
 // ── journeys: annual (add new journeys for this workstream above this line) ──
 
 await retryFailed();

@@ -1123,14 +1123,87 @@ page('numerology', () => 'Numerology', 'Traditions', (b) => {
   put(b, ...out);
 }, { blurb: 'every number, every school, explained' });
 
+/* Matching: with a partner, the pair; always, who this chart matches across the 108 nakṣatra padas a partner's Moon
+   can occupy (engine op match_scan): Aṣṭakūṭa before and after the stated cancellations, the ten poruthams, the doshas
+   with the rule that cancelled each, and a verdict. A match is not advised while a Nāḍī or Rajju dosha stands, or
+   the stars are in Vedha. */
+const VERDICT = { excellent: 'Excellent', good: 'Good', average: 'Average', low: 'Low score', not_advised: 'Not advised' };
+const PORU = { dina: 'Dina', gana: 'Gaṇa', mahendra: 'Mahendra', stree_deergha: 'Strī-dīrgha', yoni: 'Yoni', rasi: 'Rāśi', rasi_adhipati: 'Rāśi adhipati', vasya: 'Vaśya', rajju: 'Rajju', vedha: 'Vedha' };
+const DOSHA_T = { nadi: 'Nāḍī', bhakoot: 'Bhakūṭ', gana: 'Gaṇa', rajju: 'Rajju', vedha: 'Vedha' };
+const KOOTA_MAX = { varna: 1, vashya: 2, tara: 3, yoni: 4, graha_maitri: 5, gana: 6, bhakoot: 7, nadi: 8 };
+const M = { role: 0, filter: 'all', sel: null };
+const moonText = m => `${m.nakshatra} ${m.pada} · ${SIGN_SKT[m.sign]}`;
+function cancelRule(rules, dosha, id) { const d = (rules || {})[dosha]; const c = d && d.cancellations.find(x => x.id === id); return c ? c.rule : id.replace(/_/g, ' '); }
+function pairDetail(r, rules, poruRules) {
+  const stat = (l, v, sub) => h('div', { class: 'stat' }, h('div', { class: 'stat-l' }, l), h('div', { class: 'stat-v' }, v), sub ? h('div', { class: 'stat-s' }, sub) : null);
+  const ok = t => h('span', { class: 'ok' }, '✓ ' + t), bad = t => h('span', { class: 'warn' }, '✗ ' + t);
+  const a = r.ashtakoota;
+  return h('div', { class: 'mdetail' },
+    h('div', { class: 'stats' },
+      stat('Aṣṭakūṭa', `${a.adjusted} / 36`, a.adjusted !== a.total ? `${a.total} before cancellations` : 'no cancellation changes it'),
+      stat('Poruthams', `${r.poruthams.agree} / 10`, 'South Indian ten'),
+      stat('Verdict', VERDICT[r.verdict], r.blocking.length ? 'stands: ' + r.blocking.map(x => DOSHA_T[x]).join(', ') : 'no blocking dosha')),
+    table(['Dosha', 'Formed?', 'Cancelled by', 'Result'], r.doshas.map(d => [DOSHA_T[d.id] + (d.blocking ? ' *' : ''), d.present ? 'yes' : 'no',
+      d.cancelled_by.length ? d.cancelled_by.map(c => cancelRule(rules, d.id, c)).join('; ') : '—',
+      !d.present ? ok('absent') : d.stands ? bad('stands') : ok('cancelled')])),
+    note('* blocks the match while it stands. Bride ', moonText(r.bride_moon), ', groom ', moonText(r.groom_moon), '.'),
+    r.eka_nakshatra ? note('Both Moons are in the same nakṣatra. Different padas or signs cancel the Nāḍī dosha (applied above); the star-specific exceptions some texts give for a shared star are not applied.') : null,
+    h('details', {}, h('summary', {}, 'Aṣṭakūṭa and the ten poruthams'),
+      table(['Kūṭa', 'Score', 'Max'], Object.entries(a.kootas).map(([k, v]) => [k.replace('_', ' '), v, KOOTA_MAX[k]])),
+      table(['Porutham', 'Agrees', 'Rule'], r.poruthams.poruthams.map(p => [PORU[p.id], p.agrees ? ok('yes') : bad('no'), p.rule || (poruRules || {})[p.id] || '']))));
+}
+function matchFinder(scans) {
+  const wrap = h('div', {});
+  const re = () => {
+    const sc = scans[Math.min(M.role, scans.length - 1)], rules = sc.doshas, rows = sc.candidates;
+    const fine = r => r.verdict !== 'not_advised' && r.verdict !== 'low';
+    const shown = r => M.filter === 'all' || (M.filter === 'advisable' ? fine(r) : r.verdict === 'not_advised');
+    const best = rows.filter(fine).sort((x, y) => y.ashtakoota.adjusted - x.ashtakoota.adjusted || y.poruthams.agree - x.poruthams.agree).slice(0, 12);
+    const cand = r => r.candidate;
+    const sel = M.sel != null ? rows[M.sel] : null;
+    const pick = i => { M.sel = i; re(); const d = wrap.querySelector('.mdetail'); if (d) d.scrollIntoView({ block: 'nearest' }); };
+    const roleName = sc.role === 'bride' ? 'the bride' : 'the groom', other = sc.role === 'bride' ? 'groom' : 'bride';
+    put(wrap,
+      card(`Who this chart matches (this chart as ${roleName})`,
+        scans.length > 1 ? tabs(scans.map((x, i) => [i, x.role === 'bride' ? 'As the bride' : 'As the groom']), M.role, k => { M.role = k; M.sel = null; re(); }) : null,
+        facts([['This Moon', moonText(sc.moon)], ['Partner', `each of the 108 nakṣatra padas the ${other}'s Moon can occupy`],
+          ['Not advised', 'while a Nāḍī or Rajju dosha stands (after its cancellations), or the two stars are in Vedha']]),
+        h('div', { class: 'stats' }, ['excellent', 'good', 'average', 'low', 'not_advised'].map(k => h('div', { class: 'stat mv-' + k }, h('div', { class: 'stat-l' }, VERDICT[k]), h('div', { class: 'stat-v' }, sc.summary[k]), h('div', { class: 'stat-s' }, 'padas'))))),
+      card('Best matches', best.length ? h('ol', { class: 'mbest' }, best.map(r => h('li', {}, h('button', { class: 'linklike', onclick: () => pick(rows.indexOf(r)) }, `${cand(r).nakshatra} pada ${cand(r).pada}`),
+        ` · ${SIGN_SKT[cand(r).sign]} · ${r.ashtakoota.adjusted}/36 · ${r.poruthams.agree}/10 poruthams · ${VERDICT[r.verdict]}`))) : note('No pada clears the blocking doshas with 18 or more points.')),
+      card('All 108 padas',
+        tabs([['all', 'All'], ['advisable', 'Advisable (18+, no blocking dosha)'], ['blocked', 'Not advised']], M.filter, k => { M.filter = k; re(); }),
+        h('div', { class: 'mgrid', role: 'grid' }, h('div', { class: 'mhead' }, 'Nakṣatra'), [1, 2, 3, 4].map(p => h('div', { class: 'mhead' }, 'Pada ' + p)),
+          Array.from({ length: 27 }, (_, n) => [h('div', { class: 'mstar' }, rows[n * 4].candidate.nakshatra),
+            [0, 1, 2, 3].map(p => { const i = n * 4 + p, r = rows[i];
+              return h('button', { class: `mcell mv-${r.verdict}${shown(r) ? '' : ' mdim'}${M.sel === i ? ' msel' : ''}`, onclick: () => pick(i),
+                'aria-label': `${r.candidate.nakshatra} pada ${r.candidate.pada}, ${SIGN_SKT[r.candidate.sign]}: ${r.ashtakoota.adjusted} of 36, ${VERDICT[r.verdict]}`,
+                title: `${SIGN_SKT[r.candidate.sign]} · ${r.ashtakoota.adjusted}/36${r.ashtakoota.adjusted !== r.ashtakoota.total ? ` (${r.ashtakoota.total} before cancellations)` : ''} · ${r.poruthams.agree}/10 · ${VERDICT[r.verdict]}${r.blocking.length ? ' — ' + r.blocking.map(x => DOSHA_T[x]).join(', ') : ''}` },
+                h('b', {}, r.ashtakoota.adjusted), h('small', {}, r.blocking.length ? r.blocking.map(x => DOSHA_T[x]).join(' ') : SIGN_AB[r.candidate.sign]));
+            })]).flat()),
+        note('Each cell is a partner whose Moon is in that nakṣatra pada: the Aṣṭakūṭa total after cancellations, and the dosha that blocks it, if any. Open a cell for every factor.')),
+      sel ? card(`${cand(sel).nakshatra} pada ${cand(sel).pada} (${SIGN_SKT[cand(sel).sign]}) as the ${other}`, pairDetail(sel, rules, sc.poruthams),
+        sel.varies_within_pada ? note(`The Aṣṭakūṭa vashya changes at 15° inside this pada: ${sel.varies_within_pada.adjusted_low} to ${sel.varies_within_pada.adjusted_high}; the lower is used.`) : null) : null,
+      h('details', { class: 'card' }, h('summary', {}, 'The doshas and their stated cancellations'),
+        h('ul', {}, Object.entries(rules).map(([id, d]) => h('li', {}, h('b', {}, DOSHA_T[id]), ': ', d.rule, d.cancellations.length ? h('ul', {}, d.cancellations.map(c => h('li', {}, 'cancelled when: ', c.rule))) : ' — no stated cancellation'))),
+        note(sc.note), note('Rule packs: ', (sc.rule_version || []).join(', '))));
+  };
+  re();
+  return wrap;
+}
 page('matching', () => 'Matching', 'Traditions', (b) => {
-  if (!MATCH) return put(b, missing('Compatibility', 'Give a partner (--partner) to compute it.'));
-  const k = MATCH.ashtakoota;
-  put(b, pageHead('matching', 'Compatibility (Ashtakoota)', `Total ${k.total} of ${k.max}.`), h('div', { class: 'stats' }, k.kootas.map(x => h('div', { class: 'stat' }, h('div', { class: 'stat-l' }, x.koota.replace('_', ' ')), h('div', { class: 'stat-v' }, `${x.score}/${x.max}`), bar(x.score, x.max)))),
-    card('Kūṭas', table(['Kūṭa', 'A', 'B', 'Score', 'Max', 'Rule'], k.kootas.map(x => [x.koota.replace('_', ' '), typeof x.a === 'object' ? JSON.stringify(x.a) : x.a, typeof x.b === 'object' ? JSON.stringify(x.b) : x.b, x.score, x.max, x.note]))),
-    card('', facts([['A Moon', `${k.a_moon.nakshatra} ${k.a_moon.pada} · ${SIGN_SKT[k.a_moon.sign]}`], ['B Moon', `${k.b_moon.nakshatra} ${k.b_moon.pada} · ${SIGN_SKT[k.b_moon.sign]}`],
-      ['Manglik A', (MATCH.manglik.a || []).filter(x => x.present).map(x => x.id).join(', ') || 'none'], ['Manglik B', (MATCH.manglik.b || []).filter(x => x.present).map(x => x.id).join(', ') || 'none'], ['Rule pack', k.rule_version]])));
-}, { blurb: 'aṣṭakūṭa out of 36' });
+  if (!MATCH && !MSCAN) return put(b, missing('Matching', 'Matching needs the Vedic chart (the Moon).'));
+  const out = [pageHead('matching', 'Matching', MATCH ? `With the partner: ${MATCH.poruthams ? MATCH.poruthams.ashtakoota.adjusted : MATCH.ashtakoota.total} of 36. Below, who this chart matches across all 108 nakṣatra padas.` : 'Who this chart matches: every nakṣatra pada a partner\'s Moon can occupy, with Aṣṭakūṭa, the ten poruthams and the doshas, cancellations applied.')];
+  if (MATCH) {
+    const k = MATCH.ashtakoota, roles = MATCH.roles || { groom: 'a', bride: 'b' };
+    out.push(card(`With the partner (groom: ${roles.groom}, bride: ${roles.bride})`,
+      h('div', { class: 'stats' }, k.kootas.map(x => h('div', { class: 'stat' }, h('div', { class: 'stat-l' }, x.koota.replace('_', ' ')), h('div', { class: 'stat-v' }, `${x.score}/${x.max}`), bar(x.score, x.max)))),
+      MATCH.poruthams ? pairDetail(MATCH.poruthams, MSCAN && MSCAN.scans[0].doshas) : null,
+      facts([['Manglik (groom)', (MATCH.manglik.a || []).filter(x => x.present).map(x => x.id).join(', ') || 'none'], ['Manglik (bride)', (MATCH.manglik.b || []).filter(x => x.present).map(x => x.id).join(', ') || 'none'], ['Rule packs', [k.rule_version, MATCH.poruthams_rule].filter(Boolean).join(', ')]])));
+  }
+  if (MSCAN) out.push(matchFinder(MSCAN.scans));
+  put(b, ...out);
+}, { blurb: 'who this chart matches, nakṣatra by pada' });
 
 page('data', () => 'Data', 'Data', (b) => {
   const raw = JSON.stringify(D, null, 1);

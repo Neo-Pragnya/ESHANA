@@ -455,7 +455,7 @@ SECTION_TITLES = {
     "western": "Western chart (tropical)",
     "human-design": "Human Design",
     "numerology": "Numerology",
-    "matching": "Compatibility (Ashtakoota)",
+    "matching": "Matching: who this chart matches",
     "data": "Provenance and data",
 }
 SECTIONS = tuple(SECTION_TITLES)
@@ -508,7 +508,7 @@ def _kind(env: Dict[str, Any]) -> Optional[str]:
     system = (env.get("calculation") or {}).get("system")
     if kind == "computed_chart" and system in ("vedic", "western"):
         return system
-    if kind in ("human_design", "matching", "kp_horary", "personal_calendar"):
+    if kind in ("human_design", "matching", "match_scan", "kp_horary", "personal_calendar"):
         return kind
     if env.get("derived_attributes") and str(env["derived_attributes"][0].get("id", "")).startswith("numerology"):
         return "numerology"
@@ -673,8 +673,18 @@ def envelopes_for(ctx: Any, *, name: Optional[str] = None, ayanamsha: str = "lah
         run("numerology", lambda: eng.numerology(name=name, date_of_birth=ctx.when.get("date"), school=numerology_school,
                                                  extended=True, reference_date=(reference_utc or "")[:10] or None,
                                                  gender=gender))
+    # the classical tables give one partner the groom's role and the other the bride's: a woman's chart is the bride
+    role = {"female": "bride", "male": "groom"}.get((gender or "").lower())
+    if "vedic" in systems and "vedic" in out:
+        run("match_scan", lambda: eng.match_scan(ctx, role=role, ayanamsha=ayanamsha))
     if partner is not None:
-        run("matching", lambda: eng.matching(ctx, partner, ayanamsha=ayanamsha))
+        if role == "bride":
+            run("matching", lambda: eng.matching(partner, ctx, ayanamsha=ayanamsha))
+        else:
+            run("matching", lambda: eng.matching(ctx, partner, ayanamsha=ayanamsha))
+        if "matching" in out:
+            out["matching"]["roles"] = {"groom": "partner" if role == "bride" else "this chart",
+                                        "bride": "this chart" if role == "bride" else "partner"}
     if calendar_days:
         # The event place defaults to the birth place, but is passed apart: the engine never confuses the two.
         place = event_place or ctx.place
