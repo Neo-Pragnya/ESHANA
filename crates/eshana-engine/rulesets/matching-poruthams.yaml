@@ -34,8 +34,9 @@ poruthams:
   vedha:
     rule: "The two nakshatras are not a vedha (obstructing) pair"
 
-# Doshas and the stated conditions that cancel them. A cancelled dosha is shown with the rule that cancelled it; the
-# cancellation lifts its objection but does not change the Ashtakoota score (a cancelled Nadi still scores 0 of 8).
+# Doshas and the stated conditions that cancel them. A cancelled dosha is shown with the rule that cancelled it, and it
+# no longer objects. Only a dosha listed under restore_kuta also gets its kuta's points back: a cancelled Nadi scores 8
+# of 8 (the table's 0 is kept beside it). A cancelled Bhakoot or Gana keeps the score its table gives.
 doshas:
   nadi:
     rule: "Both Moon nakshatras in the same nadi (Adi, Madhya or Antya)"
@@ -71,8 +72,11 @@ doshas:
     rule: "The two Moon nakshatras are a vedha pair"
     cancellations: []
 
+# Doshas whose kuta counts in full once the dosha is cancelled.
+restore_kuta: [nadi]
+
 # A match is not advised while an uncancelled dosha listed here remains; otherwise it is graded by the Ashtakoota
-# total.
+# total, with a cancelled Nadi counted in full.
 blocking: [nadi, rajju, vedha]
 grades:
   - {min: 33, grade: excellent}

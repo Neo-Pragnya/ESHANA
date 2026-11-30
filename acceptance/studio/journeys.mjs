@@ -1814,31 +1814,46 @@ await journey("matching: who this chart matches across all 108 nakṣatra padas,
     const rows = [...box.querySelectorAll('table')[0].querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => td.textContent));
     const lifted = rows.filter(x => /cancelled/.test(x[4]));
     return { doshas: rows.length, cancelled: lifted.map(x => x[3]), kept: lifted.map(x => [x[0], x[2]]),
-      stat: box.querySelector('.stat .stat-v').textContent, poruthams: box.querySelectorAll('table')[2].querySelectorAll('tbody tr').length }; })()`);
+      stat: box.querySelector('.stat .stat-v').textContent, poruthams: box.querySelectorAll('table')[2].querySelectorAll('tbody tr').length,
+      why: [...box.querySelectorAll('.mwhy li')].map(li => li.textContent) }; })()`);
   await shot("matching-finder");
   expect(d && d.doshas === 5, "the detail does not list the five doshas: " + JSON.stringify(d));
   expect(d.poruthams === 10, "the detail does not list the ten poruthams");
   expect(d.cancelled.every(t => t.length > 12 && !/_/.test(t)), "a cancellation is not named by its rule: " + d.cancelled);
-  // a cancellation lifts the objection, not the score: a cancelled Nāḍī still shows 0 of 8, and the total is the table's
-  expect(d.kept.every(([k, v]) => !/^Nāḍī/.test(k) || v === '0 / 8'), "a cancelled Nāḍī does not keep its 0 of 8: " + JSON.stringify(d.kept));
-  expect(d.kept.every(([, v]) => /^\d+(\.\d+)? \/ \d+$|^—$/.test(v)), "a cancelled dosha does not show its kūṭa score: " + JSON.stringify(d.kept));
+  // a cancelled Nāḍī counts in full with the table's 0 beside it; a cancelled Bhakūṭ or Gaṇa keeps its table score
+  expect(d.kept.every(([k, v]) => !/^Nāḍī/.test(k) || v === '8 / 8 (table 0)'), "a cancelled Nāḍī does not count 8 of 8: " + JSON.stringify(d.kept));
+  expect(d.kept.every(([k, v]) => /^Nāḍī/.test(k) || /^\d+(\.\d+)? \/ \d+$|^—$/.test(v)), "a cancelled Bhakūṭ or Gaṇa does not keep its table score: " + JSON.stringify(d.kept));
+  expect(d.why.length > 0 && /^No blocking dosha stands/.test(d.why[0]), "the best match does not say why it is graded: " + JSON.stringify(d.why));
   expect(/^\d+(\.\d+)? \/ 36$/.test(d.stat), "the Aṣṭakūṭa total is not shown out of 36: " + d.stat);
   // a pada whose Nāḍī is cancelled (the person's own star in another pada always is): the objection is lifted, the
-  // kūṭa still shows 0 of 8, and the total says so
+  // kūṭa counts 8 of 8 with the table's 0 beside it, and the total says so
   const ci = await evaluate(`MSCAN.scans[M.role].candidates.findIndex(r => r.doshas.some(d => d.id === 'nadi' && d.present && !d.stands))`);
   expect(ci >= 0, "no pada with a cancelled Nāḍī to check");
   await evaluate(`document.querySelectorAll('.mgrid .mcell')[${ci}].click(), 1`); await sleep(300);
   const nk = await evaluate(`(() => { const box = [...document.querySelectorAll('.mdetail')].pop();
     const n = [...box.querySelector('table').querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => td.textContent)).find(x => /^Nāḍī/.test(x[0]));
     return n && { score: n[2], result: n[4], stat: box.querySelector('.stat .stat-s').textContent }; })()`);
-  expect(nk && nk.score === '0 / 8' && /cancelled/.test(nk.result) && /Nāḍī cancelled, still 0 of 8/.test(nk.stat),
-    "a cancelled Nāḍī does not keep its 0 of 8: " + JSON.stringify(nk));
+  expect(nk && nk.score === '8 / 8 (table 0)' && /cancelled/.test(nk.result) && /Nāḍī.* cancelled, counted in full \(tables: \d/.test(nk.stat),
+    "a cancelled Nāḍī does not count 8 of 8: " + JSON.stringify(nk));
   await shot("matching-nadi-cancelled");
+  // a pada that is not advised says which dosha stands and why none of its cancellations applies, on the page and in
+  // the cell's hover text
+  const bi = await evaluate(`MSCAN.scans[M.role].candidates.findIndex(r => r.verdict === 'not_advised')`);
+  expect(bi >= 0, "no not-advised pada to check");
+  await evaluate(`document.querySelectorAll('.mgrid .mcell')[${bi}].click(), 1`); await sleep(300);
+  const na = await evaluate(`(() => { const box = [...document.querySelectorAll('.mdetail')].pop(), w = box.querySelector('.mwhy');
+    return { head: w && w.querySelector('.stat-l').textContent, lead: w && w.querySelector('li').textContent,
+      title: document.querySelectorAll('.mgrid .mcell')[${bi}].getAttribute('title') }; })()`);
+  expect(na.head === 'Why not advised', "a not-advised pada has no 'Why not advised': " + JSON.stringify(na));
+  expect(/^(Nāḍī|Rajju|Vedha) dosha stands: .+(None of its cancellations applies: .+|no stated cancellation\.)$/.test(na.lead),
+    "the reason does not name the dosha and why no cancellation applies: " + JSON.stringify(na));
+  expect(na.title.includes(na.lead), "the cell's hover text does not give the reason: " + JSON.stringify(na));
+  await shot("matching-not-advised");
   // the filter dims everything that is not advisable
   await evaluate(`[...document.querySelectorAll('.tab')].find(t => /Advisable/.test(t.textContent)).click(), 1`); await sleep(300);
   const dim = await evaluate(`document.querySelectorAll('.mgrid .mcell.mdim').length`);
   expect(dim >= r.blocked, `the advisable filter dims ${dim} cells, fewer than the ${r.blocked} not advised`);
-  return `${r.cells} padas: ${r.summary.join('/')} (excellent/good/average/low/not advised); ${r.best} best matches; ${d.cancelled.length} cancellation(s) on the best; a cancelled Nāḍī keeps ${nk.score}`;
+  return `${r.cells} padas: ${r.summary.join('/')} (excellent/good/average/low/not advised); ${r.best} best matches; ${d.cancelled.length} cancellation(s) on the best; a cancelled Nāḍī counts ${nk.score}; not advised says "${na.lead.slice(0, 60)}…"`;
 });
 
 // ── journeys: annual (add new journeys for this workstream above this line) ──

@@ -51,9 +51,10 @@ that blocks it, a list of the best matches, and every factor for the pada you op
 
 For each pada (pack `vedic.matching.poruthams@0.1`, with the Aṣṭakūṭa and supplementary packs):
 
-- **Aṣṭakūṭa**: the 36-point total as the tables give it. A cancellation lifts a dosha's objection but does not change
-  the score: a cancelled Nāḍī still scores 0 of 8, and the result shows each dosha's kūṭa score beside its
-  cancellation.
+- **Aṣṭakūṭa**: the 36-point total, with a cancelled Nāḍī counted in full: 8 of 8. A cancelled Bhakūṭ or Gaṇa no
+  longer objects but keeps the score its table gives. The score the tables give is kept beside the total:
+  `table_total` for the whole, `table` on each dosha's kūṭa, and `restored` lists the kūṭas counted in full. The
+  pack's `restore_kuta` names the doshas whose kūṭa comes back (Nāḍī).
 - **The ten poruthams**: Dina, Gaṇa, Mahendra, Strī-dīrgha, Yoni, Rāśi, Rāśi adhipati, Vaśya, Rajju and Vedha, each
   agreeing or not, with its rule. Counts run from the bride's Moon nakṣatra (or sign) to the groom's.
 - **Doshas and their stated cancellations**:
@@ -67,10 +68,16 @@ For each pada (pack `vedic.matching.poruthams@0.1`, with the Aṣṭakūṭa and
 | Vedha | the two nakṣatras are a vedha pair | no stated cancellation |
 
 - **Verdict**: *not advised* while a Nāḍī or Rajju dosha stands after its cancellations, or the stars are in Vedha;
-  otherwise graded by the Aṣṭakūṭa total: excellent (33+), good (25+), average (18+), low (under 18). A pair whose
-  Nāḍī is cancelled scores at most 28, so at best *good*.
+  otherwise graded by the Aṣṭakūṭa total: excellent (33+), good (25+), average (18+), low (under 18).
+- **Reasons**: every pair carries `reasons`, the deciding one first. A *not advised* pair names the dosha that stands,
+  why it formed and why each of its cancellations fails, for example: "Nāḍī dosha stands: both Moons are in Antya
+  nāḍī (Swati and Vishakha). None of its cancellations applies: the Moon signs differ (Libra and Scorpio); the
+  nakṣatras differ (Swati and Vishakha); Libra is ruled by Venus, Scorpio by Mars." A graded pair gives its score and
+  grade, and each cancelled dosha says which condition cancelled it.
 
-Each dosha in the result lists the cancellation rules that applied, so a verdict can be checked step by step. When
+Each dosha in the result carries `detail` (why it is, or is not, formed) and `checks` (every stated cancellation, with
+whether it holds and why), so a verdict can be checked step by step. The studio shows the reasons under the verdict
+and in each pada's hover text. When
 both Moons share a nakṣatra, the pada and sign reliefs above are applied; the star-specific exceptions some texts give
 for a shared nakṣatra are not, and the result says so. Strī-dīrgha agrees beyond the 9th nakṣatra (some authorities
 accept beyond the 7th); the supplementary pack uses the same threshold from 0.2.
