@@ -155,7 +155,7 @@ class AmbiguousPlace(ValueError):
         super().__init__(f"'{query}' matches several places; add --country (and the state in the name if needed):\n{lines}")
 
 
-def resolve(query: str, country: Optional[str] = None) -> Place:
+def find_place(query: str, country: Optional[str] = None) -> Place:
     """The one place meant by ``query``: an exact name match, or the clearly largest of several exact matches (ten
     times the next); otherwise AmbiguousPlace with the candidates, or LookupError when nothing matches. A query of
     the form "Name, State" narrows by the state or province."""

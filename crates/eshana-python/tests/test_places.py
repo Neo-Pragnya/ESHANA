@@ -25,17 +25,17 @@ def test_gazetteer_loads_with_countries_and_zones():
     ("San Jose, California", None, "San Jose, California, United States", "America/Los_Angeles"),
 ])
 def test_resolve_known_places(query, country, label, tz):
-    p = P.resolve(query, country)
+    p = P.find_place(query, country)
     assert p.label == label and p.timezone == tz
     assert -90 <= p.latitude <= 90 and -180 <= p.longitude <= 180
 
 
 def test_ambiguous_and_unknown_places_are_refused_not_guessed():
     with pytest.raises(P.AmbiguousPlace) as e:
-        P.resolve("Springfield", "US")
+        P.find_place("Springfield", "US")
     assert len(e.value.candidates) > 2 and "--country" in str(e.value)
     with pytest.raises(LookupError):
-        P.resolve("Qqqzzzville")
+        P.find_place("Qqqzzzville")
     with pytest.raises(ValueError):
         P.country_code("Atlantis")
 

@@ -889,9 +889,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return new_main(args[1:])
     a = _parser().parse_args(args)
     if a.city:  # a place by name: fill only what was not given, and say what was used
-        from .places import resolve
+        from .places import find_place
         try:
-            pl = resolve(a.city, a.country)
+            pl = find_place(a.city, a.country)
         except (ValueError, LookupError) as e:
             print(f"eshana report: {e}", file=sys.stderr)
             return 2
