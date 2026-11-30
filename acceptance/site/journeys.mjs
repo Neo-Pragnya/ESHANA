@@ -76,6 +76,9 @@ const evaluate = async (expr) => {
   return r.result?.result?.value;
 };
 await send("Runtime.enable"); await send("Page.enable");
+// the animated path is the one that can load the compositor: test it even where the OS asks for reduced motion
+// (Windows Server runners do, with system animations off), as a desktop with animations on would run it
+await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 const viewport = (width, height, mobile = false) => send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
 const go = async (hash, settle = 1400) => { await evaluate(`location.hash = ${JSON.stringify(hash)}`); await sleep(settle); };
 const shot = async (name) => { if (!shots) return; const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }); writeFileSync(join(shots, name + ".png"), Buffer.from(r.result.data, "base64")); };

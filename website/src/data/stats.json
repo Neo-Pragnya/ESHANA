@@ -32,13 +32,13 @@
  ],
  "rust_tests": 282,
  "scenarios": 148,
- "tasks": 263,
+ "tasks": 264,
  "tasks_by_status": {
   "implemented": 12,
   "proposed": 14,
   "released": 1,
-  "verified": 236
+  "verified": 237
  },
  "tzdb_version": "2026f",
- "version": "0.5.4"
+ "version": "0.5.5"
 }

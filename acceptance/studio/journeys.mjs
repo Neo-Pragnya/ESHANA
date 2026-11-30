@@ -67,6 +67,9 @@ const evaluate = async (expr) => {
   return r.result?.result?.value;
 };
 await send("Runtime.enable"); await send("Page.enable");
+// the animated path is the one that can load the compositor: test it even where the OS asks for reduced motion
+// (Windows Server runners do, with system animations off), as a desktop with animations on would run it
+await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 const viewport = (width, height, mobile = false) => send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
 const go = async (hash, settle = 1400) => { await evaluate(`location.hash = ${JSON.stringify(hash)}`); await sleep(settle); };
 const shot = async (name) => { if (!shots) return; const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }); writeFileSync(join(shots, name + ".png"), Buffer.from(r.result.data, "base64")); };
@@ -1757,7 +1760,9 @@ await journey("the studio stays light: one sky loop at 30 fps or less, even afte
     await wiggle(400); await evaluate(`window.__skyFrames = 0; window.__refFrames = 0`); await wiggle(2000);
     const [skyN, refN] = await evaluate(`[window.__skyFrames, window.__refFrames]`);
     const before = Math.round(skyN / 2), after = Math.round(refN / 2);
-    expect(skyN > 0, "the sky does not animate while the pointer moves");
+    if (!skyN) { const why = await evaluate(`({ hidden: document.hidden, focused: document.hasFocus(), reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      skyOn: S.sky, running: !!(window.eshanaSky && window.eshanaSky.running()), ref: window.__refFrames })`);
+      throw new Error("the sky does not animate while the pointer moves: " + JSON.stringify(why)); }
     expect(skyN <= refN * 1.2 + 2, `hide and show left ${(skyN / Math.max(refN, 1)).toFixed(1)} sky loops running (sky ${skyN} callbacks against ${refN} display frames in 2 s)`);
     await go("#/yogas", 1200);
     const blurred = await evaluate(`[...document.querySelectorAll('*')].filter(e => getComputedStyle(e).backdropFilter !== 'none').length`);

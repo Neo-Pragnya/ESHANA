@@ -5,6 +5,20 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-11-30
+
+### Fixed
+- `eshana report` and `eshana new` failed to start on Python 3.9, 3.10 and 3.11 with 0.5.4 (a `SyntaxError` in the
+  new place-finder form: a backslash inside an f-string expression, which only Python 3.12 and later accept). Every
+  other command was unaffected.
+
+### Added
+- A release gate for the oldest Python the package supports (`requires-python`, 3.9): `make verify` compiles every
+  module with it, and `make publish` first installs the built wheel on it, imports every module and runs the
+  commands served by Python. Run against the published 0.5.4 wheel, it reports exactly this failure.
+- The rendering-load journeys run with animations on even where the system asks for reduced motion (Windows Server
+  runners do), so the Windows job checks the animated path a desktop would run.
+
 ## [0.5.4] - 2026-11-30
 
 ### Fixed

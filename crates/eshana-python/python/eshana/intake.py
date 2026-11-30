@@ -305,6 +305,8 @@ def render_form(state: _State, values: Optional[Dict[str, str]] = None, errors: 
     library = (f'<fieldset><legend>Profile library</legend>{chk("save_profile", "Save this birth as a profile revision")}'
                f'<p class="hint">Library file: {_esc(state.library)}. A save adds a revision; nothing is overwritten.</p>'
                f'</fieldset>') if state.library else ""
+    # built outside the f-string: an expression with a backslash in it is a syntax error before Python 3.12
+    zone_json = json.dumps(zone_countries()).replace("</", "<\\/")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>New chart · ESHANA</title>
 <style>{_CSS}</style></head><body><main>
@@ -353,7 +355,7 @@ people, found on this machine.</p></fieldset>
 <button id="go" type="submit">Create chart</button>
 </form>
 <footer>Served only to this machine (127.0.0.1). Closing this tab does not stop the command; Ctrl-C in the terminal does.</footer>
-</main><script type="application/json" id="zone-countries">{json.dumps(zone_countries()).replace("</", "<\\/")}</script>
+</main><script type="application/json" id="zone-countries">{zone_json}</script>
 <script>{_JS}</script></body></html>"""
 
 

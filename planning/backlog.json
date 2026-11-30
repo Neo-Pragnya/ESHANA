@@ -862,6 +862,20 @@
       ]
     },
     {
+      "id": "BIND-11",
+      "area": "bind",
+      "title": "The package runs on the oldest Python it claims (requires-python >= 3.9), checked before every upload",
+      "status": "verified",
+      "track": "primary",
+      "source": "CI on 2026-11-30 (python 3.10 job): eshana 0.5.4 on PyPI fails eshana report and eshana new on Python 3.9-3.11",
+      "evidence": "0.5.4 put json.dumps(...).replace(\"</\", \"<\\\\/\") inside an f-string expression in intake.py; Python before 3.12 refuses a backslash there, and report imports intake, so eshana report and eshana new raised SyntaxError on 3.9-3.11 (local gates ran on 3.12 only; CI's 3.10 job caught it after the upload). Fixed in 0.5.5 by building the string before the f-string. scripts/py_compat.py: make py-compat (in make verify) compiles every module with the oldest supported Python; make py-compat-wheel (a prerequisite of make publish and publish-test) installs the built wheel on it from dist/ offline, imports every module and runs eshana --version, --help, report --help, new --help, mcp --help and places. Against the 0.5.4 wheel it reports the import error and the two failing commands; against 0.5.5 it passes.",
+      "evidence_paths": [
+        "scripts/py_compat.py",
+        "Makefile",
+        "crates/eshana-python/python/eshana/intake.py"
+      ]
+    },
+    {
       "id": "RULE-01",
       "area": "bind",
       "title": "Data-driven rule packs with validator and mandatory source",
