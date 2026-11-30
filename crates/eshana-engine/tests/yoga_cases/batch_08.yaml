@@ -1,0 +1,570 @@
+# Worked cases for scripts/yogabank/batches/batch_08.yaml (format: tests/yoga_cases.rs)
+- id: vahana_raman_209
+  present:
+    - why: Aries rising; the lagna lord Mars in Cancer, the 4th
+      chart: {lagna: aries 10, sun: leo 10, moon: pisces 5, mars: cancer 15, mercury: leo 25, jupiter: libra 3, venus: virgo 1, saturn: aquarius 20, rahu: gemini 10}
+      grahas: [mars]
+    - why: Aries rising; the lagna lord Mars in Aquarius, the 11th
+      chart: {lagna: aries 10, sun: leo 10, moon: pisces 5, mars: aquarius 15, mercury: leo 25, jupiter: libra 3, venus: virgo 1, saturn: aquarius 20, rahu: gemini 10}
+  absent:
+    - why: the lagna lord Mars in Leo is in the 5th, not the 4th, 9th or 11th
+      chart: {lagna: aries 10, sun: leo 10, moon: pisces 5, mars: leo 15, mercury: leo 25, jupiter: libra 3, venus: virgo 1, saturn: aquarius 20, rahu: gemini 10}
+- id: vahana_raman_210
+  present:
+    - why: Aries rising; the 4th lord Moon at 10° Taurus is in its exaltation sign (the engine calls that part mūlatrikoṇa), and Venus, lord of Taurus, is in Leo, the 5th, a trikona
+      chart: {lagna: aries 5, sun: leo 20, moon: taurus 10, mars: gemini 10, mercury: virgo 2, jupiter: sagittarius 15, venus: leo 5, saturn: capricorn 10, rahu: libra 10}
+      grahas: [moon, venus]
+    - why: Gemini rising; the 4th lord Mercury exalted at 10° Virgo is itself the lord of Virgo, in the 4th, a kendra
+      chart: {lagna: gemini 10, sun: virgo 25, moon: aries 10, mars: leo 5, mercury: virgo 10, jupiter: pisces 10, venus: libra 15, saturn: sagittarius 5, rahu: taurus 20}
+      grahas: [mercury]
+  absent:
+    - why: the 4th lord Moon is exalted in Taurus, but Venus, lord of Taurus, is in Virgo, the 6th
+      chart: {lagna: aries 5, sun: leo 20, moon: taurus 10, mars: gemini 10, mercury: virgo 2, jupiter: sagittarius 15, venus: virgo 5, saturn: capricorn 10, rahu: libra 10}
+    - why: the 4th lord Moon is in its own Cancer, not its exaltation sign
+      chart: {lagna: aries 5, sun: leo 20, moon: cancer 10, mars: gemini 10, mercury: virgo 2, jupiter: sagittarius 15, venus: leo 5, saturn: capricorn 10, rahu: libra 10}
+- id: vajra
+  present:
+    - why: (logic only — Mercury 80° from the Sun is not a possible sky; this figure never occurs) Aries rising; Jupiter, Mercury and Venus in the 1st and 7th, the waxing Moon in Libra, the 7th; the Sun and Saturn in Cancer, the 4th, and Mars in Capricorn, the 10th
+      chart: {lagna: aries 10, sun: cancer 10, moon: libra 20, mars: capricorn 10, mercury: aries 20, jupiter: aries 5, venus: libra 10, saturn: cancer 20, rahu: gemini 10}
+      grahas: [jupiter, mars, mercury, moon, saturn, sun, venus]
+    - why: (logic only) as above, but the Moon waning in Capricorn, the 10th, counts with the malefics
+      chart: {lagna: aries 10, sun: cancer 10, moon: capricorn 20, mars: capricorn 10, mercury: aries 20, jupiter: aries 5, venus: libra 10, saturn: cancer 20, rahu: gemini 10}
+  absent:
+    - why: (logic only) Mars in Leo, the 5th, is outside the 4th and 10th
+      chart: {lagna: aries 10, sun: cancer 10, moon: libra 20, mars: leo 10, mercury: aries 20, jupiter: aries 5, venus: libra 10, saturn: cancer 20, rahu: gemini 10}
+    - why: (logic only) the Moon in Aries is waning, so it is a malefic and must be in the 4th or 10th, but it is in the lagna
+      chart: {lagna: aries 10, sun: cancer 10, moon: aries 25, mars: capricorn 10, mercury: aries 20, jupiter: aries 5, venus: libra 10, saturn: cancer 20, rahu: gemini 10}
+    - why: a possible sky — Mercury and Venus must stay near the Sun in Cancer (4th), so the benefics cannot all stand in the 1st and 7th
+      chart: {lagna: aries 10, sun: cancer 10, moon: libra 20, mars: capricorn 10, mercury: cancer 25, jupiter: aries 5, venus: leo 5, saturn: cancer 20, rahu: gemini 10}
+- id: yava
+  present:
+    - why: (logic only — Mercury 100° from the Sun is not a possible sky; this figure never occurs) Aries rising; the Sun and Saturn in the lagna and Mars in Libra, the 7th; Jupiter and Mercury in Cancer, the 4th, Venus in Capricorn, the 10th, and the waxing Moon in Cancer
+      chart: {lagna: aries 10, sun: aries 10, moon: cancer 25, mars: libra 10, mercury: cancer 20, jupiter: cancer 10, venus: capricorn 5, saturn: aries 25, rahu: gemini 10}
+      grahas: [jupiter, mars, mercury, moon, saturn, sun, venus]
+    - why: (logic only) as above, but the Moon waning in Libra, the 7th, counts with the malefics
+      chart: {lagna: aries 10, sun: aries 10, moon: libra 20, mars: libra 10, mercury: cancer 20, jupiter: cancer 10, venus: capricorn 5, saturn: aries 25, rahu: gemini 10}
+  absent:
+    - why: (logic only) Jupiter in Leo, the 5th, is outside the 4th and 10th
+      chart: {lagna: aries 10, sun: aries 10, moon: cancer 25, mars: libra 10, mercury: cancer 20, jupiter: leo 10, venus: capricorn 5, saturn: aries 25, rahu: gemini 10}
+    - why: (logic only) the Moon at 5° Libra is 175° from the Sun, still waxing, so it is a benefic and must be in the 4th or 10th, but it is in the 7th
+      chart: {lagna: aries 10, sun: aries 10, moon: libra 5, mars: libra 10, mercury: cancer 20, jupiter: cancer 10, venus: capricorn 5, saturn: aries 25, rahu: gemini 10}
+    - why: a possible sky — Mercury and Venus stay near the Sun in Aries (1st), so the benefics are not all in the 4th and 10th
+      chart: {lagna: aries 10, sun: aries 10, moon: cancer 25, mars: libra 10, mercury: aries 25, jupiter: cancer 10, venus: taurus 5, saturn: aries 25, rahu: gemini 10}
+- id: vapi
+  present:
+    - why: Aries rising; all seven in the panaphara houses — Sun, Mercury and Venus in Taurus (2nd), Moon and Saturn in Leo (5th), Mars in Scorpio (8th), Jupiter in Aquarius (11th)
+      chart: {lagna: aries 10, sun: taurus 15, moon: leo 10, mars: scorpio 10, mercury: taurus 25, jupiter: aquarius 10, venus: taurus 5, saturn: leo 20, rahu: aries 5}
+      grahas: [jupiter, mars, mercury, moon, saturn, sun, venus]
+    - why: Aries rising; all seven in the apoklima houses — Gemini (3rd), Virgo (6th), Sagittarius (9th), Pisces (12th)
+      chart: {lagna: aries 10, sun: gemini 15, moon: virgo 10, mars: sagittarius 10, mercury: gemini 5, jupiter: pisces 10, venus: gemini 25, saturn: virgo 20, rahu: aries 5}
+  absent:
+    - why: six in the panaphara houses but Saturn in Virgo, the 6th, an apoklima house; a mixture meets neither figure
+      chart: {lagna: aries 10, sun: taurus 15, moon: leo 10, mars: scorpio 10, mercury: taurus 25, jupiter: aquarius 10, venus: taurus 5, saturn: virgo 20, rahu: aries 5}
+- id: varishtha
+  present:
+    - why: the Sun in Aries and the Moon in Gemini, the 3rd from the Sun
+      chart: {lagna: leo 10, sun: aries 10, moon: gemini 10, mars: libra 10, mercury: aries 25, jupiter: capricorn 10, venus: taurus 5, saturn: virgo 10, rahu: scorpio 10}
+      grahas: [moon]
+  absent:
+    - why: the Moon in Cancer is the 4th from the Sun in Aries, a kendra
+      chart: {lagna: leo 10, sun: aries 10, moon: cancer 10, mars: libra 10, mercury: aries 25, jupiter: capricorn 10, venus: taurus 5, saturn: virgo 10, rahu: scorpio 10}
+- id: vasikara_kalanka_bnn
+  present:
+    - why: Jupiter in Aries and the Moon in Leo, its 5th (a trine); Venus in Gemini has the Moon in its 3rd, no connection
+      chart: {lagna: libra 10, sun: gemini 25, moon: leo 10, mars: capricorn 10, mercury: cancer 5, jupiter: aries 10, venus: gemini 10, saturn: scorpio 10, rahu: virgo 10}
+      grahas: [jupiter, moon]
+    - why: Venus in Leo and the Moon in Cancer, its 12th; the Moon is the 4th from Jupiter in Aries, no connection there
+      chart: {lagna: libra 10, sun: leo 20, moon: cancer 10, mars: capricorn 10, mercury: leo 5, jupiter: aries 10, venus: leo 10, saturn: scorpio 10, rahu: virgo 10}
+      grahas: [moon, venus]
+  absent:
+    - why: the Moon in Virgo is the 6th from Jupiter in Aries and the 4th from Venus in Gemini
+      chart: {lagna: libra 10, sun: gemini 25, moon: virgo 10, mars: capricorn 10, mercury: cancer 5, jupiter: aries 10, venus: gemini 10, saturn: scorpio 10, rahu: virgo 20}
+- id: vasumati
+  present:
+    - why: Aries rising; Mercury and Venus in Gemini (3rd) and Jupiter in Aquarius (11th), all upachayas from the lagna
+      chart: {lagna: aries 10, sun: gemini 10, moon: taurus 10, mars: leo 10, mercury: gemini 20, jupiter: aquarius 10, venus: gemini 5, saturn: scorpio 10, rahu: libra 10}
+      grahas: [jupiter, mercury, venus]
+    - why: from the Moon in Leo, Mercury and Venus in Gemini (11th) and Jupiter in Taurus (10th) are all in upachayas; from the Aries lagna Jupiter is in the 2nd
+      chart: {lagna: aries 10, sun: gemini 10, moon: leo 10, mars: leo 20, mercury: gemini 20, jupiter: taurus 10, venus: gemini 5, saturn: scorpio 10, rahu: libra 10}
+      grahas: [jupiter, mercury, venus]
+  absent:
+    - why: Jupiter in Pisces is the 12th from the Aries lagna; from the Moon in Taurus, Mercury and Venus in Gemini are in the 2nd
+      chart: {lagna: aries 10, sun: gemini 10, moon: taurus 10, mars: leo 10, mercury: gemini 20, jupiter: pisces 10, venus: gemini 5, saturn: scorpio 10, rahu: libra 10}
+    - why: the references are mixed — Jupiter in Aquarius is the 11th from the lagna but the 7th from the Moon in Leo, while Mercury and Venus in Taurus are the 10th from the Moon but the 2nd from the lagna
+      chart: {lagna: aries 10, sun: taurus 10, moon: leo 10, mars: leo 20, mercury: taurus 20, jupiter: aquarius 10, venus: taurus 5, saturn: scorpio 10, rahu: libra 10}
+- id: veena
+  present:
+    - why: the seven grahas in seven signs — Sun Aries, Mercury Taurus, Venus Pisces, Moon Cancer, Mars Leo, Jupiter Libra, Saturn Capricorn
+      chart: {lagna: aries 1, sun: aries 10, moon: cancer 10, mars: leo 10, mercury: taurus 5, jupiter: libra 10, venus: pisces 20, saturn: capricorn 10, rahu: gemini 10}
+      grahas: []
+  absent:
+    - why: Mercury joins the Sun in Aries, so the seven occupy six signs
+      chart: {lagna: aries 1, sun: aries 10, moon: cancer 10, mars: leo 10, mercury: aries 25, jupiter: libra 10, venus: pisces 20, saturn: capricorn 10, rahu: gemini 10}
+- id: yuga
+  present:
+    - why: Sun, Moon, Mercury and Venus in Aries, Mars, Jupiter and Saturn in Taurus — two signs
+      chart: {lagna: leo 10, sun: aries 10, moon: aries 5, mars: taurus 10, mercury: aries 20, jupiter: taurus 20, venus: aries 25, saturn: taurus 5, rahu: libra 10}
+      grahas: []
+  absent:
+    - why: Saturn in Gemini makes three occupied signs
+      chart: {lagna: leo 10, sun: aries 10, moon: aries 5, mars: taurus 10, mercury: aries 20, jupiter: taurus 20, venus: aries 25, saturn: gemini 5, rahu: libra 10}
+- id: vesi
+  present:
+    - why: Mercury in Taurus is the 2nd from the Sun in Aries; only the Moon is in Pisces, the 12th, and it does not count
+      chart: {lagna: leo 10, sun: aries 10, moon: pisces 10, mars: leo 10, mercury: taurus 5, jupiter: libra 10, venus: aries 25, saturn: capricorn 10, rahu: gemini 10}
+      grahas: [mercury]
+  absent:
+    - why: only the Moon and Rāhu are in Taurus, the 2nd from the Sun; neither counts
+      chart: {lagna: leo 10, sun: aries 10, moon: taurus 10, mars: leo 10, mercury: aries 20, jupiter: libra 10, venus: aries 25, saturn: capricorn 10, rahu: taurus 20}
+    - why: Mercury in Taurus (2nd) and Venus in Pisces (12th) flank the Sun on both sides, which is Ubhayachari
+      chart: {lagna: leo 10, sun: aries 10, moon: cancer 10, mars: leo 10, mercury: taurus 5, jupiter: libra 10, venus: pisces 25, saturn: capricorn 10, rahu: gemini 10}
+- id: vosi
+  present:
+    - why: Venus in Pisces is the 12th from the Sun in Aries; only the Moon is in Taurus, the 2nd, and it does not count
+      chart: {lagna: leo 10, sun: aries 10, moon: taurus 10, mars: leo 10, mercury: aries 20, jupiter: libra 10, venus: pisces 25, saturn: capricorn 10, rahu: gemini 10}
+      grahas: [venus]
+  absent:
+    - why: Venus in Pisces (12th) and Mercury in Taurus (2nd) flank the Sun on both sides, which is Ubhayachari
+      chart: {lagna: leo 10, sun: aries 10, moon: cancer 10, mars: leo 10, mercury: taurus 5, jupiter: libra 10, venus: pisces 25, saturn: capricorn 10, rahu: gemini 10}
+    - why: only Rāhu is in Pisces, the 12th from the Sun, and the nodes do not count
+      chart: {lagna: leo 10, sun: aries 10, moon: cancer 10, mars: leo 10, mercury: aries 20, jupiter: libra 10, venus: aries 25, saturn: capricorn 10, rahu: pisces 10}
+- id: vichitra_saudha_prakara
+  present:
+    - why: Aries rising; the 4th lord Moon and the 10th lord Saturn with Mars, all in Leo
+      chart: {lagna: aries 10, sun: gemini 10, moon: leo 10, mars: leo 20, mercury: gemini 20, jupiter: sagittarius 10, venus: taurus 20, saturn: leo 5, rahu: virgo 10}
+      grahas: [mars, moon, saturn]
+    - why: Gemini rising; the 4th lord Mercury and the 10th lord Jupiter with Mars and Saturn, all in Leo
+      chart: {lagna: gemini 10, sun: leo 1, moon: aries 10, mars: leo 20, mercury: leo 10, jupiter: leo 15, venus: cancer 10, saturn: leo 25, rahu: virgo 10}
+      grahas: [jupiter, mars, mercury, saturn]
+  absent:
+    - why: Aries rising; Mars and the 10th lord Saturn in Leo, but the 4th lord Moon is in Virgo
+      chart: {lagna: aries 10, sun: gemini 10, moon: virgo 10, mars: leo 20, mercury: gemini 20, jupiter: sagittarius 10, venus: taurus 20, saturn: leo 5, rahu: virgo 20}
+- id: vidyut
+  present:
+    - why: Aries rising; the 11th lord Saturn exalted in Libra with Venus, and the lagna lord Mars in Capricorn, so Saturn is in the 4th from Mars
+      chart: {lagna: aries 10, sun: virgo 20, moon: taurus 10, mars: capricorn 10, mercury: virgo 25, jupiter: gemini 10, venus: libra 10, saturn: libra 15, rahu: leo 10}
+      grahas: [saturn, venus]
+    - why: Leo rising; the 11th lord Mercury at 17° Virgo (its exaltation sign; the engine calls that part mūlatrikoṇa) with Venus, and the lagna lord Sun in the same sign (1st from it)
+      chart: {lagna: leo 10, sun: virgo 25, moon: taurus 10, mars: capricorn 10, mercury: virgo 17, jupiter: gemini 10, venus: virgo 10, saturn: aquarius 10, rahu: aries 10}
+      grahas: [mercury, venus]
+  absent:
+    - why: Saturn exalted with Venus, but the lagna lord Mars in Sagittarius puts them in the 11th from Mars, not a kendra
+      chart: {lagna: aries 10, sun: virgo 20, moon: taurus 10, mars: sagittarius 10, mercury: virgo 25, jupiter: gemini 10, venus: libra 10, saturn: libra 15, rahu: leo 10}
+    - why: the 11th lord Saturn is exalted in Libra and in a kendra from Mars, but Venus is in Scorpio, not with it
+      chart: {lagna: aries 10, sun: virgo 20, moon: taurus 10, mars: capricorn 10, mercury: virgo 25, jupiter: gemini 10, venus: scorpio 5, saturn: libra 15, rahu: leo 10}
+    - why: Cancer rising, where Venus is itself the 11th lord (exalted in Pisces, the Moon in the 4th from it); there is no second graha to join Venus
+      chart: {lagna: cancer 10, sun: aquarius 20, moon: gemini 10, mars: leo 10, mercury: aquarius 10, jupiter: libra 10, venus: pisces 20, saturn: scorpio 10, rahu: aries 10}
+- id: vidyut_deep_exaltation
+  present:
+    - why: (reported as possible; the depth of exaltation is not tested) Aries rising; the 11th lord Saturn exalted in Libra with Venus, in the 4th from the lagna lord Mars in Capricorn
+      chart: {lagna: aries 10, sun: virgo 20, moon: taurus 10, mars: capricorn 10, mercury: virgo 25, jupiter: gemini 10, venus: libra 10, saturn: libra 15, rahu: leo 10}
+      grahas: [saturn, venus]
+    - why: (possible) Leo rising; the 11th lord Mercury at 15.5° Virgo, by its deepest exaltation degree (the engine calls that part mūlatrikoṇa), with Venus, the lagna lord Sun in the same sign
+      chart: {lagna: leo 10, sun: virgo 25, moon: taurus 10, mars: capricorn 10, mercury: virgo 15.5, jupiter: gemini 10, venus: virgo 10, saturn: aquarius 10, rahu: aries 10}
+      grahas: [mercury, venus]
+  absent:
+    - why: the 11th lord Saturn in Scorpio is not exalted
+      chart: {lagna: aries 10, sun: virgo 20, moon: taurus 10, mars: aquarius 10, mercury: virgo 25, jupiter: gemini 10, venus: scorpio 5, saturn: scorpio 15, rahu: leo 10}
+- id: vihanga
+  present:
+    - why: Aries rising; the Sun, Mercury, Venus and Jupiter in Cancer (4th), the Moon, Mars and Saturn in Capricorn (10th)
+      chart: {lagna: aries 10, sun: cancer 10, moon: capricorn 10, mars: capricorn 20, mercury: cancer 20, jupiter: cancer 5, venus: cancer 25, saturn: capricorn 5, rahu: leo 10}
+      grahas: [jupiter, mars, mercury, moon, saturn, sun, venus]
+  absent:
+    - why: Jupiter in Leo, the 5th, is outside the 4th and 10th
+      chart: {lagna: aries 10, sun: cancer 10, moon: capricorn 10, mars: capricorn 20, mercury: cancer 20, jupiter: leo 5, venus: cancer 25, saturn: capricorn 5, rahu: leo 10}
+- id: vikrama_malika
+  present:
+    - why: Aries rising; one graha in each house from the 3rd to the 9th — Venus Gemini, Sun Cancer, Mercury Leo, Moon Virgo, Mars Libra, Jupiter Scorpio, Saturn Sagittarius
+      chart: {lagna: aries 10, sun: cancer 20, moon: virgo 10, mars: libra 10, mercury: leo 2, jupiter: scorpio 10, venus: gemini 28, saturn: sagittarius 10, rahu: aries 10}
+      grahas: [jupiter, mars, mercury, moon, saturn, sun, venus]
+  absent:
+    - why: Saturn in Capricorn, the 10th, leaves the chain and the 9th empty
+      chart: {lagna: aries 10, sun: cancer 20, moon: virgo 10, mars: libra 10, mercury: leo 2, jupiter: scorpio 10, venus: gemini 28, saturn: capricorn 10, rahu: aries 10}
+    - why: all seven lie in houses 3 to 9, but Saturn joins Jupiter in Scorpio and the 9th is empty
+      chart: {lagna: aries 10, sun: cancer 20, moon: virgo 10, mars: libra 10, mercury: leo 2, jupiter: scorpio 10, venus: gemini 28, saturn: scorpio 20, rahu: aries 10}
+- id: vyaya_malika
+  present:
+    - why: Aries rising; one graha in each house from the 12th to the 6th — Venus Pisces, Sun Aries, Mercury Taurus, Moon Gemini, Mars Cancer, Jupiter Leo, Saturn Virgo
+      chart: {lagna: aries 10, sun: aries 20, moon: gemini 10, mars: cancer 10, mercury: taurus 2, jupiter: leo 10, venus: pisces 28, saturn: virgo 10, rahu: libra 10}
+      grahas: [jupiter, mars, mercury, moon, saturn, sun, venus]
+  absent:
+    - why: Saturn in Libra, the 7th, leaves the chain and the 6th empty
+      chart: {lagna: aries 10, sun: aries 20, moon: gemini 10, mars: cancer 10, mercury: taurus 2, jupiter: leo 10, venus: pisces 28, saturn: libra 10, rahu: libra 20}
+- id: vimala_pvr
+  present:
+    - why: Aries rising; the 12th lord Jupiter in Pisces, the 12th
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 20, jupiter: pisces 10, venus: virgo 5, saturn: libra 10, rahu: cancer 10}
+      grahas: [jupiter]
+  absent:
+    - why: the 12th lord Jupiter in Virgo is in the 6th, a dusthana but not the 12th
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 20, jupiter: virgo 10, venus: virgo 5, saturn: libra 10, rahu: cancer 10}
+- id: vimala_raman
+  present:
+    - why: Aries rising; the 12th lord Jupiter in Virgo, the 6th
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 20, jupiter: virgo 10, venus: virgo 5, saturn: libra 10, rahu: cancer 10}
+      grahas: [jupiter]
+    - why: Aries rising; the 12th lord Jupiter in Pisces, the 12th
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 20, jupiter: pisces 10, venus: virgo 5, saturn: libra 10, rahu: cancer 10}
+  absent:
+    - why: the 12th lord Jupiter in Aries is in the lagna
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 20, jupiter: aries 10, venus: virgo 5, saturn: libra 10, rahu: cancer 10}
+- id: vimala_phaladipika
+  present:
+    - why: Aries rising; Saturn in Capricorn aspects Pisces, the 12th (its 3rd aspect)
+      chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: aries 15, mercury: taurus 25, jupiter: cancer 5, venus: gemini 10, saturn: capricorn 10, rahu: aries 20}
+      grahas: [saturn]
+    - why: Mars occupies Pisces, the 12th
+      chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: pisces 15, mercury: taurus 25, jupiter: cancer 5, venus: gemini 10, saturn: libra 10, rahu: aries 20}
+      grahas: [mars]
+    - why: the 12th lord Jupiter in Virgo, the 6th; no malefic occupies or aspects Pisces
+      chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: aries 15, mercury: taurus 25, jupiter: virgo 5, venus: gemini 10, saturn: libra 10, rahu: aries 20}
+      grahas: [jupiter]
+  absent:
+    - why: no malefic in Pisces, none aspects it (Sun Taurus, Mars Aries, Saturn Libra, Rāhu Aries, Ketu Libra; the Moon waxing), and the 12th lord Jupiter is in Cancer, the 4th
+      chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: aries 15, mercury: taurus 25, jupiter: cancer 5, venus: gemini 10, saturn: libra 10, rahu: aries 20}
+- id: viparita_raja_dusthana_lords_pvr
+  present:
+    - why: Aries rising; the 6th lord Mercury and the 8th lord Mars together in Gemini
+      chart: {lagna: aries 10, sun: gemini 20, moon: libra 10, mars: gemini 25, mercury: gemini 10, jupiter: leo 10, venus: taurus 20, saturn: capricorn 10, rahu: virgo 10}
+      grahas: [mars, mercury]
+    - why: the 6th lord Mercury in Gemini and the 12th lord Jupiter in Sagittarius, in mutual 7th
+      chart: {lagna: aries 10, sun: gemini 20, moon: libra 10, mars: leo 10, mercury: gemini 10, jupiter: sagittarius 10, venus: taurus 20, saturn: capricorn 10, rahu: virgo 10}
+      grahas: [jupiter, mercury]
+    - why: the 8th lord Mars in Leo and the 12th lord Jupiter in Aquarius, in mutual 7th; Mercury in Gemini is apart from both
+      chart: {lagna: aries 10, sun: gemini 20, moon: libra 10, mars: leo 10, mercury: gemini 10, jupiter: aquarius 10, venus: taurus 20, saturn: capricorn 10, rahu: virgo 10}
+      grahas: [jupiter, mars]
+  absent:
+    - why: Mercury (6th lord) in Gemini, Mars (8th lord) in Leo and Jupiter (12th lord) in Virgo — no two together or opposite
+      chart: {lagna: aries 10, sun: gemini 20, moon: libra 10, mars: leo 10, mercury: gemini 10, jupiter: virgo 10, venus: taurus 20, saturn: capricorn 10, rahu: virgo 20}
+- id: virinchi
+  present:
+    - why: Aries rising; Jupiter in its own Sagittarius (9th), Saturn exalted in Libra (7th), the 5th lord Sun in its own Leo (5th)
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: aquarius 10, mercury: leo 20, jupiter: sagittarius 10, venus: cancer 20, saturn: libra 10, rahu: gemini 10}
+      grahas: [jupiter, saturn, sun]
+    - why: Jupiter in Leo, the 5th, the sign of its friend the Sun; Saturn and the Sun as above
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: aquarius 10, mercury: leo 20, jupiter: leo 25, venus: cancer 20, saturn: libra 10, rahu: gemini 10}
+  absent:
+    - why: Saturn in Aries is in the lagna but debilitated
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: aquarius 10, mercury: leo 20, jupiter: sagittarius 10, venus: cancer 20, saturn: aries 10, rahu: gemini 10}
+    - why: the 5th lord Sun in Virgo is in the 6th
+      chart: {lagna: aries 10, sun: virgo 5, moon: taurus 10, mars: aquarius 10, mercury: leo 20, jupiter: sagittarius 10, venus: cancer 20, saturn: libra 10, rahu: gemini 10}
+    - why: Jupiter in Libra is in a kendra but in the sign of its enemy Venus
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: aquarius 10, mercury: leo 20, jupiter: libra 25, venus: cancer 20, saturn: libra 10, rahu: gemini 10}
+- id: vishnu
+  present:
+    - why: Aries rising; the 9th lord Jupiter at 15° Taurus is in the Taurus navāṃśa, whose lord Venus is in Taurus with it and the 10th lord Saturn, all in the 2nd
+      chart: {lagna: aries 10, sun: aries 20, moon: leo 10, mars: cancer 10, mercury: aries 5, jupiter: taurus 15, venus: taurus 5, saturn: taurus 20, rahu: libra 10}
+      grahas: [jupiter, saturn, venus]
+    - why: Jupiter at 2° Taurus is in the Capricorn navāṃśa, whose lord Saturn is also the 10th lord, in Taurus; one graha fills two roles
+      chart: {lagna: aries 10, sun: aries 20, moon: leo 10, mars: cancer 10, mercury: aries 5, jupiter: taurus 2, venus: aries 25, saturn: taurus 20, rahu: libra 10}
+      grahas: [jupiter, saturn]
+  absent:
+    - why: Jupiter's navāṃśa lord Venus is in Aries, the 1st, not the 2nd
+      chart: {lagna: aries 10, sun: aries 20, moon: leo 10, mars: cancer 10, mercury: aries 5, jupiter: taurus 15, venus: aries 25, saturn: taurus 20, rahu: libra 10}
+    - why: Jupiter at 12° Taurus is in the Aries navāṃśa, whose lord Mars is in Cancer, the 4th
+      chart: {lagna: aries 10, sun: aries 20, moon: leo 10, mars: cancer 10, mercury: aries 5, jupiter: taurus 12, venus: taurus 5, saturn: taurus 20, rahu: libra 10}
+- id: yogakaraka
+  present:
+    - why: Taurus rising; Saturn rules the 9th (Capricorn) and the 10th (Aquarius)
+      chart: {lagna: taurus 10, sun: leo 10, moon: aries 10, mars: gemini 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: pisces 10, rahu: cancer 10}
+      grahas: []
+    - why: Leo rising; Mars rules the 4th (Scorpio) and the 9th (Aries)
+      chart: {lagna: leo 10, sun: leo 10, moon: aries 10, mars: gemini 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: pisces 10, rahu: cancer 10}
+  absent:
+    - why: Gemini rising; no graha other than the lagna lord rules both a kendra and a trikona
+      chart: {lagna: gemini 10, sun: leo 10, moon: aries 10, mars: gemini 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: pisces 10, rahu: cancer 10}
+    - why: Sagittarius rising; Jupiter rules the 1st and 4th, but the lagna lord's 1st house is not counted
+      chart: {lagna: sagittarius 10, sun: leo 10, moon: aries 10, mars: gemini 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: pisces 10, rahu: cancer 10}
+- id: yuddhatpoorvadridhachitta
+  present:
+    - why: Gemini rising; the 3rd lord Sun exalted in Aries, a movable sign, with Mars
+      chart: {lagna: gemini 10, sun: aries 10, moon: cancer 10, mars: aries 20, mercury: aries 25, jupiter: libra 10, venus: pisces 20, saturn: leo 10, rahu: virgo 10}
+      grahas: [mars, sun]
+    - why: Aries rising; the 3rd lord Mercury exalted at 11° Virgo (a dual sign) is in the Aries navāṃśa, movable, with the Sun
+      chart: {lagna: aries 10, sun: virgo 20, moon: gemini 10, mars: capricorn 10, mercury: virgo 11, jupiter: sagittarius 10, venus: libra 10, saturn: aquarius 10, rahu: cancer 10}
+      grahas: [mercury, sun]
+    - why: Taurus rising; the 3rd lord Moon at 11° Taurus (its exaltation sign; the engine calls that part mūlatrikoṇa) is in the Aries navāṃśa, movable, with Saturn
+      chart: {lagna: taurus 10, sun: leo 10, moon: taurus 11, mars: capricorn 10, mercury: leo 20, jupiter: scorpio 10, venus: virgo 5, saturn: taurus 20, rahu: gemini 10}
+      grahas: [moon, saturn]
+  absent:
+    - why: the Sun exalted in Aries has no malefic with it (Mars is in Taurus)
+      chart: {lagna: gemini 10, sun: aries 10, moon: cancer 10, mars: taurus 10, mercury: aries 25, jupiter: libra 10, venus: pisces 20, saturn: leo 10, rahu: virgo 10}
+    - why: Mercury at 14° Virgo is exalted with the Sun but in the Taurus navāṃśa, a fixed one, and Virgo is dual
+      chart: {lagna: aries 10, sun: virgo 20, moon: gemini 10, mars: capricorn 10, mercury: virgo 14, jupiter: sagittarius 10, venus: libra 10, saturn: aquarius 10, rahu: cancer 10}
+    - why: the 3rd lord Sun is with Mars but in Taurus, not exalted
+      chart: {lagna: gemini 10, sun: taurus 10, moon: cancer 10, mars: taurus 20, mercury: taurus 25, jupiter: libra 10, venus: aries 20, saturn: leo 10, rahu: virgo 10}
+- id: yuddhatpaschaddrudha
+  present:
+    - why: (reported as possible; the ṣaṣṭyaṃśa is not tested) Gemini rising; the 3rd lord Sun at 5° Scorpio is in a fixed sign and the Leo navāṃśa, fixed; its dispositor Mars is debilitated in Cancer
+      chart: {lagna: gemini 10, sun: scorpio 5, moon: aries 10, mars: cancer 10, mercury: scorpio 20, jupiter: pisces 10, venus: sagittarius 10, saturn: capricorn 10, rahu: leo 10}
+      grahas: [mars, sun]
+  absent:
+    - why: the Sun at 8° Scorpio is in the Virgo navāṃśa, a dual one
+      chart: {lagna: gemini 10, sun: scorpio 8, moon: aries 10, mars: cancer 10, mercury: scorpio 20, jupiter: pisces 10, venus: sagittarius 10, saturn: capricorn 10, rahu: leo 10}
+    - why: the dispositor Mars in Leo is not debilitated
+      chart: {lagna: gemini 10, sun: scorpio 5, moon: aries 10, mars: leo 10, mercury: scorpio 20, jupiter: pisces 10, venus: sagittarius 10, saturn: capricorn 10, rahu: leo 20}
+- id: yukthi_samanwithavagmi_raman_154
+  present:
+    - why: Aries rising; the 2nd lord Venus with Mercury in Leo, the 5th, a trikona
+      chart: {lagna: aries 10, sun: leo 20, moon: aries 10, mars: gemini 10, mercury: leo 10, jupiter: sagittarius 10, venus: leo 5, saturn: capricorn 10, rahu: libra 10}
+      grahas: [mercury, venus]
+    - why: the 2nd lord Venus exalted in Pisces with Jupiter; Pisces is the 12th, so only the exaltation form holds
+      chart: {lagna: aries 10, sun: aquarius 25, moon: cancer 10, mars: gemini 10, mercury: aquarius 10, jupiter: pisces 20, venus: pisces 10, saturn: capricorn 10, rahu: libra 10}
+      grahas: [jupiter, venus]
+  absent:
+    - why: Venus with Mercury in Virgo, the 6th, and debilitated there
+      chart: {lagna: aries 10, sun: leo 25, moon: aries 10, mars: gemini 10, mercury: virgo 10, jupiter: sagittarius 10, venus: virgo 5, saturn: capricorn 10, rahu: libra 10}
+    - why: Venus exalted in Pisces with Mercury, not Jupiter, and Pisces is the 12th
+      chart: {lagna: aries 10, sun: aquarius 25, moon: cancer 10, mars: gemini 10, mercury: pisces 5, jupiter: sagittarius 10, venus: pisces 10, saturn: capricorn 10, rahu: libra 10}
+- id: yukthi_samanwithavagmi_varga_rank
+  present:
+    - why: (reported as possible; the divisional ranks and deep exaltation are not tested) Cancer rising; the 2nd lord Sun exalted in Aries, the 10th
+      chart: {lagna: cancer 10, sun: aries 10, moon: leo 10, mars: gemini 10, mercury: aries 25, jupiter: sagittarius 10, venus: pisces 20, saturn: libra 10, rahu: virgo 10}
+      grahas: [sun]
+  absent:
+    - why: the 2nd lord Sun in Taurus, the 11th, neither exalted nor in a kendra
+      chart: {lagna: cancer 10, sun: taurus 10, moon: leo 10, mars: gemini 10, mercury: taurus 20, jupiter: sagittarius 10, venus: aries 20, saturn: libra 10, rahu: virgo 10}
+- id: yupa
+  present:
+    - why: Aries rising; all seven in houses 1 to 4 (Aries, Taurus, Gemini, Cancer)
+      chart: {lagna: aries 10, sun: taurus 10, moon: gemini 10, mars: cancer 10, mercury: taurus 20, jupiter: aries 10, venus: aries 25, saturn: gemini 20, rahu: libra 10}
+      grahas: [jupiter, mars, mercury, moon, saturn, sun, venus]
+  absent:
+    - why: Saturn in Leo, the 5th, is outside houses 1 to 4
+      chart: {lagna: aries 10, sun: taurus 10, moon: gemini 10, mars: cancer 10, mercury: taurus 20, jupiter: aries 10, venus: aries 25, saturn: leo 20, rahu: libra 10}
+- id: vaidhavya_bphs
+  present:
+    - why: Aries rising; Mars in Cancer, the 4th, and no benefic aspects Cancer (Jupiter in Sagittarius aspects Aries, Gemini and Leo; the Moon wanes)
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: cancer 10, mercury: leo 20, jupiter: sagittarius 10, venus: virgo 5, saturn: libra 10, rahu: gemini 10}
+      grahas: [mars]
+    - why: Venus joins Mars in Cancer; a benefic in the same sign is not an aspect, so the formation holds
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: cancer 10, mercury: leo 20, jupiter: sagittarius 10, venus: cancer 25, saturn: libra 10, rahu: gemini 10}
+  absent:
+    - why: Jupiter in Pisces aspects Mars in Cancer (its 5th)
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: cancer 10, mercury: leo 20, jupiter: pisces 10, venus: virgo 5, saturn: libra 10, rahu: gemini 10}
+    - why: Mars in Leo is in the 5th
+      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: leo 15, mercury: leo 20, jupiter: sagittarius 10, venus: virgo 5, saturn: libra 10, rahu: gemini 10}
+- id: vamsacheda_raman
+  present:
+    - why: Aries rising; the Moon in Capricorn (10th), Venus in Libra (7th) and Saturn in Cancer (4th)
+      chart: {lagna: aries 10, sun: virgo 25, moon: capricorn 10, mars: leo 10, mercury: virgo 10, jupiter: gemini 10, venus: libra 10, saturn: cancer 10, rahu: taurus 10}
+      grahas: [moon, saturn, venus]
+  absent:
+    - why: no malefic in Cancer, the 4th (Saturn is in Leo)
+      chart: {lagna: aries 10, sun: virgo 25, moon: capricorn 10, mars: leo 10, mercury: virgo 10, jupiter: gemini 10, venus: libra 10, saturn: leo 20, rahu: taurus 10}
+    - why: the Moon in Aquarius is in the 11th
+      chart: {lagna: aries 10, sun: virgo 25, moon: aquarius 10, mars: leo 10, mercury: virgo 10, jupiter: gemini 10, venus: libra 10, saturn: cancer 10, rahu: taurus 10}
+- id: vamsacheda_phaladipika
+  present:
+    - why: first form — the Moon in the 10th, Venus in the 7th and Saturn in the 4th
+      chart: {lagna: aries 10, sun: virgo 25, moon: capricorn 10, mars: leo 10, mercury: virgo 10, jupiter: gemini 10, venus: libra 10, saturn: cancer 10, rahu: taurus 10}
+      grahas: [moon, saturn, venus]
+    - why: second form — Mars in the 1st, the Sun in the 5th, Saturn in the 8th and Rāhu in the 12th
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: aries 10, mercury: leo 25, jupiter: cancer 10, venus: virgo 10, saturn: scorpio 10, rahu: pisces 10}
+      grahas: [mars, rahu, saturn, sun]
+    - why: third form — Mercury and Venus in Libra (7th), Jupiter in Leo (5th), Mars in Cancer (4th)
+      chart: {lagna: aries 10, sun: libra 5, moon: taurus 10, mars: cancer 10, mercury: libra 10, jupiter: leo 10, venus: libra 20, saturn: gemini 10, rahu: aquarius 10}
+      grahas: [jupiter, mars, mercury, venus]
+    - why: fourth form — the Moon in Leo (5th), Mars in the 1st, Saturn in the 8th and Rāhu in the 12th
+      chart: {lagna: aries 10, sun: gemini 10, moon: leo 10, mars: aries 10, mercury: gemini 20, jupiter: virgo 10, venus: taurus 20, saturn: scorpio 10, rahu: pisces 10}
+      grahas: [mars, moon, rahu, saturn]
+  absent:
+    - why: as the fourth form, but Saturn in Sagittarius leaves the 8th without a malefic
+      chart: {lagna: aries 10, sun: gemini 10, moon: leo 10, mars: aries 10, mercury: gemini 20, jupiter: virgo 10, venus: taurus 20, saturn: sagittarius 10, rahu: pisces 10}
+    - why: as the third form, but Mercury in Scorpio is in the 8th, not with Venus in the 7th
+      chart: {lagna: aries 10, sun: libra 5, moon: taurus 10, mars: cancer 10, mercury: scorpio 2, jupiter: leo 10, venus: libra 20, saturn: gemini 10, rahu: aquarius 10}
+- id: vanchana_chora_bheethi
+  present:
+    - why: Aries rising; the lagna lord Mars with Rāhu in Leo
+      chart: {lagna: aries 10, sun: gemini 10, moon: cancer 10, mars: leo 15, mercury: gemini 20, jupiter: libra 10, venus: taurus 20, saturn: sagittarius 10, rahu: leo 5}
+      grahas: [mars, rahu]
+    - why: the lagna lord Mars with Saturn in Virgo
+      chart: {lagna: aries 10, sun: gemini 10, moon: cancer 10, mars: virgo 15, mercury: gemini 20, jupiter: libra 10, venus: taurus 20, saturn: virgo 5, rahu: gemini 25}
+      grahas: [mars, saturn]
+    - why: the lagna lord Mars with Ketu in Leo (Rāhu in Aquarius)
+      chart: {lagna: aries 10, sun: gemini 10, moon: cancer 10, mars: leo 15, mercury: gemini 20, jupiter: libra 10, venus: taurus 20, saturn: sagittarius 10, rahu: aquarius 10}
+      grahas: [ketu, mars]
+    - why: Capricorn rising; the lagna lord Saturn with Rāhu in Gemini
+      chart: {lagna: capricorn 10, sun: gemini 10, moon: cancer 10, mars: leo 15, mercury: gemini 20, jupiter: libra 10, venus: taurus 20, saturn: gemini 5, rahu: gemini 25}
+      grahas: [rahu, saturn]
+  absent:
+    - why: the lagna lord Mars in Leo has neither node nor Saturn with it
+      chart: {lagna: aries 10, sun: gemini 10, moon: cancer 10, mars: leo 15, mercury: gemini 20, jupiter: libra 10, venus: taurus 20, saturn: sagittarius 10, rahu: gemini 25}
+    - why: Capricorn rising; the lagna lord is Saturn itself, alone in Virgo
+      chart: {lagna: capricorn 10, sun: gemini 10, moon: cancer 10, mars: leo 15, mercury: gemini 20, jupiter: libra 10, venus: taurus 20, saturn: virgo 5, rahu: gemini 25}
+- id: vasuki_kala_sarpa
+  present:
+    - why: Aries rising; Rāhu at 15° Gemini (3rd), Ketu at 15° Sagittarius, and all seven between them (Mars Cancer 20° to Saturn Sagittarius 5°)
+      chart: {lagna: aries 10, sun: leo 10, moon: libra 10, mars: cancer 20, mercury: leo 25, jupiter: scorpio 10, venus: virgo 5, saturn: sagittarius 5, rahu: gemini 15}
+      grahas: [rahu]
+  absent:
+    - why: Saturn at 20° Sagittarius has passed Ketu at 15°, so it lies on the other side of the axis
+      chart: {lagna: aries 10, sun: leo 10, moon: libra 10, mars: cancer 20, mercury: leo 25, jupiter: scorpio 10, venus: virgo 5, saturn: sagittarius 20, rahu: gemini 15}
+    - why: Taurus rising; all seven are enclosed but Rāhu is in the 2nd
+      chart: {lagna: taurus 10, sun: leo 10, moon: libra 10, mars: cancer 20, mercury: leo 25, jupiter: scorpio 10, venus: virgo 5, saturn: sagittarius 5, rahu: gemini 15}
+- id: vishdhar_kala_sarpa
+  present:
+    - why: Aries rising; Rāhu at 15° Aquarius (11th), Ketu at 15° Leo, and all seven between Ketu and Rāhu (Saturn Leo 20° to Jupiter Capricorn)
+      chart: {lagna: aries 10, sun: libra 10, moon: sagittarius 10, mars: virgo 10, mercury: libra 25, jupiter: capricorn 10, venus: scorpio 5, saturn: leo 20, rahu: aquarius 15}
+      grahas: [rahu]
+  absent:
+    - why: the Moon in Aries lies on the other side of the axis
+      chart: {lagna: aries 10, sun: libra 10, moon: aries 10, mars: virgo 10, mercury: libra 25, jupiter: capricorn 10, venus: scorpio 5, saturn: leo 20, rahu: aquarius 15}
+- id: vatharoga
+  present:
+    - why: Aries rising; Jupiter in the lagna and Saturn in Libra, the 7th
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: cancer 10, mercury: leo 20, jupiter: aries 10, venus: virgo 5, saturn: libra 10, rahu: taurus 10}
+      grahas: [jupiter, saturn]
+  absent:
+    - why: Saturn in Scorpio is in the 8th
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: cancer 10, mercury: leo 20, jupiter: aries 10, venus: virgo 5, saturn: scorpio 10, rahu: taurus 10}
+- id: vikalangapatni
+  present:
+    - why: Aries rising; the Sun and Venus together in Leo, the 5th
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: cancer 10, mercury: virgo 1, jupiter: libra 10, venus: leo 20, saturn: capricorn 10, rahu: taurus 10}
+      grahas: [sun, venus]
+    - why: the Sun and Venus together in Sagittarius, the 9th
+      chart: {lagna: aries 10, sun: sagittarius 10, moon: gemini 10, mars: cancer 10, mercury: sagittarius 1, jupiter: libra 10, venus: sagittarius 20, saturn: capricorn 10, rahu: taurus 10}
+  absent:
+    - why: the Sun in Leo (5th) and Venus in Virgo are not together
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: cancer 10, mercury: virgo 1, jupiter: libra 10, venus: virgo 10, saturn: capricorn 10, rahu: taurus 10}
+    - why: the Sun and Venus together in Virgo, the 6th
+      chart: {lagna: aries 10, sun: virgo 10, moon: gemini 10, mars: cancer 10, mercury: virgo 1, jupiter: libra 10, venus: virgo 20, saturn: capricorn 10, rahu: taurus 10}
+- id: vish_yoga
+  present:
+    - why: Saturn and the Moon in Gemini
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: cancer 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: gemini 20, rahu: taurus 10}
+      grahas: [moon, saturn]
+  absent:
+    - why: the Moon in Cancer and Saturn in Gemini are in different signs
+      chart: {lagna: aries 10, sun: leo 10, moon: cancer 5, mars: cancer 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: gemini 20, rahu: taurus 10}
+- id: visha_kanya_bphs
+  present:
+    - why: Sunday birth, tithi 2 (the Moon 18° ahead of the Sun), the Moon in Ashlesha
+      chart: {lagna: leo 10, sun: cancer 2, moon: cancer 20, mars: aries 10, mercury: cancer 15, jupiter: libra 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+      vara: sunday
+      grahas: [moon]
+    - why: Saturday birth, tithi 7, the Moon in Krittika
+      chart: {lagna: leo 10, sun: aquarius 17, moon: taurus 5, mars: aries 10, mercury: aquarius 5, jupiter: libra 10, venus: capricorn 25, saturn: capricorn 10, rahu: virgo 10}
+      vara: saturday
+    - why: Tuesday birth, Kṛṣṇa dvādaśī (tithi 27, the 12th of the dark half), the Moon in Shatabhisha
+      chart: {lagna: leo 10, sun: pisces 22, moon: aquarius 10, mars: aries 10, mercury: pisces 5, jupiter: libra 10, venus: aries 10, saturn: capricorn 10, rahu: virgo 10}
+      vara: tuesday
+  absent:
+    - why: Sunday and tithi 2, but the Moon is in Pushya
+      chart: {lagna: leo 10, sun: gemini 22, moon: cancer 10, mars: aries 10, mercury: cancer 5, jupiter: libra 10, venus: gemini 10, saturn: capricorn 10, rahu: virgo 10}
+      vara: sunday
+    - why: tithi 2 and Ashlesha, but a Monday birth
+      chart: {lagna: leo 10, sun: cancer 2, moon: cancer 20, mars: aries 10, mercury: cancer 15, jupiter: libra 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+      vara: monday
+    - why: Saturday, tithi 2 and Ashlesha belong to the other set of triples, not this one
+      chart: {lagna: leo 10, sun: cancer 2, moon: cancer 20, mars: aries 10, mercury: cancer 15, jupiter: libra 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+      vara: saturday
+- id: visha_kanya_bphs_lagna
+  present:
+    - why: Aries rising; Mercury (benefic) and the Sun (malefic) in the lagna; Mars in Gemini and Saturn in Leo are both in the signs of natural enemies
+      chart: {lagna: aries 10, sun: aries 5, moon: cancer 10, mars: gemini 10, mercury: aries 15, jupiter: sagittarius 10, venus: pisces 20, saturn: leo 10, rahu: virgo 10}
+      grahas: [mars, mercury, saturn, sun]
+  absent:
+    - why: Saturn exalted in Libra leaves only Mars in an enemy's sign
+      chart: {lagna: aries 10, sun: aries 5, moon: cancer 10, mars: gemini 10, mercury: aries 15, jupiter: sagittarius 10, venus: pisces 20, saturn: libra 10, rahu: virgo 10}
+    - why: the Sun in Pisces leaves no malefic in the lagna (Ketu is in Pisces, the Moon waxes)
+      chart: {lagna: aries 10, sun: pisces 25, moon: cancer 10, mars: gemini 10, mercury: aries 15, jupiter: sagittarius 10, venus: pisces 20, saturn: leo 10, rahu: virgo 10}
+- id: visha_kanya_jatakalankara
+  present:
+    - why: Saturday birth, tithi 2, the Moon in Ashlesha
+      chart: {lagna: leo 10, sun: cancer 2, moon: cancer 20, mars: aries 10, mercury: cancer 15, jupiter: libra 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+      vara: saturday
+      grahas: [moon]
+    - why: Tuesday birth, tithi 7, the Moon in Shatabhisha
+      chart: {lagna: leo 10, sun: scorpio 22, moon: aquarius 10, mars: aries 10, mercury: scorpio 10, jupiter: libra 10, venus: libra 25, saturn: capricorn 10, rahu: virgo 10}
+      vara: tuesday
+    - why: Sunday birth, tithi 12, the Moon in Vishakha
+      chart: {lagna: leo 10, sun: gemini 7, moon: libra 25, mars: aries 10, mercury: gemini 20, jupiter: libra 10, venus: taurus 20, saturn: capricorn 10, rahu: virgo 10}
+      vara: sunday
+    - why: Aries rising; Jupiter, Venus and Mercury in the lagna, Saturn in the 10th, Mars and Rāhu in Virgo, the 6th
+      chart: {lagna: aries 10, sun: pisces 25, moon: gemini 10, mars: virgo 10, mercury: aries 5, jupiter: aries 10, venus: aries 20, saturn: capricorn 10, rahu: virgo 20}
+      grahas: [jupiter, mars, mercury, rahu, saturn, venus]
+    - why: Aries rising; Saturn in the lagna, the Sun in Leo (5th) and Mars in Sagittarius (9th)
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: sagittarius 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: aries 10, rahu: taurus 10}
+      grahas: [mars, saturn, sun]
+  absent:
+    - why: Sunday, tithi 2 and Ashlesha belong to the other set of triples; here Sunday goes with tithi 12 and Vishakha
+      chart: {lagna: leo 10, sun: cancer 2, moon: cancer 20, mars: aries 10, mercury: cancer 15, jupiter: libra 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+      vara: sunday
+    - why: Saturn in the lagna and the Sun in the 5th, but Mars in Capricorn is in the 10th
+      chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: capricorn 10, mercury: leo 20, jupiter: libra 10, venus: virgo 5, saturn: aries 10, rahu: taurus 10}
+    - why: three benefics in the lagna and Saturn in the 10th, but only Mars in the 6th (Rāhu in Leo)
+      chart: {lagna: aries 10, sun: pisces 25, moon: gemini 10, mars: virgo 10, mercury: aries 5, jupiter: aries 10, venus: aries 20, saturn: capricorn 10, rahu: leo 20}
+- id: vrana
+  present:
+    - why: Leo rising; the 6th lord Saturn, a natural malefic, in the lagna
+      chart: {lagna: leo 10, sun: gemini 10, moon: libra 10, mars: aries 10, mercury: gemini 20, jupiter: sagittarius 10, venus: taurus 20, saturn: leo 20, rahu: virgo 10}
+      grahas: [saturn]
+    - why: Aquarius rising; the 6th lord Moon, waning, in Virgo, the 8th
+      chart: {lagna: aquarius 10, sun: capricorn 10, moon: virgo 10, mars: aries 10, mercury: capricorn 20, jupiter: gemini 10, venus: sagittarius 20, saturn: libra 10, rahu: cancer 10}
+      grahas: [moon]
+  absent:
+    - why: the 6th lord Saturn in Aquarius is in the 7th
+      chart: {lagna: leo 10, sun: gemini 10, moon: libra 10, mars: aries 10, mercury: gemini 20, jupiter: sagittarius 10, venus: taurus 20, saturn: aquarius 20, rahu: virgo 10}
+    - why: Aries rising; the 6th lord Mercury is in the lagna but is a natural benefic
+      chart: {lagna: aries 10, sun: aries 5, moon: libra 10, mars: leo 10, mercury: aries 20, jupiter: sagittarius 10, venus: taurus 10, saturn: capricorn 20, rahu: virgo 10}
+    - why: Aquarius rising; the 6th lord Moon in the 8th is waxing, so not a malefic
+      chart: {lagna: aquarius 10, sun: cancer 10, moon: virgo 10, mars: aries 10, mercury: cancer 20, jupiter: gemini 10, venus: gemini 20, saturn: libra 10, rahu: cancer 15}
+- id: vakchalana
+  present:
+    - why: (reported as possible; the harsh navāṃśa is not tested) Libra rising; the 2nd lord Mars is a malefic, and Scorpio, the 2nd, has only Saturn and no benefic aspect
+      chart: {lagna: libra 10, sun: leo 10, moon: capricorn 10, mars: aries 10, mercury: leo 20, jupiter: gemini 10, venus: virgo 5, saturn: scorpio 10, rahu: gemini 20}
+      grahas: []
+    - why: (possible) Gemini rising; the 2nd lord Moon is waning, so a malefic, and Cancer has no benefic in it or aspecting it
+      chart: {lagna: gemini 10, sun: leo 10, moon: aries 20, mars: taurus 10, mercury: leo 25, jupiter: libra 10, venus: virgo 10, saturn: sagittarius 10, rahu: virgo 20}
+  absent:
+    - why: Jupiter in Cancer aspects Scorpio, the 2nd (its 5th)
+      chart: {lagna: libra 10, sun: leo 10, moon: capricorn 10, mars: aries 10, mercury: leo 20, jupiter: cancer 10, venus: virgo 5, saturn: scorpio 10, rahu: gemini 20}
+    - why: the waxing Moon, a benefic, occupies Scorpio, the 2nd
+      chart: {lagna: libra 10, sun: leo 10, moon: scorpio 10, mars: aries 10, mercury: leo 20, jupiter: gemini 10, venus: virgo 5, saturn: scorpio 20, rahu: gemini 20}
+    - why: Gemini rising with the 2nd lord Moon waxing, so a benefic
+      chart: {lagna: gemini 10, sun: leo 10, moon: sagittarius 20, mars: taurus 10, mercury: leo 25, jupiter: libra 10, venus: virgo 10, saturn: sagittarius 10, rahu: virgo 20}
+- id: vishaprayoga
+  present:
+    - why: (reported as possible; the harsh navāṃśa is not tested) Aries rising; Saturn in Taurus, the 2nd, aspected by Mars from Scorpio and by Ketu from Virgo; the 2nd lord Venus in Gemini is aspected by Mars (its 8th)
+      chart: {lagna: aries 10, sun: gemini 20, moon: leo 10, mars: scorpio 10, mercury: cancer 2, jupiter: libra 10, venus: gemini 5, saturn: taurus 10, rahu: pisces 10}
+      grahas: [ketu, mars, saturn, venus]
+  absent:
+    - why: Saturn in Aquarius leaves the 2nd without a malefic
+      chart: {lagna: aries 10, sun: gemini 20, moon: leo 10, mars: scorpio 10, mercury: cancer 2, jupiter: libra 10, venus: gemini 5, saturn: aquarius 10, rahu: pisces 10}
+    - why: the 2nd lord Venus in Leo receives no malefic aspect
+      chart: {lagna: aries 10, sun: gemini 20, moon: leo 10, mars: scorpio 10, mercury: cancer 2, jupiter: libra 10, venus: leo 5, saturn: taurus 10, rahu: pisces 10}
+- id: vishaghatikala
+  present:
+    - why: the Moon at 11.5° Aries is 51¾ ghaṭīs into Ashwini, inside 50–54
+      chart: {lagna: leo 10, sun: cancer 10, moon: aries 11.5, mars: libra 10, mercury: cancer 20, jupiter: sagittarius 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+      grahas: [moon]
+    - why: the Moon at 13° Sagittarius is 58½ ghaṭīs into Mula, inside 56–60
+      chart: {lagna: leo 10, sun: cancer 10, moon: sagittarius 13, mars: libra 10, mercury: cancer 20, jupiter: sagittarius 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+    - why: the Moon at 1° Virgo is 19½ ghaṭīs into Uttara Phalguni (which begins in Leo), inside 18–22
+      chart: {lagna: leo 10, sun: cancer 10, moon: virgo 1, mars: libra 10, mercury: cancer 20, jupiter: sagittarius 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+  absent:
+    - why: the Moon at 12.5° Aries is 56¼ ghaṭīs into Ashwini, past 50–54
+      chart: {lagna: leo 10, sun: cancer 10, moon: aries 12.5, mars: libra 10, mercury: cancer 20, jupiter: sagittarius 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+    - why: the Moon at 11° Sagittarius is 49½ ghaṭīs into Mula, before 56–60
+      chart: {lagna: leo 10, sun: cancer 10, moon: sagittarius 11, mars: libra 10, mercury: cancer 20, jupiter: sagittarius 10, venus: gemini 20, saturn: capricorn 10, rahu: virgo 10}
+- id: yuddhe_marana
+  present:
+    - why: (reported as possible; harsh divisions and Mandi are not tested) Aries rising, so Mars rules the 8th; Mars with the 3rd lord Mercury and with Rāhu in Gemini
+      chart: {lagna: aries 10, sun: gemini 25, moon: leo 10, mars: gemini 10, mercury: gemini 20, jupiter: libra 10, venus: cancer 10, saturn: capricorn 10, rahu: gemini 5}
+      grahas: [mars, mercury, rahu]
+    - why: (possible) Scorpio rising, so Mars rules the 6th; Mars with the 3rd lord Saturn and with Rāhu
+      chart: {lagna: scorpio 10, sun: gemini 25, moon: leo 10, mars: gemini 10, mercury: gemini 20, jupiter: libra 10, venus: cancer 10, saturn: gemini 15, rahu: gemini 5}
+      grahas: [mars, rahu, saturn]
+    - why: (possible) Gemini rising, so Mars rules the 6th; Mars with the 3rd lord Sun and with Saturn in Leo
+      chart: {lagna: gemini 10, sun: leo 20, moon: aries 10, mars: leo 10, mercury: leo 28, jupiter: libra 10, venus: cancer 10, saturn: leo 5, rahu: aries 10}
+      grahas: [mars, saturn, sun]
+  absent:
+    - why: Virgo rising; Mars rules the 8th but is itself the 3rd lord, so there is no 3rd lord to join it
+      chart: {lagna: virgo 10, sun: gemini 25, moon: leo 10, mars: gemini 10, mercury: gemini 20, jupiter: libra 10, venus: cancer 10, saturn: gemini 15, rahu: gemini 5}
+    - why: Taurus rising; Mars rules the 7th and 12th, not the 6th or 8th
+      chart: {lagna: taurus 10, sun: gemini 25, moon: leo 10, mars: gemini 10, mercury: gemini 20, jupiter: libra 10, venus: cancer 10, saturn: capricorn 10, rahu: gemini 5}
+    - why: Scorpio rising; Mars with the 3rd lord Saturn, but Rāhu is in Leo; Saturn cannot also be the companion
+      chart: {lagna: scorpio 10, sun: gemini 25, moon: leo 10, mars: gemini 10, mercury: gemini 20, jupiter: libra 10, venus: cancer 10, saturn: gemini 15, rahu: leo 5}

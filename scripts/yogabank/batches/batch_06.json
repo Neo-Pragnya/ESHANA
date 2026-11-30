@@ -17,7 +17,7 @@
   "ids": [
    "peenasaroga"
   ],
-  "effect": "Historically associated in Raman's catalogue with complaints of the nose and nasal passages.",
+  "effect": "Historically associated with complaints of the nose and nasal passages.",
   "caution": "A historical health label; it is not evidence of any condition.",
   "reason": ""
  },
@@ -78,7 +78,7 @@
   "ids": [
    "pittaroga"
   ],
-  "effect": "Associated in Raman's historical catalogue with bilious (pitta) complaints.",
+  "effect": "Historically associated with bilious (pitta) complaints.",
   "caution": "A historical health label requiring independent evidence.",
   "reason": ""
  },
@@ -115,7 +115,7 @@
    "pravrajya_moon_lord_saturn"
   ],
   "effect": "Associated with renunciation, ascetic inclination and religious vocation.",
-  "caution": "The weak waning-Moon and royal-yoga modifications are separate rules.",
+  "caution": "A weak, waning Moon aspected by the lagna lord is read as renunciation in hardship.",
   "reason": ""
  },
  {
@@ -127,6 +127,9 @@
    "pravrajya_four_in_sign",
    "pravrajya_tenth_lord_four",
    "pravrajya_tenth_lord_four_total",
+   "pravrajya_moon_saturn_arudha",
+   "pravrajya_moon_saturn_aspect_arudha",
+   "pravrajya_lagna_sign_end",
    "pravrajya_moon_saturn_drekkana",
    "pravrajya_moon_mars_navamsha",
    "pravrajya_moon_lord_saturn"
@@ -153,7 +156,7 @@
   "title": "Proficient Statesmanship - Rao",
   "status": "not_computable",
   "ids": [],
-  "effect": "Used by Rao in a case of public distinction and the fine arts.",
+  "effect": "Used for a case of public distinction and accomplishment in the fine arts.",
   "caution": "",
   "reason": "A single case example grouping planets by Nadi direction, with no general formation stated."
  },
@@ -165,7 +168,7 @@
   "ids": [
    "punarphoo"
   ],
-  "effect": "Associated in KP usage with postponement or repetition of engagements and marriage negotiations.",
+  "effect": "Associated with postponement or repetition of engagements and marriage negotiations.",
   "caution": "Timing cannot be read from the pair alone.",
   "reason": ""
  },
@@ -188,7 +191,7 @@
   "title": "Pushya Yoga - Marriage Election",
   "status": "not_natal",
   "ids": [],
-  "effect": "Listed by Raman as a traditional support for the moment of marriage.",
+  "effect": "Listed as a traditional support for the moment of marriage.",
   "caution": "",
   "reason": "Muhurta: marriage election configuration for the ceremony chart."
  },
@@ -200,7 +203,7 @@
   "ids": [
    "putra_malika"
   ],
-  "effect": "Related by Raman to learning, devotion and recognition.",
+  "effect": "Traditionally related to learning, devotion and recognition.",
   "caution": "",
   "reason": ""
  },
@@ -222,7 +225,9 @@
   "title": "Putrakalatraheena Yoga",
   "status": "encoded",
   "ids": [
-   "putrakalatraheena"
+   "putrakalatraheena",
+   "putrakalatraheena_weak_moon",
+   "putrakalatraheena_mars_saturn"
   ],
   "effect": "Historically labelled as lacking spouse or children.",
   "caution": "Cannot establish whether a person has or wants a partner or children.",
@@ -256,7 +261,7 @@
   "title": "Raja Dhurandhura Yoga",
   "status": "not_computable",
   "ids": [],
-  "effect": "Rao's life-history profile of a rise from dependent employment to public prominence.",
+  "effect": "A life-history profile of a rise from dependent employment to public prominence.",
   "caution": "",
   "reason": "The entry gives no planetary formation."
  },
@@ -272,8 +277,15 @@
    "raja_sambandha_amk_dignity",
    "raja_sambandha_amk_trikona",
    "raja_sambandha_amk_from_ak",
+   "raja_sambandha_malefics_3_6",
    "raja_sambandha_ak_ninth_lord",
+   "raja_sambandha_ak_aspects_ninth_lord",
+   "raja_sambandha_ak_moon_lord_lagna",
    "raja_sambandha_ak_benefic",
+   "raja_sambandha_ak_ninth_bhagyapada",
+   "raja_sambandha_ak_ninth",
+   "raja_sambandha_eleventh_lord_aspect",
+   "raja_sambandha_eleventh_lord_own",
    "raja_sambandha_lords_1_10_exchange",
    "raja_sambandha_moon_venus_from_ak",
    "raja_sambandha_ak_fifth_lord",
@@ -305,18 +317,38 @@
    "raja_kendra_trikona_sambandha",
    "raja_yoga_lords_1_9",
    "raja_yoga_ak_ninth_lord",
+   "raja_yoga_ak_ninth_lord_benefic_aspect",
    "raja_yoga_benefics_from_ak_lagna_lord",
+   "raja_yoga_malefics_3_6_from_lagna_lord_ak",
    "raja_yoga_benefics_kendra_malefics_upachaya",
    "raja_yoga_lagna_lord_dusthana_lord_debilitated",
+   "raja_yoga_lagna_lord_dusthana_lords_weak",
    "raja_yoga_fifth_lord_with_1_or_9",
    "raja_yoga_fifth_ninth_lords_lagna_aspect",
    "raja_yoga_fifth_ninth_lords",
+   "raja_yoga_kendra_lords_exchange_trine_aspect",
+   "raja_yoga_strong_vargottama_moon",
    "raja_yoga_four_exalted_moolatrikona",
+   "raja_yoga_same_aspect_six_vargas",
+   "raja_yoga_dignified_lagna_three_charts",
    "raja_yoga_three_dignified_kendra",
+   "raja_yoga_debilitated_retrograde",
    "raja_yoga_digbala",
    "raja_yoga_aquarius_venus_four_exalted",
    "raja_yoga_moon_lagna_jupiter_venus_saturn",
-   "raja_yoga_moon_kendra_jupiter_aspect"
+   "raja_yoga_moon_kendra_jupiter_aspect",
+   "raja_yoga_jupiter_lagna_mercury_kendra",
+   "raja_yoga_saturn_dignified_tenth_lord_aspect",
+   "raja_yoga_moon_mars_rahu_fifth",
+   "raja_yoga_tenth_lord_ninth_navamsha",
+   "raja_yoga_fixed_lagna_lord_tenth",
+   "raja_yoga_moon_navamsha_lord_angular",
+   "raja_yoga_taurus_moon_lagna",
+   "raja_yoga_debilitated_navamsha_lord_movable_lagna",
+   "raja_yoga_lagna_lord_debilitated_saturn_rahu_tenth",
+   "raja_yoga_lords_2_9_11_from_moon",
+   "raja_yoga_benefic_ninth_friend",
+   "raja_yoga_sun_moon_angle_trine"
   ],
   "effect": "Traditionally associated with authority, office, public trust and patronage.",
   "caution": "Confusing access to office with competence.",
@@ -338,7 +370,8 @@
   "title": "Rajalakshana Yoga",
   "status": "encoded",
   "ids": [
-   "rajalakshana"
+   "rajalakshana",
+   "rajalakshana_sun_jupiter"
   ],
   "effect": "Associated with the traditional marks of distinction and a dignified bearing.",
   "caution": "",
@@ -374,7 +407,7 @@
   "ids": [
    "randhra_malika"
   ],
-  "effect": "Related by Raman to instability of means.",
+  "effect": "Traditionally related to instability of means.",
   "caution": "",
   "reason": ""
  },
@@ -458,7 +491,7 @@
   "ids": [
    "rogagrastha"
   ],
-  "effect": "Associated in Raman's catalogue with a tendency to illness.",
+  "effect": "Traditionally associated with a tendency to illness.",
   "caution": "A historical label; an angular lagna lord alone does not support it.",
   "reason": ""
  },
@@ -514,7 +547,7 @@
   "ids": [
    "sahodareesangama"
   ],
-  "effect": "A historically stigmatizing label for improper relations in Raman's catalogue.",
+  "effect": "A historically stigmatizing label for improper relations.",
   "caution": "Supplies no evidence about private conduct.",
   "reason": ""
  },
@@ -536,7 +569,7 @@
   "title": "Samudra Yoga - Marriage Election",
   "status": "not_natal",
   "ids": [],
-  "effect": "Listed by Raman as a traditional support for the moment of marriage.",
+  "effect": "Listed as a traditional support for the moment of marriage.",
   "caution": "",
   "reason": "Muhurta: marriage election configuration for the ceremony chart."
  },
@@ -605,7 +638,7 @@
   "title": "Saptama Bhava Dosha - Rao",
   "status": "not_computable",
   "ids": [],
-  "effect": "Rao names a seventh-house blemish in a couple's case of disagreement and litigation.",
+  "effect": "Names a seventh-house blemish in a couple's case of disagreement and litigation.",
   "caution": "",
   "reason": "Case examples grouped by Nadi direction with no general formation."
  },
@@ -627,7 +660,7 @@
   "ids": [
    "sapthasankhya_sahodara"
   ],
-  "effect": "Associated in Raman's catalogue with having seven siblings.",
+  "effect": "Traditionally associated with having seven siblings.",
   "caution": "",
   "reason": ""
  },
@@ -651,7 +684,8 @@
   "ids": [
    "sarala_viparita",
    "sarala_viparita_workbook",
-   "sarala_phaladipika"
+   "sarala_phaladipika",
+   "sarala_dusthana_lord_in_eighth"
   ],
   "effect": "Traditionally read as endurance, courage and resourcefulness through disruption.",
   "caution": "Regarding an initial difficulty as proof of later gain.",
@@ -699,7 +733,8 @@
   "title": "Sarpa Yoga - Nabhasa",
   "status": "encoded",
   "ids": [
-   "sarpa_nabhasa"
+   "sarpa_nabhasa",
+   "sarpa_nabhasa_malefics_angular"
   ],
   "effect": "Associated in the traditional description with dependence, hardship and limited support.",
   "caution": "",
@@ -709,11 +744,13 @@
   "n": 400,
   "file": "Sarpaganda Yoga.md",
   "title": "Sarpaganda Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "sarpaganda"
+  ],
   "effect": "A historical serpent-related label concerning second-house matters such as speech and family resources.",
   "caution": "",
-  "reason": "Needs Mandi (upagraha) in the 2nd with Rahu."
+  "reason": ""
  },
  {
   "n": 401,

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write docs/reference/yogas.md: every yoga and dosha the engine evaluates (vedic.yogas), grouped by category, with
-the rule in words, its source, a one-line traditional effect and how common it is.
+the rule in words, a one-line traditional effect and how common it is. Sources stay in the rule files for maintainers and
+are not shown (owner's request, 2026-11-30).
 
 Run after merge.py, frequency.py and scripts/build_reading_reference.py (it reads the reading reference):
 
@@ -53,17 +54,20 @@ def main() -> None:
     cats = [c for c in ORDER if c in groups] + sorted(c for c in groups if c not in ORDER)
     ny, nd = sum(r["kind"] == "yoga" for r in rules), sum(r["kind"] == "dosha" for r in rules)
     out = ["---", 'title: "Yogas and doshas"',
-           f'description: "All {len(rules)} yogas and doshas ESHANA evaluates: the rule in words, its source, a one-line traditional effect and how common it is."',
+           f'description: "All {len(rules)} yogas and doshas ESHANA evaluates: the rule in words, a one-line traditional effect and how common it is."',
            "---", "", "# Yogas and doshas", "",
            f"ESHANA evaluates **{ny} yogas and {nd} doshas** on every Vedic chart that asks for the `yogas` feature "
            "(`eshana chart vedic … --features yogas`, `ChartEngine().vedic_chart(…, features=[\"yogas\"])`). The engine "
            "reports, for each one, whether it holds and which grahas satisfied it; it never says what it means. The "
-           "effect column is the tradition's reading, paraphrased from the ESHANA yoga and dosha study notes and the "
-           "books they cite, shown in the studio beside each yoga that holds and labelled as interpretation.", "",
+           "effect column is the tradition's reading, paraphrased from the ESHANA yoga and dosha study notes, shown in "
+           "the studio beside each yoga that holds and labelled as interpretation.", "",
            "**Common** is the share of 480 sample births (1900–2030, latitudes −45° to 65°) in which the rule holds. "
            "Some classical house yogas hold in most charts because the books define them broadly; \"rare\" ones held in "
-           "none of the sample. Strength, cancellation and other judgements a book adds are not tested; each rule says "
-           "so in its `note` (shown on the studio's yoga page).", "",
+           "none of the sample. Every stated condition is tested, including strength (the engine's `strong` test: not "
+           "debilitated, combust or in a dusthāna, and dignified, in a kendra or vargottama); a rule with a part no chart "
+           "can show (a daśā, an upagraha) is marked *possible* and never counted as present. Every rule has worked "
+           "cases in `crates/eshana-engine/tests/yoga_cases/`: charts where it holds and near misses where it does "
+           "not.", "",
            "The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.yaml) and "
            "[`yoga-bank.yaml`](../../crates/eshana-engine/rulesets/yoga-bank.yaml) (pack `vedic.yogas@0.4`, condition "
            "language in [rule packs](rulesets.md)); [the yoga and dosha bank](yoga-bank.md) lists every study note and "
@@ -75,12 +79,12 @@ def main() -> None:
                    f"{sum(r['kind'] == 'dosha' for r in g)} |")
     for c in cats:
         out += ["", f'<h2 id="{c.replace("_", "-")}">{TITLES.get(c, c)}</h2>', "",
-                "| Name | Rule | Traditional effect | Source | Common |", "|---|---|---|---|---|"]
+                "| Name | Rule | Traditional effect | Common |", "|---|---|---|---|"]
         for r in sorted(groups[c], key=lambda x: (x["kind"], x["name"].lower())):
             ref = READ.get(r["id"], {})
             name = esc(r["name"]) + (" *(dosha)*" if r["kind"] == "dosha" else "")
-            out.append(f"| **{name}**<br>`{r['id']}` | {esc(r['rule'])} | {esc(ref.get('summary', ''))} | "
-                       f"{esc(r.get('source', '')) or 'ESHANA core pack'} | {freq(ref.get('frequency'))} |")
+            rule = esc(r["rule"]) + (f"<br>*possible only: {esc(r['partial'])} is not testable*" if r.get("partial") else "")
+            out.append(f"| **{name}**<br>`{r['id']}` | {rule} | {esc(ref.get('summary', ''))} | {freq(ref.get('frequency'))} |")
     (ROOT / "docs/reference/yogas.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"docs/reference/yogas.md: {len(rules)} rules in {len(cats)} groups")
 

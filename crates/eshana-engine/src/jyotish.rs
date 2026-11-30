@@ -671,7 +671,8 @@ fn subst(g: &str, bind: Option<&str>) -> String {
 /// The seven-kāraka names, in rank order, as used by `karaka:<name>` references.
 const KARAKA_REFS: [&str; 7] = ["atma", "amatya", "bhratri", "matri", "putra", "gnati", "dara"];
 
-/// Resolve a graha reference (see [`Cond`]): `$g`, `lagna`, `lord:N[@ref]`, `dispositor:<ref>`, `karaka:<name>`, or
+/// Resolve a graha reference (see [`Cond`]): `$g`, `lagna`, `lord:N[@ref]`, `dispositor:<ref>`,
+/// `navamsha_lord:<ref>`, `karaka:<name>`, or
 /// a graha id. `None` when the chart cannot answer (no lagna, an absent graha).
 fn graha_ref(c: &VChart, g: &str, bind: Option<&str>) -> Option<String> {
     let g = subst(g, bind);
@@ -684,6 +685,10 @@ fn graha_ref(c: &VChart, g: &str, bind: Option<&str>) -> Option<String> {
     if let Some(x) = g.strip_prefix("dispositor:") {
         let x = graha_ref(c, x, bind)?;
         return Some(lord_of(c.sign(&x)?).to_string());
+    }
+    if let Some(x) = g.strip_prefix("navamsha_lord:") {
+        let x = graha_ref(c, x, bind)?;
+        return Some(lord_of(vedic::divisional_sign(c.lon_of(&x)?, 9).ok()?).to_string());
     }
     if let Some(k) = g.strip_prefix("karaka:") {
         let rank = KARAKA_REFS.iter().position(|x| *x == k)?;
@@ -816,6 +821,29 @@ fn casts_drishti(c: &VChart, g: &str, target: usize) -> bool {
     })
 }
 
+/// Whether a graha counts as strong where a yoga asks for a strong graha or lord. The texts leave "strong" to the
+/// reader; this is the engine's stated test, from position alone. The graha is not strong when it is debilitated,
+/// combust, in the 6th, 8th or 12th from the lagna, or (the Moon) within 72° of the Sun. Otherwise it is strong when
+/// it has at least one of: exaltation, mūlatrikoṇa, its own sign, a natural friend's sign, a kendra (1, 4, 7, 10)
+/// from the lagna, or the same sign in the navāṃśa (vargottama). Needs the lagna.
+#[must_use]
+pub fn strong(c: &VChart, g: &str) -> Option<bool> {
+    let lon = *c.lon.get(g)?;
+    let house = house_from(sign_of(c.asc?), sign_of(lon));
+    let d = dignity(g, lon);
+    let retro = c.speed.get(g).is_some_and(|s| *s < 0.0);
+    let burnt = g != "sun" && combust(g, lon, *c.lon.get("sun")?, retro).unwrap_or(false);
+    let dark_moon = g == "moon" && {
+        let e = norm360(lon - c.lon.get("sun")?);
+        !(72.0..=288.0).contains(&e)
+    };
+    if d == "debilitated" || burnt || dark_moon || matches!(house, 6 | 8 | 12) {
+        return Some(false);
+    }
+    let vargottama = vedic::divisional_sign(lon, 9).ok()? == sign_of(lon);
+    Some(matches!(d, "exalted" | "moolatrikona" | "own" | "friend") || matches!(house, 1 | 4 | 7 | 10) || vargottama)
+}
+
 /// Weekday names, 0 = Sunday.
 const VARAS: [&str; 7] = [
     "sunday",
@@ -844,7 +872,7 @@ pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
             let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
             return n.parse::<usize>().is_ok_and(|n| (1..=12).contains(&n)) && graha_ok(from);
         }
-        if let Some(x) = g.strip_prefix("dispositor:") {
+        if let Some(x) = g.strip_prefix("dispositor:").or_else(|| g.strip_prefix("navamsha_lord:")) {
             return graha_ok(x);
         }
         if let Some(k) = g.strip_prefix("karaka:") {
@@ -900,6 +928,12 @@ pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
             Ok(())
         }
         Cond::SameSign(l) => list_ok(l),
+        Cond::Distinct(l) => {
+            if l.len() < 2 {
+                return Err("distinct needs two or more grahas".into());
+            }
+            list_ok(l)
+        }
         Cond::Occupied {
             from,
             houses,
@@ -933,7 +967,7 @@ pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
             g1(from)?;
             hs(&[*house])
         }
-        Cond::BetweenNodes {} | Cond::Parivartana { .. } | Cond::Paksha { .. } => Ok(()),
+        Cond::BetweenNodes {} | Cond::Parivartana { .. } | Cond::Paksha { .. } | Cond::Daytime {} => Ok(()),
         Cond::InSign { graha, signs, kinds } => {
             g1(graha)?;
             if signs.is_empty() && kinds.is_empty() {
@@ -958,7 +992,9 @@ pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
                 None => g1(to),
             }
         }
-        Cond::Combust { graha } | Cond::Retrograde { graha } | Cond::Degrees { graha, .. } => g1(graha),
+        Cond::Combust { graha } | Cond::Retrograde { graha } | Cond::Degrees { graha, .. } | Cond::Strong { graha } => {
+            g1(graha)
+        }
         Cond::Vargottama { graha, division } => {
             g1(graha)?;
             match division {
@@ -1045,7 +1081,10 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
         Cond::Dignity { graha, any_of } => {
             let g = graha_ref(c, graha, bind)?;
             let lon = *c.lon.get(&g)?;
-            let ok = any_of.iter().any(|d| d == dignity(&g, lon));
+            // "exalted" in a yoga means the exaltation sign: the mūlatrikoṇa portion inside it (the Moon in Taurus past
+            // 3°, Mercury in Virgo 15–20°) is still the exaltation sign; `dignity` keeps the finer classification
+            let ucca = packs::core().dignity.get(g.as_str()).is_some_and(|d| d.exaltation[0] as usize == sign_of(lon));
+            let ok = any_of.iter().any(|d| d == dignity(&g, lon) || (d == "exalted" && ucca));
             if ok {
                 used.insert(g);
             }
@@ -1128,9 +1167,12 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
         Cond::LordDignity { house, from, any_of } => {
             let base = c.ref_sign(from)?;
             let lord = lord_of((base + house - 1) % 12);
-            any_of
-                .iter()
-                .any(|d| d == dignity(lord, *c.lon.get(lord).unwrap_or(&0.0)))
+            let lon = *c.lon.get(lord)?;
+            let ok = any_of.iter().any(|d| d == dignity(lord, lon));
+            if ok {
+                used.insert(lord.to_string());
+            }
+            ok
         }
         Cond::BetweenNodes {} => {
             let rahu = *c.lon.get("rahu")?;
@@ -1213,6 +1255,14 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             }
             ok
         }
+        Cond::Strong { graha } => {
+            let g = graha_ref(c, graha, bind)?;
+            let ok = strong(c, &g)?;
+            if ok {
+                used.insert(g);
+            }
+            ok
+        }
         Cond::Combust { graha } => {
             let g = graha_ref(c, graha, bind)?;
             let retro = c.speed.get(&g).is_some_and(|s| *s < 0.0);
@@ -1232,6 +1282,19 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             ok
         }
         Cond::Paksha { waxing } => moon_waxing(c)? == *waxing,
+        Cond::Distinct(list) => {
+            let names: Option<Vec<String>> = list.iter().map(|g| graha_ref(c, g, bind)).collect();
+            let names = names?;
+            names.iter().collect::<BTreeSet<_>>().len() == names.len()
+        }
+        // the Sun above the horizon: on the ecliptic, from the descendant through the midheaven to the ascendant
+        Cond::Daytime {} => {
+            let ok = norm360(c.lon.get("sun")? - c.asc?) >= 180.0;
+            if ok {
+                used.insert("sun".to_string()); // the Sun's place makes it a day birth
+            }
+            ok
+        }
         Cond::Tithi { any_of } => {
             let t = (norm360(c.lon.get("moon")? - c.lon.get("sun")?) / 12.0).floor() as usize + 1;
             any_of.contains(&t.min(30))
@@ -1336,28 +1399,63 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             }
             ok
         }
+        // The grahas a yoga reports are those of the parts that hold: a part that matched inside a branch that failed
+        // (Jupiter in a kendra, but not in its own sign) must not be reported.
         Cond::AllOf(list) => {
-            let mut ok = true;
+            // false as soon as one part is false; unknown when a part cannot be evaluated and none is false
+            let mut part = BTreeSet::new();
+            let mut unknown = false;
             for x in list {
-                ok &= evaluate(c, x, bind, used)?;
+                match evaluate(c, x, bind, &mut part) {
+                    Some(false) => return Some(false),
+                    None => unknown = true,
+                    Some(true) => {}
+                }
             }
-            ok
+            if unknown {
+                return None;
+            }
+            used.extend(part);
+            true
         }
         Cond::AnyOf(list) => {
+            // true when one branch holds; unknown when none holds and a branch cannot be evaluated
             let mut ok = false;
+            let mut unknown = false;
             for x in list {
-                ok |= evaluate(c, x, bind, used).unwrap_or(false);
+                let mut part = BTreeSet::new();
+                match evaluate(c, x, bind, &mut part) {
+                    Some(true) => {
+                        ok = true;
+                        used.extend(part);
+                    }
+                    None => unknown = true,
+                    Some(false) => {}
+                }
+            }
+            if !ok && unknown {
+                return None;
             }
             ok
         }
         Cond::Not(x) => !evaluate(c, x, bind, &mut BTreeSet::new())?,
         Cond::ForEachGraha { grahas, condition } => {
+            // true when one graha satisfies the condition; each graha's parts are reported only when it does
             let mut ok = false;
-            // sets ($seven, $benefics, …) and references expand to grahas first
+            let mut unknown = false;
             for g in &expand(c, grahas, bind)? {
-                if evaluate(c, condition, Some(g), used).unwrap_or(false) {
-                    ok = true;
+                let mut part = BTreeSet::new();
+                match evaluate(c, condition, Some(g), &mut part) {
+                    Some(true) => {
+                        ok = true;
+                        used.extend(part);
+                    }
+                    None => unknown = true,
+                    Some(false) => {}
                 }
+            }
+            if !ok && unknown {
+                return None;
             }
             ok
         }
@@ -1379,9 +1477,10 @@ pub fn yogas_with(c: &VChart, pack: &packs::Yogas) -> Value {
             .map(|d| {
                 let mut used = BTreeSet::new();
                 let r = evaluate(c, &d.when, None, &mut used);
+                // `source` stays in the pack for maintainers and is not part of the result
                 json!({
                     "id": d.id, "name": d.name, "category": d.category, "rule": d.rule,
-                    "source": d.source, "note": d.note,
+                    "note": d.note, "partial": d.partial,
                     "present": r, "evaluable": r.is_some(),
                     "grahas": if r == Some(true) { used.into_iter().collect::<Vec<_>>() } else { vec![] },
                 })
@@ -1452,6 +1551,78 @@ mod tests {
         let mut d = c.clone();
         d.vara = Some(0);
         assert_eq!(holds(&d, "{vara: {any_of: [Sunday]}}"), Some(true));
+    }
+
+    #[test]
+    fn only_grahas_of_parts_that_hold_are_reported() {
+        // Virgo lagna: Saturn in its own Capricorn (5th) qualifies; Jupiter (Virgo, 1st) and Mars (Gemini, 10th) are in
+        // kendras but not dignified. Before the fix, the kendra part that held for them was reported too.
+        let c = chart(
+            &[
+                ("sun", 192.5),
+                ("moon", 200.4),
+                ("mars", 82.3),
+                ("mercury", 216.1),
+                ("jupiter", 166.8),
+                ("venus", 229.9),
+                ("saturn", 281.6),
+                ("rahu", 244.4),
+                ("ketu", 64.4),
+            ],
+            154.2,
+        );
+        let k = cond("{for_each_graha: {grahas: [$seven], condition: {all_of: [{dignity: {graha: $g, any_of: [own, moolatrikona, exalted]}}, {in_house: {graha: $g, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}]}}}");
+        let mut used = BTreeSet::new();
+        assert_eq!(evaluate(&c, &k, None, &mut used), Some(true));
+        assert_eq!(used.into_iter().collect::<Vec<_>>(), vec!["saturn".to_string()]);
+        // a failed any_of branch reports nothing either
+        let k = cond("{any_of: [{all_of: [{in_house: {graha: jupiter, from: lagna, houses: [1]}}, {dignity: {graha: jupiter, any_of: [own]}}]}, {same_sign: [sun, moon]}]}");
+        let mut used = BTreeSet::new();
+        assert_eq!(evaluate(&c, &k, None, &mut used), Some(true));
+        assert_eq!(used.into_iter().collect::<Vec<_>>(), vec!["moon".to_string(), "sun".to_string()]);
+        // the lagna lord Mercury, in a neutral's Scorpio in the 3rd and not vargottama, is not strong
+        assert_eq!(strong(&c, "mercury"), Some(false));
+        assert_eq!(holds(&c, "{strong: {graha: 'lord:1'}}"), Some(false));
+    }
+
+    #[test]
+    fn strength_navamsha_lords_and_unknown_parts() {
+        let c = sample(); // Aries lagna
+        assert_eq!(strong(&c, "mars"), Some(true)); // exalted in Capricorn, 10th
+        assert_eq!(strong(&c, "saturn"), Some(true)); // exalted in Libra, 7th
+        assert_eq!(strong(&c, "mercury"), Some(true)); // in the lagna, a kendra (neutral's sign, 15° from the Sun)
+        assert_eq!(strong(&c, "venus"), Some(false)); // exalted, but in the 12th
+        assert_eq!(strong(&c, "moon"), Some(true)); // 86° from the Sun, own Cancer, 4th
+        let mut dark = c.clone();
+        dark.lon.insert("moon".into(), 40.0); // 30° from the Sun
+        assert_eq!(strong(&dark, "moon"), Some(false));
+        let mut untimed = c.clone();
+        untimed.asc = None;
+        assert_eq!(strong(&untimed, "mars"), None);
+        // Sun at 10° Aries: Cancer navāṃśa, lord the Moon; Mars at 28° Capricorn: Virgo navāṃśa, lord Mercury
+        assert_eq!(holds(&c, "{same_sign: ['navamsha_lord:sun', moon]}"), Some(true));
+        assert_eq!(holds(&c, "{same_sign: ['navamsha_lord:mars', mercury]}"), Some(true));
+        // all_of is false when a part is false even if another cannot be evaluated; any_of is unknown only when no
+        // branch holds and one cannot be evaluated
+        let both = "{all_of: [{in_house: {graha: sun, from: lagna, houses: [12]}}, {vara: {any_of: [monday]}}]}";
+        assert_eq!(holds(&c, both), Some(false));
+        let either = "{any_of: [{in_house: {graha: sun, from: lagna, houses: [12]}}, {vara: {any_of: [monday]}}]}";
+        assert_eq!(holds(&c, either), None);
+        let either = "{any_of: [{in_house: {graha: sun, from: lagna, houses: [1]}}, {vara: {any_of: [monday]}}]}";
+        assert_eq!(holds(&c, either), Some(true));
+        assert_eq!(holds(&c, "{daytime: {}}"), Some(false)); // the Sun is 5° past the ascendant, still below the horizon
+        let mut noon = c.clone();
+        noon.lon.insert("sun".into(), 275.0); // near the midheaven of an Aries lagna (Capricorn)
+        assert_eq!(holds(&noon, "{daytime: {}}"), Some(true));
+        // the Moon in Taurus at 20° is mūlatrikoṇa, and in its exaltation sign: a yoga's "exalted" counts it
+        let mut taurus = c.clone();
+        taurus.lon.insert("moon".into(), 50.0);
+        assert_eq!(dignity("moon", 50.0), "moolatrikona");
+        assert_eq!(holds(&taurus, "{dignity: {graha: moon, any_of: [exalted]}}"), Some(true));
+        assert_eq!(holds(&taurus, "{dignity: {graha: moon, any_of: [own]}}"), Some(false));
+        // Aries lagna: Venus rules the 7th, so it cannot join "the 7th lord"; Saturn (the 10th lord) is not Venus
+        assert_eq!(holds(&c, "{distinct: ['lord:7', venus]}"), Some(false));
+        assert_eq!(holds(&c, "{distinct: ['lord:10', venus]}"), Some(true));
     }
 
     #[test]

@@ -160,7 +160,7 @@ page('playground', () => 'Playground', 'Systems', (b) => {
   const noteBox = h('textarea', { rows: 3, 'aria-label': `Note for ${(G[cur] || {}).en || cur}`, placeholder: 'Your note for this graha (kept in this page only)' }, PG.notes[cur] || '');
   noteBox.addEventListener('input', () => { PG.notes[cur] = noteBox.value; });
   const yogas = ((syn.derived.find(d => d.id === 'vedic.yogas') || {}).value || {}).yogas || [];
-  const present = yogas.filter(y => y.present).map(y => y.name || y.id);
+  const present = yogas.filter(y => y.present && !y.partial).map(y => y.name || y.id);
   const na = Object.entries(syn.not_derivable || {}).map(([k, v]) => [k.replace('_', ' '), 'unavailable: ' + v.reason]);
   put(b, pageHead('planets', 'Playground', 'Positions placed by hand. Every value below is derived by the engine from them (labelled synthetic); nothing is read from an ephemeris.'),
     h('div', { class: 'grid2' },

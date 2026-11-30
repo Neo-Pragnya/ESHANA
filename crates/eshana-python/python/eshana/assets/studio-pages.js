@@ -45,7 +45,7 @@ const missing = (what, why) => h('div', { class: 'card empty' }, h('p', {}, `${w
 page('overview', () => 'Overview', 'Chart', (b) => {
   const inp = (VED || WES || HD || {}).input || {}, subj = D.subject || {}, p = val('vedic.panchanga'), vim = val('vedic.dasha.vimshottari');
   const sb = val('vedic.shadbala'), bg = HD ? (attrsOf(HD)['human_design.bodygraph'] || {}).value : null;
-  const strongest = sb ? sb.strongest_by_ratio[0] : null, ypres = YOGAS ? YOGAS.yogas.filter(y => y.present) : [];
+  const strongest = sb ? sb.strongest_by_ratio[0] : null, ypres = YOGAS ? YOGAS.yogas.filter(y => y.present && !y.partial) : [];
   const chain = vim && vim.current ? vim.current.periods.slice(0, 3).map(x => x.lord).join(' › ') : null;
   const tiles = [
     ASC != null && stat('Lagna', `${SIGN_SKT[signOf(ASC)]} ${inSignDM(ASC)}`, `${NAKSHATRA[nakOf(ASC)]} ${padaOf(ASC)}`, '#/house/1'),
@@ -194,7 +194,7 @@ page('planet', (id) => G[id] ? `${G[id].en}` : 'Graha', 'Grahas & bhāvas', (b, 
   const given = Object.entries(asp[id] || {}).map(([to, x]) => [glink(to), nth(x.house), x.fraction || '—', fix(x.virupa, 1)]);
   const received = Object.entries(asp).filter(([from, row]) => from !== id && row[id]).map(([from, row]) => [glink(from), nth(row[id].house), row[id].fraction || '—', fix(row[id].virupa, 1)]);
   const signsAspected = DRISHTI.filter(d => d.from === id).map(d => [nth(d.house_from_graha), SIGN_SKT[d.sign], d.aspects_bhava || '—', d.aspects_grahas.map(x => G[x].abbr).join(' ') || '—', d.kind]);
-  const yog = YOGAS ? YOGAS.yogas.concat(YOGAS.doshas).filter(y => y.present && (y.grahas || []).includes(id)) : [];
+  const yog = YOGAS ? YOGAS.yogas.concat(YOGAS.doshas).filter(y => y.present && !y.partial && (y.grahas || []).includes(id)) : [];
   const vim = val('vedic.dasha.vimshottari');
   const mahas = vim ? vim.mahadashas.filter(m => m.lord.toLowerCase() === id).map(m => [dateOnly(m.start_utc), dateOnly(m.end_utc), fix(m.years, 2) + ' y']) : [];
   const vargaRows = DIVS.map(d => ['D' + d + ' ' + (DIV_NAME[d] || ''), SIGN_SKT[vargaSign(id, d)], vargaDeg(id, d) != null ? dm(vargaDeg(id, d)) : '', vargaSign(id, d) === signOf(l) && d > 1 ? '= D1' : '']);
@@ -687,13 +687,14 @@ const READ = D.reading || { yogas: {}, points: {}, meta: {} };
 const DEBIL = { sun: 6, moon: 7, mars: 3, mercury: 11, jupiter: 9, venus: 5, saturn: 0 };
 const NAT_BENEFIC = ['jupiter', 'venus', 'mercury', 'moon'], NAT_MALEFIC = ['sun', 'mars', 'saturn', 'rahu', 'ketu'];
 const YOGA_ALL = () => YOGAS ? YOGAS.yogas.map(y => Object.assign({ group: 'yoga' }, y)).concat(YOGAS.doshas.map(y => Object.assign({ group: 'dosha' }, y))) : [];
-const YOGA_PRESENT = () => YOGA_ALL().filter(y => y.present);
+const YOGA_PRESENT = () => YOGA_ALL().filter(y => y.present && !y.partial);
+const YOGA_POSSIBLE = () => YOGA_ALL().filter(y => y.present && y.partial);
 /* how common a rule is, from the reading reference's sample of 480 births */
 const freqText = pct => pct >= 50 ? `common: holds in about ${Math.round(pct / 10)} of 10 charts` : pct >= 10 ? `holds in about ${Math.round(pct)}% of charts` : pct > 0 ? `uncommon: about ${pct < 1 ? '<1' : Math.round(pct)}% of charts` : 'rare: in none of 480 sample charts';
 const readingLabel = () => h('p', { class: 'note' }, label(READ.meta.epistemic || 'interpretation'), ' ', READ.meta.attribution || '');
 page('yogas', () => 'Yogas', 'Systems', (b) => {
   if (!YOGAS) return put(b, missing('Yogas', 'Ask for the yogas feature.'));
-  const present = YOGA_PRESENT(), absent = YOGA_ALL().filter(y => !y.present);
+  const present = YOGA_PRESENT(), possible = YOGA_POSSIBLE(), absent = YOGA_ALL().filter(y => !y.present);
   const tile = y => h('a', { class: 'card yoga on ' + y.group, href: '#/yoga/' + y.id },
     h('div', { class: 'yh' }, h('b', {}, y.name), h('span', { class: 'ystate' }, y.group === 'dosha' ? 'dosha' : y.category.replace(/_/g, ' '))),
     h('p', {}, (READ.yogas[y.id] || {}).summary || y.rule),
@@ -704,6 +705,9 @@ page('yogas', () => 'Yogas', 'Systems', (b) => {
   put(b, pageHead('yogas', 'Yogas and doshas in this chart', `${ys.length} yoga${ys.length === 1 ? '' : 's'} and ${ds.length} dosha${ds.length === 1 ? '' : 's'} hold here. Open one for how it forms in this chart, how strong it is, when it is active and what the tradition says about it.`),
     ys.length ? h('div', {}, h('h3', { class: 'section-t' }, 'Yogas'), ...[...new Set(ys.map(y => y.category))].map(cat => h('div', { class: 'ycat' }, h('h4', { class: 'ycat-t' }, cat.replace(/_/g, ' ') + ` (${ys.filter(y => y.category === cat).length})`), h('div', { class: 'ygrid' }, ys.filter(y => y.category === cat).map(tile))))) : note('No yoga in the rule pack holds for this chart.'),
     ds.length ? h('div', {}, h('h3', { class: 'section-t' }, 'Doshas'), h('div', { class: 'ygrid' }, ds.map(tile))) : null,
+    possible.length ? h('details', { class: 'card' }, h('summary', {}, `Possible, not confirmed (${possible.length})`),
+      note('The conditions ESHANA can test hold, but part of the formation cannot be tested from the chart, so these are not counted as present.'),
+      h('ul', { class: 'list' }, possible.map(y => h('li', {}, h('a', { href: '#/yoga/' + y.id }, y.name), ' — not testable: ', y.partial)))) : null,
     h('details', { class: 'card' }, h('summary', {}, `Also checked, not present here (${absent.length})`),
       h('p', { class: 'note' }, absent.map(y => y.name + (y.present === null || y.evaluable === false ? ' (not evaluable)' : '')).join(' · ')),
       note('Rule pack vedic.yogas: every rule is stated in words; ESHANA computes whether it holds.')));
@@ -745,11 +749,11 @@ page('yoga', (id) => (YOGA_ALL().find(y => y.id === id) || {}).name || 'Yoga', '
   gs.forEach(g => $$(`.cell[data-sign="${signOf(GR[g].lon)}"]`, chart).forEach(c => c.classList.add('yoga-src')));
   const act = activation(gs);
   put(b, nav, pageHead('yogas', y.name, ref.summary || ''),
-    h('div', { class: 'chips' }, h('span', { class: 'chip ' + (y.present ? 'ok' : 'warn') }, y.present ? 'present in this chart' : 'not present'), h('span', { class: 'chip' }, y.group),
+    h('div', { class: 'chips' }, h('span', { class: 'chip ' + (y.present && !y.partial ? 'ok' : 'warn') }, y.present ? (y.partial ? 'possible: part of it cannot be tested' : 'present in this chart') : 'not present'), h('span', { class: 'chip' }, y.group),
       h('span', { class: 'chip' }, y.category.replace(/_/g, ' ')), h('span', { class: 'chip' }, label('tradition_rule'), ' vedic.yogas'),
       ref.frequency != null ? h('span', { class: 'chip', title: 'Share of 480 sample births in which this rule holds' }, freqText(ref.frequency)) : null),
     h('div', { class: 'grid2' },
-      card('How it forms here', facts([['Rule', y.rule], ['Grahas', gs.length ? h('span', {}, gs.map(g => h('span', { class: 'chip' }, dot(g), G[g].en))) : '—']].concat(y.source ? [['Source', y.source]] : [], y.note ? [['Not tested', y.note]] : [])),
+      card('How it forms here', facts([['Rule', y.rule], ['Grahas', gs.length ? h('span', {}, gs.map(g => h('span', { class: 'chip' }, dot(g), G[g].en))) : '—']].concat(y.note ? [['Note', y.note]] : [], y.partial ? [['Not testable', y.partial]] : [])),
         gs.length ? h('div', { class: 'checks' }, gs.map(g => { const c = grahaChecks(g);
           return card(null, h('h4', {}, c[0]), facts(['Position', 'Bhāva', 'Dignity', 'Strength', 'Combustion', 'Navāṃśa', 'House', 'Aspected by (+ benefic, − malefic)'].map((k2, i) => [k2, c[i + 1]]))); })) : null,
         note('The usual checks for judging a yoga (strength, combustion, navāṃśa dignity, house, benefic or malefic influence), evaluated on this chart. They inform a reading; they are not a verdict.')),
@@ -763,7 +767,7 @@ page('yoga', (id) => (YOGA_ALL().find(y => y.id === id) || {}).name || 'Yoga', '
       ref.read ? card('How it is read', h('ul', { class: 'list' }, ref.read.map(x => h('li', {}, x)))) : null,
       ref.cancel ? card('What weakens or cancels it', h('ul', { class: 'list' }, ref.cancel.map(x => h('li', {}, x)))) : null,
       ref.caution ? card('The difficulty it can carry', h('p', {}, ref.caution)) : null),
-    ref.sources ? note('Sources: ' + ref.sources.join(', ') + '.') : null, readingLabel());
+    readingLabel());
 }, { hidden: true, section: 'yoga' });
 
 /* ── KP ───────────────────────────────────────────────────────────────────────────────────────────────────────── */

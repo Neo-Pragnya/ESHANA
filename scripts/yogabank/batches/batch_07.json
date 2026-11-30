@@ -42,7 +42,7 @@
   "ids": [
    "satru_malika"
   ],
-  "effect": "Associated in the source with service, obstacles and contending with rivals or limited resources.",
+  "effect": "Traditionally associated with service, obstacles and contending with rivals or limited resources.",
   "caution": "",
   "reason": ""
  },
@@ -50,11 +50,13 @@
   "n": 407,
   "file": "Satrumooladdhana Yoga.md",
   "title": "Satrumooladdhana Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "satrumooladdhana"
+  ],
   "effect": "Traditionally associated with gains that come through rivals or opponents.",
   "caution": "",
-  "reason": "requires the lagna lord in Vaiseshikamsa, a varga-count dignity grade the engine cannot test, and a 'strong' 2nd lord"
+  "reason": ""
  },
  {
   "n": 410,
@@ -89,7 +91,7 @@
   "ids": [
    "shakti_chalane_vaibhava_vanijya"
   ],
-  "effect": "Read in the Nadi account as technical skill with machinery, light and power turned into commercial prosperity.",
+  "effect": "Traditionally read as technical skill with machinery, light and power turned into commercial prosperity.",
   "caution": "Ingenuity can coexist with disputes over how property was acquired.",
   "reason": ""
  },
@@ -113,11 +115,11 @@
   "ids": [
    "shankha_raman",
    "shankha_second_form",
-   "raja_kendra_trikona"
+   "shankha_kendra_trikona"
   ],
   "effect": "Traditionally associated with resources, steadiness, family support, learning and religious inclination.",
   "caution": "",
-  "reason": "The Phaladipika form (a kendra lord with a trikona lord) is the built-in raja_kendra_trikona; its 'favourable house' is not tested"
+  "reason": ""
  },
  {
   "n": 415,
@@ -127,8 +129,8 @@
   "ids": [
    "shankhachur_kala_sarpa"
   ],
-  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms; Raman weighs it as one consideration among many.",
-  "caution": "Raman questions claims that it overrides every other yoga.",
+  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms, weighed as one consideration among many.",
+  "caution": "Claims that it overrides every other yoga are disputed.",
   "reason": ""
  },
  {
@@ -139,8 +141,8 @@
   "ids": [
    "shankhpal_kala_sarpa"
   ],
-  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms; Raman weighs it as one consideration among many.",
-  "caution": "Raman questions claims that it overrides every other yoga.",
+  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms, weighed as one consideration among many.",
+  "caution": "Claims that it overrides every other yoga are disputed.",
   "reason": ""
  },
  {
@@ -197,8 +199,8 @@
   "ids": [
    "sheshnag_kala_sarpa"
   ],
-  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms; Raman weighs it as one consideration among many.",
-  "caution": "Raman questions claims that it overrides every other yoga.",
+  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms, weighed as one consideration among many.",
+  "caution": "Claims that it overrides every other yoga are disputed.",
   "reason": ""
  },
  {
@@ -307,7 +309,7 @@
    "shubhamala_sastri"
   ],
   "effect": "Read as an auspicious garland of grahas over three adjacent houses, associated with favourable results.",
-  "caution": "Kapoor and Sastri admit different charts under the same name.",
+  "caution": "The two readings admit different charts under the same name.",
   "reason": ""
  },
  {
@@ -316,7 +318,7 @@
   "title": "Shudra Karma Yoga",
   "status": "not_computable",
   "ids": [],
-  "effect": "Read in the Nadi account as expertise gained through demanding work that turns practical skill into productive land.",
+  "effect": "Traditionally read as expertise gained through demanding work that turns practical skill into productive land.",
   "caution": "",
   "reason": "the passage is a life history with no explicit graha formation"
  },
@@ -356,11 +358,13 @@
   "n": 445,
   "file": "Sirachcheda Yoga.md",
   "title": "Sirachcheda Yoga",
-  "status": "not_computable",
-  "ids": [],
-  "effect": "Placed by Raman in a historical category of bodily harm.",
+  "status": "encoded",
+  "ids": [
+   "sirachcheda"
+  ],
+  "effect": "Placed in a historical category of bodily harm.",
   "caution": "A chart pattern does not establish physical harm.",
-  "reason": "requires Sun or Saturn with Rahu in a 'harsh' shashtiamsha; the list of cruel D60 portions is not available to the engine"
+  "reason": ""
  },
  {
   "n": 446,
@@ -370,7 +374,7 @@
   "ids": [
    "sisnavyadhi"
   ],
-  "effect": "Placed by Raman in a historical category concerning genital health.",
+  "effect": "Placed in a historical category concerning genital health.",
   "caution": "A house pattern is not a medical test.",
   "reason": ""
  },
@@ -380,7 +384,7 @@
   "title": "Siva Nayana Yoga - BNN",
   "status": "not_computable",
   "ids": [],
-  "effect": "A BNN appendix name for Moon, Jupiter and Mercury; the appendix gives no stated effect beyond the name.",
+  "effect": "A named grouping of the Moon, Jupiter and Mercury with no stated effect beyond the name.",
   "caution": "",
   "reason": "the 'third positions from one another' instruction leaves the arrangement open and cannot be drawn consistently"
  },
@@ -404,7 +408,7 @@
   "ids": [
    "special_raja_bnn"
   ],
-  "effect": "Read in the BNN appendix as authority or a role passing to the native.",
+  "effect": "Read as authority or a role passing to the native.",
   "caution": "",
   "reason": ""
  },
@@ -416,7 +420,7 @@
   "ids": [
    "sraddhannabhuktha"
   ],
-  "effect": "Raman associates the pattern with partaking of food at memorial rites.",
+  "effect": "Traditionally associated with partaking of food at memorial rites.",
   "caution": "",
   "reason": ""
  },
@@ -426,7 +430,7 @@
   "title": "Sreenatha Yoga - Marriage Election",
   "status": "not_natal",
   "ids": [],
-  "effect": "Listed by Raman as a traditional support for the moment of a marriage ceremony.",
+  "effect": "Listed as a traditional support for the moment of a marriage ceremony.",
   "caution": "The printed conditions are astronomically inconsistent.",
   "reason": "muhurta: marriage ceremony chart"
  },
@@ -484,7 +488,7 @@
   "ids": [
    "sukha_malika"
   ],
-  "effect": "Raman relates this garland to a comfortable home and generosity.",
+  "effect": "Traditionally related to a comfortable home and generosity.",
   "caution": "",
   "reason": ""
  },
@@ -494,11 +498,12 @@
   "title": "Sumukha Yoga",
   "status": "encoded",
   "ids": [
-   "sumukha_166"
+   "sumukha_166",
+   "sumukha_angle_dignity"
   ],
   "effect": "Traditionally associated with a pleasing face and appearance.",
   "caution": "",
-  "reason": "no. 167 needs Gopuramsa rank and is not encoded"
+  "reason": ""
  },
  {
   "n": 459,
@@ -516,11 +521,13 @@
   "n": 460,
   "file": "Suputra Yoga.md",
   "title": "Suputra Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "suputra"
+  ],
   "effect": "Traditionally associated with good children.",
   "caution": "",
-  "reason": "requires the Sun to have a 'favourable placement', a judgement with no stated test"
+  "reason": ""
  },
  {
   "n": 461,
@@ -550,11 +557,14 @@
   "title": "Swaveeryaddhana Yoga",
   "status": "encoded",
   "ids": [
-   "swaveeryaddhana_132"
+   "swaveeryaddhana_132",
+   "swaveeryaddhana_deep_exaltation",
+   "swaveeryaddhana_lagna_lord_jupiter",
+   "swaveeryaddhana_navamsha_chain"
   ],
   "effect": "Traditionally associated with wealth earned by one's own effort.",
   "caution": "",
-  "reason": "nos. 130 and 131 need the strongest graha, Vaiseshikamsa and a strength-qualified navamsha-dispositor chain and are not encoded"
+  "reason": ""
  },
  {
   "n": 465,
@@ -564,7 +574,7 @@
   "ids": [
    "swetakushta"
   ],
-  "effect": "Placed by Raman in a historical category of skin disease.",
+  "effect": "Placed in a historical category of skin disease.",
   "caution": "Historical categories are not modern diagnoses.",
   "reason": ""
  },
@@ -576,8 +586,8 @@
   "ids": [
    "takshak_kala_sarpa"
   ],
-  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms; Raman weighs it as one consideration among many.",
-  "caution": "Raman questions claims that it overrides every other yoga.",
+  "effect": "Treated in modern Kala Sarpa lists as one of twelve named node-axis forms, weighed as one consideration among many.",
+  "caution": "Claims that it overrides every other yoga are disputed.",
   "reason": ""
  },
  {
@@ -601,7 +611,7 @@
   "ids": [
    "tejo_agni_bnn"
   ],
-  "effect": "Read in BNN as a father's discipline or uniformed work, or the native's temper in its adverse form.",
+  "effect": "Read as a father's discipline or uniformed work, or the native's temper in its adverse form.",
   "caution": "Temper is the stated shadow.",
   "reason": ""
  },
@@ -609,21 +619,25 @@
   "n": 469,
   "file": "Theevrabuddhi Yoga.md",
   "title": "Theevrabuddhi Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "theevrabuddhi"
+  ],
   "effect": "Traditionally associated with a keen, sharp intellect.",
   "caution": "",
-  "reason": "requires aspects on the navamsha dispositor of the 5th lord, a chained D9-to-D1 reference the rule language cannot express"
+  "reason": ""
  },
  {
   "n": 470,
   "file": "Thrikalagnana Yoga.md",
   "title": "Thrikalagnana Yoga",
-  "status": "not_computable",
-  "ids": [],
-  "effect": "Raman connects the rule with exceptional insight into past, present and future.",
+  "status": "encoded",
+  "ids": [
+   "thrikalagnana"
+  ],
+  "effect": "Traditionally connected with exceptional insight into past, present and future.",
   "caution": "",
-  "reason": "requires Mridvamsa or Gopuramsa, varga-count dignity grades the engine cannot test"
+  "reason": ""
  },
  {
   "n": 471,

@@ -42,7 +42,7 @@
   "ids": [],
   "effect": "Read through a life history as a trader's profile, rising through trust and credit.",
   "caution": "Commercial success and fair dealing are separate questions in the account.",
-  "reason": "Rao's account is a narrative profile with no explicit graha formation."
+  "reason": "The account is a narrative profile with no explicit graha formation."
  },
  {
   "n": 486,
@@ -60,11 +60,13 @@
   "n": 488,
   "file": "Vakchalana Yoga.md",
   "title": "Vakchalana Yoga",
-  "status": "not_computable",
-  "ids": [],
-  "effect": "Associated with speech that misleads or deceives, in Raman's second-house series.",
+  "status": "encoded",
+  "ids": [
+   "vakchalana"
+  ],
+  "effect": "Associated with speech that misleads or deceives.",
   "caution": "",
-  "reason": "Requires the second lord in a 'harsh' navamsha, a judgement term the note gives no test for."
+  "reason": ""
  },
  {
   "n": 489,
@@ -166,7 +168,7 @@
    "vasuki_kala_sarpa"
   ],
   "effect": "One of the twelve house-named forms of Kala Sarpa, traditionally read as obstruction around siblings and effort.",
-  "caution": "Raman treats it as one factor among many, not an override.",
+  "caution": "Treated as one factor among many in a chart, not an override of other yogas.",
   "reason": ""
  },
  {
@@ -265,7 +267,8 @@
   "title": "Vidyut Yoga",
   "status": "encoded",
   "ids": [
-   "vidyut"
+   "vidyut",
+   "vidyut_deep_exaltation"
   ],
   "effect": "Traditionally associated with material resources and generosity.",
   "caution": "",
@@ -425,21 +428,25 @@
   "n": 522,
   "file": "Vishaghatikala - Birth Nakshatra.md",
   "title": "Vishaghatikala - Birth Nakshatra",
-  "status": "not_computable",
-  "ids": [],
-  "effect": "Associated in Mantreswara's childhood chapter with an adverse interval of the birth star.",
+  "status": "encoded",
+  "ids": [
+   "vishaghatikala"
+  ],
+  "effect": "Associated in the childhood and longevity chapter with an adverse interval of the birth star.",
   "caution": "Has no clinical use.",
-  "reason": "Needs the elapsed ghatis within the Moon's star and a 27-row table the digest does not give in full."
+  "reason": ""
  },
  {
   "n": 523,
   "file": "Vishaprayoga Yoga.md",
   "title": "Vishaprayoga Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "vishaprayoga"
+  ],
   "effect": "Historical poison imagery attached to an afflicted second house.",
   "caution": "Supplies no basis for an accusation or diagnosis.",
-  "reason": "Requires the second lord in a 'harsh' navamsha, a judgement term the note gives no test for."
+  "reason": ""
  },
  {
   "n": 524,
@@ -450,7 +457,7 @@
    "vishdhar_kala_sarpa"
   ],
   "effect": "One of the twelve house-named forms of Kala Sarpa, traditionally read as difficulty around gains and elders.",
-  "caution": "Raman treats it as one factor among many, not an override.",
+  "caution": "Treated as one factor among many in a chart, not an override of other yogas.",
   "reason": ""
  },
  {
@@ -515,7 +522,7 @@
   "ids": [
    "vrana"
   ],
-  "effect": "Discussed by Raman under wounds and injuries.",
+  "effect": "Traditionally discussed under wounds and injuries.",
   "caution": "The shape alone cannot establish an injury or its circumstances.",
   "reason": ""
  },
@@ -613,17 +620,19 @@
   "ids": [],
   "effect": "Associated historically with martial proficiency.",
   "caution": "",
-  "reason": "Two-step navamsha dispositor chain ending in a planet in 'its own divisions', which is not specified as a test."
+  "reason": "The final ruler of the two-step navāṃśa chain must occupy 'its own divisions', and the note does not say which divisional charts, or how many, so nothing remains to test."
  },
  {
   "n": 544,
   "file": "Yuddhatpaschaddrudha Yoga.md",
   "title": "Yuddhatpaschaddrudha Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "yuddhatpaschaddrudha"
+  ],
   "effect": "Associated with resolve that hardens after a confrontation.",
   "caution": "",
-  "reason": "Requires a harsh shashtiamsha (D60 deity class), which the engine does not classify."
+  "reason": ""
  },
  {
   "n": 545,
@@ -641,11 +650,13 @@
   "n": 546,
   "file": "Yuddhe Marana Yoga.md",
   "title": "Yuddhe Marana Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "yuddhe_marana"
+  ],
   "effect": "A historical war-related category associated with death in battle.",
   "caution": "Gives no reliable prognosis.",
-  "reason": "Needs Mandi as an alternative and harsh divisions, neither of which the engine tests."
+  "reason": ""
  },
  {
   "n": 547,
@@ -665,7 +676,8 @@
   "title": "Yukthi Samanwithavagmi Yoga",
   "status": "encoded",
   "ids": [
-   "yukthi_samanwithavagmi_raman_154"
+   "yukthi_samanwithavagmi_raman_154",
+   "yukthi_samanwithavagmi_varga_rank"
   ],
   "effect": "Traditionally associated with reasoned, persuasive speech.",
   "caution": "",

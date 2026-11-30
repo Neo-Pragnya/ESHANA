@@ -135,7 +135,7 @@
   "ids": [
    "evil_spirit_rao"
   ],
-  "effect": "Rao uses this historical label in a case of fear and distress, tied to a Mars-Moon exchange with Venus.",
+  "effect": "A historical label used in a case of fear and distress, tied to a Mars–Moon exchange with Venus.",
   "caution": "The spiritual label has no clinical or diagnostic meaning.",
   "reason": ""
  },
@@ -173,17 +173,20 @@
   ],
   "effect": "Traditionally associated with renown, intelligence and respected conduct, and emotional steadiness supported by counsel.",
   "caution": "Confidence can outrun sound judgment.",
-  "reason": "The plain angular form is the built-in gaja_kesari; the stricter PVR form is added as gaja_kesari_pvr."
+  "reason": "The plain angular form is the built-in gaja_kesari; the stricter form is added as gaja_kesari_pvr."
  },
  {
   "n": 152,
   "file": "Galakarna Yoga.md",
   "title": "Galakarna Yoga",
-  "status": "not_computable",
-  "ids": [],
-  "effect": "Raman relates this combination to complaints of the ears.",
+  "status": "encoded",
+  "ids": [
+   "galakarna",
+   "galakarna_mars"
+  ],
+  "effect": "Traditionally related to complaints of the ears.",
   "caution": "A medical conclusion requires independent evidence.",
-  "reason": "Needs Mandi (an upagraha) with Rahu in the 3rd, or Mars in a named shashtiamsha (Preta Puriha) that the engine cannot test."
+  "reason": ""
  },
  {
   "n": 153,
@@ -215,7 +218,7 @@
   "ids": [],
   "effect": "Read as an unfavourable junction of sign, star or tithi, chiefly avoided when choosing a moment.",
   "caution": "",
-  "reason": "Muhurta: Raman lists it among electional tests; the natal sign-junction reading gives no width or reference body to test."
+  "reason": "Muhurta: listed among electional tests; the natal sign-junction reading gives no width or reference body to test."
  },
  {
   "n": 157,
@@ -273,7 +276,7 @@
    "ghatak_kala_sarpa"
   ],
   "effect": "Traditionally read as a Kala Sarpa form bearing on career and public standing.",
-  "caution": "Raman treats it as one consideration among many, not overriding other yogas.",
+  "caution": "Treated as one consideration among many, not as overriding other yogas.",
   "reason": ""
  },
  {
@@ -316,7 +319,7 @@
   "ids": [
    "gohanta"
   ],
-  "effect": "Raman gives an occupational reading tied to the social setting of his text.",
+  "effect": "Given a historical occupational reading tied to the social setting of its text.",
   "caution": "The configuration cannot identify a person's occupation or conduct.",
   "reason": ""
  },
@@ -324,13 +327,11 @@
   "n": 166,
   "file": "Gola Yoga - Full Moon.md",
   "title": "Gola Yoga - Full Moon",
-  "status": "encoded",
-  "ids": [
-   "gola_full_moon"
-  ],
+  "status": "not_computable",
+  "ids": [],
   "effect": "Traditionally associated with learning, respect and a fortunate standing.",
   "caution": "",
-  "reason": ""
+  "reason": "As printed the formation cannot occur: the full Moon stands opposite the Sun, and Venus, never more than about 47° from the Sun, cannot share its sign."
  },
  {
   "n": 167,
@@ -397,7 +398,7 @@
   "ids": [
    "guhyaroga"
   ],
-  "effect": "Raman relates this historically to complaints of the private parts.",
+  "effect": "Historically related to complaints of the private parts.",
   "caution": "A medical conclusion requires independent evidence.",
   "reason": ""
  },
@@ -419,7 +420,7 @@
   "ids": [
    "guru_buddhi_moksha_rao"
   ],
-  "effect": "Rao reads the combination in connection with legal study and inquiry.",
+  "effect": "Read in connection with legal study and inquiry.",
   "caution": "",
   "reason": ""
  },
@@ -443,8 +444,8 @@
   "ids": [
    "guru_gangadhara"
   ],
-  "effect": "Rao associates it with guiding people in distress and with piety, teaching or counselling.",
-  "caution": "Rao's account also includes disputes and periods of tight finances.",
+  "effect": "Associated with guiding people in distress and with piety, teaching or counselling.",
+  "caution": "The traditional account also includes disputes and periods of tight finances.",
   "reason": ""
  },
  {
@@ -454,6 +455,7 @@
   "status": "encoded",
   "ids": [
    "guru_mangala",
+   "guru_mangala_conjunction",
    "guru_mangala_bnn"
   ],
   "effect": "Traditionally associated with energy directed toward principles, instruction and public responsibility.",
@@ -490,7 +492,7 @@
   "ids": [
    "guru_tara_rao"
   ],
-  "effect": "Rao associates it with persuasive counsel and income alongside tensions of trust in the household.",
+  "effect": "Associated with persuasive counsel and income alongside tensions of trust in the household.",
   "caution": "Conduct may conflict with the advice given.",
   "reason": ""
  },
@@ -562,7 +564,8 @@
   "ids": [
    "harsha",
    "harsha_workbook",
-   "harsha_phaladipika"
+   "harsha_phaladipika",
+   "harsha_dusthana_lords"
   ],
   "effect": "Traditionally associated with resilience, skill at resolving disputes and mastery over opponents.",
   "caution": "An initial difficulty is not proof of later gain.",
@@ -616,7 +619,8 @@
   "title": "Jada Yoga",
   "status": "encoded",
   "ids": [
-   "jada"
+   "jada",
+   "jada_mandi"
   ],
   "effect": "Traditionally associated with difficulties of speech or understanding.",
   "caution": "The historical language is not an assessment of ability.",
@@ -664,7 +668,7 @@
   "ids": [
    "jara"
   ],
-  "effect": "Raman gives a historical reading of relationships outside marriage.",
+  "effect": "Given a historical reading of relationships outside marriage.",
   "caution": "It does not diagnose anyone's fidelity.",
   "reason": ""
  },
@@ -676,7 +680,7 @@
   "ids": [
    "jarajaputra"
   ],
-  "effect": "Raman gives a historical attribution concerning parentage.",
+  "effect": "Given a historical attribution concerning parentage.",
   "caution": "A horoscope is no evidence of biological parentage.",
   "reason": ""
  },
@@ -708,9 +712,10 @@
   "title": "Jeevaathma Combination - Rao",
   "status": "encoded",
   "ids": [
-   "jeevaathma"
+   "jeevaathma",
+   "jeevaathma_sign_link"
   ],
-  "effect": "Rao associates the Sun-Jupiter pair with knowledge and distinction.",
+  "effect": "The Sun–Jupiter pair is associated with knowledge and distinction.",
   "caution": "The pair alone leaves the occupation open.",
   "reason": ""
  }

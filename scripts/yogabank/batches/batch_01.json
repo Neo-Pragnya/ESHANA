@@ -5,7 +5,7 @@
   "title": "88th and 108th Navamsha Dosha",
   "status": "not_natal",
   "ids": [],
-  "effect": "Read in the source as an unfavourable lunar-quarter distance between the two partners' Moons in marriage comparison.",
+  "effect": "Read as an unfavourable lunar-quarter distance between the two partners' Moons in marriage comparison.",
   "caution": "",
   "reason": "Marriage matching: compares the bride's and groom's natal Moons."
  },
@@ -29,7 +29,7 @@
   "ids": [
    "adhama"
   ],
-  "effect": "Mantreswara grades this Sun-Moon distance as the least favoured of three groups for learning, resources and standing.",
+  "effect": "Graded as the least favoured of three Sun-Moon distance groups for learning, resources and standing.",
   "caution": "The grade describes a textual ranking, not a person's worth.",
   "reason": ""
  },
@@ -81,7 +81,7 @@
   "title": "Akala Garjita Vrishti Dosha",
   "status": "not_natal",
   "ids": [],
-  "effect": "Listed by Raman as an electional objection when unseasonal rain with thunder occurs on the proposed day.",
+  "effect": "Listed as an electional objection when unseasonal rain with thunder occurs on the proposed day.",
   "caution": "",
   "reason": "Muhurta: an observed weather condition on the day of the event."
  },
@@ -106,7 +106,7 @@
   "ids": [
    "amaranantha_dhana"
   ],
-  "effect": "Associated by Raman with enduring, continually renewed resources.",
+  "effect": "Associated with enduring, continually renewed resources.",
   "caution": "",
   "reason": ""
  },
@@ -132,18 +132,20 @@
    "anant_kala_sarpa"
   ],
   "effect": "Read as the first of the twelve Kala Sarpa forms, associated with obstacles bearing on the self.",
-  "caution": "Raman treats it as one consideration among many, not an overriding one.",
+  "caution": "Usually weighed as one consideration among many, not an overriding one.",
   "reason": ""
  },
  {
   "n": 14,
   "file": "Anapathya Yoga.md",
   "title": "Anapathya Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "anapathya"
+  ],
   "effect": "Historically associated with difficulty concerning children.",
   "caution": "Unsuitable as a fertility assessment.",
-  "reason": "Needs Jupiter and the 1st, 5th and 7th lords to be 'weak' with no stated test (strength judgement)."
+  "reason": ""
  },
  {
   "n": 15,
@@ -179,7 +181,7 @@
   "ids": [
    "angaheena"
   ],
-  "effect": "Historically associated by Raman with bodily defect or limb impairment.",
+  "effect": "Historically associated with bodily defect or limb impairment.",
   "caution": "The label cannot establish any impairment.",
   "reason": ""
  },
@@ -203,7 +205,7 @@
   "ids": [
    "anthya_vayasi_dhana"
   ],
-  "effect": "Associated by Raman with wealth that comes in later life.",
+  "effect": "Associated with wealth that comes in later life.",
   "caution": "",
   "reason": ""
  },
@@ -238,7 +240,7 @@
    "aputra_bnn_32",
    "aputra_bnn_33"
   ],
-  "effect": "Named in the BNN appendix as a combination associated with lack of progeny.",
+  "effect": "A Nadi combination associated with lack of progeny.",
   "caution": "Cannot establish fertility or family history.",
   "reason": ""
  },
@@ -272,7 +274,7 @@
   "title": "Ardhama Yoga - Marriage Election",
   "status": "not_natal",
   "ids": [],
-  "effect": "Listed by Raman as a supportive configuration for the moment of a marriage ceremony.",
+  "effect": "Listed as a supportive configuration for the moment of a marriage ceremony.",
   "caution": "",
   "reason": "Muhurta: a condition on the ceremony chart."
  },
@@ -294,7 +296,7 @@
   "ids": [
    "arthanariswara_bnn"
   ],
-  "effect": "Named in the BNN appendix for the Sun-Moon pairing, joining public duty and household concerns.",
+  "effect": "A Nadi pairing of the Sun and Moon, read as joining public duty and household concerns.",
   "caution": "",
   "reason": ""
  },
@@ -328,7 +330,7 @@
   "ids": [
    "ashtalakshmi_bnn"
   ],
-  "effect": "Associated in the BNN appendix with abundant resources gained through work.",
+  "effect": "Associated with abundant resources gained through work.",
   "caution": "",
   "reason": ""
  },
@@ -479,7 +481,8 @@
   "title": "Bahuputra Yoga",
   "status": "encoded",
   "ids": [
-   "bahuputra"
+   "bahuputra",
+   "bahuputra_companion"
   ],
   "effect": "Historically associated with a large family and many children.",
   "caution": "",
@@ -493,7 +496,7 @@
   "ids": [
    "balarishta_phaladipika"
   ],
-  "effect": "A historical category of affliction in the first eight years of life in Mantreswara's longevity chapter.",
+  "effect": "A historical category of affliction in the first eight years of life.",
   "caution": "No clinical use; not a health or survival assessment.",
   "reason": ""
  },
@@ -503,7 +506,7 @@
   "title": "Balarishta - Rao",
   "status": "not_computable",
   "ids": [],
-  "effect": "Rao reads a slight childhood blemish from Rahu approaching the Venus-Sun group in one case chart.",
+  "effect": "Read in a single case chart as a slight childhood blemish from Rahu approaching the Venus-Sun group.",
   "caution": "",
   "reason": "A single worked case reading in directional (Nadi) terms; no general formation is stated."
  },
@@ -539,7 +542,7 @@
   "ids": [
    "bandhana"
   ],
-  "effect": "Associated by Raman with confinement or imprisonment.",
+  "effect": "Associated with confinement or imprisonment.",
   "caution": "A court decision cannot be inferred from a horoscope.",
   "reason": ""
  },
@@ -564,7 +567,7 @@
   "ids": [
    "bandhubhisthyaktha"
   ],
-  "effect": "Associated by Raman with estrangement from relatives.",
+  "effect": "Associated with estrangement from relatives.",
   "caution": "Does not establish rejection by a particular family.",
   "reason": ""
  },
@@ -600,7 +603,7 @@
   "ids": [
    "bhagya_malika"
   ],
-  "effect": "Associated by Raman with fortune and religious commitment.",
+  "effect": "Associated with fortune and religious commitment.",
   "caution": "",
   "reason": ""
  },
@@ -631,11 +634,13 @@
   "n": 58,
   "file": "Bharati Yoga.md",
   "title": "Bharati Yoga",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "bharati"
+  ],
   "effect": "Associated with learning and scholarly reputation.",
   "caution": "",
-  "reason": "Needs the navamsa dispositor of the 2nd, 5th or 11th lord as a reference, which the engine cannot express."
+  "reason": ""
  },
  {
   "n": 59,
@@ -668,7 +673,8 @@
   "status": "encoded",
   "ids": [
    "bheri_rao",
-   "bheri_raman"
+   "bheri_raman",
+   "bheri_kendra_trikona"
   ],
   "effect": "Associated with prosperity, family support, reputation and material ease.",
   "caution": "",
@@ -682,7 +688,7 @@
   "ids": [
    "bhojana_soukhya"
   ],
-  "effect": "Associated by Raman with enjoyment of good food.",
+  "effect": "Associated with enjoyment of good food.",
   "caution": "",
   "reason": ""
  },
