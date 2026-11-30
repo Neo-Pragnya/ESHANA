@@ -233,9 +233,13 @@ await journey("the site stays light: one loop per animation after hide and show,
     await evaluate(`window.__raf = {}; window.__ref = 0`); await sleep(1500);
     const idle = await evaluate(`Object.values(window.__raf).reduce((a, b) => a + b, 0)`);
     expect(idle === 0, `${idle} animation frames were drawn after 31 s without input`);
-    const css = await evaluate(`({ infinite: document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity).length,
+    // decorative animations may loop while hovered (the wheel spins under the pointer); at rest none may run forever,
+    // so the pointer leaves the page before they are counted
+    await mouse(-20, -20); await sleep(300);
+    const css = await evaluate(`({ infinite: document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity)
+        .map(a => { const e = a.effect.target; return (a.animationName || 'animation') + ' on ' + (e ? e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.getAttribute('class') ? '.' + String(e.getAttribute('class')).trim().split(/\\s+/).join('.') : '') + (e.matches(':hover') ? ' (hovered)' : '') : '?'); }),
       blurred: [...document.querySelectorAll('*')].filter(e => getComputedStyle(e).backdropFilter !== 'none').length })`);
-    expect(css.infinite === 0, `${css.infinite} CSS animations run forever`);
+    expect(css.infinite.length === 0, `${css.infinite.length} CSS animations run forever: ${css.infinite.join(", ")}`);
     expect(css.blurred <= 2, `${css.blurred} backdrop-blurred elements`);
     return `${loops.map(([k, r]) => `${k} ${r.toFixed(2)}`).join(", ")} loops per frame; 0 frames when idle; ${css.blurred} blurred, no endless animations`;
   } finally {
