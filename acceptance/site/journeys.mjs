@@ -23,6 +23,9 @@ if (!dist || !existsSync(join(dist, "index.html"))) {
 if (shots) mkdirSync(shots, { recursive: true });
 // the site's base path (SITE_BASE at build time); pages and assets live under it
 let base = args.includes("--base") ? args[args.indexOf("--base") + 1] : "/";
+// Git Bash on Windows rewrites a leading-slash argument such as /ESHANA/ into C:/Program Files/Git/ESHANA/; the pages
+// would then load under that prefix while their /ESHANA/ assets 404, so refuse it instead of failing every journey
+if (/^[A-Za-z]:[\\/]/.test(base)) { console.error(`--base ${base} is a Windows path: run from PowerShell or set MSYS_NO_PATHCONV=1`); process.exit(2); }
 if (!base.startsWith("/")) base = "/" + base;
 if (!base.endsWith("/")) base += "/";
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",

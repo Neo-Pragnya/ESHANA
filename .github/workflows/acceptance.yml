@@ -120,7 +120,8 @@ jobs:
           node acceptance/studio/journeys.mjs target/journeys/ramana.html
 
       - name: Site rendering load and core pages (Chrome on Windows)
-        shell: bash
+        # PowerShell passes "/ESHANA/" through as written; Git Bash would rewrite it to C:/Program Files/Git/ESHANA/
+        shell: pwsh
         env:
           JOURNEY_ONLY: "site stays light|home hero|every page carries the ambient sky|docs render"
         run: node acceptance/site/journeys.mjs website/dist --base /ESHANA/
