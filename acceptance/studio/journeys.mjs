@@ -1735,6 +1735,47 @@ await journey("hover animation: graha and rāśi aspects drawn differently and s
   return out.join(", ");
 });
 
+await journey("the studio stays light: one sky loop at 30 fps or less, even after hide and show; few blurred layers; play loops stop when the page is left", async () => {
+  // a hidden-then-shown tab used to start another full-screen sky loop each time; with dozens running, the GPU and
+  // the macOS window server were saturated while the page itself looked fine
+  try {
+    await go("#/overview", 600);
+    await evaluate(`(() => { window.__skyFrames = 0; window.__refFrames = 0; const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = cb => raf(t => { if (cb.name === 'frame') window.__skyFrames++; cb(t); });
+      (function ref() { window.__refFrames++; raf(ref); })(); return 1; })()`);
+    // hide and show the tab four times (another tab in front, then back) while the page is really hidden in between
+    for (let k = 0; k < 4; k++) {
+      const t2 = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
+      await sleep(500); await fetch(`http://127.0.0.1:${port}/json/activate/${target.id}`); await sleep(500);
+      await fetch(`http://127.0.0.1:${port}/json/close/${t2.id}`); await sleep(200);
+    }
+    // then let it count as focused and in use, and compare the sky with one reference loop (one callback per frame)
+    await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    const wiggle = async (ms) => { const t0 = Date.now(); let k = 0; while (Date.now() - t0 < ms) { await mouse(300 + (k++ % 40) * 8, 320); await sleep(80); } };
+    await wiggle(400); await evaluate(`window.__skyFrames = 0; window.__refFrames = 0`); await wiggle(2000);
+    const [skyN, refN] = await evaluate(`[window.__skyFrames, window.__refFrames]`);
+    const before = Math.round(skyN / 2), after = Math.round(refN / 2);
+    expect(skyN > 0, "the sky does not animate while the pointer moves");
+    expect(skyN <= refN * 1.2 + 2, `hide and show left ${(skyN / Math.max(refN, 1)).toFixed(1)} sky loops running (sky ${skyN} callbacks against ${refN} display frames in 2 s)`);
+    await go("#/yogas", 1200);
+    const blurred = await evaluate(`[...document.querySelectorAll('*')].filter(e => getComputedStyle(e).backdropFilter !== 'none').length`);
+    expect(blurred <= 4, `${blurred} elements with backdrop-filter on the yogas page (each is re-blurred every frame)`);
+    const hadTransits = await evaluate(`S.layers.transits`);
+    if (await evaluate(`!!(D.transits && D.transits.rows && D.transits.rows.length)`)) {
+      await evaluate(`S.layers.transits = true; save(); 1`);
+      await go("#/chakra", 1200);
+      await evaluate(`document.getElementById('transit-play').click(), 1`); await sleep(400);
+      expect(await evaluate(`playing !== null`), "the transit play did not start");
+      await go("#/overview", 600);
+      expect(await evaluate(`playing === null`), "the transit play loop kept running after leaving the page");
+      await evaluate(`S.layers.transits = ${hadTransits}; save(); 1`);
+    }
+    return `after 4 hide/show cycles: sky ${before} callbacks/s at ${after} frames/s (one loop); ${blurred} blurred layers; play stops on leaving`;
+  } finally {
+    await send("Emulation.setFocusEmulationEnabled", { enabled: false });
+  }
+});
+
 // ── journeys: annual (add new journeys for this workstream above this line) ──
 
 await retryFailed();

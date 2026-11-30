@@ -1,8 +1,8 @@
 /* ESHANA Studio: a living-sky app. Dark cosmic default; a warm parchment light mode from the Panchang Chakra template. */
-:root,[data-mode="dark"]{--bg:#070a1c;--bg2:#0d1230;--panel:rgba(20,24,56,.72);--panel-solid:#141838;--ink:#eef0ff;--muted:#9aa1c7;--line:rgba(160,170,230,.18);
+:root,[data-mode="dark"]{--bg:#070a1c;--bg2:#0d1230;--panel:rgba(20,24,56,.88);--panel-solid:#141838;--ink:#eef0ff;--muted:#9aa1c7;--line:rgba(160,170,230,.18);
 --accent:#f2a33a;--accent2:#a48bff;--good:#4ad08a;--bad:#ff6b6b;--chip:rgba(255,255,255,.06);--chip2:rgba(242,163,58,.16);--disc:#0f1433;--disc-hi:#1b2152;
 --space:#05071a;--shadow:0 18px 50px rgba(0,0,0,.45);--glow:0 0 0 1px rgba(164,139,255,.25),0 10px 40px rgba(80,60,200,.25);--cell:rgba(255,255,255,.03)}
-[data-mode="light"]{--bg:#f6f1e7;--bg2:#efe7d8;--panel:rgba(255,253,248,.88);--panel-solid:#fffdf8;--ink:#1f1d1a;--muted:#6b665e;--line:#e1d9c8;--accent:#c8102e;--accent2:#6d4fd8;
+[data-mode="light"]{--bg:#f6f1e7;--bg2:#efe7d8;--panel:rgba(255,253,248,.95);--panel-solid:#fffdf8;--ink:#1f1d1a;--muted:#6b665e;--line:#e1d9c8;--accent:#c8102e;--accent2:#6d4fd8;
 --good:#2f7d32;--bad:#b4322a;--chip:#f1ebe0;--chip2:#fde7c8;--disc:#fffdf8;--disc-hi:#fff5e6;--space:#1b1f3a;--shadow:0 12px 34px rgba(60,40,10,.12);--glow:0 0 0 1px rgba(200,16,46,.18),0 8px 30px rgba(120,80,20,.12);--cell:#fffdf8}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:radial-gradient(1200px 700px at 85% -10%,var(--bg2),transparent),var(--bg);color:var(--ink);font:15px/1.5 "Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh}
@@ -19,7 +19,7 @@ a{color:var(--accent)}button,select,input{font:inherit;color:inherit}
 .btn.primary{background:var(--accent);color:#1b1205;border-color:var(--accent);font-weight:700}
 #menu{display:none}
 kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--muted)}
-nav.side{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow:auto;padding:14px 10px 30px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(10px)}
+nav.side{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow:auto;padding:14px 10px 30px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent)}
 .navg{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 10px 6px}
 .navlink{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:14px;transition:background .2s,transform .2s}
 .navlink:hover{background:var(--chip);transform:translateX(2px)}
@@ -33,7 +33,7 @@ section.page.enter .card,section.page.enter .stat,section.page.enter .phead,sect
 .phead h2{margin:0;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.01em}
 .phead .lead{margin:4px 0 0;color:var(--muted)}
 .phead-sigil .sigil{width:54px;height:54px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;min-width:0;backdrop-filter:blur(10px);margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;min-width:0;margin-bottom:16px}
 .card>h3{margin:0 0 10px;font-size:15px;font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .card>h3 small{color:var(--muted);font-weight:500}
 .card.empty{text-align:center;padding:40px}
@@ -178,6 +178,8 @@ footer{position:relative;z-index:1;grid-column:2;padding:0 28px 30px;color:var(-
 .sigil .hand{transform-origin:12px 18px;animation:spin 6s linear infinite;animation-play-state:paused}.sigil .phase{animation:tw 3s ease-in-out infinite;animation-play-state:paused}
 .sigil .tail{stroke-dasharray:3 2;animation:flow 1s linear infinite;animation-play-state:paused}
 .navlink:hover .sigil *,.navlink.active .sigil *,.explore:hover .sigil *,.phead .sigil *,.brand .sigil *{animation-play-state:running}
+.navlink.active .sigil *,.phead .sigil *,.brand .sigil *{animation-iteration-count:2}
+.navlink:hover .sigil *,.explore:hover .sigil *,.phead:hover .sigil *{animation-iteration-count:infinite}
 .navlink:hover .sigil .draw,.explore:hover .sigil .draw{animation:redraw 1.2s ease}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes tw{50%{opacity:.25}}@keyframes redraw{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
 .sigil.big{width:54px;height:54px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent2) 60%,transparent))}
@@ -197,6 +199,10 @@ body.nav-open nav.side{transform:none}.grid2,.grid2.wide{grid-template-columns:1
 .gimbal .core{fill:#f5c451;filter:drop-shadow(0 0 2px rgb(245 196 81 / 80%));animation:gb-pulse 2.4s ease-in-out infinite}
 .gimbal .gb-precess{animation:gb-turn 24s linear infinite}
 .brand:hover .gimbal .gb1,.brand:hover .gimbal .gb2,.brand:hover .gimbal .gb3{animation-duration:1.4s}
+/* motion that never stops keeps the compositor busy while someone only reads: the mark and the page sigils play a few
+   cycles and rest; hovering plays them again */
+.gimbal .gb1,.gimbal .gb2,.gimbal .gb3,.gimbal .core{animation-iteration-count:3}.gimbal .gb-precess{animation-iteration-count:1}
+.brand:hover .gimbal *{animation-iteration-count:infinite}
 @keyframes gb-v{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
 @keyframes gb-h{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
 @keyframes gb-d{0%,100%{transform:rotate(45deg) scaleX(1)}50%{transform:rotate(45deg) scaleX(-1)}}
@@ -780,7 +786,7 @@ textarea{width:100%;font:inherit;background:transparent;color:inherit;border:1px
 .imgbar{position:absolute;z-index:3;display:flex;gap:4px;opacity:.6;transition:opacity .15s}
 .imghost:hover>.imgbar,.imgbar:focus-within,.imgbar:hover{opacity:1}
 .imgbtn{font:600 11px/1 var(--font, system-ui, sans-serif);letter-spacing:.02em;padding:5px 8px;border-radius:7px;border:1px solid var(--line);
-  background:color-mix(in srgb,var(--panel, #14183a) 88%,transparent);color:var(--ink);cursor:pointer;backdrop-filter:blur(4px)}
+  background:color-mix(in srgb,var(--panel, #14183a) 94%,transparent);color:var(--ink);cursor:pointer}
 .imgbtn:hover{border-color:var(--accent)}.imgbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .imgbtn[disabled]{opacity:.6;cursor:progress}
 @media (hover:none){.imgbar{opacity:1}}

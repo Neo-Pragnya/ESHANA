@@ -44,7 +44,8 @@ function sahamChart(rows) {
   const t = s('text', { x: 2 * W, y: 2 * H - 2, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: 'var(--ink)' }, svg); t.textContent = '37 sahams';
   const t2 = s('text', { x: 2 * W, y: 2 * H + 14, 'text-anchor': 'middle', 'font-size': 10, fill: 'var(--muted)' }, svg); t2.textContent = 'hover a sign or a row';
   // fonts differ by system (a Linux sans is wider than macOS's), so measure once the chart is on the page
-  const fit = () => { if (!svg.isConnected) return requestAnimationFrame(fit);
+  let tries = 0;  // a chart replaced before it reached the page is never connected: stop asking after a second
+  const fit = () => { if (!svg.isConnected) return ++tries < 60 && requestAnimationFrame(fit);
     svg.querySelectorAll('.aux-sn[data-maxw]').forEach(el => { const w = el.getComputedTextLength(), m = +el.dataset.maxw;
       if (w > m) el.setAttribute('font-size', (parseFloat(el.getAttribute('font-size')) * m / w).toFixed(2)); }); };
   requestAnimationFrame(fit);

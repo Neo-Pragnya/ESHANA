@@ -308,7 +308,12 @@ const SIGIL = {
 };
 const sigil = (name, cls = '') => `<svg class="sigil ${cls}" viewBox="0 0 24 24" aria-hidden="true">${SIGIL[name] || SIGIL.overview}</svg>`;
 
-/* ── the living sky: depth-layered stars, twinkle, parallax, a cursor-woven constellation, shooting stars ───────── */
+/* ── the living sky: depth-layered stars, twinkle, parallax, a cursor-woven constellation, shooting stars ─────────
+   It is decoration behind everything, so it must stay cheap: one animation loop at most (hiding and showing the tab
+   used to start another loop each time, until dozens redrew the screen at once), at most 30 frames a second, drawn
+   at 1x pixel density (soft stars need no Retina detail), and paused whenever nobody is looking: the tab hidden, the
+   window not focused, or no pointer, key, scroll or touch for 30 seconds. Any input wakes it. */
+const SKY_FPS = 30, SKY_IDLE_MS = 30000;
 function startSky() {
   const cv = $('#sky'); if (!cv) return;
   const ctx = cv.getContext('2d'); let W = 0, H = 0, DPR = 1;
@@ -316,10 +321,23 @@ function startSky() {
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const stars = Array.from({ length: 320 }, () => ({ x: rnd(), y: rnd(), z: rnd() * rnd(), r: .3 + rnd() * 1.3, p: rnd() * 6.28, hue: rnd() < .12 ? 35 : rnd() < .2 ? 220 : 0 }));
   const meteors = []; const mouse = { x: -1e4, y: -1e4, tx: .5, ty: .5 }; let par = { x: 0, y: 0 };
-  function size() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
-  size(); addEventListener('resize', size);
-  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.tx = e.clientX / W; mouse.ty = e.clientY / H; }, { passive: true });
+  function size() { DPR = 1; W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); if (still || !rafId) draw(performance.now()); }
+  let rafId = 0, last = 0, lastInput = performance.now();
+  const awake = () => !still && !document.hidden && document.hasFocus() && performance.now() - lastInput < SKY_IDLE_MS;
+  // the only place a frame is requested: never two loops
+  const schedule = () => { if (!rafId && awake()) rafId = requestAnimationFrame(frame); };
+  const wake = () => { lastInput = performance.now(); schedule(); };
+  addEventListener('resize', size);
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.tx = e.clientX / W; mouse.ty = e.clientY / H; wake(); }, { passive: true });
+  for (const ev of ['keydown', 'wheel', 'scroll', 'touchstart', 'focus']) addEventListener(ev, wake, { passive: true });
+  document.addEventListener('visibilitychange', schedule);
   function frame(t) {
+    rafId = 0;
+    if (!awake()) return;   // paused: the last frame stays on screen
+    if (t - last >= 1000 / SKY_FPS - 1) { last = t; draw(t); }
+    schedule();
+  }
+  function draw(t) {
     const light = document.documentElement.dataset.mode === 'light';
     ctx.clearRect(0, 0, W, H);
     const neb = ctx.createRadialGradient(W * .78, H * .18, 0, W * .78, H * .18, Math.max(W, H) * .7);
@@ -347,15 +365,18 @@ function startSky() {
       m.x += m.vx; m.y += m.vy; m.life -= .012;
     }
     while (meteors.length && meteors[0].life <= 0) meteors.shift();
-    if (!still && !document.hidden) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) requestAnimationFrame(frame); });
+  size(); wake();
+  window.eshanaSky = { running: () => rafId !== 0, fps: SKY_FPS, idleMs: SKY_IDLE_MS };
 }
 
 /* ── router: one page at a time, animated in; deep links like #/planet/moon or #/house/7 ──────────────────────── */
 const PAGES = {};
 let CURRENT = null;
+/* work a page leaves running (a play loop) registers a stop here; leaving the page runs and clears them, so nothing
+   keeps redrawing a page nobody is looking at */
+const ON_LEAVE = [];
+const onLeave = fn => { ON_LEAVE.push(fn); };
 function page(id, title, group, render, opts = {}) { PAGES[id] = { id, title, group, render, ...opts }; }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 function route() {
@@ -364,6 +385,7 @@ function route() {
   const p = PAGES[key];
   const sec = document.getElementById(p.section || key);
   if (!sec) return;
+  ON_LEAVE.splice(0).forEach(fn => { try { fn(); } catch (e) { console.error(e); } });
   $$('section.page').forEach(x => { x.hidden = x !== sec; x.classList.remove('enter'); });
   $$('nav.side a').forEach(a => a.classList.toggle('active', a.dataset.page === (p.section || key)));
   const body = sec.querySelector('.body');

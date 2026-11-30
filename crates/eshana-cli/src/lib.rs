@@ -587,6 +587,13 @@ enum Cmd {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         args: Vec<String>,
     },
+    /// Find a birth place by name: coordinates and time zone from an offline gazetteer (`eshana places --help`)
+    #[command(disable_help_flag = true)]
+    Places {
+        /// Place name and options (see `eshana places --help`)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
 }
 
 /// The commands as `eshana --help` lists them: grouped by what they are for. Every subcommand must be in exactly
@@ -629,13 +636,13 @@ pub const GROUPS: &[(&str, &[&str])] = &[
     (
         "Setup and reference",
         &[
-            "doctor", "methods", "rulesets", "schema", "explain", "kernel", "request",
+            "places", "doctor", "methods", "rulesets", "schema", "explain", "kernel", "request",
         ],
     ),
 ];
 
 /// The commands served by the Python package (`pip install eshana`); the cargo-built binary points there.
-pub const PYTHON_COMMANDS: [&str; 3] = ["report", "new", "mcp"];
+pub const PYTHON_COMMANDS: [&str; 4] = ["report", "new", "mcp", "places"];
 
 /// The clap command with the grouped command list as its help.
 #[must_use]
@@ -809,7 +816,7 @@ where
             return if e.use_stderr() { 2 } else { 0 };
         }
     };
-    if let Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } = &cli.cmd {
+    if let Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } | Cmd::Places { .. } = &cli.cmd {
         // The Python package's `eshana` runs these itself before it reaches here; this is the cargo-built binary.
         eprintln!(
             "eshana: this command comes with the Python package. Install it with `pip install eshana` \
@@ -1066,7 +1073,9 @@ where
             return 0;
         }
         Cmd::Kernel { action, target } => return kernel_cmd(action, target.as_deref(), cli.compact),
-        Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } => unreachable!("handled above"),
+        Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } | Cmd::Places { .. } => {
+            unreachable!("handled above")
+        }
     };
     let out = engine.execute_json(&strip_nulls(request).to_string());
     let v: Value = serde_json::from_str(&out).expect("engine returns JSON");

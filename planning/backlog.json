@@ -3129,6 +3129,36 @@
       ]
     },
     {
+      "id": "REP-09",
+      "area": "docs",
+      "title": "Studio rendering load: no stacked animation loops, no per-frame backdrop blur, play loops stop on page leave",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner report 2026-11-30: the Mac's window server overloads and restarts while a studio file is open",
+      "evidence": "Measured in Chrome over CDP: the sky ran 60 callbacks/s on load and 360/s after 5 hide/show cycles (six full-screen loops); 307 backdrop-blurred elements on the yogas page; play loops continued after navigation; DOM nodes, listeners and heap stayed flat (no memory leak). Fixed: one guarded sky loop, 30 fps, 1x density, paused when hidden/unfocused/idle 30 s; cards, sidebar and download buttons opaque (2 blurred layers remain); onLeave hooks stop play loops; bounded fit retry; finite decorative animations. Journey 'the studio stays light' fails on the 0.5.3 file (5 sky loops, 87 blurred) and passes now (1 loop, 2).",
+      "evidence_paths": [
+        "crates/eshana-python/python/eshana/assets/studio-core.js",
+        "crates/eshana-python/python/eshana/assets/studio.css",
+        "acceptance/studio/journeys.mjs"
+      ]
+    },
+    {
+      "id": "REP-19",
+      "area": "docs",
+      "title": "Offline place finder (eshana places, eshana new country + town search, eshana report --city) and report output to a file by default",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-11-30: lat/long finder by city with a country dropdown; charts with a name from the CLI",
+      "evidence": "Gazetteer from GeoNames cities5000 (CC BY 4.0): 70,142 places in 245 countries with admin1, coordinates and IANA zone, plus historic names of large cities (scripts/build_places.py, data/places.tsv.gz 1.7 MB). eshana/places.py: search, resolve (refuses ambiguity with candidates), zone_countries with legacy zone aliases. eshana new: country select pre-chosen from the browser zone, town search over a token-protected local endpoint (CSP connect-src 'self'), a pick fills label, latitude, longitude and zone. eshana report --city/--country fills only what is missing and prints it; without -o a terminal gets <name>-<date>.html. Tests: test_places.py (12), acceptance scenarios in 13_report.feature, browser journey in new_chart.mjs.",
+      "evidence_paths": [
+        "crates/eshana-python/python/eshana/places.py",
+        "crates/eshana-python/python/eshana/intake.py",
+        "scripts/build_places.py",
+        "crates/eshana-python/tests/test_places.py",
+        "acceptance/studio/new_chart.mjs"
+      ]
+    },
+    {
       "id": "PROV-07",
       "area": "core",
       "title": "Analytic provider on VSOP87: arc-second Sun and planets without data files",

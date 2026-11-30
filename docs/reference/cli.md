@@ -23,7 +23,7 @@ eshana-cli` builds the Rust CLI alone, which has every command except those thre
 | Time, calendars and events | `eshana panchanga`, `eshana calendar`, `eshana pair-calendar`, `eshana muhurta`, `eshana rise-set`, `eshana returns`, `eshana gochara`, `eshana eclipses`, `eshana ingresses`, `eshana stations`, `eshana crossings`, `eshana ephemeris`, `eshana progress`, `eshana ashtakavarga-transits` |
 | KP | `eshana kp-table`, `eshana kp-horary` |
 | Studio and assistants | `eshana report` (the HTML studio, see [HTML chart reports](../guides/html-report.md)), `eshana new` (a guided form that writes the studio file), `eshana mcp` (see [MCP server](../guides/mcp.md)) |
-| Setup and reference | `eshana doctor`, `eshana methods`, `eshana rulesets`, `eshana schema`, `eshana explain`, `eshana kernel`, `eshana request` |
+| Setup and reference | `eshana places` (a birth place's coordinates and time zone, offline), `eshana doctor`, `eshana methods`, `eshana rulesets`, `eshana schema`, `eshana explain`, `eshana kernel`, `eshana request` |
 
 ### Moving from the old command names
 
@@ -77,6 +77,8 @@ sends a JSON request through the engine's single entry point; `eshana request` l
 
 | Command | Purpose |
 |---|---|
+| `eshana places NAME [--country C] [--json] [--countries]` | a birth place's coordinates and IANA time zone from the offline gazetteer (every place with 5,000+ people, GeoNames CC BY 4.0); historic names of large cities match (Madras → Chennai) |
+| `eshana report … [--city NAME --country C] [-o FILE]` | the HTML studio ([guide](../guides/html-report.md)); `--city` fills coordinates, zone and label |
 | `eshana positions` | apparent geocentric positions only |
 | `eshana chart vedic\|western` | a chart with houses and derived attributes |
 | `eshana human-design` | design instant, activations, BodyGraph |

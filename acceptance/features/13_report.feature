@@ -70,6 +70,23 @@ Feature: Self-contained HTML chart reports
       mcp
       """
 
+  Scenario: A place by name: eshana places finds it, and eshana report --city uses its coordinates and zone
+    When I run "eshana places madras --json"
+    Then it succeeds
+    And the output contains "Chennai, Tamil Nadu, India"
+    And the output contains "Asia/Kolkata"
+    When I run "eshana report --name Asha --date 1990-05-15 --time 14:30 --city Chennai --country IN --systems vedic --transit-days 0 -o asha.html"
+    Then it succeeds
+    And the file "asha.html" exists
+    And the file "asha.html" contains "Chennai, Tamil Nadu, India"
+    And the output contains "place: Chennai, Tamil Nadu, India (13.0878, 80.2785, Asia/Kolkata)"
+
+  Scenario: An ambiguous place is refused with the candidates, never guessed
+    When I run "eshana report --date 1990-05-15 --time 14:30 --city Springfield --country US -o x.html"
+    Then the exit code is 2
+    And the output contains "matches several places"
+    And the file "x.html" does not exist
+
   Scenario: eshana new explains the guided form
     When I run "eshana new --help"
     Then it succeeds

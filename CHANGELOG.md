@@ -5,6 +5,35 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-11-30
+
+### Fixed
+- A studio file could make the whole computer sluggish or freeze (on macOS the window server stalls and restarts)
+  while the browser itself reported nothing. Three causes, all fixed:
+  - the animated star background started another full-screen drawing loop every time the tab or window was hidden
+    and shown again; after some switching, dozens redrew the screen at once. Now there is never more than one loop,
+    it draws at most 30 frames a second at 1x pixel density, and it pauses when the tab is hidden, the window is not
+    focused, or nothing has been touched for 30 seconds (any input resumes it);
+  - every card, the sidebar and the download buttons were translucent with a backdrop blur, which the GPU had to
+    recompute every frame over the moving background (over 300 blurred layers on the yogas page); they are now
+    opaque panels, and only the top bar keeps its blur;
+  - the transit and progression play loops kept running after leaving their page; leaving a page now stops them.
+    The brand mark and page icons play a few cycles and rest instead of animating forever.
+- The docs site's ambient sky draws at 1x density and 30 frames a second and pauses when idle.
+
+### Added
+- Place finder, offline: `eshana places NAME [--country C]` gives a birth place's coordinates and IANA time zone from
+  a bundled gazetteer (every place with 5,000 or more people, about 70,000 in 245 countries, from GeoNames under
+  CC BY 4.0; historic names of large cities such as Madras, Bombay and Calcutta match). `eshana new` has a country
+  list (pre-selected from the browser's zone) and a town search that fills the place, coordinates and time zone.
+  `eshana report --city NAME [--country C]` does the same from the command line, filling only what was not given and
+  printing what it used; an ambiguous name is refused with the candidates.
+- `eshana report` without `-o` writes `<name>-<date>.html` in the current folder when run in a terminal (it used to
+  print the whole page on the screen); piped, it still writes to stdout.
+- All twelve house systems in `eshana report --houses/--western-houses` and the `eshana new` form.
+- A browser journey that guards the rendering fixes: after the tab is hidden and shown four times, one sky loop runs (the
+  0.5.3 file ran five); at most a few blurred layers; play loops stop when the page is left.
+
 ## [0.5.3] - 2026-11-29
 
 The yoga and dosha bank: 550 study notes on yogas and doshas, turned into rules the engine checks on every chart.

@@ -37,7 +37,16 @@ export function startUniverse(canvas: HTMLCanvasElement, mode: Mode = "hero", fr
   const reduce =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     new URLSearchParams(location.search).get("motion") === "static";
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // the ambient sky sits behind every page: 1x pixels and 30 frames a second are plenty for soft stars and keep the
+  // compositor idle enough; the home hero is the one place drawn at full density and frame rate
+  const dpr = mode === "hero" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+  const minGap = mode === "hero" ? 0 : 1000 / 30;
+  // nobody interacting for 30 s: stop drawing (the last frame stays); any input resumes
+  const IDLE_MS = 30000;
+  let lastInput = performance.now(), lastDraw = 0;
+  for (const ev of ["pointermove", "keydown", "wheel", "scroll", "touchstart"]) {
+    window.addEventListener(ev, () => { lastInput = performance.now(); }, { passive: true });
+  }
   let w = 0, h = 0, visible = true, last = 0, clock = 0;
   const mouse = { x: -1e4, y: -1e4, px: 0, py: 0, inside: false };
   let stars: Star[] = [];
@@ -241,8 +250,9 @@ export function startUniverse(canvas: HTMLCanvasElement, mode: Mode = "hero", fr
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
   let frames = 0;
   const tick = (t: number) => {
-    if (visible && !document.hidden) { frame(t); if (++frames % 30 === 0) canvas.dataset.frames = String(frames); }
-    else last = 0;
+    const awake = visible && !document.hidden && performance.now() - lastInput < IDLE_MS;
+    if (awake && t - lastDraw >= minGap - 1) { lastDraw = t; frame(t); if (++frames % 30 === 0) canvas.dataset.frames = String(frames); }
+    else if (!awake) last = 0;
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

@@ -493,7 +493,7 @@ Fields of each: [docs/reference/request.md](docs/reference/request.md).
 </details>
 
 <details>
-<summary><b>🧰 All 34 commands of <code>eshana</code></b>, by group (<code>eshana --help</code>)</summary>
+<summary><b>🧰 All 35 commands of <code>eshana</code></b>, by group (<code>eshana --help</code>)</summary>
 
 | Group | Command | What it does |
 |---|---|---|
@@ -524,7 +524,8 @@ Fields of each: [docs/reference/request.md](docs/reference/request.md).
 | Studio and assistants | `eshana report` | Write the interactive HTML chart studio for a birth (`eshana report --help`) |
 |  | `eshana new` | Open a form in the browser, take birth details, write the studio file and stop |
 |  | `eshana mcp` | Serve the engine to AI assistants over the Model Context Protocol (stdio) |
-| Setup and reference | `eshana doctor` | Show the environment, providers, rule packs and error codes |
+| Setup and reference | `eshana places` | Find a birth place by name: coordinates and time zone from an offline gazetteer (`eshana places --help`) |
+|  | `eshana doctor` | Show the environment, providers, rule packs and error codes |
 |  | `eshana methods` | List every method family and method id the engine implements |
 |  | `eshana rulesets` | Print the built-in YAML rule packs |
 |  | `eshana schema` | Print the JSON Schema of the result envelope |

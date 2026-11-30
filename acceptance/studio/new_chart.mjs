@@ -88,6 +88,24 @@ await journey("the form labels every field and fills the browser's zone", async 
   return `${r.zones} zones offered`;
 });
 
+await journey("the place finder: the country follows the browser's zone, typing lists towns, a pick fills place, coordinates and zone", async () => {
+  expect(await evaluate(`document.getElementById('place_country').value`) === "IN", "country not pre-selected from Asia/Kolkata");
+  await type("place_search", "Madu");
+  let opts = [];
+  for (let i = 0; i < 20 && !opts.length; i++) { await sleep(150); opts = await evaluate(`[...document.querySelectorAll('#place_hits option')].map(o => o.value)`); }
+  expect(opts[0] === "Madurai, Tamil Nadu, India", "matches for 'Madu' in India: " + JSON.stringify(opts.slice(0, 4)));
+  // choosing a suggestion puts its text in the field and fires input, as the browser's list does
+  await pick("place_search", opts[0]);
+  await sleep(200);
+  const r = await evaluate(`({ label: document.getElementById('place_label').value, lat: document.getElementById('latitude').value,
+    lon: document.getElementById('longitude').value, tz: document.getElementById('timezone').value,
+    note: document.getElementById('place_search-m').textContent })`);
+  expect(r.label === "Madurai, Tamil Nadu, India" && Math.abs(+r.lat - 9.919) < 1e-3 && Math.abs(+r.lon - 78.1195) < 1e-3, "not filled: " + JSON.stringify(r));
+  expect(r.tz === "Asia/Kolkata" && /GeoNames/.test(r.note), "zone or note: " + JSON.stringify(r));
+  await shot("02-place-finder");
+  return `${opts.length} matches; Madurai filled as ${r.lat}, ${r.lon}, ${r.tz}`;
+});
+
 await journey("a missing date stays on the form, keeps what was typed and focuses the alert", async () => {
   await type("name", "Example Person");
   await type("place_label", "New Delhi, India");

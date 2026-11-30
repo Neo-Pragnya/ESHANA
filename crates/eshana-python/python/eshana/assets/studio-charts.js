@@ -569,7 +569,7 @@ function transitIndexOf(dateStr) {
 const TRANSIT_RANGE = { from: 0, to: null, speed: 1 };
 function playTransit(btn) {
   if (playing) { cancelAnimationFrame(playing); playing = null; btn.textContent = '▶ Play'; return; }
-  btn.textContent = '❚❚ Pause'; let last = 0;
+  btn.textContent = '❚❚ Pause'; let last = 0; onLeave(stopTransit);
   const n = D.transits.rows.length, lo = Math.max(0, TRANSIT_RANGE.from), hi = Math.min(n - 1, TRANSIT_RANGE.to == null ? n - 1 : TRANSIT_RANGE.to);
   if (transitIdx < lo || transitIdx > hi) transitIdx = lo;
   const loop = t => {

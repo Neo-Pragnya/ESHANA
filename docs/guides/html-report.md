@@ -21,10 +21,17 @@ Examples, generated from the real engine: [full birth chart](../../examples/repo
 `eshana report` is installed with the Python package (`pip install eshana`).
 
 ```bash
+eshana report --name "Example Person" --date 1990-05-15 --time 14:30 --city "New Delhi" --country IN
+# wrote example-person-1990-05-15.html
 eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata \
-  --lat 28.6139 --lon 77.2090 --name "Example Person" --place "New Delhi, India" \
-  -o chart.html
+  --lat 28.6139 --lon 77.2090 --name "Example Person" --place "New Delhi, India" -o chart.html
 ```
+
+`--city` looks the place up in the offline gazetteer (`eshana places`, below) and fills the coordinates, the time zone
+and the place label, each only when you did not give it; the command prints what it used. A name that fits several
+places (Springfield) is refused with the candidates; add `--country` or the state (`--city "Springfield, Illinois"`).
+Without `-o`, a terminal gets a file named from the name and date in the current folder; a pipe
+(`eshana report … > x.html`) gets the HTML on stdout.
 
 Unknown birth time: leave out `--time`. Positions and signs that stay the same all day are kept. The Ascendant, houses,
 the North Indian chart and Human Design are listed under **Not computed**, with the engine's reason, rather than
@@ -36,6 +43,7 @@ guessed.
 | `--fold earliest\|latest` | reject | which of a repeated local hour (DST fall-back) you mean |
 | `--uncertainty-minutes N` | none | birth-time window ±N; values that could change are flagged |
 | `--lat`, `--lon` | none | place; needed for the Ascendant and houses |
+| `--city`, `--country` | none | a place by name from the offline gazetteer: fills `--lat`, `--lon`, `--tz` and `--place` when they are not given |
 | `--name`, `--place`, `--title` | none | display only; `--name` also feeds name numerology |
 | `--gender male\|female` | none | shown with the name in the header; picks the person's own Kua number (both are still listed) |
 | `--ayanamsha` | `lahiri` | `lahiri`, `raman`, `krishnamurti`, `fagan_bradley`, `yukteshwar`, `jn_bhasin`, `ushashashi`, `sassanian`, `deluce`, `djwhal_khul`, `true_citra`, `true_revati`, `true_pushya`, `true_mula` |
@@ -61,7 +69,7 @@ guessed.
 | `--icons`, `--chart-style`, `--centre` | `sphere`, `south`, `south` | default planet icons, chart style and chakra centre (viewers can change them) |
 | `--sections` | all | any of `overview,chakra,charts,vargas,planets,planet,houses,house,aspects,strength,ashtakavarga,dasha,panchanga,special,yogas,kp,nadi,energetics,transits,progressions,western,human-design,numerology,matching,data` |
 | `--theme` | `auto` | `light`, `dark` or follow the reader's system |
-| `-o` | stdout | output file |
+| `-o` | `<name>-<date>.html` in a terminal, stdout in a pipe | output file, or `-` for stdout |
 
 ### A new chart from a form: `eshana new`
 
@@ -77,6 +85,10 @@ eshana new -o charts/ --library ~/eshana-profiles.json
    Every URL carries a random token; requests from other sites or another host name are refused.
 2. You enter the name, date, local time (or *time unknown*), time zone, place and settings. The form fills in your
    browser's time zone; the zone you give is the birth place's, and its historic offset is applied.
+   **Find the place:** pick a country (pre-selected from your browser's zone) and type the town; choosing a match
+   fills the place name, latitude, longitude and time zone, which stay editable. The search runs on this machine,
+   over every place with 5,000 or more people (GeoNames, CC BY 4.0), including historic names of large cities
+   (Madras, Bombay, Calcutta).
 3. On **Create chart** the engine checks the moment first. A missing field, or a time the clock skipped or repeated
    (for example 02:30 on a spring-forward night, `ESH-TIME-NONEXISTENT`), sends you back to the form with the reason and
    everything you typed. The command keeps waiting.

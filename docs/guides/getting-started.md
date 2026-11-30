@@ -13,6 +13,8 @@ computing commands (JSON from the engine), `eshana report` (the HTML studio), `e
 pip install eshana            # into the current environment
 uv tool install eshana        # or: on your PATH for every shell, in an environment of its own
 eshana --version
+eshana places madurai                 # a birth place's coordinates and time zone, offline
+eshana report --name "Asha" --date 1990-05-15 --time 14:30 --city Chennai --country IN   # writes asha-1990-05-15.html
 ```
 
 `python -m eshana …` runs the same command when the scripts directory is not on your PATH. Prebuilt wheels cover
