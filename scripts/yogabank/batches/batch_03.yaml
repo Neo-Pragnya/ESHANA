@@ -6,18 +6,18 @@ yogas:
     when: {all_of: [{lord_in_house: {house: 3, from: lagna, houses: [1, 4, 7, 10]}}, {dignity: {graha: mars, any_of: [exalted]}}, {same_sign: [mars, jupiter]}, {in_house: {graha: mars, from: 'lord:3', houses: [1, 5, 9]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 180"
   - id: dwikalatra_bnn
-    name: "Dwikalatra yoga (BNN)"
+    name: "Dwikalatra yoga (Venus–Mercury chain)"
     category: bnn
-    rule: "Jupiter or the Sun connected to Venus, and Venus connected to Mercury (Jupiter/Sun -> Venus -> Mercury)"
-    when: {all_of: [{any_of: [{in_house: {graha: venus, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}, {in_house: {graha: mercury, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
+    rule: "Venus linked by sign to Jupiter or to the Sun, and Mercury linked by sign to Venus (Jupiter or Sun → Venus → Mercury); linked means the same sign or the 2nd, 5th, 7th, 9th or 12th from it"
+    when: {all_of: [{any_of: [{all_in: {grahas: [jupiter, venus], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [sun, venus], from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_in: {grahas: [venus, mercury], from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 25"
   - id: dwikalatra_phaladipika
-    name: "Dwikalatra yoga (two marriages)"
+    name: "Dwikalatra yoga (dual signs)"
     category: marriage
-    rule: "Venus and the 7th lord both occupy dual signs, or both occupy dual signs in the navamsha"
+    rule: "Venus and the 7th lord both occupy dual signs, or both occupy dual signs in the navāṃśa"
     when: {any_of: [{all_of: [{in_sign: {graha: venus, kinds: [dual]}}, {in_sign: {graha: 'lord:7', kinds: [dual]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, kinds: [dual]}}}}, {any_of: [{all_of: [{in_sign: {graha: lagna, signs: [aries]}}, {varga: {division: 9, condition: {in_sign: {graha: venus, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [taurus]}}, {varga: {division: 9, condition: {in_sign: {graha: mars, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [gemini]}}, {varga: {division: 9, condition: {in_sign: {graha: jupiter, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [cancer]}}, {varga: {division: 9, condition: {in_sign: {graha: saturn, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [leo]}}, {varga: {division: 9, condition: {in_sign: {graha: saturn, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [virgo]}}, {varga: {division: 9, condition: {in_sign: {graha: jupiter, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [libra]}}, {varga: {division: 9, condition: {in_sign: {graha: mars, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [scorpio]}}, {varga: {division: 9, condition: {in_sign: {graha: venus, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [sagittarius]}}, {varga: {division: 9, condition: {in_sign: {graha: mercury, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [capricorn]}}, {varga: {division: 9, condition: {in_sign: {graha: moon, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [aquarius]}}, {varga: {division: 9, condition: {in_sign: {graha: sun, kinds: [dual]}}}}]}, {all_of: [{in_sign: {graha: lagna, signs: [pisces]}}, {varga: {division: 9, condition: {in_sign: {graha: mercury, kinds: [dual]}}}}]}]}]}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 10.5"
-    note: "The navamsha branch is written per lagna sign so the D1 7th lord is named directly; the separate branch with two planets in the 11th is too vague to encode"
+    note: "Both must be in dual signs in the same chart (both in the rāśi chart, or both in the navāṃśa). A further form involving the 7th and two grahas in the 11th is too vague to test and is not applied"
   - id: ekabhagini
     name: "Ekabhagini yoga"
     category: bhava
@@ -48,77 +48,75 @@ yogas:
     rule: "Jupiter in an angle from the Moon, associated with or aspected by a benefic, and neither debilitated, in an enemy sign nor combust"
     when: {all_of: [{in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}, {aspects: {by: ['$benefics'], to: jupiter, min: 1, or_conjunct: true}}, {not: {dignity: {graha: jupiter, any_of: [debilitated, enemy]}}}, {not: {combust: {graha: jupiter}}}]}
     source: "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 124-125"
-    note: "The plain angular form is the built-in gaja_kesari; benefic support may come from the Moon itself when waxing"
+    note: "The plain form (Jupiter in an angle from the Moon) is reported separately as Gajakesari yoga. The waxing Moon itself can be the supporting benefic when it joins or opposes Jupiter"
   - id: gandharva
     name: "Gandharva yoga"
     category: career
-    rule: "The 10th lord in a kama trine (3, 7, 11), the lagna lord conjoined or aspected by Jupiter, the Sun exalted and the Moon in the 9th"
-    when: {all_of: [{lord_in_house: {house: 10, from: lagna, houses: [3, 7, 11]}}, {aspects: {by: [jupiter], to: 'lord:1', min: 1, or_conjunct: true}}, {dignity: {graha: sun, any_of: [exalted]}}, {in_house: {graha: moon, from: lagna, houses: [9]}}]}
+    rule: "The 10th lord in a kāma trine (the 3rd, 7th or 11th), the lagna lord conjoined with or aspected by Jupiter, the Sun exalted and strong, and the Moon in the 9th"
+    when: {all_of: [{lord_in_house: {house: 10, from: lagna, houses: [3, 7, 11]}}, {aspects: {by: [jupiter], to: 'lord:1', min: 1, or_conjunct: true}}, {dignity: {graha: sun, any_of: [exalted]}}, {strong: {graha: sun}}, {in_house: {graha: moon, from: lagna, houses: [9]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 60; Astrology Group Discussion & Study, Important Yogas, row 106"
-    note: "The strength of the exalted Sun is not tested"
+    note: "When Jupiter is itself the lagna lord (Sagittarius or Pisces rising) the Jupiter link cannot be met"
   - id: garuda
     name: "Garuda yoga"
     category: lunar
-    rule: "Daytime birth with a waxing Moon, and the lord of the Moon's navamsha sign is exalted"
-    when: {all_of: [{in_house: {graha: sun, from: lagna, houses: [7, 8, 9, 10, 11, 12]}}, {paksha: {waxing: true}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [leo]}}}}, {dignity: {graha: sun, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [cancer]}}}}, {dignity: {graha: moon, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [aries, scorpio]}}}}, {dignity: {graha: mars, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [gemini, virgo]}}}}, {dignity: {graha: mercury, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [sagittarius, pisces]}}}}, {dignity: {graha: jupiter, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [taurus, libra]}}}}, {dignity: {graha: venus, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [capricorn, aquarius]}}}}, {dignity: {graha: saturn, any_of: [exalted]}}]}]}]}
+    rule: "A daytime birth (the Sun above the horizon) with a waxing Moon, and the lord of the Moon's navāṃśa sign exalted"
+    when: {all_of: [{daytime: {}}, {paksha: {waxing: true}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [leo]}}}}, {dignity: {graha: sun, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [cancer]}}}}, {dignity: {graha: moon, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [aries, scorpio]}}}}, {dignity: {graha: mars, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [gemini, virgo]}}}}, {dignity: {graha: mercury, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [sagittarius, pisces]}}}}, {dignity: {graha: jupiter, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [taurus, libra]}}}}, {dignity: {graha: venus, any_of: [exalted]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [capricorn, aquarius]}}}}, {dignity: {graha: saturn, any_of: [exalted]}}]}]}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 66"
-    note: "Daytime is read as the Sun in houses 7-12 from the lagna; the navamsha lord's exaltation is tested in the rasi chart"
+    note: "The navāṃśa lord's exaltation is judged in the rāśi chart"
   - id: gauri_raman
-    name: "Gauri yoga"
+    name: "Gauri yoga (navāṃśa lord)"
     category: other
-    rule: "The lord of the navamsha sign of the 10th lord is exalted in the 10th house together with the lagna lord"
-    when: {any_of: [{all_of: [{dignity: {graha: sun, any_of: [exalted]}}, {in_house: {graha: sun, from: lagna, houses: [10]}}, {same_sign: [sun, 'lord:1']}, {varga: {division: 9, condition: {in_sign: {graha: mars, signs: [leo]}}}}]}, {all_of: [{dignity: {graha: moon, any_of: [exalted]}}, {in_house: {graha: moon, from: lagna, houses: [10]}}, {same_sign: [moon, 'lord:1']}, {varga: {division: 9, condition: {in_sign: {graha: venus, signs: [cancer]}}}}]}, {all_of: [{dignity: {graha: mars, any_of: [exalted]}}, {in_house: {graha: mars, from: lagna, houses: [10]}}, {same_sign: [mars, 'lord:1']}, {varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [aries, scorpio]}}}}]}, {all_of: [{dignity: {graha: mercury, any_of: [exalted]}}, {in_house: {graha: mercury, from: lagna, houses: [10]}}, {same_sign: [mercury, 'lord:1']}, {varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [gemini, virgo]}}}}]}, {all_of: [{dignity: {graha: jupiter, any_of: [exalted]}}, {in_house: {graha: jupiter, from: lagna, houses: [10]}}, {same_sign: [jupiter, 'lord:1']}, {varga: {division: 9, condition: {in_sign: {graha: moon, signs: [sagittarius, pisces]}}}}]}, {all_of: [{dignity: {graha: venus, any_of: [exalted]}}, {in_house: {graha: venus, from: lagna, houses: [10]}}, {same_sign: [venus, 'lord:1']}, {varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [taurus, libra]}}}}]}, {all_of: [{dignity: {graha: saturn, any_of: [exalted]}}, {in_house: {graha: saturn, from: lagna, houses: [10]}}, {same_sign: [saturn, 'lord:1']}, {varga: {division: 9, condition: {in_sign: {graha: venus, signs: [capricorn, aquarius]}}}}]}]}
+    rule: "The lord of the navāṃśa sign occupied by the 10th lord is exalted in the 10th house, together with the lagna lord"
+    when: {all_of: [{distinct: ['navamsha_lord:lord:10', 'lord:1']}, {dignity: {graha: 'navamsha_lord:lord:10', any_of: [exalted]}}, {in_house: {graha: 'navamsha_lord:lord:10', from: lagna, houses: [10]}}, {same_sign: ['navamsha_lord:lord:10', 'lord:1']}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 28; Astrology Group Discussion & Study, Important Yogas, row 92"
-    note: "Written per candidate graha: a graha exalted in the 10th fixes the 10th sign, so its D1 lord is named directly in the navamsha test"
+    note: "The navāṃśa lord and the lagna lord are two grahas: when the navāṃśa lord is itself the lagna lord it does not join itself"
   - id: gauri_phaladipika
-    name: "Gauri yoga"
+    name: "Gauri yoga (Moon)"
     category: lunar
-    rule: "The Moon in its own or exaltation sign in an angle or trine, aspected by Jupiter"
-    when: {all_of: [{dignity: {graha: moon, any_of: [own, exalted]}}, {in_house: {graha: moon, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {aspects: {by: [jupiter], to: moon, min: 1}}]}
+    rule: "The Moon in its own sign (Cancer) or its exaltation sign (Taurus), in an angle or trine from the lagna, aspected by Jupiter"
+    when: {all_of: [{in_sign: {graha: moon, signs: [taurus, cancer]}}, {in_house: {graha: moon, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {aspects: {by: [jupiter], to: moon, min: 1}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.21, 25"
   - id: go
     name: "Go yoga"
     category: dhana
-    rule: "Jupiter in its moolatrikona with the 2nd lord, and the lagna lord exalted"
-    when: {all_of: [{dignity: {graha: jupiter, any_of: [moolatrikona]}}, {same_sign: [jupiter, 'lord:2']}, {lord_dignity: {house: 1, from: lagna, any_of: [exalted]}}]}
+    rule: "Jupiter strong in its mūlatrikoṇa (Sagittarius 0°–10°) together with the 2nd lord, and the lagna lord exalted"
+    when: {all_of: [{dignity: {graha: jupiter, any_of: [moolatrikona]}}, {strong: {graha: jupiter}}, {same_sign: [jupiter, 'lord:2']}, {lord_dignity: {house: 1, from: lagna, any_of: [exalted]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 67; Astrology Group Discussion & Study, Important Yogas, row 73"
-    note: "Jupiter's strength is not tested"
-  - id: gola_full_moon
-    name: "Gola yoga (full Moon)"
-    category: lunar
-    rule: "A full Moon with Jupiter and Venus in the 9th, and Mercury in the navamsha lagna"
-    when: {all_of: [{tithi: {any_of: [15]}}, {in_house: {graha: moon, from: lagna, houses: [9]}}, {same_sign: [moon, jupiter, venus]}, {varga: {division: 9, condition: {in_house: {graha: mercury, from: lagna, houses: [1]}}}}]}
-    source: "B. V. Raman, Three Hundred Important Combinations, no. 68"
-    note: "Full Moon is read as Purnima (tithi 15)"
   - id: gola
     name: "Gola yoga"
     category: nabhasa
     rule: "The seven grahas occupy a single sign"
-    when: {sign_count: {grahas: ['$seven'], min: 1, max: 1}}
+    when: {all_in: {grahas: ['$seven'], from: sun, houses: [1]}}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 97; Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.39-41"
   - id: guru_buddhi_moksha_rao
-    name: "Guru Buddhi Moksha (Rao)"
+    name: "Guru Buddhi Moksha yoga"
     category: bnn
-    rule: "Jupiter -> Mercury -> Ketu connected by sign"
-    when: {all_of: [{in_house: {graha: mercury, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}]}
+    rule: "Jupiter → Mercury → Ketu linked by sign: Mercury in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it, and Ketu so placed from Mercury"
+    when: {all_of: [{all_in: {grahas: [jupiter, mercury], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [mercury, ketu], from: mercury, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "R. G. Rao, Essence of Nadi Astrology (worked case)"
   - id: guru_gangadhara
     name: "Guru Gangadhara yoga"
     category: bnn
-    rule: "Saturn -> Moon -> Jupiter connected by sign"
-    when: {all_of: [{in_house: {graha: moon, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}
+    rule: "Saturn → Moon → Jupiter linked by sign: the Moon in the same sign as Saturn or in the 2nd, 5th, 7th, 9th or 12th from it, and Jupiter so placed from the Moon"
+    when: {all_of: [{all_in: {grahas: [saturn, moon], from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [moon, jupiter], from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix no. 29; R. G. Rao, Essence of Nadi Astrology, pp. 35-38"
   - id: guru_mangala
-    name: "Guru Mangala yoga"
+    name: "Guru Mangala yoga (conjunction or opposition)"
     category: conjunction
-    rule: "Jupiter and Mars in the same sign or seven signs apart"
-    when: {in_house: {graha: mars, from: jupiter, houses: [1, 7]}}
-    source: "Astrology Group Discussion & Study, Important Yogas, row 52; P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, p. 125; Phaladipika 18.3 (conjunction only)"
+    rule: "Jupiter and Mars in the same sign or in signs seven apart"
+    when: {all_in: {grahas: [jupiter, mars], from: jupiter, houses: [1, 7]}}
+    source: "Astrology Group Discussion & Study, Important Yogas, row 52; P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, p. 125"
+  - id: guru_mangala_conjunction
+    name: "Guru Mangala yoga (conjunction)"
+    category: conjunction
+    rule: "Jupiter and Mars in the same sign"
+    when: {same_sign: [jupiter, mars]}
+    source: "Kapiel Raaj, Conjunctions @ The Speed of Light (2013), pp. 96-97; Mantreswara, Phaladipika (trans. G. S. Kapoor), 18.3"
   - id: guru_mangala_bnn
-    name: "Guru Mangala yoga (BNN)"
+    name: "Guru Mangala yoga (linked by sign)"
     category: bnn
-    rule: "Jupiter -> Mars connected by sign"
-    when: {in_house: {graha: mars, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}
+    rule: "Jupiter → Mars linked by sign: Mars in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it"
+    when: {all_in: {grahas: [jupiter, mars], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}
     source: "Planetary Combinations, BNN appendix no. 15"
   - id: guru_surya
     name: "Guru Surya yoga"
@@ -127,10 +125,10 @@ yogas:
     when: {any_of: [{aspects: {by: [jupiter], to: sun, min: 1, or_conjunct: true}}, {aspects: {by: [sun], to: jupiter, min: 1}}]}
     source: "Astrology Group Discussion & Study, Important Yogas, row 188"
   - id: guru_tara_rao
-    name: "Guru Tara yoga (Rao)"
+    name: "Guru Tara yoga"
     category: bnn
-    rule: "Venus -> Sun -> Moon -> Jupiter, or Venus -> Jupiter -> Sun -> Moon, connected by sign"
-    when: {any_of: [{all_of: [{in_house: {graha: sun, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{in_house: {graha: jupiter, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}]}
+    rule: "Venus → Sun → Moon → Jupiter, or Venus → Jupiter → Sun → Moon, each linked to the next by sign (the same sign, or the 2nd, 5th, 7th, 9th or 12th from it)"
+    when: {any_of: [{all_of: [{all_in: {grahas: [venus, sun], from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [sun, moon], from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [moon, jupiter], from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{all_in: {grahas: [venus, jupiter], from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [jupiter, sun], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {all_in: {grahas: [sun, moon], from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, pp. 94-95 (contents entry 62)"
   - id: hala
     name: "Hala yoga"
@@ -154,28 +152,36 @@ yogas:
   - id: harihara_brahma
     name: "Harihara Brahma yoga"
     category: dhana
-    rule: "Benefics in the 8th or 12th from the 2nd lord; or Jupiter, Moon and Mercury in the 4th, 9th and 8th from the 7th lord; or Sun, Venus and Mars in the 4th, 10th and 11th from the lagna lord"
-    when: {any_of: [{count: {grahas: ['$benefics'], from: 'lord:2', houses: [8, 12], min: 1}}, {all_of: [{in_house: {graha: jupiter, from: 'lord:7', houses: [4]}}, {in_house: {graha: moon, from: 'lord:7', houses: [9]}}, {in_house: {graha: mercury, from: 'lord:7', houses: [8]}}]}, {all_of: [{in_house: {graha: sun, from: 'lord:1', houses: [4]}}, {in_house: {graha: venus, from: 'lord:1', houses: [10]}}, {in_house: {graha: mars, from: 'lord:1', houses: [11]}}]}]}
+    rule: "A benefic in the 8th or the 12th from the 2nd lord; or Jupiter, the Moon and Mercury in the 4th, 9th and 8th from the 7th lord respectively"
+    when: {any_of: [{count: {grahas: ['$benefics'], from: 'lord:2', houses: [8, 12], min: 1}}, {all_of: [{in_house: {graha: jupiter, from: 'lord:7', houses: [4]}}, {in_house: {graha: moon, from: 'lord:7', houses: [9]}}, {in_house: {graha: mercury, from: 'lord:7', houses: [8]}}]}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 51"
-    note: "The second branch is read as Jupiter, Moon and Mercury respectively"
+    note: "One benefic in either house is enough for the first form. A third form (the Sun, Venus and Mars in the 4th, 10th and 11th from the lagna lord) would put Venus six signs from the Sun, which cannot happen, so it is left out"
   - id: harsha
-    name: "Harsha yoga"
+    name: "Harsha yoga (6th lord in a dusthāna)"
     category: raja
     rule: "The 6th lord occupies the 6th, 8th or 12th"
     when: {lord_in_house: {house: 6, from: lagna, houses: [6, 8, 12]}}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 105; P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach, p. 133"
   - id: harsha_workbook
-    name: "Harsha yoga (sixth lord in sixth)"
+    name: "Harsha yoga (6th lord in the 6th)"
     category: raja
     rule: "The 6th lord occupies the 6th"
     when: {lord_in_house: {house: 6, from: lagna, houses: [6]}}
     source: "Astrology Group Discussion & Study, Important Yogas, row 79"
   - id: harsha_phaladipika
-    name: "Harsha yoga"
+    name: "Harsha yoga (affliction of the 6th)"
     category: raja
-    rule: "The 6th house is occupied or aspected by a malefic, or the 6th lord occupies the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: ['$malefics'], from: lagna, houses: [6], min: 1}}, {aspects: {by: ['$malefics'], to: 'house:6', min: 1}}, {lord_in_house: {house: 6, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 6th house is occupied or aspected by a malefic, and the 6th lord occupies the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [6], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:6", "min": 1}}]}, {"lord_in_house": {"house": 6, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.63"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
+  - id: harsha_dusthana_lords
+    name: "Harsha yoga (dusthāna lord in the 6th)"
+    category: raja
+    rule: "A lord of the 6th, 8th or 12th occupies the 6th house"
+    when: {any_of: [{lord_in_house: {house: 6, from: lagna, houses: [6]}}, {lord_in_house: {house: 8, from: lagna, houses: [6]}}, {lord_in_house: {house: 12, from: lagna, houses: [6]}}]}
+    source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.63"
+    note: "One such lord is enough"
   - id: indra
     name: "Indra yoga"
     category: parivartana
@@ -185,10 +191,10 @@ yogas:
   - id: jaladhi
     name: "Jaladhi yoga"
     category: bhava
-    rule: "The 4th house occupied or aspected by a benefic, and the 4th lord uncombust, in its own or exaltation sign, in an angle or trine"
-    when: {all_of: [{any_of: [{count: {grahas: ['$benefics'], from: lagna, houses: [4], min: 1}}, {aspects: {by: ['$benefics'], to: 'house:4', min: 1}}]}, {any_of: [{in_sign: {graha: lagna, signs: [taurus]}}, {not: {combust: {graha: 'lord:4'}}}]}, {lord_dignity: {house: 4, from: lagna, any_of: [own, exalted]}}, {lord_in_house: {house: 4, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}]}
+    rule: "The 4th house occupied or aspected by a benefic, and the 4th lord not combust, in its own or exaltation sign, in a house other than the 6th, 8th or 12th"
+    when: {all_of: [{any_of: [{count: {grahas: ['$benefics'], from: lagna, houses: [4], min: 1}}, {aspects: {by: ['$benefics'], to: 'house:4', min: 1}}]}, {not: {combust: {graha: 'lord:4'}}}, {lord_dignity: {house: 4, from: lagna, any_of: [own, moolatrikona, exalted]}}, {lord_in_house: {house: 4, from: lagna, houses: [1, 2, 3, 4, 5, 7, 9, 10, 11]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.44, 48 (house 4)"
-    note: "The note's 'favourable house' is read as an angle or trine; combustion is skipped when the 4th lord is the Sun (Taurus lagna)"
+    note: "An auspicious house is any but the 6th, 8th and 12th, the book's own definition; mūlatrikoṇa counts as its own sign"
   - id: jara
     name: "Jara yoga"
     category: marriage
@@ -198,70 +204,78 @@ yogas:
   - id: jarajaputra
     name: "Jarajaputra yoga"
     category: progeny
-    rule: "The 5th and 7th lords join the 6th lord, with a benefic aspect"
-    when: {all_of: [{same_sign: ['lord:5', 'lord:6']}, {same_sign: ['lord:7', 'lord:6']}, {aspects: {by: ['$benefics'], to: 'lord:6', min: 1}}]}
+    rule: "The 5th and 7th lords, both strong, are in the same sign as the 6th lord, and that sign is aspected by a benefic"
+    when: {all_of: [{same_sign: ['lord:5', 'lord:6']}, {same_sign: ['lord:7', 'lord:6']}, {strong: {graha: 'lord:5'}}, {strong: {graha: 'lord:7'}}, {aspects: {by: ['$benefics'], to: 'lord:6', min: 1}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 237"
-    note: "The strength of the 5th and 7th lords is not tested; the benefic aspect is tested on the 6th lord's position"
+    note: "One benefic aspect is enough; a benefic in the same sign does not count as an aspect"
   - id: jaya
     name: "Jaya yoga"
     category: career
-    rule: "The 10th lord exalted and the 6th lord debilitated"
-    when: {all_of: [{lord_dignity: {house: 10, from: lagna, any_of: [exalted]}}, {lord_dignity: {house: 6, from: lagna, any_of: [debilitated]}}]}
+    rule: "The 10th lord in deep exaltation (within 1° of its exact exaltation degree) and the 6th lord debilitated"
+    when: {all_of: [{any_of: [{all_of: [{in_sign: {graha: 'lord:10', signs: [aries]}}, {lord_dignity: {house: 10, from: lagna, any_of: [exalted]}}, {degrees: {graha: 'lord:10', min: 9, max: 11}}]}, {all_of: [{in_sign: {graha: 'lord:10', signs: [taurus]}}, {lord_dignity: {house: 10, from: lagna, any_of: [exalted, moolatrikona]}}, {degrees: {graha: 'lord:10', min: 2, max: 4}}]}, {all_of: [{in_sign: {graha: 'lord:10', signs: [capricorn]}}, {lord_dignity: {house: 10, from: lagna, any_of: [exalted]}}, {degrees: {graha: 'lord:10', min: 27, max: 29}}]}, {all_of: [{in_sign: {graha: 'lord:10', signs: [virgo]}}, {lord_dignity: {house: 10, from: lagna, any_of: [exalted, moolatrikona]}}, {degrees: {graha: 'lord:10', min: 14, max: 16}}]}, {all_of: [{in_sign: {graha: 'lord:10', signs: [cancer]}}, {lord_dignity: {house: 10, from: lagna, any_of: [exalted]}}, {degrees: {graha: 'lord:10', min: 4, max: 6}}]}, {all_of: [{in_sign: {graha: 'lord:10', signs: [pisces]}}, {lord_dignity: {house: 10, from: lagna, any_of: [exalted]}}, {degrees: {graha: 'lord:10', min: 26, max: 28}}]}, {all_of: [{in_sign: {graha: 'lord:10', signs: [libra]}}, {lord_dignity: {house: 10, from: lagna, any_of: [exalted]}}, {degrees: {graha: 'lord:10', min: 19, max: 21}}]}]}, {lord_dignity: {house: 6, from: lagna, any_of: [debilitated]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 58; Astrology Group Discussion & Study, Important Yogas, row 78"
-    note: "Deep exaltation (the exact exaltation degree) is not tested"
+    note: "Exact exaltation degrees: Sun 10° Aries, Moon 3° Taurus, Mars 28° Capricorn, Mercury 15° Virgo, Jupiter 5° Cancer, Venus 27° Pisces, Saturn 20° Libra"
   - id: jeevaathma
-    name: "Jeevaathma (Sivaraja) yoga"
+    name: "Jeevaathma yoga (conjunction or opposition)"
     category: bnn
-    rule: "Jupiter and the Sun in the same sign or in mutual 7th"
-    when: {in_house: {graha: sun, from: jupiter, houses: [1, 7]}}
-    source: "R. G. Rao, Essence of Nadi Astrology, p. 156; Planetary Combinations, BNN appendix no. 1"
+    rule: "Jupiter and the Sun in the same sign or in signs seven apart"
+    when: {all_in: {grahas: [jupiter, sun], from: jupiter, houses: [1, 7]}}
+    source: "R. G. Rao, Essence of Nadi Astrology, p. 156"
+  - id: jeevaathma_sign_link
+    name: "Jeevaathma yoga (linked by sign)"
+    category: bnn
+    rule: "Jupiter → Sun linked by sign: the Sun in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it"
+    when: {all_in: {grahas: [jupiter, sun], from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}
+    source: "Planetary Combinations, BNN appendix no. 1"
 doshas:
   - id: durmukha
     name: "Durmukha yoga"
     category: bhava
-    rule: "Malefics occupy the 2nd and the 2nd lord is joined by a malefic or debilitated"
+    rule: "A malefic occupies the 2nd, and the 2nd lord is joined by a malefic or is debilitated"
     when: {all_of: [{count: {grahas: ['$malefics'], from: lagna, houses: [2], min: 1}}, {any_of: [{count: {grahas: ['$malefics'], from: 'lord:2', houses: [1], min: 1}}, {lord_dignity: {house: 2, from: lagna, any_of: [debilitated]}}]}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 168"
-    note: "Raman's no. 169 (2nd lord with Gulika, or a navamsha placement with malefics) needs Gulika and an unstated navamsha test and is not encoded"
+    note: "One malefic is enough in each place. A second form (a malefic 2nd lord joined by Gulika, or placed among malefics in the navāṃśa) is not tested"
   - id: duryoga_lords_phaladipika
     name: "Duryoga (opposing house lords)"
     category: arishta
-    rule: "The lords of 6, 8 and 12 occupy angles or trines while the lords of 1, 4, 9 and 10 occupy the 6th, 8th or 12th"
-    when: {all_of: [{lord_in_house: {house: 6, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {lord_in_house: {house: 8, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {lord_in_house: {house: 12, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {lord_in_house: {house: 1, from: lagna, houses: [6, 8, 12]}}, {lord_in_house: {house: 4, from: lagna, houses: [6, 8, 12]}}, {lord_in_house: {house: 9, from: lagna, houses: [6, 8, 12]}}, {lord_in_house: {house: 10, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The lords of the 6th, 8th and 12th, each strong, occupy angles or trines, while the lords of the 1st, 4th, 9th and 10th occupy the 6th, 8th or 12th"
+    when: {all_of: [{lord_in_house: {house: 6, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {lord_in_house: {house: 8, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {lord_in_house: {house: 12, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {strong: {graha: 'lord:6'}}, {strong: {graha: 'lord:8'}}, {strong: {graha: 'lord:12'}}, {lord_in_house: {house: 1, from: lagna, houses: [6, 8, 12]}}, {lord_in_house: {house: 4, from: lagna, houses: [6, 8, 12]}}, {lord_in_house: {house: 9, from: lagna, houses: [6, 8, 12]}}, {lord_in_house: {house: 10, from: lagna, houses: [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.70"
-    note: "The strength of the 6/8/12 lords and the weakness or combustion of the 1/4/9/10 lords are not tested; only placements"
+    note: "The lords of the 1st, 4th, 9th and 10th count as weak there: a graha in the 6th, 8th or 12th is never counted as strong"
   - id: duryoga_raman
-    name: "Duryoga"
+    name: "Duryoga (10th lord in a dusthāna)"
     category: career
     rule: "The 10th lord occupies the 6th, 8th or 12th"
     when: {lord_in_house: {house: 10, from: lagna, houses: [6, 8, 12]}}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 103"
   - id: duryoga_phaladipika
-    name: "Duryoga"
+    name: "Duryoga (affliction of the 10th)"
     category: career
-    rule: "The 10th house is occupied or aspected by a malefic, or the 10th lord occupies the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: ['$malefics'], from: lagna, houses: [10], min: 1}}, {aspects: {by: ['$malefics'], to: 'house:10', min: 1}}, {lord_in_house: {house: 10, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 10th house is occupied or aspected by a malefic, and the 10th lord occupies the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [10], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:10", "min": 1}}]}, {"lord_in_house": {"house": 10, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.67"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: dushkriti
     name: "Dushkriti yoga"
     category: marriage
-    rule: "The 7th house is occupied or aspected by a malefic, or the 7th lord occupies the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: ['$malefics'], from: lagna, houses: [7], min: 1}}, {aspects: {by: ['$malefics'], to: 'house:7', min: 1}}, {lord_in_house: {house: 7, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 7th house is occupied or aspected by a malefic, and the 7th lord occupies the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [7], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:7", "min": 1}}]}, {"lord_in_house": {"house": 7, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.64"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: evil_spirit_rao
-    name: "Evil Spirit combination (Rao)"
+    name: "Evil Spirit combination"
     category: bnn
-    rule: "Mars and the Moon exchange signs (Mars in Cancer, Moon in Aries or Scorpio) and Venus is with Mars"
+    rule: "Mars and the Moon exchange signs (Mars in Cancer, the Moon in Aries or Scorpio) and Venus is with Mars"
     when: {all_of: [{in_sign: {graha: mars, signs: [cancer]}}, {in_sign: {graha: moon, signs: [aries, scorpio]}}, {same_sign: [mars, venus]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, p. 235"
-    note: "Taken from a single worked case; the timing by transiting Rahu and Jupiter in Cancer as a qualifier are not tested"
+    note: "Taken from a single worked case; the activating transit of Rāhu and the easing effect of Jupiter in Cancer are not applied"
   - id: ganda_moola
     name: "Ganda Moola dosha"
     category: birth_time
     rule: "The Moon is in Ashwini, Ashlesha, Magha, Jyeshtha, Mula or Revati (the six junction stars)"
     when: {nakshatra: {graha: moon, any_of: ['Ashwini', 'Ashlesha', 'Magha', 'Jyeshtha', 'Mula', 'Revati']}}
     source: "Ganda Moola, broad birth-star rule; Phaladipika 11.9 and 13.8 (comparison)"
-    note: "Narrower pada-wise or boundary-window versions are not encoded"
+    note: "The whole of each star counts; narrower readings by quarter (pada) or by a window around the sign junction are not applied"
   - id: ghatak_kala_sarpa
     name: "Ghatak Kala Sarpa yoga"
     category: dosha
@@ -275,32 +289,52 @@ doshas:
     when: {all_of: [{in_house: {graha: jupiter, from: lagna, houses: [8]}}, {for_each_graha: {grahas: ['$malefics'], condition: {all_of: [{in_house: {graha: '$g', from: lagna, houses: [1, 4, 7, 10]}}, {not: {aspects: {by: ['$benefics'], to: '$g', min: 1}}}]}}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 300"
   - id: grihanasa_191
-    name: "Grihanasa yoga"
+    name: "Grihanasa yoga (4th lord in the 12th)"
     category: bhava
     rule: "The 4th lord in the 12th aspected by a malefic"
     when: {all_of: [{lord_in_house: {house: 4, from: lagna, houses: [12]}}, {aspects: {by: ['$malefics'], to: 'lord:4', min: 1}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 191"
   - id: grihanasa_192
-    name: "Grihanasa yoga"
+    name: "Grihanasa yoga (navāṃśa lord in the 12th)"
     category: bhava
-    rule: "The lord of the navamsha sign occupied by the 4th lord is in the 12th"
+    rule: "The lord of the navāṃśa sign occupied by the 4th lord is in the 12th house"
     when: {any_of: [{all_of: [{in_sign: {graha: lagna, signs: [aries]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: moon, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [taurus]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: sun, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: sun, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: sun, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: sun, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: sun, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: sun, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: sun, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [gemini]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [cancer]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [leo]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [virgo]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [libra]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [scorpio]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [sagittarius]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [capricorn]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mars, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [aquarius]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: venus, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}, {all_of: [{in_sign: {graha: lagna, signs: [pisces]}}, {any_of: [{all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [leo]}}}}, {in_house: {graha: sun, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [cancer]}}}}, {in_house: {graha: moon, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [aries, scorpio]}}}}, {in_house: {graha: mars, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [gemini, virgo]}}}}, {in_house: {graha: mercury, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [sagittarius, pisces]}}}}, {in_house: {graha: jupiter, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [taurus, libra]}}}}, {in_house: {graha: venus, from: lagna, houses: [12]}}]}, {all_of: [{varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [capricorn, aquarius]}}}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}]}]}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 192"
-    note: "Written per lagna sign so that the D1 4th lord is named directly in the navamsha test"
   - id: guhyaroga
     name: "Guhyaroga yoga"
     category: arishta
-    rule: "In the navamsha, the Moon is in Cancer or Scorpio together with a malefic"
+    rule: "In the navāṃśa, the Moon is in Cancer or Scorpio together with a malefic"
     when: {varga: {division: 9, condition: {all_of: [{in_sign: {graha: moon, signs: [cancer, scorpio]}}, {count: {grahas: ['$malefics'], from: moon, houses: [1], min: 1}}]}}}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 284"
-    note: "The conjunction with malefics is read in the navamsha; a rasi-chart conjunction reading is not encoded"
+    note: "The Moon's company of malefics is read in the navāṃśa, where it occupies Cancer or Scorpio; one malefic is enough"
   - id: jada
     name: "Jada yoga"
     category: bhava
-    rule: "The 2nd lord is with malefics in the 10th"
+    rule: "The 2nd lord is with a malefic in the 10th"
     when: {all_of: [{lord_in_house: {house: 2, from: lagna, houses: [10]}}, {count: {grahas: ['$malefics'], from: 'lord:2', houses: [1], min: 1}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 158"
-    note: "The alternative branch (Sun and Mandi in the 2nd) needs Mandi and is not encoded"
+    note: "One malefic is enough"
+  - id: jada_mandi
+    name: "Jada yoga (Sun and Māndi in the 2nd)"
+    category: bhava
+    rule: "The Sun and Māndi occupy the 2nd"
+    when: {in_house: {graha: sun, from: lagna, houses: [2]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 158"
+    partial: "Māndi (an upagraha) in the 2nd with the Sun"
+  - id: galakarna
+    name: "Galakarna yoga (Rāhu and Māndi in the 3rd)"
+    category: arishta
+    rule: "Rāhu and Māndi occupy the 3rd"
+    when: {in_house: {graha: rahu, from: lagna, houses: [3]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 264"
+    partial: "Māndi (an upagraha) in the 3rd with Rāhu"
+  - id: galakarna_mars
+    name: "Galakarna yoga (Mars in the 3rd)"
+    category: arishta
+    rule: "Mars occupies the 3rd in the Preta Puriha ṣaṣṭyaṃśa"
+    when: {in_house: {graha: mars, from: lagna, houses: [3]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 264"
+    partial: "Mars in the Preta Puriha ṣaṣṭyaṃśa (a named sixtieth part of its sign)"
   - id: jananatpurvam_pitru_marana
     name: "Jananatpurvam Pitru Marana yoga"
     category: arishta

@@ -1,6 +1,6 @@
 yogas:
   - id: maharaja_bnn
-    name: "Maharaja yoga (BNN)"
+    name: "Maharaja yoga (exalted Sun with Jupiter and Ketu)"
     category: "bnn"
     rule: "Sun exalted and in the same sign as Jupiter and Ketu"
     when: {all_of: [{dignity: {graha: sun, any_of: [exalted]}}, {same_sign: [sun, jupiter, ketu]}]}
@@ -9,7 +9,7 @@ yogas:
     name: "Makuta yoga"
     category: "career"
     rule: "Jupiter in the 9th from the 9th lord, a benefic in the 9th from Jupiter, and Saturn in the 10th from the lagna"
-    when: {all_of: [{in_house: {graha: jupiter, from: 'lord:9', houses: [9]}}, {count: {grahas: [$benefics], from: jupiter, houses: [9], min: 1}}, {in_house: {graha: saturn, from: lagna, houses: [10]}}]}
+    when: {all_of: [{in_house: {graha: jupiter, from: 'lord:9', houses: [9]}}, {in_house: {graha: 'lord:9', from: jupiter, houses: [5]}}, {count: {grahas: [$benefics], from: jupiter, houses: [9], min: 1}}, {in_house: {graha: saturn, from: lagna, houses: [10]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 56; Astrology Group Discussion & Study, Important Yogas, row 77"
   - id: mala_nabhasa
     name: "Mala yoga (Nabhasa)"
@@ -17,39 +17,46 @@ yogas:
     rule: "Natural benefics occupy three of the four angular houses"
     when: {any_of: [{all_of: [{count: {grahas: [$benefics], from: lagna, houses: [1], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [4], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [7], min: 1}}]}, {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [1], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [4], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [10], min: 1}}]}, {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [1], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [7], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [10], min: 1}}]}, {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [4], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [7], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [10], min: 1}}]}]}
     source: "Astrology Group Discussion & Study, Important Yogas, row 21"
-    note: "The check of the remaining angle for malefic interference is not tested"
+    note: "Three different angles must each hold a benefic; benefics crowded into one angle count once. A malefic in the fourth angle does not prevent the yoga; the definition asks only that its interference be weighed"
   - id: srik_raman
     name: "Srik yoga"
     category: "nabhasa"
     rule: "All natural benefics occupy angular houses"
     when: {all_in: {grahas: [$benefics], from: lagna, houses: [1, 4, 7, 10]}}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 101"
+    note: "The benefics are Jupiter, Venus, Mercury and the Moon when waxing; a waning Moon is not required in an angle"
   - id: mana_moksha_atma_gnana_bnn
-    name: "Mana Moksha Atma Gnana yoga (BNN)"
+    name: "Mana Moksha Atma Gnana yoga"
     category: "spiritual"
     rule: "Venus connected to Sun, Sun to Moon and Moon to Ketu, or Venus to Ketu, Ketu to Sun and Sun to Moon (by trine, 2/12 or 7th sign, or conjunction)"
-    when: {any_of: [{all_of: [{in_house: {graha: sun, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{in_house: {graha: ketu, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}]}
+    when: {any_of: [{all_of: [{in_house: {graha: venus, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{in_house: {graha: venus, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 65, pp. 95-96"
   - id: marud
     name: "Marud yoga"
     category: "other"
     rule: "Jupiter 5th or 9th from Venus, Moon 5th from Jupiter, and the Sun in an angle from the Moon"
-    when: {all_of: [{in_house: {graha: jupiter, from: venus, houses: [5, 9]}}, {in_house: {graha: moon, from: jupiter, houses: [5]}}, {in_house: {graha: sun, from: moon, houses: [1, 4, 7, 10]}}]}
+    when: {all_of: [{in_house: {graha: jupiter, from: venus, houses: [5, 9]}}, {in_house: {graha: venus, from: jupiter, houses: [5, 9]}}, {in_house: {graha: moon, from: jupiter, houses: [5]}}, {in_house: {graha: sun, from: moon, houses: [1, 4, 7, 10]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 160"
   - id: matru_sneha
     name: "Matru Sneha yoga"
     category: "bhava"
-    rule: "The 1st and 4th houses share a ruler, or the 4th lord is a temporary friend of the lagna lord, or both lords receive benefic aspects"
-    when: {any_of: [{in_sign: {graha: lagna, signs: [gemini, sagittarius]}}, {in_house: {graha: 'lord:4', from: 'lord:1', houses: [2, 3, 4, 10, 11, 12]}}, {all_of: [{aspects: {by: [$benefics], to: 'lord:1', min: 1, or_conjunct: false}}, {aspects: {by: [$benefics], to: 'lord:4', min: 1, or_conjunct: false}}]}]}
+    rule: "The 1st and 4th houses share a ruler, or their lords are natural friends of each other or temporary friends, or both lords receive benefic aspects"
+    when: {any_of: [{in_sign: {graha: lagna, signs: [gemini, sagittarius]}}, {in_sign: {graha: lagna, signs: [leo, libra, aquarius]}}, {all_of: [{in_house: {graha: 'lord:4', from: 'lord:1', houses: [2, 3, 4, 10, 11, 12]}}, {in_house: {graha: 'lord:1', from: 'lord:4', houses: [2, 3, 4, 10, 11, 12]}}]}, {all_of: [{aspects: {by: [$benefics], to: 'lord:1', min: 1, or_conjunct: false}}, {aspects: {by: [$benefics], to: 'lord:4', min: 1, or_conjunct: false}}]}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 208"
-    note: "Natural friendship between the two lords is not tested; only temporary (positional) friendship is"
+    note: "Natural friends means each lord counts the other a friend, which holds only for Leo, Libra and Aquarius rising (Sun-Mars, Venus-Saturn); temporary friends are lords in the 2nd, 3rd, 4th, 10th, 11th or 12th from each other"
   - id: matrudeerghayur_196
-    name: "Matrudeerghayur yoga (no. 196)"
+    name: "Matrudeerghayur yoga (4th lord exalted)"
     category: "bhava"
-    rule: "A benefic in the 4th and the 4th lord exalted"
-    when: {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [4], min: 1}}, {lord_dignity: {house: 4, from: lagna, any_of: [exalted]}}]}
+    rule: "A benefic in the 4th, the 4th lord exalted, and the Moon strong"
+    when: {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [4], min: 1}}, {lord_dignity: {house: 4, from: lagna, any_of: [exalted]}}, {strong: {graha: moon}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 196"
-    note: "Moon's strength is not tested; no. 197 (the 4th lord's navamsha ruler angular from lagna and Moon) is not encoded"
+  - id: matrudeerghayur_navamsha
+    name: "Matrudeerghayur yoga (navāṃśa lord of the 4th lord)"
+    category: "bhava"
+    rule: "The navāṃśa lord of the 4th lord is strong and in an angle from both the lagna and the Moon"
+    when: {all_of: [{strong: {graha: 'navamsha_lord:lord:4'}}, {in_house: {graha: 'navamsha_lord:lord:4', from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: 'navamsha_lord:lord:4', from: moon, houses: [1, 4, 7, 10]}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 197"
+    note: "When that navāṃśa lord is the Moon itself, only its angle from the lagna can be counted"
   - id: matrumooladdhana
     name: "Matrumooladdhana yoga"
     category: "dhana"
@@ -57,13 +64,14 @@ yogas:
     when: {any_of: [{same_sign: ['lord:2', 'lord:4']}, {aspects: {by: ['lord:4'], to: 'lord:2', min: 1, or_conjunct: false}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 138"
   - id: matsya
-    name: "Matsya yoga"
+    name: "Matsya yoga (benefics in the lagna and 9th)"
     category: "learning"
     rule: "Benefics in the 1st and 9th, the 5th occupied, and malefics in the 4th and 8th"
     when: {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [1], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [9], min: 1}}, {occupied: {from: lagna, houses: [5], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [4], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [8], min: 1}}]}
     source: "Astrology Group Discussion & Study, Important Yogas, row 65"
+    note: "Any graha may occupy the 5th"
   - id: matsya_raman
-    name: "Matsya yoga (Raman)"
+    name: "Matsya yoga (malefics in the lagna and 9th)"
     category: "learning"
     rule: "Malefics in the lagna and the 9th, both a benefic and a malefic in the 5th, and malefics in the 4th and 8th"
     when: {all_of: [{count: {grahas: [$malefics], from: lagna, houses: [1], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [9], min: 1}}, {count: {grahas: [$benefics], from: lagna, houses: [5], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [5], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [4], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [8], min: 1}}]}
@@ -74,39 +82,53 @@ yogas:
     rule: "The 10th lord in an angle or trine with four other grahas in the same sign"
     when: {all_of: [{lord_in_house: {house: 10, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {count: {grahas: [$seven], from: 'lord:10', houses: [1], min: 4}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, ch. 27"
-    note: "The alternative (the end of a benefic-owned sign rising with Jupiter angular or trinal) is not encoded because the end of the sign is not quantified"
+    note: "The four others are counted among the seven grahas; the nodes are not counted"
+  - id: pravrajya_benefic_sign_end
+    name: "Moksha / ascetic yoga (end of a benefic sign rising)"
+    category: "spiritual"
+    rule: "The end of a sign of Mercury, Jupiter or Venus rising, with Jupiter in an angle or trine"
+    when: {all_of: [{in_sign: {graha: lagna, signs: [taurus, gemini, virgo, libra, sagittarius, pisces]}}, {in_house: {graha: jupiter, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}]}
+    source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 27.1"
+    note: "Benefic signs are taken as those of Mercury, Jupiter and Venus"
+    partial: "whether the rising degree is at the end of the sign; how near the end is not stated"
   - id: monk_or_nun_bnn
-    name: "Monk or Nun yoga (BNN)"
+    name: "Monk or Nun yoga (Saturn, Moon, Ketu)"
     category: "bnn"
     rule: "Saturn connected to the Moon and the Moon to Ketu (trine, 2/12 or 7th sign, or conjunction)"
-    when: {all_of: [{in_house: {graha: moon, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}
+    when: {all_of: [{in_house: {graha: saturn, from: moon, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 27"
   - id: nun_bnn_p55
-    name: "Nun yoga (BNN, Saturn-Venus-Ketu)"
+    name: "Nun yoga (Saturn, Venus, Ketu)"
     category: "bnn"
     rule: "Saturn connected to Venus and Venus to Ketu (trine, 2/12 or 7th sign, or conjunction)"
-    when: {all_of: [{in_house: {graha: venus, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
+    when: {all_of: [{in_house: {graha: saturn, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, printed p. 55"
   - id: mridanga
     name: "Mridanga yoga"
     category: "raja"
-    rule: "A graha in its own or exaltation sign in an angle or trine"
-    when: {for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [own, moolatrikona, exalted]}}, {in_house: {graha: $g, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}]}}}
+    rule: "A graha in its own, mūlatrikoṇa or exaltation sign in an angle or trine from the lagna, and the lagna lord strong"
+    when: {all_of: [{for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [own, moolatrikona, exalted]}}, {in_house: {graha: $g, from: lagna, houses: [1, 4, 5, 7, 9, 10]}}]}}}, {strong: {graha: "lord:1"}}]}
     source: "Astrology Group Discussion & Study, Important Yogas, row 63"
-    note: "The workbook does not say how many grahas; one is enough here. The strong lagna lord is not tested. Raman no. 46 (navamsha ruler of an exalted graha) is not encoded"
+    note: "One such graha is enough; the definition names grahas without a number"
+  - id: mridanga_navamsha
+    name: "Mridanga yoga (navāṃśa lord)"
+    category: "raja"
+    rule: "The navāṃśa lord of an exalted graha in an angle or trine from the lagna, in a friend's, its own or its exaltation sign, and the lagna lord strong"
+    when: {all_of: [{for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [exalted]}}, {in_house: {graha: "navamsha_lord:$g", from: lagna, houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {graha: "navamsha_lord:$g", any_of: [exalted, moolatrikona, own, friend]}}]}}}, {strong: {graha: "lord:1"}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 46"
   - id: mullu_bnn
-    name: "Mullu (Thorn) yoga (BNN)"
+    name: "Mullu (Thorn) yoga"
     category: "bnn"
     rule: "Mars connected to Ketu (trine, 2/12 or 7th sign, or conjunction)"
-    when: {all_of: [{in_house: {graha: ketu, from: mars, houses: [1, 2, 5, 7, 9, 12]}}]}
+    when: {all_of: [{in_house: {graha: ketu, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mars, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 8"
   - id: musala_twelfth_phaladipika
     name: "Musala yoga (12th house)"
     category: "bhava"
-    rule: "The 12th occupied or aspected by a benefic, and its lord not combust and in its own or exaltation sign"
-    when: {all_of: [{any_of: [{count: {grahas: [$benefics], from: lagna, houses: [12], min: 1}}, {aspects: {by: [$benefics], to: 'house:12', min: 1, or_conjunct: false}}]}, {not: {combust: {graha: 'lord:12'}}}, {lord_dignity: {house: 12, from: lagna, any_of: [own, moolatrikona, exalted]}}]}
+    rule: "The 12th occupied or aspected by a benefic, and its lord not combust, in its own or exaltation sign, in a house other than the 6th, 8th or 12th"
+    when: {all_of: [{any_of: [{count: {grahas: [$benefics], from: lagna, houses: [12], min: 1}}, {aspects: {by: [$benefics], to: 'house:12', min: 1, or_conjunct: false}}]}, {not: {combust: {graha: 'lord:12'}}}, {lord_dignity: {house: 12, from: lagna, any_of: [own, moolatrikona, exalted]}}, {lord_in_house: {house: 12, from: lagna, houses: [1, 2, 3, 4, 5, 7, 9, 10, 11]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.44, 56 (house 12)"
-    note: "The 'favourable house' for the lord is not specified and is not tested"
+    note: "An auspicious house is any but the 6th, 8th and 12th, the book's own definition; mūlatrikoṇa counts as its own sign"
   - id: musala_nabhasa
     name: "Musala yoga (Nabhasa)"
     category: "nabhasa"
@@ -128,45 +150,73 @@ yogas:
   - id: nava_panchama
     name: "Nava Panchama yoga"
     category: "raja"
-    rule: "The 9th lord in the 5th or 9th from the 5th lord (mutual trine)"
-    when: {in_house: {graha: 'lord:9', from: 'lord:5', houses: [5, 9]}}
+    rule: "The 5th and 9th lords in mutual 5th/9th signs"
+    when: {all_of: [{in_house: {graha: 'lord:9', from: 'lord:5', houses: [5, 9]}}, {in_house: {graha: 'lord:5', from: 'lord:9', houses: [5, 9]}}]}
     source: "Astrology Group Discussion & Study, Important Yogas, row 187"
-    note: "The worksheet's 'relationship' is read as the mutual 5th/9th placement; conjunction, aspect or exchange are not tested"
+    note: "The relationship of the two lords is read as the mutual 5th/9th placement (signs of one element) that gives the yoga its name; the two lords in one sign do not form it"
   - id: neechabhanga_raja
-    name: "Neechabhanga Raja yoga"
+    name: "Neechabhanga Raja yoga (debilitation or exaltation sign lord angular)"
     category: "raja"
     rule: "A debilitated graha whose debilitation-sign lord or exaltation-sign lord is in an angle from the lagna or the Moon"
-    when: {any_of: [{all_of: [{dignity: {graha: sun, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: moon, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: mars, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: moon, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: mercury, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: jupiter, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: moon, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: venus, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: saturn, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}]}]}
-    source: "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach (dignity table); widely used cancellation test"
-    note: "Strength and activation for raja-yoga results are not tested"
+    when: {any_of: [{all_of: [{dignity: {graha: sun, any_of: [debilitated]}}, {any_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: moon, any_of: [debilitated]}}, {any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: mars, any_of: [debilitated]}}, {any_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: mercury, any_of: [debilitated]}}, {any_of: [{in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: jupiter, any_of: [debilitated]}}, {any_of: [{in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: venus, any_of: [debilitated]}}, {any_of: [{in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: saturn, any_of: [debilitated]}}, {any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}]}
+    source: "P. V. R. Narasimha Rao, Vedic Astrology: An Integrated Approach (dignity table); widely used cancellation test; Mantreswara, Phala Deepika, trans. G. S. Kapoor, 7.29"
+    note: "When the Moon is the lord that cancels, only its angle from the lagna counts, since every graha is in the 1st from itself"
   - id: neechabhanga_raja_raman
-    name: "Neechabhanga Raja yoga (Raman)"
+    name: "Neechabhanga Raja yoga (sign lord or the graha exalted there angular)"
     category: "raja"
     rule: "A debilitated graha whose sign lord, or the graha exalted in that sign, is in an angle from the lagna or the Moon"
-    when: {any_of: [{all_of: [{dignity: {graha: sun, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: moon, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: mars, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: moon, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: mercury, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: jupiter, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: venus, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: moon, houses: [1, 4, 7, 10]}}]}]}]}, {all_of: [{dignity: {graha: saturn, any_of: [debilitated]}}, {any_of: [{any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}, {any_of: [{in_house: {graha: sun, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: sun, from: moon, houses: [1, 4, 7, 10]}}]}]}]}]}
-    source: "B. V. Raman, Three Hundred Important Combinations, no. 250"
+    when: {any_of: [{all_of: [{dignity: {graha: sun, any_of: [debilitated]}}, {any_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: moon, any_of: [debilitated]}}, {any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: mars, any_of: [debilitated]}}, {any_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: mercury, any_of: [debilitated]}}, {any_of: [{in_house: {graha: jupiter, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: jupiter, any_of: [debilitated]}}, {any_of: [{in_house: {graha: saturn, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: venus, any_of: [debilitated]}}, {any_of: [{in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: moon, houses: [1, 4, 7, 10]}}]}]}, {all_of: [{dignity: {graha: saturn, any_of: [debilitated]}}, {any_of: [{in_house: {graha: mars, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: sun, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: sun, from: moon, houses: [1, 4, 7, 10]}}]}]}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 250; Mantreswara, Phala Deepika, trans. G. S. Kapoor, 7.26"
+    note: "No graha is exalted in Scorpio, so a debilitated Moon has only its sign lord Mars; when the Moon is the lord that cancels, only its angle from the lagna counts"
   - id: neechabhanga_navamsha_raman
-    name: "Neechabhanga by exalted navamsha"
+    name: "Neechabhanga Raja yoga (exalted in the navāṃśa)"
     category: "raja"
-    rule: "A graha debilitated in the rasi chart occupies its exaltation sign in the navamsha"
-    when: {for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [debilitated]}}, {varga: {division: 9, condition: {dignity: {graha: $g, any_of: [exalted]}}}}]}}}
+    rule: "A graha debilitated in the rasi chart occupies its exaltation sign in the navāṃśa"
+    when: {any_of: [{all_of: [{dignity: {graha: sun, any_of: [debilitated]}}, {varga: {division: 9, condition: {in_sign: {graha: sun, signs: [aries]}}}}]}, {all_of: [{dignity: {graha: moon, any_of: [debilitated]}}, {varga: {division: 9, condition: {in_sign: {graha: moon, signs: [taurus]}}}}]}, {all_of: [{dignity: {graha: mars, any_of: [debilitated]}}, {varga: {division: 9, condition: {in_sign: {graha: mars, signs: [capricorn]}}}}]}, {all_of: [{dignity: {graha: mercury, any_of: [debilitated]}}, {varga: {division: 9, condition: {in_sign: {graha: mercury, signs: [virgo]}}}}]}, {all_of: [{dignity: {graha: jupiter, any_of: [debilitated]}}, {varga: {division: 9, condition: {in_sign: {graha: jupiter, signs: [cancer]}}}}]}, {all_of: [{dignity: {graha: venus, any_of: [debilitated]}}, {varga: {division: 9, condition: {in_sign: {graha: venus, signs: [pisces]}}}}]}, {all_of: [{dignity: {graha: saturn, any_of: [debilitated]}}, {varga: {division: 9, condition: {in_sign: {graha: saturn, signs: [libra]}}}}]}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 252"
+  - id: neechabhanga_mutual_angle
+    name: "Neechabhanga Raja yoga (sign lords in mutual angles)"
+    category: "raja"
+    rule: "A debilitated graha whose debilitation-sign lord and exaltation-sign lord are in angles from each other"
+    when: {any_of: [{all_of: [{dignity: {graha: sun, any_of: [debilitated]}}, {in_house: {graha: venus, from: mars, houses: [1, 4, 7, 10]}}, {in_house: {graha: mars, from: venus, houses: [1, 4, 7, 10]}}]}, {all_of: [{dignity: {graha: moon, any_of: [debilitated]}}, {in_house: {graha: mars, from: venus, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: mars, houses: [1, 4, 7, 10]}}]}, {all_of: [{dignity: {graha: mars, any_of: [debilitated]}}, {in_house: {graha: moon, from: saturn, houses: [1, 4, 7, 10]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}]}, {all_of: [{dignity: {graha: mercury, any_of: [debilitated]}}, {in_house: {graha: jupiter, from: mercury, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: jupiter, houses: [1, 4, 7, 10]}}]}, {all_of: [{dignity: {graha: jupiter, any_of: [debilitated]}}, {in_house: {graha: saturn, from: moon, houses: [1, 4, 7, 10]}}, {in_house: {graha: moon, from: saturn, houses: [1, 4, 7, 10]}}]}, {all_of: [{dignity: {graha: venus, any_of: [debilitated]}}, {in_house: {graha: mercury, from: jupiter, houses: [1, 4, 7, 10]}}, {in_house: {graha: jupiter, from: mercury, houses: [1, 4, 7, 10]}}]}, {all_of: [{dignity: {graha: saturn, any_of: [debilitated]}}, {in_house: {graha: mars, from: venus, houses: [1, 4, 7, 10]}}, {in_house: {graha: venus, from: mars, houses: [1, 4, 7, 10]}}]}]}
+    source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 7.27"
+    note: "The two lords in one sign also count as mutually angular"
+  - id: neechabhanga_dispositor_aspect
+    name: "Neechabhanga Raja yoga (aspected by its sign lord)"
+    category: "raja"
+    rule: "A debilitated graha aspected by the lord of the sign it occupies"
+    when: {for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [debilitated]}}, {aspects: {by: ['dispositor:$g'], to: $g, min: 1, or_conjunct: false}}]}}}
+    source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 7.28"
+    note: "An aspect is required; the sign lord joining the debilitated graha does not count"
+  - id: neechabhanga_debilitated_angular
+    name: "Neechabhanga Raja yoga (debilitated graha angular)"
+    category: "raja"
+    rule: "A debilitated graha itself in an angle from the lagna or the Moon"
+    when: {any_of: [{for_each_graha: {grahas: [sun, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [debilitated]}}, {any_of: [{in_house: {graha: $g, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: $g, from: moon, houses: [1, 4, 7, 10]}}]}]}}}, {all_of: [{dignity: {graha: moon, any_of: [debilitated]}}, {in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}]}]}
+    source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 7.30"
+    note: "A debilitated Moon counts only when angular from the lagna"
   - id: nishkapata_205
-    name: "Nishkapata yoga (no. 205)"
+    name: "Nishkapata yoga (the 4th house)"
     category: "bhava"
     rule: "The 4th is a sign of a natural benefic, or holds a benefic, or holds a graha in a friendly, own or exaltation sign"
     when: {any_of: [{in_sign: {graha: lagna, signs: [aquarius, pisces, gemini, cancer, virgo, sagittarius]}}, {count: {grahas: [$benefics], from: lagna, houses: [4], min: 1}}, {for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{in_house: {graha: $g, from: lagna, houses: [4]}}, {dignity: {graha: $g, any_of: [friend, own, moolatrikona, exalted]}}]}}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 205"
     note: "Benefic signs are taken as those of Mercury, Jupiter and Venus; the Moon's sign Cancer is not counted"
   - id: nishkapata_206
-    name: "Nishkapata yoga (no. 206)"
+    name: "Nishkapata yoga (lagna lord in the 4th)"
     category: "bhava"
     rule: "The lagna lord in the 4th, conjoined with or aspected by a benefic"
     when: {all_of: [{lord_in_house: {house: 1, from: lagna, houses: [4]}}, {aspects: {by: [$benefics], to: 'lord:1', min: 1, or_conjunct: true}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 206"
-    note: "The alternative of Parvata or Uttama vargamsha grade is not tested"
+  - id: nishkapata_vargamsha
+    name: "Nishkapata yoga (lagna lord in the 4th, divisional grade)"
+    category: "bhava"
+    rule: "The lagna lord in the 4th, attaining the Parvata or Uttama divisional grade"
+    when: {lord_in_house: {house: 1, from: lagna, houses: [4]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 206"
+    partial: "whether the lagna lord attains the Parvata or Uttama grade (own or exaltation in several divisional charts), which is not computed"
   - id: padma_bnn
-    name: "Padma yoga (BNN)"
+    name: "Padma yoga (Venus and Ketu in water signs)"
     category: "bnn"
     rule: "Venus and Ketu both in water signs"
     when: {all_of: [{in_sign: {graha: venus, kinds: [water]}}, {in_sign: {graha: ketu, kinds: [water]}}]}
@@ -177,49 +227,58 @@ yogas:
     rule: "Malefics (not Moon or nodes) in both the 2nd and 12th from the Sun, with no benefic there"
     when: {all_of: [{count: {grahas: [mars, saturn], from: sun, houses: [2], min: 1}}, {count: {grahas: [mars, saturn], from: sun, houses: [12], min: 1}}, {count: {grahas: [mercury, jupiter, venus], from: sun, houses: [2, 12], min: 0, max: 0}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.13"
-    note: "The homogeneous malefic case is encoded; mixed flanks are left out"
+    note: "Only Mars and Saturn count; a flank shared with Mercury, Jupiter or Venus does not form it"
   - id: papa_vasi
     name: "Papa Vasi yoga"
     category: "solar"
     rule: "Malefics (not Moon or nodes) in the 12th from the Sun, with no benefic there"
     when: {all_of: [{count: {grahas: [mars, saturn], from: sun, houses: [12], min: 1}}, {count: {grahas: [mercury, jupiter, venus], from: sun, houses: [12], min: 0, max: 0}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.13"
-    note: "The homogeneous malefic case is encoded"
+    note: "Only Mars and Saturn count; the 12th from the Sun shared with Mercury, Jupiter or Venus does not form it"
   - id: papa_vesi
     name: "Papa Vesi yoga"
     category: "solar"
     rule: "Malefics (not Moon or nodes) in the 2nd from the Sun, with no benefic there"
     when: {all_of: [{count: {grahas: [mars, saturn], from: sun, houses: [2], min: 1}}, {count: {grahas: [mercury, jupiter, venus], from: sun, houses: [2], min: 0, max: 0}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.13"
-    note: "The homogeneous malefic case is encoded"
+    note: "Only Mars and Saturn count; the 2nd from the Sun shared with Mercury, Jupiter or Venus does not form it"
   - id: parakrama
     name: "Parakrama yoga"
     category: "other"
-    rule: "The 3rd lord conjoined with or aspected by a benefic, and Mars in a sign of a natural benefic"
-    when: {all_of: [{aspects: {by: [$benefics], to: 'lord:3', min: 1, or_conjunct: true}}, {in_sign: {graha: mars, signs: [taurus, gemini, virgo, libra, sagittarius, pisces]}}]}
+    rule: "The 3rd lord in a benefic's navāṃśa and conjoined with or aspected by a benefic, and Mars in a sign of a natural benefic"
+    when: {all_of: [{for_each_graha: {grahas: ['lord:3'], condition: {varga: {division: 9, condition: {in_sign: {graha: $g, signs: [taurus, gemini, virgo, libra, sagittarius, pisces]}}}}}}, {aspects: {by: [$benefics], to: 'lord:3', min: 1, or_conjunct: true}}, {in_sign: {graha: mars, signs: [taurus, gemini, virgo, libra, sagittarius, pisces]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 182"
-    note: "The 3rd lord's benefic navamsha is not tested; benefic signs are those of Mercury, Jupiter and Venus"
+    note: "Benefic signs, in the rasi and the navāṃśa, are those of Mercury, Jupiter and Venus"
+  - id: parihasaka
+    name: "Parihasaka yoga"
+    category: "other"
+    rule: "The navāṃśa lord of the Sun in the 2nd, attaining Vaiśeṣikāṃśa"
+    when: {in_house: {graha: 'navamsha_lord:sun', from: lagna, houses: [2]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 156"
+    partial: "whether the navāṃśa lord of the Sun attains Vaiśeṣikāṃśa (own or exaltation in several divisional charts), which is not computed"
   - id: parijata_eleventh_phaladipika
     name: "Parijata yoga (11th house)"
     category: "bhava"
-    rule: "The 11th occupied or aspected by a benefic, and its lord not combust and in its own or exaltation sign"
-    when: {all_of: [{any_of: [{count: {grahas: [$benefics], from: lagna, houses: [11], min: 1}}, {aspects: {by: [$benefics], to: 'house:11', min: 1, or_conjunct: false}}]}, {not: {combust: {graha: 'lord:11'}}}, {lord_dignity: {house: 11, from: lagna, any_of: [own, moolatrikona, exalted]}}]}
+    rule: "The 11th occupied or aspected by a benefic, and its lord not combust, in its own or exaltation sign, in a house other than the 6th, 8th or 12th"
+    when: {all_of: [{any_of: [{count: {grahas: [$benefics], from: lagna, houses: [11], min: 1}}, {aspects: {by: [$benefics], to: 'house:11', min: 1, or_conjunct: false}}]}, {not: {combust: {graha: 'lord:11'}}}, {lord_dignity: {house: 11, from: lagna, any_of: [own, moolatrikona, exalted]}}, {lord_in_house: {house: 11, from: lagna, houses: [1, 2, 3, 4, 5, 7, 9, 10, 11]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.44, 55 (house 11)"
-    note: "The 'favourable house' for the lord is not specified and is not tested"
+    note: "An auspicious house is any but the 6th, 8th and 12th, the book's own definition; mūlatrikoṇa counts as its own sign"
   - id: parvata
-    name: "Parvata yoga"
+    name: "Parvata yoga (angles, 7th and 8th free of malefics)"
     category: "raja"
     rule: "Benefics in the angles with no malefic there, and the 7th and 8th empty or holding only benefics"
     when: {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [1, 4, 7, 10], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [1, 4, 7, 10], min: 0, max: 0}}, {count: {grahas: [$malefics], from: lagna, houses: [8], min: 0, max: 0}}]}
     source: "Astrology Group Discussion & Study, Important Yogas, row 54"
+    note: "At least one angle must hold a benefic, and the occupied angles hold benefics only"
   - id: parvata_raman
-    name: "Parvata yoga (Raman)"
+    name: "Parvata yoga (6th and 8th free of malefics)"
     category: "raja"
     rule: "Benefics in the angles, and the 6th and 8th empty or holding only benefics"
     when: {all_of: [{count: {grahas: [$benefics], from: lagna, houses: [1, 4, 7, 10], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [6, 8], min: 0, max: 0}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 14"
+    note: "One benefic in an angle is enough; a malefic also in an angle does not prevent it"
   - id: parvata_phaladipika
-    name: "Parvata yoga (Phaladipika)"
+    name: "Parvata yoga (dispositor of the lagna lord)"
     category: "raja"
     rule: "The dispositor of the lagna lord in its own or exaltation sign in an angle or trine"
     when: {all_of: [{dignity: {graha: 'dispositor:lord:1', any_of: [own, moolatrikona, exalted]}}, {in_house: {graha: 'dispositor:lord:1', from: lagna, houses: [1, 4, 5, 7, 9, 10]}}]}
@@ -230,38 +289,40 @@ yogas:
     rule: "The seven grahas occupy exactly five signs"
     when: {sign_count: {grahas: [$seven], min: 5, max: 5}}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 93; Astrology Group Discussion & Study, Important Yogas, row 27; Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.39-41"
+    note: "The nodes are not counted. When a more specific Nabhasa figure also forms, it takes precedence over this count; that precedence is not applied"
 doshas:
   - id: matibhramana_291
-    name: "Matibhramana yoga (no. 291)"
+    name: "Matibhramana yoga (Jupiter rising, Mars in the 7th)"
     category: "arishta"
     rule: "Jupiter in the lagna and Mars in the 7th"
     when: {all_of: [{in_house: {graha: jupiter, from: lagna, houses: [1]}}, {in_house: {graha: mars, from: lagna, houses: [7]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 291"
   - id: matibhramana_292
-    name: "Matibhramana yoga (no. 292)"
+    name: "Matibhramana yoga (Saturn rising, Mars in a trine or the 7th)"
     category: "arishta"
     rule: "Saturn in the lagna and Mars in the 5th, 7th or 9th"
     when: {all_of: [{in_house: {graha: saturn, from: lagna, houses: [1]}}, {in_house: {graha: mars, from: lagna, houses: [5, 7, 9]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 292"
   - id: matibhramana_293
-    name: "Matibhramana yoga (no. 293)"
+    name: "Matibhramana yoga (waning Moon with Saturn in the 12th)"
     category: "arishta"
     rule: "A waning Moon with Saturn in the 12th"
     when: {all_of: [{paksha: {waxing: false}}, {in_house: {graha: moon, from: lagna, houses: [12]}}, {in_house: {graha: saturn, from: lagna, houses: [12]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 293"
   - id: matibhramana_294
-    name: "Matibhramana yoga (no. 294)"
+    name: "Matibhramana yoga (Moon and Mercury angular)"
     category: "arishta"
     rule: "Moon and Mercury in angles, each conjoined with or aspected by another graha"
     when: {all_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}, {in_house: {graha: mercury, from: lagna, houses: [1, 4, 7, 10]}}, {aspects: {by: [sun, mars, mercury, jupiter, venus, saturn, rahu, ketu], to: moon, min: 1, or_conjunct: true}}, {aspects: {by: [sun, moon, mars, jupiter, venus, saturn, rahu, ketu], to: mercury, min: 1, or_conjunct: true}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 294"
-    note: "The wording leaves open whether one or both receive the contact; both are required here"
+    note: "Both the Moon and Mercury must receive a conjunction or aspect; each may receive it from the other"
   - id: matru_satrutwa
     name: "Matru Satrutwa yoga"
     category: "dosha"
     rule: "Mercury rules both the lagna and the 4th (Gemini rising) and is conjoined with or aspected by a malefic"
     when: {all_of: [{in_sign: {graha: lagna, signs: [gemini]}}, {aspects: {by: [$malefics], to: mercury, min: 1, or_conjunct: true}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 207"
+    note: "The Sun counts as a malefic companion"
   - id: matrugami
     name: "Matrugami yoga"
     category: "dosha"
@@ -269,12 +330,19 @@ doshas:
     when: {all_of: [{any_of: [{all_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 10]}}, {aspects: {by: [$malefics], to: moon, min: 1, or_conjunct: true}}]}, {all_of: [{in_house: {graha: venus, from: lagna, houses: [1, 4, 7, 10]}}, {aspects: {by: [$malefics], to: venus, min: 1, or_conjunct: true}}]}]}, {count: {grahas: [$malefics], from: lagna, houses: [4], min: 1}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 200"
   - id: matrunasa_198
-    name: "Matrunasa yoga (no. 198)"
+    name: "Matrunasa yoga (afflicted Moon)"
     category: "arishta"
     rule: "The Moon hemmed in by malefics, or conjoined with or aspected by a malefic"
     when: {any_of: [{all_of: [{count: {grahas: [$malefics], from: moon, houses: [2], min: 1}}, {count: {grahas: [$malefics], from: moon, houses: [12], min: 1}}]}, {aspects: {by: [$malefics], to: moon, min: 1, or_conjunct: true}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 198"
-    note: "No. 199 (a two-step navamsha-ruler chain ending in a dusthana) is not encoded"
+    note: "One malefic joining or aspecting the Moon is enough; hemming needs a malefic in both the 2nd and the 12th from the Moon"
+  - id: matrunasa_navamsha_chain
+    name: "Matrunasa yoga (navāṃśa lord chain)"
+    category: "arishta"
+    rule: "The navāṃśa lord of the 4th lord's navāṃśa lord occupies the 6th, 8th or 12th"
+    when: {in_house: {graha: 'navamsha_lord:navamsha_lord:lord:4', from: lagna, houses: [6, 8, 12]}}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 199"
+    note: "The house is counted from the lagna in the rasi chart"
   - id: matrusapa_sutakshaya
     name: "Matrusapa Sutakshaya yoga"
     category: "progeny"
@@ -285,77 +353,95 @@ doshas:
     name: "Mooka yoga"
     category: "dosha"
     rule: "The 2nd lord with Jupiter in the 8th"
-    when: {all_of: [{in_house: {graha: 'lord:2', from: lagna, houses: [8]}}, {in_house: {graha: jupiter, from: lagna, houses: [8]}}]}
+    when: {all_of: [{in_house: {graha: 'lord:2', from: lagna, houses: [8]}}, {in_house: {graha: jupiter, from: lagna, houses: [8]}}, {not: {in_sign: {graha: lagna, signs: [scorpio, aquarius]}}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 163"
+    note: "The 2nd lord must be a graha other than Jupiter, so Scorpio and Aquarius rising cannot form it"
   - id: mriti_phaladipika
     name: "Mriti yoga"
     category: "dosha"
-    rule: "The 3rd house occupied or aspected by a malefic, or the 3rd lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [3], min: 1}}, {aspects: {by: [$malefics], to: 'house:3', min: 1, or_conjunct: false}}, {lord_in_house: {house: 3, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 3rd house occupied or aspected by a malefic, and the 3rd lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [3], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:3", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 3, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.60"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: mrityubhaga_moon
     name: "Mrityubhaga (Moon)"
     category: "arishta"
     rule: "The Moon at its listed sensitive degree for its sign"
     when: {any_of: [{all_of: [{in_sign: {graha: moon, signs: [aries]}}, {degrees: {graha: moon, min: 26, max: 27}}]}, {all_of: [{in_sign: {graha: moon, signs: [taurus]}}, {degrees: {graha: moon, min: 12, max: 13}}]}, {all_of: [{in_sign: {graha: moon, signs: [gemini]}}, {degrees: {graha: moon, min: 13, max: 14}}]}, {all_of: [{in_sign: {graha: moon, signs: [cancer]}}, {degrees: {graha: moon, min: 25, max: 26}}]}, {all_of: [{in_sign: {graha: moon, signs: [leo]}}, {degrees: {graha: moon, min: 24, max: 25}}]}, {all_of: [{in_sign: {graha: moon, signs: [virgo]}}, {degrees: {graha: moon, min: 11, max: 12}}]}, {all_of: [{in_sign: {graha: moon, signs: [libra]}}, {degrees: {graha: moon, min: 26, max: 27}}]}, {all_of: [{in_sign: {graha: moon, signs: [scorpio]}}, {degrees: {graha: moon, min: 14, max: 15}}]}, {all_of: [{in_sign: {graha: moon, signs: [sagittarius]}}, {degrees: {graha: moon, min: 13, max: 14}}]}, {all_of: [{in_sign: {graha: moon, signs: [capricorn]}}, {degrees: {graha: moon, min: 25, max: 26}}]}, {all_of: [{in_sign: {graha: moon, signs: [aquarius]}}, {degrees: {graha: moon, min: 5, max: 6}}]}, {all_of: [{in_sign: {graha: moon, signs: [pisces]}}, {degrees: {graha: moon, min: 12, max: 13}}]}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, ch. 13"
-    note: "Each listed degree d is taken as d to d+1 degrees; verse 9's angular or 8th-house addition and the exceptions are not tested"
+    note: "Each listed degree d is taken as d to d+1 degrees; the stated exceptions (birth by day, a benefic aspect and others) are not applied"
+  - id: mrityubhaga_moon_angular
+    name: "Mrityubhaga (Moon, angular or 8th)"
+    category: "arishta"
+    rule: "The Moon at its listed sensitive degree for its sign and in an angle or the 8th from the lagna"
+    when: {all_of: [{in_house: {graha: moon, from: lagna, houses: [1, 4, 7, 8, 10]}}, {any_of: [{all_of: [{in_sign: {graha: moon, signs: [aries]}}, {degrees: {graha: moon, min: 26, max: 27}}]}, {all_of: [{in_sign: {graha: moon, signs: [taurus]}}, {degrees: {graha: moon, min: 12, max: 13}}]}, {all_of: [{in_sign: {graha: moon, signs: [gemini]}}, {degrees: {graha: moon, min: 13, max: 14}}]}, {all_of: [{in_sign: {graha: moon, signs: [cancer]}}, {degrees: {graha: moon, min: 25, max: 26}}]}, {all_of: [{in_sign: {graha: moon, signs: [leo]}}, {degrees: {graha: moon, min: 24, max: 25}}]}, {all_of: [{in_sign: {graha: moon, signs: [virgo]}}, {degrees: {graha: moon, min: 11, max: 12}}]}, {all_of: [{in_sign: {graha: moon, signs: [libra]}}, {degrees: {graha: moon, min: 26, max: 27}}]}, {all_of: [{in_sign: {graha: moon, signs: [scorpio]}}, {degrees: {graha: moon, min: 14, max: 15}}]}, {all_of: [{in_sign: {graha: moon, signs: [sagittarius]}}, {degrees: {graha: moon, min: 13, max: 14}}]}, {all_of: [{in_sign: {graha: moon, signs: [capricorn]}}, {degrees: {graha: moon, min: 25, max: 26}}]}, {all_of: [{in_sign: {graha: moon, signs: [aquarius]}}, {degrees: {graha: moon, min: 5, max: 6}}]}, {all_of: [{in_sign: {graha: moon, signs: [pisces]}}, {degrees: {graha: moon, min: 12, max: 13}}]}]}]}
+    source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 13.9"
+    note: "Each listed degree d is taken as d to d+1 degrees; the stated exceptions (birth by day, a benefic aspect and others) are not applied"
   - id: mrityubhaga_lagna
     name: "Mrityubhaga (ascendant)"
     category: "arishta"
     rule: "The ascendant at its listed sensitive degree for its sign"
     when: {any_of: [{all_of: [{in_sign: {graha: lagna, signs: [aries]}}, {degrees: {graha: lagna, min: 8, max: 9}}]}, {all_of: [{in_sign: {graha: lagna, signs: [taurus]}}, {degrees: {graha: lagna, min: 9, max: 10}}]}, {all_of: [{in_sign: {graha: lagna, signs: [gemini]}}, {degrees: {graha: lagna, min: 22, max: 23}}]}, {all_of: [{in_sign: {graha: lagna, signs: [cancer]}}, {degrees: {graha: lagna, min: 22, max: 23}}]}, {all_of: [{in_sign: {graha: lagna, signs: [leo]}}, {degrees: {graha: lagna, min: 25, max: 26}}]}, {all_of: [{in_sign: {graha: lagna, signs: [virgo]}}, {degrees: {graha: lagna, min: 14, max: 15}}]}, {all_of: [{in_sign: {graha: lagna, signs: [libra]}}, {degrees: {graha: lagna, min: 4, max: 5}}]}, {all_of: [{in_sign: {graha: lagna, signs: [scorpio]}}, {degrees: {graha: lagna, min: 23, max: 24}}]}, {all_of: [{in_sign: {graha: lagna, signs: [sagittarius]}}, {degrees: {graha: lagna, min: 18, max: 19}}]}, {all_of: [{in_sign: {graha: lagna, signs: [capricorn]}}, {degrees: {graha: lagna, min: 20, max: 21}}]}, {all_of: [{in_sign: {graha: lagna, signs: [aquarius]}}, {degrees: {graha: lagna, min: 21, max: 22}}]}, {all_of: [{in_sign: {graha: lagna, signs: [pisces]}}, {degrees: {graha: lagna, min: 10, max: 11}}]}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, ch. 13"
-    note: "Each listed degree d is taken as d to d+1 degrees; the chapter's exceptions are not tested"
+    note: "Each listed degree d is taken as d to d+1 degrees; the stated exceptions (birth by day, a benefic aspect and others) are not applied"
   - id: netranasa
-    name: "Netranasa yoga"
+    name: "Netranasa yoga (lords in the lagna)"
     category: "arishta"
     rule: "The 6th and 10th lords in the lagna with the 2nd lord"
     when: {all_of: [{in_house: {graha: 'lord:6', from: lagna, houses: [1]}}, {in_house: {graha: 'lord:10', from: lagna, houses: [1]}}, {in_house: {graha: 'lord:2', from: lagna, houses: [1]}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 164"
-    note: "The alternative branch (the lords in debilitated divisions) is not encoded because the division is not specified"
+  - id: netranasa_navamsha
+    name: "Netranasa yoga (lords debilitated in the navāṃśa)"
+    category: "arishta"
+    rule: "The 6th, 10th and 2nd lords all in their debilitation signs in the navāṃśa"
+    when: {all_of: [{for_each_graha: {grahas: ['lord:6'], condition: {varga: {division: 9, condition: {dignity: {graha: $g, any_of: [debilitated]}}}}}}, {for_each_graha: {grahas: ['lord:10'], condition: {varga: {division: 9, condition: {dignity: {graha: $g, any_of: [debilitated]}}}}}}, {for_each_graha: {grahas: ['lord:2'], condition: {varga: {division: 9, condition: {dignity: {graha: $g, any_of: [debilitated]}}}}}}]}
+    source: "B. V. Raman, Three Hundred Important Combinations, no. 164"
+    note: "The debilitated divisions are read as navāṃśas, and all three lords are required"
   - id: nirbhagya_phaladipika
     name: "Nirbhagya yoga"
     category: "dosha"
-    rule: "The 9th house occupied or aspected by a malefic, or the 9th lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [9], min: 1}}, {aspects: {by: [$malefics], to: 'house:9', min: 1, or_conjunct: false}}, {lord_in_house: {house: 9, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 9th house occupied or aspected by a malefic, and the 9th lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [9], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:9", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.66"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: nishturabhashi
     name: "Nishturabhashi yoga"
     category: "dosha"
     rule: "Saturn and the Moon in the same sign"
     when: {same_sign: [saturn, moon]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 296"
-    note: "Raman's qualification for Jupiter's aspect is not tested"
   - id: nisswa_phaladipika
     name: "Nisswa yoga"
     category: "dosha"
-    rule: "The 2nd house occupied or aspected by a malefic, or the 2nd lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [2], min: 1}}, {aspects: {by: [$malefics], to: 'house:2', min: 1, or_conjunct: false}}, {lord_in_house: {house: 2, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 2nd house occupied or aspected by a malefic, and the 2nd lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [2], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:2", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 2, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.59"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: padma_kala_sarpa
     name: "Padma Kala Sarpa"
     category: "dosha"
     rule: "Rahu in the 5th, Ketu in the 11th, and all seven grahas on one side of the nodal axis"
     when: {all_of: [{in_house: {graha: rahu, from: lagna, houses: [5]}}, {in_house: {graha: ketu, from: lagna, houses: [11]}}, {between_nodes: {}}]}
     source: "Future Point, Match Analysis, p. 17; B. V. Raman, Three Hundred Important Combinations, Appendix I, pp. 326-329; Balarama Pandey, Kala Sarpa Yoga Shanti"
+    note: "Either side of the axis counts"
   - id: pamara_phaladipika
     name: "Pamara yoga"
     category: "dosha"
-    rule: "The 5th house occupied or aspected by a malefic, or the 5th lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [5], min: 1}}, {aspects: {by: [$malefics], to: 'house:5', min: 1, or_conjunct: false}}, {lord_in_house: {house: 5, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 5th house occupied or aspected by a malefic, and the 5th lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [5], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:5", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 5, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.62"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: papa_kartari_lagna
     name: "Papa Kartari yoga (lagna)"
     category: "dosha"
     rule: "Malefics in both the 2nd and the 12th from the lagna"
     when: {all_of: [{count: {grahas: [$malefics], from: lagna, houses: [2], min: 1}}, {count: {grahas: [$malefics], from: lagna, houses: [12], min: 1}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.8, 11, 13"
-    note: "Encoded for the lagna as the Phaladipika reading states; the same test applies to any house or graha as reference"
+    note: "Tested around the lagna; two malefics on one flank do not form it"
   - id: parannabhojana
     name: "Parannabhojana yoga"
     category: "dosha"
-    rule: "The 2nd lord debilitated and aspected by a debilitated graha"
-    when: {all_of: [{lord_dignity: {house: 2, from: lagna, any_of: [debilitated]}}, {for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [debilitated]}}, {aspects: {by: [$g], to: 'lord:2', min: 1, or_conjunct: false}}]}}}]}
+    rule: "The 2nd lord debilitated or in an enemy's navāṃśa, and aspected by a debilitated graha"
+    when: {all_of: [{any_of: [{lord_dignity: {house: 2, from: lagna, any_of: [debilitated]}}, {for_each_graha: {grahas: ['lord:2'], condition: {varga: {division: 9, condition: {any_of: [{dignity: {graha: $g, any_of: [enemy]}}, {all_of: [{dignity: {graha: $g, any_of: [debilitated]}}, {in_sign: {graha: $g, signs: [libra, aries]}}]}]}}}}}]}, {for_each_graha: {grahas: [sun, moon, mars, mercury, jupiter, venus, saturn], condition: {all_of: [{dignity: {graha: $g, any_of: [debilitated]}}, {aspects: {by: [$g], to: 'lord:2', min: 1, or_conjunct: false}}]}}}]}
     source: "B. V. Raman, Three Hundred Important Combinations, no. 172"
-    note: "The alternative of hostile navamshas is not tested"
+    note: "An enemy's navāṃśa is one whose lord is a natural enemy of the 2nd lord (the Sun in Libra and Saturn in Aries included)"

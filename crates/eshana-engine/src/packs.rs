@@ -374,7 +374,8 @@ pub struct Matching {
 ///
 /// Wherever a graha is named, a reference may be used instead: `lagna`, `lord:N` (the lord of the Nth house from the
 /// lagna), `lord:N@moon` or `lord:N@<graha>` (counted from another point), `dispositor:<graha>` (the lord of the
-/// sign it occupies) or `karaka:atma|amatya|bhratri|matri|putra|gnati|dara` (seven-kāraka scheme). Lists of grahas
+/// sign it occupies), `navamsha_lord:<graha>` (the lord of the sign it occupies in the navāṃśa, D9) or
+/// `karaka:atma|amatya|bhratri|matri|putra|gnati|dara` (seven-kāraka scheme). Lists of grahas
 /// also take the sets `$benefics`, `$malefics` (natural; the Moon by its phase), `$seven` and `$nine`.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
@@ -487,6 +488,12 @@ pub enum Cond {
         #[serde(default)]
         or_conjunct: bool,
     },
+    /// The graha counts as strong: the engine's stated test from position (see `jyotish::strong`), for rules
+    /// that ask for a strong graha or lord.
+    Strong {
+        /// Graha.
+        graha: String,
+    },
     /// The graha is within the combustion orb of the Sun (orbs from the core pack).
     Combust {
         /// Graha.
@@ -497,6 +504,12 @@ pub enum Cond {
         /// Graha.
         graha: String,
     },
+    /// The references name different grahas (a graha holding two roles, such as Venus as the 7th lord, does not join
+    /// itself): `{distinct: ['lord:7', venus]}`.
+    Distinct(Vec<String>),
+    /// Born by day: the Sun above the horizon (on the ecliptic, between the descendant and the ascendant through the
+    /// midheaven). `{not: {daytime: {}}}` is a night birth. Needs the lagna.
+    Daytime {},
     /// The Moon waxing (Śukla pakṣa) or waning.
     Paksha {
         /// true for waxing.
@@ -635,6 +648,10 @@ pub struct YogaDef {
     /// What the condition does not test (strength, cancellation, a judgement the engine leaves to the reader).
     #[serde(default)]
     pub note: Option<String>,
+    /// Set when an essential part of the formation cannot be tested (it names that part): the conditions that are
+    /// tested can hold, but the yoga is then reported as possible, not as present.
+    #[serde(default)]
+    pub partial: Option<String>,
 }
 
 /// `yogas.yaml`.
@@ -739,6 +756,19 @@ pub fn yogas() -> &'static Yogas {
         y.doshas.extend(bank.doshas);
         y
     })
+}
+
+/// Parse a yoga pack in the built-in format and check every condition (no size limits; for tests and tools).
+///
+/// # Errors
+/// `ESH-RULES` naming the problem.
+pub fn parse_yogas(src: &str) -> Result<Yogas> {
+    let y: Yogas = serde_norway::from_str(src).map_err(|e| EshanaError::Rules(e.to_string()))?;
+    for d in y.yogas.iter().chain(&y.doshas) {
+        crate::jyotish::check_condition(&d.when)
+            .map_err(|m| EshanaError::Rules(format!("definition '{}': {m}", d.id)))?;
+    }
+    Ok(y)
 }
 
 /// A user's yoga pack (RULE-02): the `yogas.yaml` format, parsed with the same condition grammar, then checked: at

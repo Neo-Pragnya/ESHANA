@@ -27,7 +27,7 @@
   "ids": [
    "biddhi_dravya_dhoortaamsha"
   ],
-  "effect": "Rao associates it with commercial intelligence and earning through knowledge, coupled with a capacity to mislead.",
+  "effect": "Associated with commercial intelligence and earning through knowledge, coupled with a capacity to mislead.",
   "caution": "Difficulty retaining earnings and early family setbacks appear in the account.",
   "reason": ""
  },
@@ -39,7 +39,7 @@
   "ids": [
    "biddhi_dravya_vaibhava_keerthi_karma"
   ],
-  "effect": "Rao reads it as professional reputation built on knowledge and persuasive speech, with income from several sources and commercial mediation.",
+  "effect": "Read as professional reputation built on knowledge and persuasive speech, with income from several sources and commercial mediation.",
   "caution": "Interruptions in progress and changes of occupation are part of the account.",
   "reason": ""
  },
@@ -51,7 +51,7 @@
   "ids": [
    "biddhi_kala_baraha_moksha"
   ],
-  "effect": "Rao associates it with art, literature and writing turned toward publication and devotional or spiritual expression.",
+  "effect": "Associated with art, literature and writing turned toward publication and devotional or spiritual expression.",
   "caution": "The narrative assigns difficulty in married life.",
   "reason": ""
  },
@@ -63,7 +63,7 @@
   "ids": [
    "biddhi_kala_guru_vaibhava"
   ],
-  "effect": "Rao reads it as artistic learning that becomes teachable expertise, guidance and respect as a teacher of the arts.",
+  "effect": "Read as artistic learning that becomes teachable expertise, guidance and respect as a teacher of the arts.",
   "caution": "Profit and loss may balance; a decline in position precedes recovery.",
   "reason": ""
  },
@@ -75,7 +75,7 @@
   "ids": [
    "biddhi_vaibhava_dwaja_keerthi"
   ],
-  "effect": "Rao associates it with public distinction for knowledge shown in debate, writing or accounts, often in government work.",
+  "effect": "Associated with public distinction for knowledge shown in debate, writing or accounts, often in government work.",
   "caution": "Property or land disputes accompany the recognition.",
   "reason": ""
  },
@@ -97,7 +97,7 @@
   "ids": [
    "brahma_kala_karma_keerthy"
   ],
-  "effect": "Rao associates it with recognition in an artistic profession involving art and light, with travel and work away from home.",
+  "effect": "Associated with recognition in an artistic profession involving art and light, with travel and work away from home.",
   "caution": "Considerable receipts are matched by comparable losses, including sale of ancestral property.",
   "reason": ""
  },
@@ -122,7 +122,7 @@
   "ids": [
    "brammaanda_buddhi_bnn"
   ],
-  "effect": "In the BNN list, associated with learning and credentials whose professional use may be limited.",
+  "effect": "Associated with learning and credentials whose professional use may be limited.",
   "caution": "Qualifications may bring little practical benefit.",
   "reason": ""
  },
@@ -134,7 +134,7 @@
   "ids": [
    "brighu_mangala_bnn"
   ],
-  "effect": "In the BNN reading, Venus with Mars is read through the spouse's strength and initiative.",
+  "effect": "Venus with Mars is read through the spouse's strength and initiative.",
   "caution": "",
   "reason": ""
  },
@@ -146,7 +146,7 @@
   "ids": [
    "bruhat_dhana_bnn"
   ],
-  "effect": "In the BNN list, associated with large or concealed wealth.",
+  "effect": "Associated with large or concealed wealth.",
   "caution": "Receiving resources and keeping them hidden are distinct themes.",
   "reason": ""
  },
@@ -158,7 +158,7 @@
   "ids": [
    "buddhi_guru_vaibhava_raja"
   ],
-  "effect": "Rao associates it with standing and income as a preceptor, adviser or mediator through education and dignified speech.",
+  "effect": "Associated with standing and income as a preceptor, adviser or mediator through education and dignified speech.",
   "caution": "Property disputes and later losses appear in the same account.",
   "reason": ""
  },
@@ -170,7 +170,7 @@
   "ids": [
    "buddhi_jada"
   ],
-  "effect": "Raman lists it among combinations traditionally associated with slowness in learning.",
+  "effect": "Listed among combinations traditionally associated with slowness in learning.",
   "caution": "A historical label; it cannot assess anyone's actual abilities.",
   "reason": ""
  },
@@ -182,7 +182,7 @@
   "ids": [
    "buddhimaturya"
   ],
-  "effect": "Raman associates it with mature judgment and sound intelligence.",
+  "effect": "Associated with mature judgment and sound intelligence.",
   "caution": "",
   "reason": ""
  },
@@ -194,7 +194,7 @@
   "ids": [
    "budha_raman"
   ],
-  "effect": "Raman relates it to second-house themes such as speech, nourishment, family resources and appearance.",
+  "effect": "Related to second-house themes such as speech, nourishment, family resources and appearance.",
   "caution": "",
   "reason": ""
  },
@@ -208,7 +208,7 @@
   ],
   "effect": "Traditionally associated with intelligence, skill, recognised expertise and reputation.",
   "caution": "Close combustion of Mercury is read as impairing expression.",
-  "reason": "Same-sign Sun and Mercury; the workbook's opposition variant cannot occur in a natal chart."
+  "reason": "Same-sign Sun and Mercury; the opposition variant cannot occur in a natal chart, and the sign-link form (Sun linked to Mercury) holds in every chart, since Mercury is never more than a sign from the Sun."
  },
  {
   "n": 85,
@@ -239,11 +239,13 @@
   "n": 87,
   "file": "Chandika Yoga.md",
   "title": "Chandika Yoga",
-  "status": "not_computable",
-  "ids": [],
-  "effect": "Raman associates it with forceful initiative, generosity and prominence.",
+  "status": "encoded",
+  "ids": [
+   "chandika"
+  ],
+  "effect": "Associated with forceful initiative, generosity and prominence.",
   "caution": "",
-  "reason": "Needs the navamsha dispositors of the natal 6th and 9th lords joined with the Sun in the rasi chart; the engine cannot carry D-9 rulers back to D-1."
+  "reason": ""
  },
  {
   "n": 88,
@@ -268,7 +270,7 @@
   ],
   "effect": "Traditionally associated with practical enterprise, initiative and earning through decisive action.",
   "caution": "Quick responses can turn into anger before reflection.",
-  "reason": "The textbook same-sign form is the built-in chandra_mangala; only the workbook's angular extension is new."
+  "reason": "The same-sign form is the built-in chandra_mangala; only the angular extension is new."
  },
  {
   "n": 90,
@@ -278,7 +280,7 @@
   "ids": [
    "chandra_mouleeswara_bnn"
   ],
-  "effect": "In the BNN list, given a charitable and devotional reading.",
+  "effect": "Given a charitable and devotional reading.",
   "caution": "",
   "reason": ""
  },
@@ -317,7 +319,7 @@
   ],
   "effect": "Traditionally associated with authority, patronage and leadership informed by personal commitment.",
   "caution": "",
-  "reason": ""
+  "reason": "One form (the atmakaraka with the pitri karaka) needs the eight-karaka scheme, which the engine does not compute."
  },
  {
   "n": 96,
@@ -351,7 +353,7 @@
   "ids": [
    "chaya_kala_vanijya_vaibhava"
   ],
-  "effect": "Rao associates it with commerce in a 'shadow art' such as computing, combining artistic expertise with trade.",
+  "effect": "Associated with commerce in a 'shadow art' such as computing, combining artistic expertise with trade.",
   "caution": "Deceptive dealings appear as a separate risk in the narrative.",
   "reason": ""
  },
@@ -363,7 +365,7 @@
   "ids": [
    "chaya_kirana_vaibhava"
   ],
-  "effect": "Rao associates it with artistic distinction and extensive travel within the family's story.",
+  "effect": "Associated with artistic distinction and extensive travel within the family's story.",
   "caution": "",
   "reason": ""
  },
@@ -385,7 +387,7 @@
   "title": "Chitta Anukulya",
   "status": "not_natal",
   "ids": [],
-  "effect": "Read as mutual affection between partners, which the Kerala text allows to outweigh other agreements.",
+  "effect": "Read as mutual affection between partners, which one regional tradition allows to outweigh other agreements.",
   "caution": "",
   "reason": "Matching: a personal agreement between two people, with no chart test."
  },
@@ -397,7 +399,7 @@
   "ids": [
    "chitta_nirodha_bnn"
   ],
-  "effect": "In the BNN list, associated with restraint or control of the mind and quiet concentration.",
+  "effect": "Associated with restraint or control of the mind and quiet concentration.",
   "caution": "Suppression can be mistaken for composure.",
   "reason": ""
  },
@@ -488,11 +490,13 @@
    "daridra_raman_151",
    "daridra_pvr_175",
    "daridra_malefic_lagna",
+   "daridra_malefic_lagna_not_9_10_lord",
+   "daridra_navamsha_lagna_lord",
    "daridra_phaladipika"
   ],
   "effect": "Traditionally associated with material hardship, debts and obligations exceeding gains.",
   "caution": "Strong 2nd or 11th houses can coexist with heavy outgoings.",
-  "reason": "Raman no. 153 (lagna lord and navamsha-lagna lord in dusthanas) is not encoded: it needs the D-9 lagna lord placed in D-1."
+  "reason": ""
  },
  {
   "n": 110,
@@ -502,7 +506,7 @@
   "ids": [
    "darpa_raja"
   ],
-  "effect": "Rao associates it with administrative authority, directing work, and acquiring land and vehicles.",
+  "effect": "Associated with administrative authority, directing work, and acquiring land and vehicles.",
   "caution": "A sharp temper and estrangement within the family accompany the success.",
   "reason": ""
  },
@@ -534,7 +538,7 @@
   "ids": [
    "datattreya_bnn"
   ],
-  "effect": "In the BNN list, associated with learning, its communication and recognition.",
+  "effect": "Associated with learning, its communication and recognition.",
   "caution": "",
   "reason": ""
  },
@@ -560,7 +564,7 @@
   "ids": [
    "dehakashta"
   ],
-  "effect": "Raman lists it as a traditional indicator of bodily hardship and discomfort.",
+  "effect": "Listed as a traditional indicator of bodily hardship and discomfort.",
   "caution": "Benefic aspect is said to modify it.",
   "reason": ""
  },
@@ -572,7 +576,7 @@
   "ids": [
    "dehapushti"
   ],
-  "effect": "Raman associates it with good bodily condition and nourishment.",
+  "effect": "Associated with good bodily condition and nourishment.",
   "caution": "",
   "reason": ""
  },
@@ -582,12 +586,13 @@
   "title": "Dehasthoulya Yoga",
   "status": "encoded",
   "ids": [
+   "dehasthoulya_navamsha_lord",
    "dehasthoulya_raman_115",
    "dehasthoulya_raman_116"
   ],
-  "effect": "Raman associates it with a stout or heavy build in the historical body-type tradition.",
+  "effect": "Associated with a stout or heavy build in the historical body-type tradition.",
   "caution": "No measurement of body composition is implied.",
-  "reason": "Raman no. 114 (the lagna lord and its navamsha dispositor both in watery signs) is not encoded: it needs a D-9 ruler placed in D-1."
+  "reason": ""
  },
  {
   "n": 118,
@@ -609,7 +614,7 @@
   "ids": [
    "dhana_malika"
   ],
-  "effect": "Raman relates it to accumulation of wealth and a sense of duty.",
+  "effect": "Related to accumulation of wealth and a sense of duty.",
   "caution": "",
   "reason": ""
  },
@@ -626,7 +631,7 @@
   ],
   "effect": "Traditionally associated with accumulation of wealth and gains through trinal and income-house connections.",
   "caution": "Income and the ability to retain it are separate judgments.",
-  "reason": "The general trinal-lord connection with the 2nd/11th is the built-in dhana; the Phaladipika ashtakavarga bindu comparison is not encoded (needs ashtakavarga scores)."
+  "reason": "The general trinal-lord connection with the 2nd/11th is the built-in dhana; the ashtakavarga bindu comparison is not encoded (needs ashtakavarga scores)."
  },
  {
   "n": 121,
@@ -635,6 +640,7 @@
   "status": "encoded",
   "ids": [
    "dharma_karmadhipati",
+   "dharma_karmadhipati_auspicious",
    "dharma_karmadhipati_bnn"
   ],
   "effect": "Traditionally associated with ethical leadership, authority and patronage joining principle with public action.",
@@ -649,7 +655,7 @@
   "ids": [
    "dhatrutwa"
   ],
-  "effect": "Raman associates it with generosity and giving.",
+  "effect": "Associated with generosity and giving.",
   "caution": "",
   "reason": ""
  },
@@ -671,9 +677,9 @@
   "title": "Dhoortha Yoga",
   "status": "not_computable",
   "ids": [],
-  "effect": "Rao uses the name for a deceptive or unscrupulous streak in narratives involving Rahu.",
+  "effect": "Used as a name for a deceptive or unscrupulous streak in narratives involving Rahu.",
   "caution": "",
-  "reason": "Rao uses the label inside two narrative contexts (Saturn-Mercury-Rahu, Mars-Jupiter-Rahu); the note says it supplies no universal formation."
+  "reason": "The label appears in two narrative contexts (Saturn-Mercury-Rahu, Mars-Jupiter-Rahu); the note says it supplies no universal formation."
  },
  {
   "n": 130,
@@ -693,7 +699,7 @@
   "ids": [
    "dinamrityu"
   ],
-  "effect": "In Mantreswara's historical discussion of childhood, listed as an adverse daytime birth-star quarter.",
+  "effect": "Listed, in a historical discussion of childhood, as an adverse daytime birth-star quarter.",
   "caution": "A historical classification with no clinical use.",
   "reason": ""
  },
@@ -705,7 +711,7 @@
   "ids": [
    "dinaroga"
   ],
-  "effect": "In Mantreswara's historical discussion of childhood, listed as a daytime birth-star quarter associated with illness.",
+  "effect": "Listed, in a historical discussion of childhood, as a daytime birth-star quarter associated with illness.",
   "caution": "A historical classification with no diagnostic use.",
   "reason": ""
  },
@@ -729,7 +735,7 @@
   "ids": [
    "durmarana"
   ],
-  "effect": "Raman places it in a historical discussion of an untoward manner of death; the chart cannot establish such an outcome.",
+  "effect": "Placed in a historical discussion of an untoward manner of death; the chart cannot establish such an outcome.",
   "caution": "A traditional classification, not a prediction.",
   "reason": ""
  },

@@ -20,6 +20,7 @@ pub mod jyotish;
 pub mod kp;
 pub mod lal_kitab;
 pub mod maitri;
+pub mod match_finder;
 pub mod matching;
 pub mod matching_ext;
 pub mod methods;

@@ -91,7 +91,7 @@ function ink(hex) { if (!/^#[0-9a-f]{6}$/i.test(hex)) return '#1b1b1b'; const n 
 
 /* ── the chart model ──────────────────────────────────────────────────────────────────────────────────────────── */
 function attrsOf(env) { const m = {}; for (const a of (env && env.derived_attributes) || []) m[a.id] = a; return m; }
-const VED = ENV.vedic, WES = ENV.western, HD = ENV.human_design, NUM = ENV.numerology, MATCH = ENV.matching;
+const VED = ENV.vedic, WES = ENV.western, HD = ENV.human_design, NUM = ENV.numerology, MATCH = ENV.matching, MSCAN = ENV.match_scan;
 const VA = attrsOf(VED), WA = attrsOf(WES);
 const val = id => VA[id] ? VA[id].value : null;
 function grahasOf(env) {

@@ -136,7 +136,7 @@ pub struct ChartRequest {
 }
 
 /// Every operation (`op`) a request may name. A unit test keeps this list and the [`Request`] enum in step.
-pub const OPERATIONS: [&str; 29] = [
+pub const OPERATIONS: [&str; 30] = [
     "positions",
     "chart",
     "human_design",
@@ -145,6 +145,7 @@ pub const OPERATIONS: [&str; 29] = [
     "graph",
     "panchanga",
     "matching",
+    "match_scan",
     "ephemeris",
     "ingresses",
     "stations",
@@ -405,6 +406,15 @@ pub enum Request {
         a: ChartRequest,
         /// Second partner.
         b: ChartRequest,
+    },
+    /// Who one chart matches: every nakṣatra pada a partner's Moon can occupy (108), each with the Aṣṭakūṭa score,
+    /// the ten poruthams, the doshas with their cancellations, and a verdict.
+    MatchScan {
+        /// The person's chart (its Moon is used).
+        chart: ChartRequest,
+        /// `bride` or `groom`: the person's role in the classical tables. Without it, both scans are returned.
+        #[serde(default)]
+        role: Option<String>,
     },
     /// Longitudes of bodies at regular steps (transit animation, progressions).
     Ephemeris(EphemerisRequest),
@@ -835,6 +845,7 @@ impl Engine {
                 natal_moon_deg,
             } => self.panchanga_op(chart, *natal_moon_deg),
             Request::Matching { a, b } => self.matching_op(a, b),
+            Request::MatchScan { chart, role } => self.match_scan_op(chart, role.as_deref()),
             Request::Ephemeris(r) => self.ephemeris_op(r),
             Request::Ingresses(r) => self.ingress_op(r),
             Request::RiseSet(r) => self.rise_set_op(r),
@@ -2127,11 +2138,42 @@ impl Engine {
         };
         let k = crate::matching::ashtakoota(moon(&out[0])?, moon(&out[1])?);
         let supp = self.matching_supplementary(a, b, &out[0], &out[1], moon(&out[0])?, moon(&out[1])?)?;
+        // the ten poruthams, doshas with their cancellations and the verdict (a = groom, b = bride)
+        let verdict = crate::match_finder::evaluate_pair(moon(&out[0])?, moon(&out[1])?);
         Ok(
             json!({"schema_version": SCHEMA_VERSION, "kind": "matching", "ashtakoota": k,
                   "manglik": {"a": manglik(&out[0]), "b": manglik(&out[1])},
                   "supplementary": supp,
+                  "poruthams": verdict, "poruthams_rule": crate::match_finder::rule(),
                   "charts": {"a": out[0], "b": out[1]}, "interpretations": []}),
+        )
+    }
+
+    /// Every nakṣatra pada a partner's Moon can occupy, scored against this chart's Moon (both roles without `role`).
+    fn match_scan_op(&self, chart: &ChartRequest, role: Option<&str>) -> Result<Value> {
+        use crate::match_finder::{partner_scan, Role};
+        let mut r = chart.clone();
+        r.system = Some("vedic".into());
+        r.features = vec![];
+        r.divisions = vec![];
+        r.dasha = false;
+        let env = self.chart(&r, Some("vedic"), "computed_chart")?;
+        let moon = env["positions"]
+            .as_array()
+            .and_then(|p| p.iter().find(|x| x["id"] == "moon"))
+            .and_then(|m| m["longitude_deg"].as_f64())
+            .ok_or_else(|| EshanaError::Input("the match scan needs the Moon".into()))?;
+        let roles: Vec<Role> = match role {
+            Some("bride") => vec![Role::Bride],
+            Some("groom") => vec![Role::Groom],
+            None => vec![Role::Bride, Role::Groom],
+            Some(other) => return Err(EshanaError::Input(format!("role '{other}': give bride or groom"))),
+        };
+        let scans: Vec<Value> = roles.into_iter().map(|x| partner_scan(moon, x)).collect();
+        Ok(
+            json!({"schema_version": SCHEMA_VERSION, "kind": "match_scan", "scans": scans,
+                  "calculation": env["calculation"], "input": env["input"], "provenance": env["provenance"],
+                  "rule_version": crate::match_finder::rule(), "interpretations": []}),
         )
     }
 

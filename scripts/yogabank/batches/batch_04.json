@@ -62,7 +62,7 @@
   "ids": [
    "kala_bhairava_bnn"
   ],
-  "effect": "Associated in the Nadi list with discipline in unfamiliar work and long apprenticeship under Saturn's anchoring.",
+  "effect": "Associated with discipline in unfamiliar work and a long apprenticeship under Saturn's anchoring.",
   "caution": "Delay may be mistaken for a curse.",
   "reason": ""
  },
@@ -75,7 +75,7 @@
    "kala_sarpa"
   ],
   "effect": "Read as a concentration of life's themes on one side of the nodal axis, with sustained attention to a dominant concern.",
-  "caution": "Experiences outside the dominant concern may be neglected; Raman gives it limited weight in individual charts.",
+  "caution": "Experiences outside the dominant concern may be neglected; it is given limited weight in an individual chart.",
   "reason": "The twelve house-named variants are encoded separately where they have their own notes."
  },
  {
@@ -86,7 +86,7 @@
   "ids": [
    "kalaagni_rao"
   ],
-  "effect": "Rao's image joins Mars's fire with Rahu's time, read as a capacity for rapid, forceful intervention.",
+  "effect": "Read as joining Mars's fire with Rahu's time, a capacity for rapid, forceful intervention.",
   "caution": "Readiness to act can override someone asking for restraint.",
   "reason": ""
  },
@@ -98,7 +98,7 @@
   "ids": [
    "kalaikaraka"
   ],
-  "effect": "Associated by Rao with skill and recognition in the arts, including writing and the ability to teach a technique.",
+  "effect": "Associated with skill and recognition in the arts, including writing and the ability to teach a technique.",
   "caution": "Artistic recognition says little about reliability in financial dealings.",
   "reason": ""
  },
@@ -124,7 +124,7 @@
    "kalanirdesat_putra_227",
    "kalanirdesat_putra_228"
   ],
-  "effect": "Raman relates it to the timing of a child's birth through Jupiter, Venus and the fifth or ninth.",
+  "effect": "Related to the timing of a child's birth through Jupiter, Venus and the fifth or ninth.",
   "caution": "The positions alone do not fix any event date.",
   "reason": ""
  },
@@ -137,7 +137,7 @@
    "kalanirdesat_putranasa_229",
    "kalanirdesat_putranasa_230"
   ],
-  "effect": "A historical category Raman associates with difficulties or loss concerning children.",
+  "effect": "A historical category associated with difficulties or loss concerning children.",
   "caution": "It cannot establish any child's prognosis.",
   "reason": ""
  },
@@ -149,7 +149,7 @@
   "ids": [
    "kalatra_malika"
   ],
-  "effect": "Raman relates this garland from the seventh to influence and standing gained through partnership.",
+  "effect": "Related to influence and standing gained through partnership, the garland starting from the seventh.",
   "caution": "",
   "reason": ""
  },
@@ -173,7 +173,7 @@
   "ids": [
    "kalatrashanda"
   ],
-  "effect": "A historical label Raman attaches to the spouse's sexual or reproductive life.",
+  "effect": "A historical label attached to the spouse's sexual or reproductive life.",
   "caution": "The chart cannot establish anyone's health or sexual function.",
   "reason": ""
  },
@@ -183,11 +183,12 @@
   "title": "Kalpadruma Parijata Yoga",
   "status": "encoded",
   "ids": [
-   "parijata_raman"
+   "parijata_raman",
+   "kalpadruma"
   ],
   "effect": "Traditionally associated with principled authority and support that holds across several levels of the chart.",
   "caution": "The analysis can stop at a favourable first step.",
-  "reason": "Only Raman's rasi dispositor path is encoded; P.V.R. Narasimha Rao's four-part chain needs the navamsha host of the dispositor, which the language cannot reference."
+  "reason": ""
  },
  {
   "n": 219,
@@ -197,7 +198,7 @@
   "ids": [
    "kama_phaladipika"
   ],
-  "effect": "Mantreswara presents it through fidelity, a supportive partnership and household prosperity.",
+  "effect": "Presented through fidelity, a supportive partnership and household prosperity.",
   "caution": "",
   "reason": ""
  },
@@ -221,7 +222,7 @@
   "ids": [
    "kandaka_bnn"
   ],
-  "effect": "The Nadi list associates the Mars-Rahu pair with excitability and matters of equipment or vehicles.",
+  "effect": "Associated with excitability and with matters of equipment or vehicles through the Mars-Rahu pair.",
   "caution": "Difficulty may lie in an action, an instrument or a relationship.",
   "reason": ""
  },
@@ -233,7 +234,7 @@
   "ids": [
    "kapat_bnn"
   ],
-  "effect": "Glossed in the Nadi appendix from the perspective of one who is deceived, through the Moon-Mercury pair.",
+  "effect": "Read from the perspective of one who is deceived, through the Moon-Mercury pair.",
   "caution": "It does not mean the person practises deception.",
   "reason": ""
  },
@@ -244,11 +245,12 @@
   "status": "encoded",
   "ids": [
    "kapata_raman_202",
-   "kapata_raman_203"
+   "kapata_raman_203",
+   "kapata_mandi"
   ],
-  "effect": "Raman associates it with concealment or duplicity in dealings.",
+  "effect": "Associated with concealment or duplicity in dealings.",
   "caution": "An alleged trait, not an established one.",
-  "reason": "No. 204 needs Mandi and is not encoded."
+  "reason": ""
  },
  {
   "n": 225,
@@ -270,7 +272,7 @@
   "ids": [
    "karascheda"
   ],
-  "effect": "Historically linked with injury to the hands, a reading Raman himself questions.",
+  "effect": "Historically linked with injury to the hands, a literal reading that is itself questioned.",
   "caution": "The pair alone does not identify any future injury.",
   "reason": ""
  },
@@ -283,7 +285,7 @@
    "karkotak_kala_sarpa"
   ],
   "effect": "One of twelve named Kala Sarpa forms, emphasising the eighth-second axis themes of hidden matters and resources.",
-  "caution": "Raman questions claims that it overrides other yogas.",
+  "caution": "Claims that it overrides other yogas are questioned.",
   "reason": ""
  },
  {
@@ -294,7 +296,7 @@
   "ids": [
    "karma_malika"
   ],
-  "effect": "Raman relates this garland from the tenth to reputation earned through work.",
+  "effect": "Related to reputation earned through work, the garland starting from the tenth.",
   "caution": "",
   "reason": ""
  },
@@ -326,11 +328,16 @@
   "title": "Kemadruma Yoga",
   "status": "encoded",
   "ids": [
-   "kemadruma_pvr"
+   "kemadruma_pvr",
+   "kemadruma_kendras",
+   "kemadruma_angular_moon",
+   "kemadruma_night_fallen_moon",
+   "kemadruma_scorpio_navamsha",
+   "kemadruma_waning_debilitated"
   ],
   "effect": "A traditional image of insufficient support or resources around the Moon.",
   "caution": "Carrying emotional labour without support.",
-  "reason": "The shorter flanks-only version (BNN, Raman) is the built-in kemadruma; only the stricter P.V.R. Narasimha Rao test is new."
+  "reason": "The flanks-only version is the built-in kemadruma; the case resting on weak grahas and few ashtakavarga bindus has no test and is not encoded."
  },
  {
   "n": 232,
@@ -374,7 +381,7 @@
   "ids": [
    "khalwata"
   ],
-  "effect": "A historical category Raman discusses in connection with baldness.",
+  "effect": "A historical category discussed in connection with baldness.",
   "caution": "The placement cannot determine anyone's appearance.",
   "reason": ""
  },
@@ -386,7 +393,7 @@
   "ids": [
    "khyati"
   ],
-  "effect": "Mantreswara associates it with fame and recognised public responsibility.",
+  "effect": "Associated with fame and recognised public responsibility.",
   "caution": "",
   "reason": ""
  },
@@ -398,7 +405,7 @@
   "ids": [],
   "effect": "A historical description of a thin or lean build.",
   "caution": "Build says little about strength, effort or health.",
-  "reason": "Needs Raman's table of 'dry' signs and grahas, which the note does not give."
+  "reason": "Needs the classification of 'dry' signs and grahas, which the note does not give."
  },
  {
   "n": 239,
@@ -414,11 +421,13 @@
   "n": 240,
   "file": "Kshayaroga Yoga.md",
   "title": "Kshayaroga Yoga",
-  "status": "not_computable",
-  "ids": [],
-  "effect": "A historical wasting-disease category in Raman's list.",
+  "status": "encoded",
+  "ids": [
+   "kshayaroga"
+  ],
+  "effect": "A historical wasting-disease category.",
   "caution": "It cannot establish any illness.",
-  "reason": "Needs Mandi, an upagraha the engine does not compute."
+  "reason": ""
  },
  {
   "n": 241,
@@ -436,15 +445,18 @@
   "n": 242,
   "file": "Kuja Mangala Dosha.md",
   "title": "Kuja Mangala Dosha",
-  "status": "existing",
+  "status": "encoded",
   "ids": [
    "manglik_lagna",
    "manglik_moon",
-   "manglik_venus"
+   "manglik_venus",
+   "kuja_dosha_lagna",
+   "kuja_dosha_moon",
+   "kuja_dosha_venus"
   ],
   "effect": "Traditionally associated with friction in marriage; read constructively as directness and willingness to address conflict.",
   "caution": "Urgency may be used to overrule a partner.",
-  "reason": "Raman's southern list omits the 1st house for all three origins; the built-ins use 1, 2, 4, 7, 8, 12."
+  "reason": "The list with the 1st house is the built-in manglik rules; the list without it is encoded here; the four-house rule the note mentions without naming the houses is not encoded."
  },
  {
   "n": 243,
@@ -477,7 +489,7 @@
    "kulik_kala_sarpa"
   ],
   "effect": "One of twelve named Kala Sarpa forms, emphasising the second-eighth axis of family resources and hidden matters.",
-  "caution": "Raman questions claims that it overrides other yogas.",
+  "caution": "Claims that it overrides other yogas are questioned.",
   "reason": ""
  },
  {
@@ -522,7 +534,7 @@
    "kushtaroga_268",
    "kushtaroga_269"
   ],
-  "effect": "A historical skin-disease category in Raman's list.",
+  "effect": "A historical skin-disease category.",
   "caution": "It has no diagnostic force.",
   "reason": ""
  },
@@ -536,7 +548,7 @@
    "kusuma_raman"
   ],
   "effect": "Traditionally associated with community leadership, learning and generosity.",
-  "caution": "Different books give different Kusuma rules.",
+  "caution": "The name is given to different formations.",
   "reason": ""
  },
  {
@@ -559,7 +571,7 @@
   "ids": [
    "labha_malika"
   ],
-  "effect": "Raman relates this garland from the eleventh to gains and social ties.",
+  "effect": "Related to gains and social ties, the garland starting from the eleventh.",
   "caution": "",
   "reason": ""
  },
@@ -571,7 +583,7 @@
   "ids": [
    "lagna_malika"
   ],
-  "effect": "Raman relates this garland from the first to leadership and resources.",
+  "effect": "Related to leadership and resources, the garland starting from the first.",
   "caution": "",
   "reason": ""
  },
@@ -582,7 +594,8 @@
   "status": "encoded",
   "ids": [
    "lagnadhi",
-   "lagnadhi_phaladipika"
+   "lagnadhi_phaladipika",
+   "lagnadhi_each_house"
   ],
   "effect": "Traditionally associated with learning, contentment and standing.",
   "caution": "",
@@ -600,7 +613,7 @@
   ],
   "effect": "Traditionally associated with fortune, prosperity and generosity.",
   "caution": "Inherited advantages may be taken for granted.",
-  "reason": "The built-in lakshmi (9th lord dignified in kendra or trikona) is close but omits Raman's conjunction with the lagna lord."
+  "reason": "The built-in lakshmi has the 9th-lord condition without the strong lagna lord these rules add."
  },
  {
   "n": 256,
@@ -630,7 +643,7 @@
   "ids": [
    "madhya_vayasi_dhana"
   ],
-  "effect": "Raman associates it with wealth acquired in middle life.",
+  "effect": "Associated with wealth acquired in middle life.",
   "caution": "No exact age follows from the title.",
   "reason": ""
  },
@@ -652,7 +665,7 @@
   "ids": [
    "maha_bhagya_bnn"
   ],
-  "effect": "Read in the Nadi list as fortune through the wife's earned income, via Venus and Saturn.",
+  "effect": "Read as fortune through the wife's earned income, via Venus and Saturn.",
   "caution": "Whose labour produced the income matters.",
   "reason": ""
  },
@@ -676,17 +689,20 @@
   "ids": [],
   "effect": "Read as one planet linking identity, wealth and power through the lagna, Hora Lagna and Ghati Lagna.",
   "caution": "",
-  "reason": "Needs Hora Lagna and Ghati Lagna, special lagnas the engine does not compute."
+  "reason": "Needs Hora Lagna and Ghati Lagna, special lagnas the engine does not compute; without them only a near-universal link to the lagna would remain."
  },
  {
   "n": 264,
   "file": "Mahabhagya Yoga - Phaladipika.md",
   "title": "Mahabhagya Yoga - Phaladipika",
-  "status": "not_computable",
-  "ids": [],
+  "status": "encoded",
+  "ids": [
+   "mahabhagya_day_odd",
+   "mahabhagya_night_even"
+  ],
   "effect": "Traditionally indicates great good fortune when birth time, sex and sign parities agree.",
   "caution": "One dignified planet cannot replace a failed parity condition.",
-  "reason": "Needs the native's sex and day or night birth, which the rule language cannot test."
+  "reason": ""
  },
  {
   "n": 265,
@@ -704,7 +720,7 @@
   "title": "Mahalakshmi and Narayana - Rao",
   "status": "not_computable",
   "ids": [],
-  "effect": "Rao develops a devotional image of Lakshmi and Narayana from Jupiter, Moon and exalted Venus.",
+  "effect": "Developed as a devotional image of Lakshmi and Narayana from Jupiter, the Moon and exalted Venus.",
   "caution": "A general Moon-Venus conjunction does not reproduce the case.",
   "reason": "A single worked example (Rama's chart) with no general rule stated."
  },
@@ -717,7 +733,7 @@
    "mahapadma_kala_sarpa"
   ],
   "effect": "One of twelve named Kala Sarpa forms, emphasising the sixth-twelfth axis of conflict, service and loss.",
-  "caution": "Raman questions claims that it overrides other yogas.",
+  "caution": "Claims that it overrides other yogas are questioned.",
   "reason": ""
  }
 ]

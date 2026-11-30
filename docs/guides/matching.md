@@ -1,9 +1,9 @@
 ---
-title: "Compatibility (Aṣṭakūṭa)"
-description: "Eight-fold compatibility from the two Moons, out of 36 points, with Manglik flags, from a named YAML rule pack."
+title: "Matching"
+description: "Aṣṭakūṭa out of 36, the ten poruthams, the Nāḍī, Bhakūṭ, Gaṇa, Rajju and Vedha doshas with their stated cancellations, and who one chart matches across all 108 nakṣatra padas."
 ---
 
-# Compatibility (Aṣṭakūṭa)
+# Matching
 
 ```bash
 eshana matching --a 1990-05-15,14:30,Asia/Kolkata,28.61,77.21 --b 1992-08-20,09:15,Asia/Kolkata,19.08,72.88
@@ -31,3 +31,49 @@ and `b` (the bride). Swapping them can change varna, vashya and gana.
 The result also carries both charts and the Manglik doshas of each (from the lagna, Moon and Venus; cancellations are
 not applied). Vashya and gaṇa tables differ between regions. The pack writes its tables out, so another school is
 another pack. The accuracy suite recomputes the total from the YAML for 20 pairs.
+
+## Who one chart matches
+
+Matching depends on the two Moons only, so one chart is enough to say how it fares with every partner: a partner's
+Moon can sit in any of the 108 nakṣatra padas, and each pada is scored against this chart.
+
+```python
+ChartEngine().match_scan(ctx, role="bride")   # or "groom"; without a role, both scans
+```
+
+```json
+{"op": "match_scan", "chart": {…}, "role": "bride"}
+```
+
+`eshana report` adds the scan to every studio file (the person's gender picks the role; without one, both), on the
+**Matching** page: a grid of the 27 nakṣatras by their four padas, each cell the Aṣṭakūṭa total and the dosha
+that blocks it, a list of the best matches, and every factor for the pada you open.
+
+For each pada (pack `vedic.matching.poruthams@0.1`, with the Aṣṭakūṭa and supplementary packs):
+
+- **Aṣṭakūṭa**: the 36-point total as the tables give it. A cancellation lifts a dosha's objection but does not change
+  the score: a cancelled Nāḍī still scores 0 of 8, and the result shows each dosha's kūṭa score beside its
+  cancellation.
+- **The ten poruthams**: Dina, Gaṇa, Mahendra, Strī-dīrgha, Yoni, Rāśi, Rāśi adhipati, Vaśya, Rajju and Vedha, each
+  agreeing or not, with its rule. Counts run from the bride's Moon nakṣatra (or sign) to the groom's.
+- **Doshas and their stated cancellations**:
+
+| Dosha | Formed when | Cancelled when |
+|---|---|---|
+| Nāḍī | both nakṣatras in the same nāḍī | the same Moon sign with different nakṣatras; the same nakṣatra in different signs; the same nakṣatra in different padas; different signs with the same lord (Gemini and Virgo, Taurus and Libra, Aries and Scorpio, Sagittarius and Pisces, Capricorn and Aquarius) |
+| Bhakūṭ | the Moon signs 2/12, 5/9 or 6/8 | the same sign lord; the sign lords mutual friends |
+| Gaṇa | Rākṣasa with Deva or Manuṣya | the same Moon sign with different nakṣatras; the same nakṣatra in different signs |
+| Rajju | both nakṣatras in the same rajju (foot, waist, navel, neck, head) | Rāśi adhipati, Rāśi, Dina and Mahendra poruthams all agree |
+| Vedha | the two nakṣatras are a vedha pair | no stated cancellation |
+
+- **Verdict**: *not advised* while a Nāḍī or Rajju dosha stands after its cancellations, or the stars are in Vedha;
+  otherwise graded by the Aṣṭakūṭa total: excellent (33+), good (25+), average (18+), low (under 18). A pair whose
+  Nāḍī is cancelled scores at most 28, so at best *good*.
+
+Each dosha in the result lists the cancellation rules that applied, so a verdict can be checked step by step. When
+both Moons share a nakṣatra, the pada and sign reliefs above are applied; the star-specific exceptions some texts give
+for a shared nakṣatra are not, and the result says so. Strī-dīrgha agrees beyond the 9th nakṣatra (some authorities
+accept beyond the 7th); the supplementary pack uses the same threshold from 0.2.
+
+The two-chart `matching` result carries the same factors under `poruthams`, with the roles from the classical tables:
+`eshana report --partner` gives a woman's chart the bride's role.

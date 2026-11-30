@@ -17,7 +17,7 @@ Feature: Ashtakoota compatibility
   Scenario: Supplementary factors sit beside the 36 points, each with its rule
     When I run "eshana matching --a 1990-05-15,14:30,Asia/Kolkata,28.61,77.21 --b 1992-08-20,09:15,Asia/Kolkata,19.076,72.8777"
     Then it succeeds
-    And the output contains "matching.supplementary@0.1#rajju"
+    And the output contains "matching.supplementary@0.2#rajju"
     And the output contains "mahendra"
     And the output contains "manglik_trace"
     And the output contains "pair_ashtakavarga"

@@ -53,6 +53,7 @@ Grahas: `sun moon mars mercury jupiter venus saturn rahu ketu` and `lagna` (the 
 graha is). References usable wherever a graha is named:
 - `lord:N` the lord of the Nth house from the lagna; `lord:N@moon` / `lord:N@<graha>` counted from another point
 - `dispositor:<graha>` the lord of the sign that graha occupies
+- `navamsha_lord:<graha>` the lord of the sign that graha occupies in the navāṃśa (D9)
 - `karaka:atma|amatya|bhratri|matri|putra|gnati|dara` (seven chara kārakas by degrees)
 Sets usable in graha LISTS (`grahas:`, `by:`, `exclude:`): `$benefics` (Jupiter, Venus, Mercury, waxing Moon),
 `$malefics` (Sun, Mars, Saturn, Rāhu, Ketu, waning Moon), `$seven` (Sun…Saturn), `$nine`.
@@ -78,6 +79,14 @@ Conditions (write as YAML flow maps exactly like the examples; unknown keys are 
   `{lords_conjoined: {houses_a: [..], houses_b: [..], from: lagna}}` (a lord of group A shares a sign with a different lord of group B)
 - `{parivartana: {kind: any|maha|khala|dainya, from: lagna}}`; `{between_nodes: {}}`
 - `{combust: {graha: G}}`, `{retrograde: {graha: G}}`
+- `{strong: {graha: G}}` — the engine's stated strength test (needs the lagna): not strong when debilitated, combust, in
+  the 6th/8th/12th from the lagna, or (the Moon) within 72° of the Sun; otherwise strong with at least one of exalted,
+  mūlatrikoṇa, own sign, a natural friend's sign, a kendra from the lagna, or vargottama. Use it wherever a rule asks
+  for a strong, powerful or well-placed graha or lord.
+- `{distinct: [G1, G2, ...]}` — the references name different grahas. Two roles ("Venus with the 7th lord", "the
+  1st and 6th lords together") are two grahas: a graha holding both roles does not join itself.
+- `{daytime: {}}` — born by day: the Sun above the horizon (on the ecliptic, between the descendant and the ascendant
+  through the midheaven); `{not: {daytime: {}}}` is a night birth. Needs the lagna.
 - `{paksha: {waxing: true}}`, `{tithi: {any_of: [1..30]}}` (16–30 = Kṛṣṇa 1–15; 15 Pūrṇimā, 30 Amāvāsyā),
   `{vara: {any_of: [sunday, …]}}` (weekday of birth, from sunrise)
 - `{nakshatra: {graha: G, any_of: [Ashwini, 1, …], padas: [1..4]}}` — names exactly as: Ashwini, Bharani, Krittika, Rohini,
@@ -89,6 +98,14 @@ Conditions (write as YAML flow maps exactly like the examples; unknown keys are 
   `{vargottama: {graha: G, division: 9}}`
 - `{all_of: [..]}`, `{any_of: [..]}`, `{not: <condition>}`
 - `{for_each_graha: {grahas: [..], condition: <condition using $g>}}` — true if any listed graha satisfies it; reports those grahas
+
+Conventions the engine applies:
+- `exalted` in `dignity` means the exaltation sign: the mūlatrikoṇa portion inside it (the Moon in Taurus past 3°,
+  Mercury in Virgo 15–20°) still counts as exalted. `moolatrikona` and `own` keep their portions.
+- An "auspicious" or "favourable" house, where a book uses the word without defining it, is any house but the 6th, 8th
+  and 12th (Phaladīpikā 1.17's own definition).
+- A definition that cannot be fully tested takes `partial: "<the untested part>"`; the yoga is then reported as
+  possible, never present. Every rule has worked cases in `crates/eshana-engine/tests/yoga_cases/` (see AUDIT.md).
 
 ## Policy
 
