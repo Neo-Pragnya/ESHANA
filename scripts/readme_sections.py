@@ -33,6 +33,7 @@ OPS = {
     "graph": ("🕸️", "a symbolic graph of a chart: JSON, Mermaid or GraphML, no causal edges"),
     "panchanga": ("🌅", "tithi, vāra, nakshatra, yoga, karaṇa, sunrise, horā, choghaḍiyā and the kālams"),
     "matching": ("💞", "aṣṭakūṭa matching plus the supplementary rules, each cancellation listed"),
+    "match_scan": ("🔎", "who one chart matches: all 108 nakṣatra padas, ten poruthams, doshas with their cancellations"),
     "ephemeris": ("📈", "longitudes at regular steps (transit animation, progressions)"),
     "ingresses": ("🚪", "sign ingresses of one body between two instants"),
     "stations": ("🔄", "stations and retrograde intervals, clipped flags at the range ends"),

@@ -2170,9 +2170,11 @@ impl Engine {
             Some(other) => return Err(EshanaError::Input(format!("role '{other}': give bride or groom"))),
         };
         let scans: Vec<Value> = roles.into_iter().map(|x| partner_scan(moon, x)).collect();
-        Ok(json!({"schema_version": SCHEMA_VERSION, "kind": "match_scan", "scans": scans,
+        Ok(
+            json!({"schema_version": SCHEMA_VERSION, "kind": "match_scan", "scans": scans,
                   "calculation": env["calculation"], "input": env["input"], "provenance": env["provenance"],
-                  "rule_version": crate::match_finder::rule(), "interpretations": []}))
+                  "rule_version": crate::match_finder::rule(), "interpretations": []}),
+        )
     }
 
     /// Factors beside the 36 points, in their own section; the Aṣṭakūṭa above is computed exactly as before.

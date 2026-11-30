@@ -52,8 +52,18 @@ struct Case {
     grahas: Option<Vec<String>>,
 }
 
-const GRAHAS: [&str; 9] = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"];
-const VARAS: [&str; 7] = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const GRAHAS: [&str; 9] = [
+    "sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu",
+];
+const VARAS: [&str; 7] = [
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+];
 
 fn longitude(spec: &str) -> Result<f64, String> {
     let (sign, deg) = spec
@@ -129,12 +139,14 @@ fn pack() -> Yogas {
         Ok(f) => {
             let src = std::fs::read_to_string(&f).unwrap_or_else(|e| panic!("YOGA_PACK {f}: {e}"));
             // a batch file holds only the yogas/doshas lists: give it the pack header the parser expects
-            let mut m: serde_norway::Mapping = serde_norway::from_str(&src).unwrap_or_else(|e| panic!("YOGA_PACK {f}: {e}"));
+            let mut m: serde_norway::Mapping =
+                serde_norway::from_str(&src).unwrap_or_else(|e| panic!("YOGA_PACK {f}: {e}"));
             for (k, v) in [("id", "audit"), ("version", "0")] {
                 m.entry(k.into()).or_insert_with(|| v.into());
             }
             for k in ["yogas", "doshas"] {
-                m.entry(k.into()).or_insert_with(|| serde_norway::Value::Sequence(vec![]));
+                m.entry(k.into())
+                    .or_insert_with(|| serde_norway::Value::Sequence(vec![]));
             }
             let src = serde_norway::to_string(&m).expect("a mapping serialises");
             packs::parse_yogas(&src).unwrap_or_else(|e| panic!("YOGA_PACK {f}: {e}"))
@@ -179,7 +191,12 @@ fn evaluate(def: &YogaDef, c: &VChart) -> (Option<bool>, Vec<String>) {
 #[test]
 fn every_case_holds() {
     let p = pack();
-    let defs: BTreeMap<&str, &YogaDef> = p.yogas.iter().chain(&p.doshas).map(|d| (d.id.as_str(), d)).collect();
+    let defs: BTreeMap<&str, &YogaDef> = p
+        .yogas
+        .iter()
+        .chain(&p.doshas)
+        .map(|d| (d.id.as_str(), d))
+        .collect();
     let filtered = std::env::var("YOGA_PACK").is_ok();
     let (mut failures, mut checked) = (vec![], 0);
     for file in case_files() {
@@ -194,7 +211,12 @@ fn every_case_holds() {
             for (want, cases) in [(true, &rc.present), (false, &rc.absent)] {
                 for case in cases {
                     checked += 1;
-                    let label = format!("{name}: {} {} — {}", rc.id, if want { "present" } else { "absent" }, case.why);
+                    let label = format!(
+                        "{name}: {} {} — {}",
+                        rc.id,
+                        if want { "present" } else { "absent" },
+                        case.why
+                    );
                     let c = match chart(case) {
                         Ok(c) => c,
                         Err(e) => {
@@ -219,7 +241,12 @@ fn every_case_holds() {
         }
     }
     println!("{checked} cases checked");
-    assert!(failures.is_empty(), "{} of {checked} cases fail:\n{}", failures.len(), failures.join("\n"));
+    assert!(
+        failures.is_empty(),
+        "{} of {checked} cases fail:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
 }
 
 /// Every definition in the built-in pack has at least one chart where it holds and one near miss where it does not.

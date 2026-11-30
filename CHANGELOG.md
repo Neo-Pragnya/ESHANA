@@ -5,6 +5,43 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-11-30
+
+### Fixed
+- Yogas reported for charts that do not have them. Reported example: Mridanga yoga listed Jupiter and Mars, though
+  neither was in its own or exaltation sign, and the rule's "strong lagna lord" was never checked. Two causes:
+  - **Wrong grahas listed.** The engine reported grahas from parts of a rule that failed; a yoga now names only the
+    grahas of the parts that hold.
+  - **Loose rules.** Many rules were looser than their notes. All 566 yoga and dosha definitions were checked against
+    the study notes. "Strong", "navāṃśa lord", "unafflicted", day or night birth, and "two different grahas" are now
+    tested where a definition asks for them. Second definitions given in a note are added as their own rules.
+    Mridanga is absent for the reported chart.
+- Corrections in the built-in rules:
+  - **Lakshmi:** the 9th lord must be in a kendra in its own, mūlatrikoṇa or exaltation sign, with a strong lagna lord.
+  - **Vipareeta Rāja:** the cross form: the 6th, 8th or 12th lord in another of those houses.
+  - **Sunapha and Anapha:** they give way to Durudhara when both sides of the Moon are occupied.
+- "Exalted" in a yoga means the exaltation sign; the Moon in Taurus past 3° counts.
+
+### Added
+- **Worked cases:** 1,972 cases (920 charts where a rule holds, 1,052 near misses where it does not); every definition
+  has both, and the test suite checks them on every change.
+- **Possible yogas:** a definition with a part no chart can show (a daśā, Māndi, an ārūḍha) is listed as *possible*,
+  never as present; 43 rules.
+- **Matching, who this chart matches:** every chart's Matching page scores all 108 nakṣatra padas a partner's Moon can
+  occupy (`match_scan`; the role comes from the gender). Each pada has:
+  - Aṣṭakūṭa before and after cancellations;
+  - the ten poruthams;
+  - the Nāḍī, Bhakūṭ, Gaṇa, Rajju and Vedha doshas, each with the cancellation rule that applied;
+  - a verdict: not advised while a Nāḍī or Rajju dosha stands or the stars are in Vedha, otherwise graded by score.
+
+  The page has a grid, the best matches, and every factor for the pada you open. The two-chart `matching` result
+  carries the same factors, and `--partner` gives a woman's chart the bride's role.
+
+### Changed
+- **No sources shown:** yoga names, rules, notes and the studio no longer show book sources (owner's request). The rule
+  files keep them for maintainers.
+- **Strī-dīrgha:** agrees beyond the 9th nakṣatra (supplementary pack 0.2; it was 13), as in the matching notes.
+
 ## [0.5.5] - 2026-11-30
 
 ### Fixed

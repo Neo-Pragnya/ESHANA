@@ -86,7 +86,16 @@ pub struct Pack {
 
 /// The ten poruthams in display order.
 pub const PORUTHAMS: [&str; 10] = [
-    "dina", "gana", "mahendra", "stree_deergha", "yoni", "rasi", "rasi_adhipati", "vasya", "rajju", "vedha",
+    "dina",
+    "gana",
+    "mahendra",
+    "stree_deergha",
+    "yoni",
+    "rasi",
+    "rasi_adhipati",
+    "vasya",
+    "rajju",
+    "vedha",
 ];
 
 /// The pack, parsed once and checked: all ten poruthams, a vasya row per sign, five doshas, grades high to low.
@@ -94,7 +103,8 @@ pub const PORUTHAMS: [&str; 10] = [
 pub fn pack() -> &'static Pack {
     static P: OnceLock<Pack> = OnceLock::new();
     P.get_or_init(|| {
-        let p: Pack = serde_norway::from_str(SOURCE).unwrap_or_else(|e| panic!("matching-poruthams.yaml: {e}"));
+        let p: Pack =
+            serde_norway::from_str(SOURCE).unwrap_or_else(|e| panic!("matching-poruthams.yaml: {e}"));
         for k in PORUTHAMS {
             assert!(p.poruthams.contains_key(k), "porutham {k}");
         }
@@ -102,7 +112,10 @@ pub fn pack() -> &'static Pack {
         for k in ["nadi", "bhakoot", "gana", "rajju", "vedha"] {
             assert!(p.doshas.contains_key(k), "dosha {k}");
         }
-        assert!(p.grades.windows(2).all(|w| w[0].min > w[1].min), "grades high to low");
+        assert!(
+            p.grades.windows(2).all(|w| w[0].min > w[1].min),
+            "grades high to low"
+        );
         p
     })
 }
@@ -155,14 +168,38 @@ pub fn poruthams(groom: f64, bride: f64) -> Value {
     let mut push = |id: &str, agrees: bool, detail: Value| {
         out.push(json!({"id": id, "agrees": agrees, "rule": p.poruthams[id].rule, "detail": detail}));
     };
-    push("dina", p.poruthams["dina"].pass_remainders.contains(&(c % 9)), json!({"count_from_bride": c, "remainder": c % 9}));
-    push("gana", !is_rakshasa_pair(gg, gb), json!({"groom": gg, "bride": gb}));
-    push("mahendra", packs_mahendra().contains(&c), json!({"count_from_bride": c}));
+    push(
+        "dina",
+        p.poruthams["dina"].pass_remainders.contains(&(c % 9)),
+        json!({"count_from_bride": c, "remainder": c % 9}),
+    );
+    push(
+        "gana",
+        !is_rakshasa_pair(gg, gb),
+        json!({"groom": gg, "bride": gb}),
+    );
+    push(
+        "mahendra",
+        packs_mahendra().contains(&c),
+        json!({"count_from_bride": c}),
+    );
     let beyond = p.poruthams["stree_deergha"].beyond.unwrap_or(9);
-    push("stree_deergha", c > beyond, json!({"count_from_bride": c, "beyond": beyond}));
+    push(
+        "stree_deergha",
+        c > beyond,
+        json!({"count_from_bride": c, "beyond": beyond}),
+    );
     let min_yoni = p.poruthams["yoni"].min_score.unwrap_or(2.0);
-    push("yoni", yoni >= min_yoni, json!({"groom": m.yoni[ng.index], "bride": m.yoni[nb.index], "score": yoni}));
-    push("rasi", p.poruthams["rasi"].pass_positions.contains(&pos), json!({"groom_sign_from_bride": pos}));
+    push(
+        "yoni",
+        yoni >= min_yoni,
+        json!({"groom": m.yoni[ng.index], "bride": m.yoni[nb.index], "score": yoni}),
+    );
+    push(
+        "rasi",
+        p.poruthams["rasi"].pass_positions.contains(&pos),
+        json!({"groom_sign_from_bride": pos}),
+    );
     let adhipati = lg == lb || (natural_relation(lg, lb) != "enemy" && natural_relation(lb, lg) != "enemy");
     push(
         "rasi_adhipati",
@@ -177,7 +214,11 @@ pub fn poruthams(groom: f64, bride: f64) -> Value {
         json!({"bride_sign_amenable_to_groom": bride_to_groom, "groom_sign_amenable_to_bride": groom_to_bride}),
     );
     push("rajju", rg != rb, json!({"groom": rg, "bride": rb}));
-    push("vedha", !in_vedha(ng.index, nb.index), json!({"groom": vedic::NAKSHATRAS[ng.index], "bride": vedic::NAKSHATRAS[nb.index]}));
+    push(
+        "vedha",
+        !in_vedha(ng.index, nb.index),
+        json!({"groom": vedic::NAKSHATRAS[ng.index], "bride": vedic::NAKSHATRAS[nb.index]}),
+    );
     let agree = out.iter().filter(|x| x["agrees"] == true).count();
     json!({"poruthams": out, "agree": agree, "of": 10})
 }
@@ -228,7 +269,9 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
             "same_nakshatra_different_pada" => same_star && ng.pada != nb.pada,
             "same_sign_lord" => sg != sb && lg == lb,
             "friendly_sign_lords" => mutual_friends(lg, lb),
-            "four_poruthams" => ["rasi_adhipati", "rasi", "dina", "mahendra"].iter().all(|x| agrees(x)),
+            "four_poruthams" => ["rasi_adhipati", "rasi", "dina", "mahendra"]
+                .iter()
+                .all(|x| agrees(x)),
             _ => false,
         }
     };
@@ -247,7 +290,11 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
     for (id, d) in &p.doshas {
         let is = present(id);
         let cancelled_by: Vec<&str> = if is {
-            d.cancellations.iter().filter(|c| holds(&c.id)).map(|c| c.id.as_str()).collect()
+            d.cancellations
+                .iter()
+                .filter(|c| holds(&c.id))
+                .map(|c| c.id.as_str())
+                .collect()
         } else {
             vec![]
         };
@@ -255,11 +302,17 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
         if stands && p.blocking.contains(id) {
             blocking.push(id.clone());
         }
-        doshas.push(json!({"id": id, "rule": d.rule, "present": is, "cancelled_by": cancelled_by,
-                           "stands": stands, "blocking": p.blocking.contains(id)}));
+        doshas.push(
+            json!({"id": id, "rule": d.rule, "present": is, "cancelled_by": cancelled_by,
+                           "stands": stands, "blocking": p.blocking.contains(id)}),
+        );
     }
     // adjusted total: a cancelled dosha's kuta counts in full
-    let cancelled = |id: &str| doshas.iter().any(|d| d["id"] == id && d["present"] == true && d["stands"] == false);
+    let cancelled = |id: &str| {
+        doshas
+            .iter()
+            .any(|d| d["id"] == id && d["present"] == true && d["stands"] == false)
+    };
     let raw = k["total"].as_f64().unwrap_or(0.0);
     let mut adjusted = raw;
     for (dosha, koota) in [("nadi", "nadi"), ("bhakoot", "bhakoot"), ("gana", "gana")] {
@@ -267,7 +320,11 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
             adjusted += m.max[koota] - score(koota);
         }
     }
-    let verdict = if blocking.is_empty() { grade(adjusted) } else { "not_advised" };
+    let verdict = if blocking.is_empty() {
+        grade(adjusted)
+    } else {
+        "not_advised"
+    };
     json!({
         "ashtakoota": {"total": raw, "adjusted": adjusted, "max": 36,
                        "kootas": k["kootas"].as_array().map(|a| a.iter().map(|x| (x["koota"].as_str().unwrap_or("").to_string(), x["score"].clone())).collect::<serde_json::Map<_, _>>())},
@@ -306,16 +363,21 @@ pub fn partner_scan(moon: f64, role: Role) -> Value {
             Role::Groom => evaluate_pair(moon, lon),
         };
         let (lo, hi) = (at(start + 0.01), at(start + span - 0.01));
-        let (tl, th) = (lo["ashtakoota"]["adjusted"].as_f64().unwrap_or(0.0), hi["ashtakoota"]["adjusted"].as_f64().unwrap_or(0.0));
+        let (tl, th) = (
+            lo["ashtakoota"]["adjusted"].as_f64().unwrap_or(0.0),
+            hi["ashtakoota"]["adjusted"].as_f64().unwrap_or(0.0),
+        );
         let mut r = if th < tl { hi } else { lo };
         // the rule texts are given once, at the top of the scan
-        for list in ["doshas"] {
-            if let Some(a) = r[list].as_array_mut() {
-                a.iter_mut().for_each(|x| drop(x.as_object_mut().map(|o| o.remove("rule"))));
+        if let Some(a) = r["doshas"].as_array_mut() {
+            for x in a.iter_mut().filter_map(Value::as_object_mut) {
+                x.remove("rule");
             }
         }
         if let Some(a) = r["poruthams"]["poruthams"].as_array_mut() {
-            a.iter_mut().for_each(|x| drop(x.as_object_mut().map(|o| o.remove("rule"))));
+            for x in a.iter_mut().filter_map(Value::as_object_mut) {
+                x.remove("rule");
+            }
         }
         let n = vedic::nakshatra_of(start + span / 2.0);
         r["candidate"] = json!({"nakshatra": vedic::NAKSHATRAS[n.index], "index": n.index, "pada": n.pada,
@@ -353,10 +415,19 @@ mod tests {
         nak as f64 * 360.0 / 27.0 + (pada as f64 - 0.5) * 360.0 / 108.0
     }
     fn dosha<'a>(v: &'a Value, id: &str) -> &'a Value {
-        v["doshas"].as_array().unwrap().iter().find(|d| d["id"] == id).unwrap()
+        v["doshas"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|d| d["id"] == id)
+            .unwrap()
     }
     fn agrees(v: &Value, id: &str) -> bool {
-        v["poruthams"]["poruthams"].as_array().unwrap().iter().any(|p| p["id"] == id && p["agrees"] == true)
+        v["poruthams"]["poruthams"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|p| p["id"] == id && p["agrees"] == true)
     }
 
     #[test]
@@ -377,14 +448,33 @@ mod tests {
     #[test]
     fn same_nakshatra_different_pada_or_sign_cancels_nadi() {
         let v = evaluate_pair(at(0, 3), at(0, 1)); // Ashwini 3 and Ashwini 1
-        assert_eq!(dosha(&v, "nadi")["cancelled_by"], json!(["same_nakshatra_different_pada"]));
+        assert_eq!(
+            dosha(&v, "nadi")["cancelled_by"],
+            json!(["same_nakshatra_different_pada"])
+        );
         // Krittika 1 (Aries) and Krittika 2 (Taurus): a different sign and a different pada
         let v = evaluate_pair(at(2, 1), at(2, 2));
         let by = dosha(&v, "nadi")["cancelled_by"].clone();
-        assert!(by.as_array().unwrap().contains(&json!("same_nakshatra_different_sign")), "{by}");
-        assert!(by.as_array().unwrap().contains(&json!("same_nakshatra_different_pada")), "{by}");
+        assert!(
+            by.as_array()
+                .unwrap()
+                .contains(&json!("same_nakshatra_different_sign")),
+            "{by}"
+        );
+        assert!(
+            by.as_array()
+                .unwrap()
+                .contains(&json!("same_nakshatra_different_pada")),
+            "{by}"
+        );
         // the adjusted total restores nadi's 8 points
-        assert!((v["ashtakoota"]["adjusted"].as_f64().unwrap() - v["ashtakoota"]["total"].as_f64().unwrap() - 8.0).abs() < 1e-9);
+        assert!(
+            (v["ashtakoota"]["adjusted"].as_f64().unwrap()
+                - v["ashtakoota"]["total"].as_f64().unwrap()
+                - 8.0)
+                .abs()
+                < 1e-9
+        );
     }
 
     #[test]
@@ -429,7 +519,10 @@ mod tests {
             assert_eq!(r["candidate"]["index"], i / 4);
             assert_eq!(r["candidate"]["pada"], i % 4 + 1);
         }
-        let total: u64 = ["excellent", "good", "average", "low", "not_advised"].iter().map(|k| s["summary"][k].as_u64().unwrap()).sum();
+        let total: u64 = ["excellent", "good", "average", "low", "not_advised"]
+            .iter()
+            .map(|k| s["summary"][k].as_u64().unwrap())
+            .sum();
         assert_eq!(total, 108);
         // the person's own nakṣatra and pada as a partner: nadi and rajju stand, not advised
         assert_eq!(c[20]["verdict"], "not_advised");

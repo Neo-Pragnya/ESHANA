@@ -841,7 +841,11 @@ pub fn strong(c: &VChart, g: &str) -> Option<bool> {
         return Some(false);
     }
     let vargottama = vedic::divisional_sign(lon, 9).ok()? == sign_of(lon);
-    Some(matches!(d, "exalted" | "moolatrikona" | "own" | "friend") || matches!(house, 1 | 4 | 7 | 10) || vargottama)
+    Some(
+        matches!(d, "exalted" | "moolatrikona" | "own" | "friend")
+            || matches!(house, 1 | 4 | 7 | 10)
+            || vargottama,
+    )
 }
 
 /// Weekday names, 0 = Sunday.
@@ -872,7 +876,10 @@ pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
             let (n, from) = rest.split_once('@').unwrap_or((rest, "lagna"));
             return n.parse::<usize>().is_ok_and(|n| (1..=12).contains(&n)) && graha_ok(from);
         }
-        if let Some(x) = g.strip_prefix("dispositor:").or_else(|| g.strip_prefix("navamsha_lord:")) {
+        if let Some(x) = g
+            .strip_prefix("dispositor:")
+            .or_else(|| g.strip_prefix("navamsha_lord:"))
+        {
             return graha_ok(x);
         }
         if let Some(k) = g.strip_prefix("karaka:") {
@@ -992,9 +999,10 @@ pub fn check_condition(cond: &Cond) -> std::result::Result<(), String> {
                 None => g1(to),
             }
         }
-        Cond::Combust { graha } | Cond::Retrograde { graha } | Cond::Degrees { graha, .. } | Cond::Strong { graha } => {
-            g1(graha)
-        }
+        Cond::Combust { graha }
+        | Cond::Retrograde { graha }
+        | Cond::Degrees { graha, .. }
+        | Cond::Strong { graha } => g1(graha),
         Cond::Vargottama { graha, division } => {
             g1(graha)?;
             match division {
@@ -1083,8 +1091,13 @@ fn evaluate(c: &VChart, cond: &Cond, bind: Option<&str>, used: &mut BTreeSet<Str
             let lon = *c.lon.get(&g)?;
             // "exalted" in a yoga means the exaltation sign: the mūlatrikoṇa portion inside it (the Moon in Taurus past
             // 3°, Mercury in Virgo 15–20°) is still the exaltation sign; `dignity` keeps the finer classification
-            let ucca = packs::core().dignity.get(g.as_str()).is_some_and(|d| d.exaltation[0] as usize == sign_of(lon));
-            let ok = any_of.iter().any(|d| d == dignity(&g, lon) || (d == "exalted" && ucca));
+            let ucca = packs::core()
+                .dignity
+                .get(g.as_str())
+                .is_some_and(|d| d.exaltation[0] as usize == sign_of(lon));
+            let ok = any_of
+                .iter()
+                .any(|d| d == dignity(&g, lon) || (d == "exalted" && ucca));
             if ok {
                 used.insert(g);
             }
@@ -1579,7 +1592,10 @@ mod tests {
         let k = cond("{any_of: [{all_of: [{in_house: {graha: jupiter, from: lagna, houses: [1]}}, {dignity: {graha: jupiter, any_of: [own]}}]}, {same_sign: [sun, moon]}]}");
         let mut used = BTreeSet::new();
         assert_eq!(evaluate(&c, &k, None, &mut used), Some(true));
-        assert_eq!(used.into_iter().collect::<Vec<_>>(), vec!["moon".to_string(), "sun".to_string()]);
+        assert_eq!(
+            used.into_iter().collect::<Vec<_>>(),
+            vec!["moon".to_string(), "sun".to_string()]
+        );
         // the lagna lord Mercury, in a neutral's Scorpio in the 3rd and not vargottama, is not strong
         assert_eq!(strong(&c, "mercury"), Some(false));
         assert_eq!(holds(&c, "{strong: {graha: 'lord:1'}}"), Some(false));
@@ -1601,14 +1617,20 @@ mod tests {
         assert_eq!(strong(&untimed, "mars"), None);
         // Sun at 10° Aries: Cancer navāṃśa, lord the Moon; Mars at 28° Capricorn: Virgo navāṃśa, lord Mercury
         assert_eq!(holds(&c, "{same_sign: ['navamsha_lord:sun', moon]}"), Some(true));
-        assert_eq!(holds(&c, "{same_sign: ['navamsha_lord:mars', mercury]}"), Some(true));
+        assert_eq!(
+            holds(&c, "{same_sign: ['navamsha_lord:mars', mercury]}"),
+            Some(true)
+        );
         // all_of is false when a part is false even if another cannot be evaluated; any_of is unknown only when no
         // branch holds and one cannot be evaluated
-        let both = "{all_of: [{in_house: {graha: sun, from: lagna, houses: [12]}}, {vara: {any_of: [monday]}}]}";
+        let both =
+            "{all_of: [{in_house: {graha: sun, from: lagna, houses: [12]}}, {vara: {any_of: [monday]}}]}";
         assert_eq!(holds(&c, both), Some(false));
-        let either = "{any_of: [{in_house: {graha: sun, from: lagna, houses: [12]}}, {vara: {any_of: [monday]}}]}";
+        let either =
+            "{any_of: [{in_house: {graha: sun, from: lagna, houses: [12]}}, {vara: {any_of: [monday]}}]}";
         assert_eq!(holds(&c, either), None);
-        let either = "{any_of: [{in_house: {graha: sun, from: lagna, houses: [1]}}, {vara: {any_of: [monday]}}]}";
+        let either =
+            "{any_of: [{in_house: {graha: sun, from: lagna, houses: [1]}}, {vara: {any_of: [monday]}}]}";
         assert_eq!(holds(&c, either), Some(true));
         assert_eq!(holds(&c, "{daytime: {}}"), Some(false)); // the Sun is 5° past the ascendant, still below the horizon
         let mut noon = c.clone();
@@ -1618,8 +1640,14 @@ mod tests {
         let mut taurus = c.clone();
         taurus.lon.insert("moon".into(), 50.0);
         assert_eq!(dignity("moon", 50.0), "moolatrikona");
-        assert_eq!(holds(&taurus, "{dignity: {graha: moon, any_of: [exalted]}}"), Some(true));
-        assert_eq!(holds(&taurus, "{dignity: {graha: moon, any_of: [own]}}"), Some(false));
+        assert_eq!(
+            holds(&taurus, "{dignity: {graha: moon, any_of: [exalted]}}"),
+            Some(true)
+        );
+        assert_eq!(
+            holds(&taurus, "{dignity: {graha: moon, any_of: [own]}}"),
+            Some(false)
+        );
         // Aries lagna: Venus rules the 7th, so it cannot join "the 7th lord"; Saturn (the 10th lord) is not Venus
         assert_eq!(holds(&c, "{distinct: ['lord:7', venus]}"), Some(false));
         assert_eq!(holds(&c, "{distinct: ['lord:10', venus]}"), Some(true));

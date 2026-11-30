@@ -54,7 +54,7 @@ Feature: Vedic features from data-driven rule packs
     And the output contains "ashtakavarga.yaml"
     And the output contains "matching.yaml"
 
-  Scenario: The yoga bank: every rule names its source, and the birth panchanga gives the Anandadi yoga
+  Scenario: The yoga bank: no rule shows a source, a part no chart can show is marked, and the birth panchanga gives the Anandadi yoga
     Given the file "count.py" with content:
       """
       import json, sys
@@ -62,10 +62,11 @@ Feature: Vedic features from data-driven rule packs
       attrs = {a["id"]: a["value"] for a in env["derived_attributes"]}
       y = attrs["vedic.yogas"]
       rules = y["yogas"] + y["doshas"]
-      with_source = sum(1 for r in rules if r.get("source"))
-      print("rules", len(rules), "with source", with_source, "present", sum(1 for r in rules if r["present"]))
+      with_source = sum(1 for r in rules if "source" in r)
+      partial = sum(1 for r in rules if r.get("partial"))
+      print("rules", len(rules), "with source", with_source, "partial", partial, "present", sum(1 for r in rules if r["present"]))
       print("anandadi", attrs["vedic.panchanga"]["anandadi"]["name"], attrs["vedic.panchanga"]["anandadi"]["position"])
-      assert len(rules) > 400 and with_source > 400
+      assert len(rules) > 500 and with_source == 0 and partial > 0
       assert all(r["evaluable"] for r in rules)
       """
     When I run "eshana --compact chart vedic --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --features yogas,panchanga | python count.py"

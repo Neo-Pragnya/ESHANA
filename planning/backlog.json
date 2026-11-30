@@ -2714,6 +2714,21 @@
       ]
     },
     {
+      "id": "MAT-08",
+      "area": "vedic",
+      "title": "Who a chart matches: all 108 nakshatra padas, ten poruthams, doshas with their cancellations",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-11-30: show which nakshatra padas a chart can match, Nadi and Rajju with cancellations, scores for the rest",
+      "evidence": "match_finder (pack vedic.matching.poruthams@0.1): ten poruthams (Raman's directional rules from the owner's notes), Nadi/Bhakoot/Gana/Rajju/Vedha doshas with the cancellations stated in the notes (same sign different star, same star different sign or pada, common or friendly sign lords; Rajju set aside by graha maitri, rasi, dina and mahendra), adjusted and unadjusted Ashtakoota, verdict (not advised while Nadi or Rajju stands or Vedha). Op match_scan; every studio's Matching page shows the 27x4 grid, best matches and every factor. Tests: match_finder unit tests (hand-checked pairs), test_match_scan.py, studio journey 'matching: who this chart matches', acceptance scenario. Stri-dirgha threshold aligned to the notes (9).",
+      "evidence_paths": [
+        "crates/eshana-engine/src/match_finder.rs",
+        "crates/eshana-engine/rulesets/matching-poruthams.yaml",
+        "crates/eshana-python/tests/test_match_scan.py",
+        "docs/guides/matching.md"
+      ]
+    },
+    {
       "id": "APP-01",
       "area": "app",
       "title": "Choose the local application's engine adapter",
@@ -3055,6 +3070,23 @@
         "crates/eshana-engine/src/jyotish.rs",
         "scripts/yogabank/merge.py",
         "docs/reference/yoga-bank.md"
+      ]
+    },
+    {
+      "id": "VED-16",
+      "area": "vedic",
+      "title": "Yoga audit: every rule checked against the study notes, with worked cases for each",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner report 2026-11-30: Mridanga yoga reported though Jupiter and Mars are not dignified; yogas found that do not hold",
+      "evidence": "Evaluator fix: all_of/any_of/for_each_graha report only grahas of parts that hold (Mridanga listed Jupiter and Mars from a failed branch). Grammar: strong (stated strength test), navamsha_lord:<ref>, daytime, distinct (two roles are two grahas), exalted = exaltation sign, partial (reported as possible, never present). All 566 definitions audited against the notes in 8 parallel batches (scripts/yogabank/AUDIT.md); conventions unified (Phaladipika 1.17 auspicious house = not 6/8/12; 6.57 negative series keeps the verse's 'or', checked in the Kapoor translation). 1972 worked cases (920 present, 1052 near misses), every definition has both (tests/yoga_cases.rs). The reported chart: Mridanga absent; 14 sampled present yogas checked by hand. Sources no longer shown (check_sources.py in make yoga-bank). Node aspects (5/7/9 vs 7th only) change 30 of 566 rule frequencies; kept.",
+      "evidence_paths": [
+        "crates/eshana-engine/src/jyotish.rs",
+        "crates/eshana-engine/tests/yoga_cases.rs",
+        "crates/eshana-engine/tests/yoga_cases",
+        "scripts/yogabank/AUDIT.md",
+        "scripts/yogabank/check_sources.py",
+        "crates/eshana-engine/rulesets/yoga-bank.yaml"
       ]
     },
     {

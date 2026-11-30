@@ -765,7 +765,8 @@ pub fn yogas() -> &'static Yogas {
 pub fn parse_yogas(src: &str) -> Result<Yogas> {
     let y: Yogas = serde_norway::from_str(src).map_err(|e| EshanaError::Rules(e.to_string()))?;
     for d in y.yogas.iter().chain(&y.doshas) {
-        crate::jyotish::check_condition(&d.when).map_err(|m| EshanaError::Rules(format!("definition '{}': {m}", d.id)))?;
+        crate::jyotish::check_condition(&d.when)
+            .map_err(|m| EshanaError::Rules(format!("definition '{}': {m}", d.id)))?;
     }
     Ok(y)
 }
