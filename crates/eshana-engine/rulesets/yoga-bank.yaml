@@ -6868,23 +6868,26 @@ yogas:
 - id: harsha_phaladipika
   name: Harsha yoga (affliction of the 6th)
   category: raja
-  rule: The 6th house is occupied or aspected by a malefic, or the 6th lord occupies the 6th, 8th or 12th
+  rule: The 6th house is occupied or aspected by a malefic, and the 6th lord occupies the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [6]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:6
-        min: 1
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [6]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:6
+          min: 1
     - lord_in_house:
         house: 6
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.63
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: harsha_workbook
   name: Harsha yoga (6th lord in the 6th)
   category: raja
@@ -10575,9 +10578,9 @@ yogas:
 - id: sarala_phaladipika
   name: Sarala yoga (8th house afflicted)
   category: raja
-  rule: The 8th house occupied or aspected by a malefic, or its lord in the 6th, 8th or 12th
+  rule: The 8th house occupied or aspected by a malefic, and its lord in the 6th, 8th or 12th
   when:
-    any_of:
+    all_of:
     - aspects:
         by: [$malefics]
         to: house:8
@@ -10588,7 +10591,8 @@ yogas:
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57, 6.65
-  note: Malefic occupation or aspect of the 8th alone is enough
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: sarala_viparita
   name: Sarala Viparita yoga (8th lord in a duṣṭhāna)
   category: raja
@@ -10648,24 +10652,26 @@ yogas:
 - id: vimala_phaladipika
   name: Vimala yoga (12th house afflicted)
   category: raja
-  rule: A malefic in the 12th house or aspecting it, or the 12th lord in the 6th, 8th or 12th
+  rule: A malefic in the 12th house or aspecting it, and the 12th lord in the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [12]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:12
-        min: 1
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [12]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:12
+          min: 1
     - lord_in_house:
         house: 12
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phaladipika 6.57, 6.69 (trans. G. S. Kapoor)
-  note: One malefic occupying or aspecting the 12th is enough, so this broad form holds in most charts
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: vimala_pvr
   name: Vimala yoga (12th lord in the 12th)
   category: raja
@@ -12998,9 +13004,9 @@ doshas:
 - id: ava
   name: Ava yoga
   category: bhava
-  rule: The lagna occupied or aspected by a malefic, or the lagna lord in the 6th, 8th or 12th
+  rule: The lagna occupied or aspected by a malefic, and the lagna lord in the 6th, 8th or 12th
   when:
-    any_of:
+    all_of:
     - aspects:
         by: [$malefics]
         to: house:1
@@ -13010,7 +13016,8 @@ doshas:
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phaladipika 6.57-58 (Kapoor p. 78)
-  note: The two parts are separate alternatives; either one is enough
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: bandhubhisthyaktha
   name: Bandhubhisthyaktha yoga
   category: bhava
@@ -14094,22 +14101,24 @@ doshas:
 - id: kuhu
   name: Kuhu yoga
   category: bhava
-  rule: The 4th house occupied or aspected by a malefic, or its lord in the 6th, 8th or 12th
+  rule: The 4th house occupied or aspected by a malefic, and its lord in the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [4]
-    - aspects:
-        by: [$malefics]
-        to: house:4
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [4]
+      - aspects:
+          by: [$malefics]
+          to: house:4
     - lord_in_house:
         house: 4
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.61
-  note: The affliction of the house and the placement of its lord are separate branches; either one is enough
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: vakchalana
   name: Vakchalana yoga
   category: bhava
@@ -14574,23 +14583,26 @@ doshas:
 - id: duryoga_phaladipika
   name: Duryoga (affliction of the 10th)
   category: career
-  rule: The 10th house is occupied or aspected by a malefic, or the 10th lord occupies the 6th, 8th or 12th
+  rule: The 10th house is occupied or aspected by a malefic, and the 10th lord occupies the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [10]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:10
-        min: 1
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [10]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:10
+          min: 1
     - lord_in_house:
         house: 10
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.67
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: duryoga_raman
   name: Duryoga (10th lord in a dusthāna)
   category: career
@@ -14699,23 +14711,25 @@ doshas:
 - id: daridra_phaladipika
   name: Daridra yoga (11th house afflicted)
   category: dhana
-  rule: The 11th house occupied or aspected by a malefic, or its lord in the 6th, 8th or 12th
+  rule: The 11th house occupied or aspected by a malefic, and its lord in the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [11]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:11
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [11]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:11
     - lord_in_house:
         house: 11
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.68
-  note: Either branch alone is enough
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: daridra_pvr_173
   name: Daridra yoga (lagna lord in the 8th, Ketu with the lagna or Moon)
   category: dhana
@@ -15243,47 +15257,51 @@ doshas:
 - id: mriti_phaladipika
   name: Mriti yoga
   category: dosha
-  rule: The 3rd house occupied or aspected by a malefic, or the 3rd lord in the 6th, 8th or 12th
+  rule: The 3rd house occupied or aspected by a malefic, and the 3rd lord in the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [3]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:3
-        min: 1
-        or_conjunct: false
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [3]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:3
+          min: 1
+          or_conjunct: false
     - lord_in_house:
         house: 3
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.60
-  note: 'Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th'
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: nirbhagya_phaladipika
   name: Nirbhagya yoga
   category: dosha
-  rule: The 9th house occupied or aspected by a malefic, or the 9th lord in the 6th, 8th or 12th
+  rule: The 9th house occupied or aspected by a malefic, and the 9th lord in the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [9]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:9
-        min: 1
-        or_conjunct: false
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [9]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:9
+          min: 1
+          or_conjunct: false
     - lord_in_house:
         house: 9
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.66
-  note: 'Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th'
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: nishturabhashi
   name: Nishturabhashi yoga
   category: dosha
@@ -15294,25 +15312,27 @@ doshas:
 - id: nisswa_phaladipika
   name: Nisswa yoga
   category: dosha
-  rule: The 2nd house occupied or aspected by a malefic, or the 2nd lord in the 6th, 8th or 12th
+  rule: The 2nd house occupied or aspected by a malefic, and the 2nd lord in the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [2]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:2
-        min: 1
-        or_conjunct: false
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [2]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:2
+          min: 1
+          or_conjunct: false
     - lord_in_house:
         house: 2
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.59
-  note: 'Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th'
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: padma_kala_sarpa
   name: Padma Kala Sarpa
   category: dosha
@@ -15334,25 +15354,27 @@ doshas:
 - id: pamara_phaladipika
   name: Pamara yoga
   category: dosha
-  rule: The 5th house occupied or aspected by a malefic, or the 5th lord in the 6th, 8th or 12th
+  rule: The 5th house occupied or aspected by a malefic, and the 5th lord in the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [5]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:5
-        min: 1
-        or_conjunct: false
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [5]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:5
+          min: 1
+          or_conjunct: false
     - lord_in_house:
         house: 5
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.62
-  note: 'Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th'
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: papa_kartari_lagna
   name: Papa Kartari yoga (lagna)
   category: dosha
@@ -15552,23 +15574,26 @@ doshas:
 - id: dushkriti
   name: Dushkriti yoga
   category: marriage
-  rule: The 7th house is occupied or aspected by a malefic, or the 7th lord occupies the 6th, 8th or 12th
+  rule: The 7th house is occupied or aspected by a malefic, and the 7th lord occupies the 6th, 8th or 12th
   when:
-    any_of:
-    - count:
-        grahas: [$malefics]
-        from: lagna
-        houses: [7]
-        min: 1
-    - aspects:
-        by: [$malefics]
-        to: house:7
-        min: 1
+    all_of:
+    - any_of:
+      - count:
+          grahas: [$malefics]
+          from: lagna
+          houses: [7]
+          min: 1
+      - aspects:
+          by: [$malefics]
+          to: house:7
+          min: 1
     - lord_in_house:
         house: 7
         from: lagna
         houses: [6, 8, 12]
   source: Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.64
+  note: 'Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone
+    would make it present in most births'
 - id: kalatrashanda
   name: Kalatrashanda yoga
   category: marriage

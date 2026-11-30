@@ -656,18 +656,19 @@
       chart: {lagna: aries 10, sun: leo 10, moon: gemini 10, mars: sagittarius 10, mercury: leo 20, jupiter: pisces 10, venus: virgo 10, saturn: capricorn 10, rahu: virgo 15}
 - id: kuhu
   present:
-    - why: lord branch; Aries rising, the 4th lord Moon in Virgo, the 6th; nothing malefic in or aspecting Cancer
-      chart: {lagna: aries 10, sun: leo 10, moon: virgo 10, mars: leo 20, mercury: leo 25, jupiter: taurus 10, venus: virgo 25, saturn: gemini 10, rahu: aries 20}
-      grahas: [moon]
-    - why: occupation branch; Saturn in Cancer, the 4th
-      chart: {lagna: aries 10, sun: leo 10, moon: libra 10, mars: leo 20, mercury: leo 25, jupiter: taurus 10, venus: virgo 25, saturn: cancer 10, rahu: aries 20}
-      grahas: [saturn]
-    - why: aspect branch; Mars in Aries casts its 4th aspect on Cancer
-      chart: {lagna: aries 10, sun: leo 10, moon: libra 10, mars: aries 5, mercury: leo 25, jupiter: taurus 10, venus: virgo 25, saturn: gemini 10, rahu: aries 20}
-      grahas: [mars]
+    - why: "Aries rising; Saturn occupies Cancer, the 4th, and no malefic aspects it; the 4th lord, the Moon, is in Scorpio, the 8th"
+      chart: {lagna: aries 10, sun: gemini 5, moon: scorpio 10, mars: libra 10, mercury: taurus 25, jupiter: sagittarius 20, venus: cancer 15, saturn: cancer 15, rahu: libra 10}
+      grahas: [moon, saturn]
+    - why: "Aries rising; Saturn in Taurus aspects Cancer, the 4th (its 3rd), and none occupies it; the 4th lord, the Moon, is in Scorpio, the 8th"
+      chart: {lagna: aries 10, sun: libra 5, moon: scorpio 15, mars: pisces 25, mercury: virgo 25, jupiter: scorpio 20, venus: scorpio 5, saturn: taurus 25, rahu: aries 15}
+      grahas: [moon, saturn]
   absent:
     - why: the Moon in Libra (7th), and no malefic in or aspecting Cancer
       chart: {lagna: aries 10, sun: leo 10, moon: libra 10, mars: leo 20, mercury: leo 25, jupiter: taurus 10, venus: virgo 25, saturn: gemini 10, rahu: aries 20}
+    - why: "Aries rising; Saturn occupies Cancer, the 4th, and no malefic aspects it, but the 4th lord, the Moon, is in Aries, the 1st, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: sagittarius 10, moon: aries 10, mars: leo 25, mercury: capricorn 5, jupiter: sagittarius 15, venus: capricorn 20, saturn: cancer 15, rahu: aries 25}
+    - why: "Aries rising; the 4th lord, the Moon, is in Virgo, the 6th, but no malefic occupies or aspects Cancer, the 4th"
+      chart: {lagna: aries 10, sun: taurus 5, moon: virgo 10, mars: scorpio 20, mercury: taurus 20, jupiter: aquarius 5, venus: pisces 25, saturn: scorpio 20, rahu: gemini 10}
 - id: kuja_dosha_lagna
   present:
     - why: Aries rising; Mars in Taurus, the 2nd

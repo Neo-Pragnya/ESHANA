@@ -359,10 +359,10 @@ doshas:
   - id: mriti_phaladipika
     name: "Mriti yoga"
     category: "dosha"
-    rule: "The 3rd house occupied or aspected by a malefic, or the 3rd lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [3], min: 1}}, {aspects: {by: [$malefics], to: 'house:3', min: 1, or_conjunct: false}}, {lord_in_house: {house: 3, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 3rd house occupied or aspected by a malefic, and the 3rd lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [3], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:3", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 3, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.60"
-    note: "Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: mrityubhaga_moon
     name: "Mrityubhaga (Moon)"
     category: "arishta"
@@ -400,10 +400,10 @@ doshas:
   - id: nirbhagya_phaladipika
     name: "Nirbhagya yoga"
     category: "dosha"
-    rule: "The 9th house occupied or aspected by a malefic, or the 9th lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [9], min: 1}}, {aspects: {by: [$malefics], to: 'house:9', min: 1, or_conjunct: false}}, {lord_in_house: {house: 9, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 9th house occupied or aspected by a malefic, and the 9th lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [9], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:9", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 9, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.66"
-    note: "Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: nishturabhashi
     name: "Nishturabhashi yoga"
     category: "dosha"
@@ -413,10 +413,10 @@ doshas:
   - id: nisswa_phaladipika
     name: "Nisswa yoga"
     category: "dosha"
-    rule: "The 2nd house occupied or aspected by a malefic, or the 2nd lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [2], min: 1}}, {aspects: {by: [$malefics], to: 'house:2', min: 1, or_conjunct: false}}, {lord_in_house: {house: 2, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 2nd house occupied or aspected by a malefic, and the 2nd lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [2], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:2", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 2, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.59"
-    note: "Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: padma_kala_sarpa
     name: "Padma Kala Sarpa"
     category: "dosha"
@@ -427,10 +427,10 @@ doshas:
   - id: pamara_phaladipika
     name: "Pamara yoga"
     category: "dosha"
-    rule: "The 5th house occupied or aspected by a malefic, or the 5th lord in the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: [$malefics], from: lagna, houses: [5], min: 1}}, {aspects: {by: [$malefics], to: 'house:5', min: 1, or_conjunct: false}}, {lord_in_house: {house: 5, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 5th house occupied or aspected by a malefic, and the 5th lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [5], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:5", "min": 1, "or_conjunct": false}}]}, {"lord_in_house": {"house": 5, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.57 and 6.62"
-    note: "Each branch forms it alone: one malefic in the house, one malefic aspect on it, or its lord in the 6th, 8th or 12th"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: papa_kartari_lagna
     name: "Papa Kartari yoga (lagna)"
     category: "dosha"

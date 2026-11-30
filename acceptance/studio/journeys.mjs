@@ -1800,18 +1800,36 @@ await journey("matching: who this chart matches across all 108 nakṣatra padas,
   expect(r.best > 0, "no best matches listed");
   // open the best match: its doshas, each cancellation named by its rule, the ten poruthams
   await evaluate(`document.querySelector('.mbest .linklike').click(), 1`); await sleep(400);
-  const d = await evaluate(`(() => { const box = document.querySelector('.mdetail'); if (!box) return null;
+  // the finder's detail is the last on the page (a partner's pair, when given, comes first)
+  const d = await evaluate(`(() => { const box = [...document.querySelectorAll('.mdetail')].pop(); if (!box) return null;
     const rows = [...box.querySelectorAll('table')[0].querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => td.textContent));
-    return { doshas: rows.length, cancelled: rows.filter(x => /cancelled/.test(x[3])).map(x => x[2]), poruthams: box.querySelectorAll('table')[2].querySelectorAll('tbody tr').length }; })()`);
+    const lifted = rows.filter(x => /cancelled/.test(x[4]));
+    return { doshas: rows.length, cancelled: lifted.map(x => x[3]), kept: lifted.map(x => [x[0], x[2]]),
+      stat: box.querySelector('.stat .stat-v').textContent, poruthams: box.querySelectorAll('table')[2].querySelectorAll('tbody tr').length }; })()`);
   await shot("matching-finder");
   expect(d && d.doshas === 5, "the detail does not list the five doshas: " + JSON.stringify(d));
   expect(d.poruthams === 10, "the detail does not list the ten poruthams");
   expect(d.cancelled.every(t => t.length > 12 && !/_/.test(t)), "a cancellation is not named by its rule: " + d.cancelled);
+  // a cancellation lifts the objection, not the score: a cancelled Nāḍī still shows 0 of 8, and the total is the table's
+  expect(d.kept.every(([k, v]) => !/^Nāḍī/.test(k) || v === '0 / 8'), "a cancelled Nāḍī does not keep its 0 of 8: " + JSON.stringify(d.kept));
+  expect(d.kept.every(([, v]) => /^\d+(\.\d+)? \/ \d+$|^—$/.test(v)), "a cancelled dosha does not show its kūṭa score: " + JSON.stringify(d.kept));
+  expect(/^\d+(\.\d+)? \/ 36$/.test(d.stat), "the Aṣṭakūṭa total is not shown out of 36: " + d.stat);
+  // a pada whose Nāḍī is cancelled (the person's own star in another pada always is): the objection is lifted, the
+  // kūṭa still shows 0 of 8, and the total says so
+  const ci = await evaluate(`MSCAN.scans[M.role].candidates.findIndex(r => r.doshas.some(d => d.id === 'nadi' && d.present && !d.stands))`);
+  expect(ci >= 0, "no pada with a cancelled Nāḍī to check");
+  await evaluate(`document.querySelectorAll('.mgrid .mcell')[${ci}].click(), 1`); await sleep(300);
+  const nk = await evaluate(`(() => { const box = [...document.querySelectorAll('.mdetail')].pop();
+    const n = [...box.querySelector('table').querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => td.textContent)).find(x => /^Nāḍī/.test(x[0]));
+    return n && { score: n[2], result: n[4], stat: box.querySelector('.stat .stat-s').textContent }; })()`);
+  expect(nk && nk.score === '0 / 8' && /cancelled/.test(nk.result) && /Nāḍī cancelled, still 0 of 8/.test(nk.stat),
+    "a cancelled Nāḍī does not keep its 0 of 8: " + JSON.stringify(nk));
+  await shot("matching-nadi-cancelled");
   // the filter dims everything that is not advisable
   await evaluate(`[...document.querySelectorAll('.tab')].find(t => /Advisable/.test(t.textContent)).click(), 1`); await sleep(300);
   const dim = await evaluate(`document.querySelectorAll('.mgrid .mcell.mdim').length`);
   expect(dim >= r.blocked, `the advisable filter dims ${dim} cells, fewer than the ${r.blocked} not advised`);
-  return `${r.cells} padas: ${r.summary.join('/')} (excellent/good/average/low/not advised); ${r.best} best matches; ${d.cancelled.length} cancellation(s) on the best`;
+  return `${r.cells} padas: ${r.summary.join('/')} (excellent/good/average/low/not advised); ${r.best} best matches; ${d.cancelled.length} cancellation(s) on the best; a cancelled Nāḍī keeps ${nk.score}`;
 });
 
 // ── journeys: annual (add new journeys for this workstream above this line) ──

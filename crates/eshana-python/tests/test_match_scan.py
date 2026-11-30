@@ -42,7 +42,9 @@ def test_cancellations_follow_the_stated_rules():
     v1 = find(sc, "Vishakha", 1)
     assert dosha(v1, "nadi")["present"] and dosha(v1, "nadi")["cancelled_by"] == ["same_sign_different_nakshatra"]
     assert v1["verdict"] != "not_advised"
-    assert v1["ashtakoota"]["adjusted"] > v1["ashtakoota"]["total"]
+    # the cancellation lifts the objection, not the score: Nadi still shows 0 of 8
+    assert dosha(v1, "nadi")["kuta"] == {"score": 0.0, "max": 8.0} and v1["ashtakoota"]["kootas"]["nadi"] == 0
+    assert "adjusted" not in v1["ashtakoota"]
     # Vishakha 4 is in Scorpio: no relief applies, the nadi dosha stands and blocks
     v4 = find(sc, "Vishakha", 4)
     assert dosha(v4, "nadi")["stands"] and v4["verdict"] == "not_advised" and "nadi" in v4["blocking"]
@@ -55,7 +57,13 @@ def test_cancellations_follow_the_stated_rules():
     # Punarvasu (Gemini) is 5/9 from Libra, but Mercury and Venus are mutual friends: bhakoot cancelled
     p1 = find(sc, "Punarvasu", 1)
     assert dosha(p1, "bhakoot")["cancelled_by"] == ["friendly_sign_lords"]
-    assert p1["verdict"] == "excellent"
+    # the cancellation does not restore the 7 points: graded on the score as the tables give it
+    assert dosha(p1, "bhakoot")["kuta"]["score"] == 0 and p1["verdict"] == "good"
+    # Krittika 2 is in Taurus, ruled by Venus like Libra: the shared Antya nadi is cancelled by the common lord
+    assert dosha(find(sc, "Krittika", 2), "nadi")["cancelled_by"] == ["same_sign_lord"]
+    # Shravana 1 is in Capricorn: Saturn and Venus are friends, which does not cancel Nadi, so it stands
+    sh = find(sc, "Shravana", 1)
+    assert dosha(sh, "nadi")["stands"] and sh["verdict"] == "not_advised"
 
 
 def test_the_report_scans_by_gender():

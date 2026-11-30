@@ -2138,7 +2138,7 @@ impl Engine {
         };
         let k = crate::matching::ashtakoota(moon(&out[0])?, moon(&out[1])?);
         let supp = self.matching_supplementary(a, b, &out[0], &out[1], moon(&out[0])?, moon(&out[1])?)?;
-        // the ten poruthams, doshas with their cancellations, the adjusted score and the verdict (a = groom, b = bride)
+        // the ten poruthams, doshas with their cancellations and the verdict (a = groom, b = bride)
         let verdict = crate::match_finder::evaluate_pair(moon(&out[0])?, moon(&out[1])?);
         Ok(
             json!({"schema_version": SCHEMA_VERSION, "kind": "matching", "ashtakoota": k,

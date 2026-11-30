@@ -1,5 +1,5 @@
 //! Who a chart matches: the ten poruthams, the doshas a match is screened for (Nadi, Bhakoot, Gana, Rajju, Vedha) with
-//! their stated cancellations, an adjusted Aṣṭakūṭa score, and a verdict, for one pair of Moons or for every one of
+//! their stated cancellations, the Aṣṭakūṭa score, and a verdict, for one pair of Moons or for every one of
 //! the 108 nakṣatra padas a partner's Moon can occupy. Tables: `rulesets/matching-poruthams.yaml`, with the
 //! Aṣṭakūṭa pack (`matching.yaml`) and the supplementary pack (Rajju groups, Vedha pairs, Mahendra counts).
 //!
@@ -58,7 +58,7 @@ pub struct DoshaRule {
     pub cancellations: Vec<Cancellation>,
 }
 
-/// A grade by adjusted Aṣṭakūṭa total.
+/// A grade by Aṣṭakūṭa total.
 #[derive(Debug, Deserialize)]
 pub struct Grade {
     /// Lowest total for the grade.
@@ -227,7 +227,7 @@ fn packs_mahendra() -> &'static [usize] {
     &crate::matching_ext::pack().mahendra.counts
 }
 
-/// Grade name for an adjusted total.
+/// Grade name for an Aṣṭakūṭa total.
 fn grade(total: f64) -> &'static str {
     pack()
         .grades
@@ -236,8 +236,9 @@ fn grade(total: f64) -> &'static str {
         .map_or("low", |g| g.grade.as_str())
 }
 
-/// One pair, everything: Aṣṭakūṭa (unadjusted and adjusted), the ten poruthams, each dosha with the cancellations that
-/// apply, and the verdict.
+/// One pair, everything: the Aṣṭakūṭa score, the ten poruthams, each dosha with the cancellations that apply, and the
+/// verdict. A cancellation lifts a dosha's objection but leaves the score as the tables give it: a cancelled Nāḍī still
+/// scores 0 of 8.
 #[must_use]
 pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
     let p = pack();
@@ -268,7 +269,7 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
             "same_nakshatra_different_sign" => same_star && sg != sb,
             "same_nakshatra_different_pada" => same_star && ng.pada != nb.pada,
             "same_sign_lord" => sg != sb && lg == lb,
-            "friendly_sign_lords" => mutual_friends(lg, lb),
+            "friendly_sign_lords" => sg != sb && mutual_friends(lg, lb),
             "four_poruthams" => ["rasi_adhipati", "rasi", "dina", "mahendra"]
                 .iter()
                 .all(|x| agrees(x)),
@@ -283,6 +284,12 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
             "rajju" => rajju_of(ng.index) == rajju_of(nb.index),
             "vedha" => in_vedha(ng.index, nb.index),
             _ => false,
+        }
+    };
+    let kuta = |id: &str| -> Value {
+        match id {
+            "nadi" | "bhakoot" | "gana" => json!({"score": score(id), "max": m.max[id]}),
+            _ => Value::Null,
         }
     };
     let mut doshas = vec![];
@@ -302,31 +309,20 @@ pub fn evaluate_pair(groom: f64, bride: f64) -> Value {
         if stands && p.blocking.contains(id) {
             blocking.push(id.clone());
         }
+        // a cancellation lifts the dosha's objection; its kūṭa keeps the score the table gives
         doshas.push(
             json!({"id": id, "rule": d.rule, "present": is, "cancelled_by": cancelled_by,
-                           "stands": stands, "blocking": p.blocking.contains(id)}),
+                           "stands": stands, "blocking": p.blocking.contains(id), "kuta": kuta(id)}),
         );
     }
-    // adjusted total: a cancelled dosha's kuta counts in full
-    let cancelled = |id: &str| {
-        doshas
-            .iter()
-            .any(|d| d["id"] == id && d["present"] == true && d["stands"] == false)
-    };
-    let raw = k["total"].as_f64().unwrap_or(0.0);
-    let mut adjusted = raw;
-    for (dosha, koota) in [("nadi", "nadi"), ("bhakoot", "bhakoot"), ("gana", "gana")] {
-        if cancelled(dosha) {
-            adjusted += m.max[koota] - score(koota);
-        }
-    }
+    let total = k["total"].as_f64().unwrap_or(0.0);
     let verdict = if blocking.is_empty() {
-        grade(adjusted)
+        grade(total)
     } else {
         "not_advised"
     };
     json!({
-        "ashtakoota": {"total": raw, "adjusted": adjusted, "max": 36,
+        "ashtakoota": {"total": total, "max": 36,
                        "kootas": k["kootas"].as_array().map(|a| a.iter().map(|x| (x["koota"].as_str().unwrap_or("").to_string(), x["score"].clone())).collect::<serde_json::Map<_, _>>())},
         "poruthams": por,
         "doshas": doshas,
@@ -364,8 +360,8 @@ pub fn partner_scan(moon: f64, role: Role) -> Value {
         };
         let (lo, hi) = (at(start + 0.01), at(start + span - 0.01));
         let (tl, th) = (
-            lo["ashtakoota"]["adjusted"].as_f64().unwrap_or(0.0),
-            hi["ashtakoota"]["adjusted"].as_f64().unwrap_or(0.0),
+            lo["ashtakoota"]["total"].as_f64().unwrap_or(0.0),
+            hi["ashtakoota"]["total"].as_f64().unwrap_or(0.0),
         );
         let mut r = if th < tl { hi } else { lo };
         // the rule texts are given once, at the top of the scan
@@ -383,7 +379,7 @@ pub fn partner_scan(moon: f64, role: Role) -> Value {
         r["candidate"] = json!({"nakshatra": vedic::NAKSHATRAS[n.index], "index": n.index, "pada": n.pada,
                                 "sign": sign_of(start + span / 2.0), "from_deg": start, "to_deg": start + span});
         if (tl - th).abs() > 1e-9 {
-            r["varies_within_pada"] = json!({"adjusted_low": tl.min(th), "adjusted_high": tl.max(th)});
+            r["varies_within_pada"] = json!({"total_low": tl.min(th), "total_high": tl.max(th)});
         }
         rows.push(r);
     }
@@ -402,7 +398,7 @@ pub fn partner_scan(moon: f64, role: Role) -> Value {
         "grades": p.grades.iter().map(|g| json!({"min": g.min, "grade": g.grade})).collect::<Vec<_>>(),
         "doshas": p.doshas.iter().map(|(id, d)| (id.clone(), json!({"rule": d.rule, "cancellations": d.cancellations.iter().map(|c| json!({"id": c.id, "rule": c.rule})).collect::<Vec<_>>()}))).collect::<serde_json::Map<_, _>>(),
         "rule_version": [rule(), crate::matching_ext::rule(), packs::rule_id(&packs::matching().id, &packs::matching().version)],
-        "note": "Each partner nakṣatra pada stands for every birth with the Moon there. Counts run from the bride's Moon to the groom's. A cancelled dosha restores its kuta in the adjusted total; the unadjusted total is shown beside it.",
+        "note": "Each partner nakṣatra pada stands for every birth with the Moon there. Counts run from the bride's Moon to the groom's. A cancelled dosha no longer blocks the match, but its kūṭa keeps the score the tables give: a cancelled Nāḍī still scores 0 of 8.",
     })
 }
 
@@ -467,14 +463,57 @@ mod tests {
                 .contains(&json!("same_nakshatra_different_pada")),
             "{by}"
         );
-        // the adjusted total restores nadi's 8 points
-        assert!(
-            (v["ashtakoota"]["adjusted"].as_f64().unwrap()
-                - v["ashtakoota"]["total"].as_f64().unwrap()
-                - 8.0)
-                .abs()
-                < 1e-9
+        // the cancellation lifts the objection; the score still shows 0 of 8
+        assert_eq!(dosha(&v, "nadi")["stands"], false);
+        assert_eq!(dosha(&v, "nadi")["kuta"], json!({"score": 0.0, "max": 8.0}));
+        assert_eq!(v["ashtakoota"]["kootas"]["nadi"], json!(0.0));
+        assert!(v["ashtakoota"].get("adjusted").is_none());
+    }
+
+    #[test]
+    fn nadi_is_cancelled_by_exactly_the_four_classical_conditions() {
+        let nadi = |g: f64, b: f64| dosha(&evaluate_pair(g, b), "nadi").clone();
+        // same sign, different nakshatras: Swati 1 and Vishakha 1, both Libra, both Antya
+        let d = nadi(at(14, 1), at(15, 1));
+        assert_eq!(d["present"], true);
+        assert_eq!(d["cancelled_by"], json!(["same_sign_different_nakshatra"]));
+        // same nakshatra, different signs: Krittika 1 (Aries) and Krittika 2 (Taurus); the padas differ too
+        let d = nadi(at(2, 1), at(2, 2));
+        assert_eq!(
+            d["cancelled_by"],
+            json!(["same_nakshatra_different_sign", "same_nakshatra_different_pada"])
         );
+        // different signs with one lord: Ardra (Gemini) and Hasta (Virgo), both Adi, both ruled by Mercury
+        let d = nadi(at(5, 2), at(12, 2));
+        assert_eq!(d["cancelled_by"], json!(["same_sign_lord"]));
+        // Rohini (Taurus) and Swati (Libra), Venus; Mula (Sagittarius) and Purva Bhadrapada 4 (Pisces), Jupiter
+        assert_eq!(
+            nadi(at(3, 2), at(14, 2))["cancelled_by"],
+            json!(["same_sign_lord"])
+        );
+        assert_eq!(
+            nadi(at(18, 2), at(24, 4))["cancelled_by"],
+            json!(["same_sign_lord"])
+        );
+        // friendly sign lords alone do not cancel Nadi: Pushya (Cancer, Moon) and Purva Phalguni (Leo, Sun), both Madhya
+        let v = evaluate_pair(at(7, 2), at(10, 2));
+        assert_eq!(dosha(&v, "nadi")["stands"], true);
+        assert_eq!(v["verdict"], "not_advised");
+        // but they do cancel the Bhakoot (Cancer and Leo are 2/12)
+        assert_eq!(
+            dosha(&v, "bhakoot")["cancelled_by"],
+            json!(["friendly_sign_lords"])
+        );
+    }
+
+    #[test]
+    fn the_verdict_is_graded_on_the_unchanged_score() {
+        // Swati 1 and Vishakha 1: Nadi cancelled, so not blocked; graded on the score with Nadi at 0
+        let v = evaluate_pair(at(15, 1), at(14, 1));
+        assert!(v["blocking"].as_array().unwrap().is_empty(), "{}", v["blocking"]);
+        let total = v["ashtakoota"]["total"].as_f64().unwrap();
+        assert_eq!(v["verdict"], grade(total));
+        assert!(total <= 28.0);
     }
 
     #[test]

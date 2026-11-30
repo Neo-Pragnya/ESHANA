@@ -478,10 +478,10 @@ doshas:
   - id: daridra_phaladipika
     name: "Daridra yoga (11th house afflicted)"
     category: dhana
-    rule: "The 11th house occupied or aspected by a malefic, or its lord in the 6th, 8th or 12th"
-    when: {"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [11], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:11"}}, {"lord_in_house": {"house": 11, "from": "lagna", "houses": [6, 8, 12]}}]}
+    rule: "The 11th house occupied or aspected by a malefic, and its lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [11], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:11"}}]}, {"lord_in_house": {"house": 11, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.68"
-    note: "Either branch alone is enough"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: dehakashta
     name: "Dehakashta yoga"
     category: arishta

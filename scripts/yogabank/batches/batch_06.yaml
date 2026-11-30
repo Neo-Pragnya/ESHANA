@@ -552,10 +552,10 @@ yogas:
   - id: sarala_phaladipika
     name: "Sarala yoga (8th house afflicted)"
     category: "raja"
-    rule: "The 8th house occupied or aspected by a malefic, or its lord in the 6th, 8th or 12th"
-    when: {any_of: [{aspects: {by: [$malefics], to: "house:8", min: 1, or_conjunct: true}}, {lord_in_house: {house: 8, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 8th house occupied or aspected by a malefic, and its lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"aspects": {"by": ["$malefics"], "to": "house:8", "min": 1, "or_conjunct": true}}, {"lord_in_house": {"house": 8, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57, 6.65"
-    note: "Malefic occupation or aspect of the 8th alone is enough"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: sarala_dusthana_lord_in_eighth
     name: "Sarala yoga (a duṣṭhāna lord in the 8th)"
     category: "raja"

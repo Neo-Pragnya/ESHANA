@@ -127,10 +127,10 @@ yogas:
   - id: vimala_phaladipika
     name: "Vimala yoga (12th house afflicted)"
     category: "raja"
-    rule: "A malefic in the 12th house or aspecting it, or the 12th lord in the 6th, 8th or 12th"
-    when: {"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [12], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:12", "min": 1}}, {"lord_in_house": {"house": 12, "from": "lagna", "houses": [6, 8, 12]}}]}
+    rule: "A malefic in the 12th house or aspecting it, and the 12th lord in the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [12], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:12", "min": 1}}]}, {"lord_in_house": {"house": 12, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika 6.57, 6.69 (trans. G. S. Kapoor)"
-    note: "One malefic occupying or aspecting the 12th is enough, so this broad form holds in most charts"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: viparita_raja_dusthana_lords_pvr
     name: "Viparita Raja yoga (dusthana lords together)"
     category: "raja"

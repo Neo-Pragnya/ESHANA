@@ -865,18 +865,19 @@
       chart: {lagna: aries 10, sun: aries 25, moon: scorpio 20, mars: scorpio 10, mercury: aries 15, jupiter: sagittarius 10, venus: pisces 20, saturn: capricorn 10, rahu: gemini 10}
 - id: daridra_phaladipika
   present:
-    - why: "Aries rising: Saturn, a malefic, occupies Aquarius, the 11th"
-      chart: {lagna: aries 10, sun: aries 10, moon: taurus 10, mars: gemini 10, mercury: aries 20, jupiter: leo 10, venus: taurus 5, saturn: aquarius 10, rahu: taurus 10}
-      grahas: [saturn]
-    - why: "Mars in Leo aspects Aquarius, the 11th, by its 7th"
-      chart: {lagna: aries 10, sun: aries 10, moon: taurus 10, mars: leo 10, mercury: aries 20, jupiter: leo 10, venus: taurus 5, saturn: capricorn 10, rahu: taurus 10}
-      grahas: [mars]
-    - why: "the 11th lord Saturn is in Virgo, the 6th (and aspects Scorpio, Pisces and Gemini, not the 11th)"
-      chart: {lagna: aries 10, sun: aries 10, moon: taurus 10, mars: gemini 10, mercury: aries 20, jupiter: leo 10, venus: taurus 5, saturn: virgo 10, rahu: taurus 10}
-      grahas: [saturn]
+    - why: "Aries rising; The Sun occupies Aquarius, the 11th, and no malefic aspects it; the 11th lord, Saturn, is in Virgo, the 6th"
+      chart: {lagna: aries 10, sun: aquarius 10, moon: pisces 10, mars: libra 20, mercury: aquarius 25, jupiter: scorpio 25, venus: pisces 20, saturn: virgo 20, rahu: cancer 5}
+      grahas: [saturn, sun]
+    - why: "Aries rising; Rāhu in Libra aspects Aquarius, the 11th (its 5th), and none occupies it; the 11th lord, Saturn, is in Virgo, the 6th"
+      chart: {lagna: aries 10, sun: gemini 10, moon: cancer 10, mars: capricorn 25, mercury: taurus 20, jupiter: taurus 5, venus: cancer 20, saturn: virgo 15, rahu: libra 5}
+      grahas: [rahu, saturn]
   absent:
     - why: "no malefic is in Aquarius or aspects it (only Jupiter, a benefic, aspects it from Leo), and the 11th lord Saturn is in Capricorn, the 10th"
       chart: {lagna: aries 10, sun: aries 10, moon: taurus 10, mars: gemini 10, mercury: aries 20, jupiter: leo 10, venus: taurus 5, saturn: capricorn 10, rahu: taurus 10}
+    - why: "Aries rising; The Sun occupies Aquarius, the 11th, and no malefic aspects it, but the 11th lord, Saturn, is in Libra, the 7th, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: aquarius 5, moon: taurus 20, mars: libra 25, mercury: aquarius 15, jupiter: capricorn 20, venus: sagittarius 25, saturn: libra 10, rahu: pisces 20}
+    - why: "Aries rising; the 11th lord, Saturn, is in Pisces, the 12th, but no malefic occupies or aspects Aquarius, the 11th"
+      chart: {lagna: aries 10, sun: taurus 25, moon: cancer 10, mars: libra 15, mercury: gemini 15, jupiter: cancer 20, venus: aries 15, saturn: pisces 10, rahu: pisces 10}
 - id: dehakashta
   present:
     - why: "Aries rising: the lagna lord Mars is with Saturn in Gemini"

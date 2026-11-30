@@ -379,24 +379,21 @@
 
 - id: harsha_phaladipika
   present:
-    - why: the 6th lord Mercury is in Scorpio (8th); no malefic occupies or aspects Virgo (Mars in Leo, Saturn in Libra, the Sun in Scorpio, the nodes in Gemini and Sagittarius aspect elsewhere; the Moon is waxing)
-      chart: {lagna: aries 10, sun: scorpio 20, moon: aries 10, mars: leo 10, mercury: scorpio 10, jupiter: capricorn 10, venus: sagittarius 5, saturn: libra 10, rahu: gemini 10}
-      grahas: [mercury]
-    - why: Mars occupies Virgo (6th); Mercury is in Libra and no other malefic aspects Virgo
-      chart: {lagna: aries 10, sun: libra 20, moon: aries 10, mars: virgo 10, mercury: libra 10, jupiter: capricorn 10, venus: scorpio 5, saturn: aquarius 10, rahu: gemini 10}
-      grahas: [mars]
-    - why: Mars in Gemini aspects Virgo (its 4th); the 6th is empty and Mercury is in Libra
-      chart: {lagna: aries 10, sun: libra 20, moon: aries 10, mars: gemini 10, mercury: libra 10, jupiter: capricorn 10, venus: scorpio 5, saturn: aquarius 10, rahu: gemini 20}
-      grahas: [mars]
-    - why: the Moon in Virgo is 320° past the Sun, waning, so a malefic in the 6th
-      chart: {lagna: aries 10, sun: libra 20, moon: virgo 10, mars: leo 10, mercury: libra 10, jupiter: capricorn 10, venus: sagittarius 5, saturn: libra 10, rahu: gemini 10}
-      grahas: [moon]
+    - why: "Aries rising; The Sun occupies Virgo, the 6th, and no malefic aspects it; the 6th lord, Mercury, is in Virgo, the 6th"
+      chart: {lagna: aries 10, sun: virgo 10, moon: libra 25, mars: aries 20, mercury: virgo 20, jupiter: sagittarius 15, venus: libra 10, saturn: aries 15, rahu: gemini 15}
+      grahas: [mercury, sun]
+    - why: "Aries rising; Mars in Gemini aspects Virgo, the 6th (its 4th), and none occupies it; the 6th lord, Mercury, is in Pisces, the 12th"
+      chart: {lagna: aries 10, sun: aquarius 25, moon: taurus 20, mars: gemini 10, mercury: pisces 15, jupiter: virgo 25, venus: pisces 15, saturn: leo 5, rahu: leo 15}
+      grahas: [mars, mercury]
   absent:
     - why: Mercury in Libra (7th); no malefic in Virgo and none aspecting it
       chart: {lagna: aries 10, sun: libra 20, moon: aries 10, mars: leo 10, mercury: libra 10, jupiter: capricorn 10, venus: sagittarius 5, saturn: libra 10, rahu: gemini 10}
     - why: the Moon in Virgo is 80° past the Sun, waxing, so a benefic; Mercury in Gemini (3rd) and no malefic aspects Virgo
       chart: {lagna: aries 10, sun: gemini 20, moon: virgo 10, mars: leo 10, mercury: gemini 10, jupiter: capricorn 10, venus: gemini 25, saturn: libra 10, rahu: aries 10}
-
+    - why: "Aries rising; The Sun occupies Virgo, the 6th, and no malefic aspects it, but the 6th lord, Mercury, is in Libra, the 7th, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: virgo 20, moon: libra 25, mars: sagittarius 25, mercury: libra 10, jupiter: sagittarius 25, venus: leo 20, saturn: leo 5, rahu: gemini 15}
+    - why: "Aries rising; the 6th lord, Mercury, is in Virgo, the 6th, but no malefic occupies or aspects Virgo, the 6th"
+      chart: {lagna: aries 10, sun: leo 20, moon: capricorn 20, mars: capricorn 25, mercury: virgo 5, jupiter: libra 15, venus: virgo 10, saturn: taurus 25, rahu: sagittarius 20}
 - id: harsha_dusthana_lords
   present:
     - why: Aries rising; the 6th lord Mercury is in Virgo, the 6th
@@ -556,39 +553,36 @@
 
 - id: duryoga_phaladipika
   present:
-    - why: the 10th lord Saturn is in Virgo (6th); no malefic occupies or aspects Capricorn
-      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: aries 20, mercury: leo 20, jupiter: libra 10, venus: virgo 20, saturn: virgo 10, rahu: gemini 10}
-      grahas: [saturn]
-    - why: Mars occupies Capricorn (10th); Saturn is in Libra and nothing else malefic aspects Capricorn
-      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: capricorn 10, mercury: leo 20, jupiter: libra 20, venus: virgo 20, saturn: libra 10, rahu: gemini 10}
-      grahas: [mars]
-    - why: Mars in Libra aspects Capricorn (its 4th); the 10th is empty and Saturn is in Libra
-      chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: libra 20, mercury: leo 20, jupiter: libra 25, venus: virgo 20, saturn: libra 10, rahu: gemini 10}
-      grahas: [mars]
-    - why: the Moon in Capricorn is 330° past the Sun, waning, so a malefic in the 10th
-      chart: {lagna: aries 10, sun: aquarius 10, moon: capricorn 10, mars: aries 20, mercury: aquarius 20, jupiter: libra 20, venus: pisces 10, saturn: libra 10, rahu: gemini 10}
-      grahas: [moon]
+    - why: "Aries rising; Mars occupies Capricorn, the 10th, and no malefic aspects it; the 10th lord, Saturn, is in Virgo, the 6th"
+      chart: {lagna: aries 10, sun: scorpio 5, moon: sagittarius 15, mars: capricorn 25, mercury: libra 15, jupiter: virgo 10, venus: sagittarius 15, saturn: virgo 25, rahu: leo 25}
+      grahas: [mars, saturn]
+    - why: "Aries rising; Mars in Cancer aspects Capricorn, the 10th (its 7th), and none occupies it; the 10th lord, Saturn, is in Virgo, the 6th"
+      chart: {lagna: aries 10, sun: aries 10, moon: taurus 25, mars: cancer 5, mercury: taurus 5, jupiter: libra 25, venus: pisces 10, saturn: virgo 10, rahu: gemini 25}
+      grahas: [mars, saturn]
   absent:
     - why: Saturn in Libra (7th); nothing malefic in or aspecting Capricorn
       chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: aries 20, mercury: leo 20, jupiter: libra 20, venus: virgo 20, saturn: libra 10, rahu: gemini 10}
     - why: the Moon in Capricorn is 150° past the Sun, waxing, so a benefic
       chart: {lagna: aries 10, sun: leo 10, moon: capricorn 10, mars: aries 20, mercury: leo 20, jupiter: libra 20, venus: virgo 20, saturn: libra 10, rahu: gemini 10}
-
+    - why: "Aries rising; The Sun occupies Capricorn, the 10th, and no malefic aspects it, but the 10th lord, Saturn, is in Leo, the 5th, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: capricorn 5, moon: pisces 10, mars: aries 5, mercury: capricorn 20, jupiter: taurus 10, venus: aquarius 15, saturn: leo 10, rahu: sagittarius 20}
+    - why: "Aries rising; the 10th lord, Saturn, is in Virgo, the 6th, but no malefic occupies or aspects Capricorn, the 10th"
+      chart: {lagna: aries 10, sun: taurus 15, moon: leo 5, mars: leo 5, mercury: taurus 5, jupiter: taurus 5, venus: gemini 25, saturn: virgo 5, rahu: gemini 15}
 - id: dushkriti
   present:
-    - why: Aries rising; the 7th lord Venus is in Virgo (6th); nothing malefic in or aspecting Libra
-      chart: {lagna: aries 10, sun: leo 20, moon: cancer 10, mars: gemini 10, mercury: leo 10, jupiter: sagittarius 10, venus: virgo 10, saturn: taurus 10, rahu: taurus 20}
-      grahas: [venus]
-    - why: Saturn occupies Libra (7th); Venus in Leo, and nothing else malefic aspects Libra
-      chart: {lagna: aries 10, sun: leo 20, moon: cancer 10, mars: gemini 10, mercury: leo 10, jupiter: sagittarius 10, venus: leo 5, saturn: libra 10, rahu: taurus 20}
-      grahas: [saturn]
-    - why: Saturn in Leo aspects Libra (its 3rd); the 7th is empty and Venus is in Leo
-      chart: {lagna: aries 10, sun: leo 20, moon: cancer 10, mars: gemini 10, mercury: leo 10, jupiter: sagittarius 10, venus: leo 5, saturn: leo 25, rahu: taurus 20}
-      grahas: [saturn]
+    - why: "Aries rising; The Sun occupies Libra, the 7th, and no malefic aspects it; the 7th lord, Venus, is in Virgo, the 6th"
+      chart: {lagna: aries 10, sun: libra 25, moon: pisces 10, mars: aquarius 25, mercury: scorpio 5, jupiter: aries 10, venus: virgo 15, saturn: aquarius 25, rahu: pisces 10}
+      grahas: [sun, venus]
+    - why: "Aries rising; Ketu in Aquarius aspects Libra, the 7th (its 9th), and none occupies it; the 7th lord, Venus, is in Pisces, the 12th"
+      chart: {lagna: aries 10, sun: aquarius 20, moon: taurus 20, mars: gemini 5, mercury: pisces 5, jupiter: scorpio 15, venus: pisces 20, saturn: virgo 25, rahu: leo 10}
+      grahas: [ketu, venus]
   absent:
     - why: Venus in Leo (5th); nothing malefic in or aspecting Libra (Saturn in Taurus, Mars in Gemini, the nodes in Taurus and Scorpio, the Sun in Leo)
       chart: {lagna: aries 10, sun: leo 20, moon: cancer 10, mars: gemini 10, mercury: leo 10, jupiter: sagittarius 10, venus: leo 5, saturn: taurus 10, rahu: taurus 20}
-
+    - why: "Aries rising; Saturn occupies Libra, the 7th, and no malefic aspects it, but the 7th lord, Venus, is in Libra, the 7th, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: leo 25, moon: sagittarius 25, mars: taurus 25, mercury: leo 10, jupiter: taurus 10, venus: libra 5, saturn: libra 25, rahu: capricorn 25}
+    - why: "Aries rising; the 7th lord, Venus, is in Pisces, the 12th, but no malefic occupies or aspects Libra, the 7th"
+      chart: {lagna: aries 10, sun: aquarius 15, moon: taurus 5, mars: virgo 20, mercury: aquarius 25, jupiter: leo 5, venus: pisces 15, saturn: aquarius 25, rahu: scorpio 5}
 - id: evil_spirit_rao
   present:
     - why: Mars in Cancer and the Moon in Aries exchange signs, and Venus is with Mars in Cancer

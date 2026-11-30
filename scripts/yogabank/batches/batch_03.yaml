@@ -171,9 +171,10 @@ yogas:
   - id: harsha_phaladipika
     name: "Harsha yoga (affliction of the 6th)"
     category: raja
-    rule: "The 6th house is occupied or aspected by a malefic, or the 6th lord occupies the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: ['$malefics'], from: lagna, houses: [6], min: 1}}, {aspects: {by: ['$malefics'], to: 'house:6', min: 1}}, {lord_in_house: {house: 6, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 6th house is occupied or aspected by a malefic, and the 6th lord occupies the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [6], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:6", "min": 1}}]}, {"lord_in_house": {"house": 6, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.63"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: harsha_dusthana_lords
     name: "Harsha yoga (dusthāna lord in the 6th)"
     category: raja
@@ -250,15 +251,17 @@ doshas:
   - id: duryoga_phaladipika
     name: "Duryoga (affliction of the 10th)"
     category: career
-    rule: "The 10th house is occupied or aspected by a malefic, or the 10th lord occupies the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: ['$malefics'], from: lagna, houses: [10], min: 1}}, {aspects: {by: ['$malefics'], to: 'house:10', min: 1}}, {lord_in_house: {house: 10, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 10th house is occupied or aspected by a malefic, and the 10th lord occupies the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [10], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:10", "min": 1}}]}, {"lord_in_house": {"house": 10, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.67"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: dushkriti
     name: "Dushkriti yoga"
     category: marriage
-    rule: "The 7th house is occupied or aspected by a malefic, or the 7th lord occupies the 6th, 8th or 12th"
-    when: {any_of: [{count: {grahas: ['$malefics'], from: lagna, houses: [7], min: 1}}, {aspects: {by: ['$malefics'], to: 'house:7', min: 1}}, {lord_in_house: {house: 7, from: lagna, houses: [6, 8, 12]}}]}
+    rule: "The 7th house is occupied or aspected by a malefic, and the 7th lord occupies the 6th, 8th or 12th"
+    when: {"all_of": [{"any_of": [{"count": {"grahas": ["$malefics"], "from": "lagna", "houses": [7], "min": 1}}, {"aspects": {"by": ["$malefics"], "to": "house:7", "min": 1}}]}, {"lord_in_house": {"house": 7, "from": "lagna", "houses": [6, 8, 12]}}]}
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 and 6.64"
+    note: "Both conditions are required: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th; either alone would make it present in most births"
   - id: evil_spirit_rao
     name: "Evil Spirit combination"
     category: bnn

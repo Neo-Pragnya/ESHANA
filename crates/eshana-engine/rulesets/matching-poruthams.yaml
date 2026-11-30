@@ -34,8 +34,8 @@ poruthams:
   vedha:
     rule: "The two nakshatras are not a vedha (obstructing) pair"
 
-# Doshas and the stated conditions that cancel them. A cancelled dosha is shown with the rule that cancelled it, and in
-# the adjusted Ashtakoota score its kuta counts in full; the unadjusted score is always shown beside it.
+# Doshas and the stated conditions that cancel them. A cancelled dosha is shown with the rule that cancelled it; the
+# cancellation lifts its objection but does not change the Ashtakoota score (a cancelled Nadi still scores 0 of 8).
 doshas:
   nadi:
     rule: "Both Moon nakshatras in the same nadi (Adi, Madhya or Antya)"
@@ -47,9 +47,7 @@ doshas:
       - id: same_nakshatra_different_pada
         rule: "The same nakshatra in different padas"
       - id: same_sign_lord
-        rule: "Different Moon signs ruled by the same graha"
-      - id: friendly_sign_lords
-        rule: "The two Moon-sign lords are natural friends of each other"
+        rule: "Different Moon signs ruled by the same graha (Gemini and Virgo by Mercury, Taurus and Libra by Venus)"
   bhakoot:
     rule: "The Moon signs 2/12, 5/9 or 6/8 from each other"
     cancellations:
@@ -73,8 +71,8 @@ doshas:
     rule: "The two Moon nakshatras are a vedha pair"
     cancellations: []
 
-# A match is not advised while an uncancelled dosha listed here remains; otherwise it is graded by the adjusted
-# Ashtakoota total.
+# A match is not advised while an uncancelled dosha listed here remains; otherwise it is graded by the Ashtakoota
+# total.
 blocking: [nadi, rajju, vedha]
 grades:
   - {min: 33, grade: excellent}

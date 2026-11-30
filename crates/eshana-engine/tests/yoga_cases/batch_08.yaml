@@ -211,18 +211,19 @@
       chart: {lagna: aries 10, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 20, jupiter: aries 10, venus: virgo 5, saturn: libra 10, rahu: cancer 10}
 - id: vimala_phaladipika
   present:
-    - why: Aries rising; Saturn in Capricorn aspects Pisces, the 12th (its 3rd aspect)
-      chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: aries 15, mercury: taurus 25, jupiter: cancer 5, venus: gemini 10, saturn: capricorn 10, rahu: aries 20}
-      grahas: [saturn]
-    - why: Mars occupies Pisces, the 12th
-      chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: pisces 15, mercury: taurus 25, jupiter: cancer 5, venus: gemini 10, saturn: libra 10, rahu: aries 20}
-      grahas: [mars]
-    - why: the 12th lord Jupiter in Virgo, the 6th; no malefic occupies or aspects Pisces
-      chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: aries 15, mercury: taurus 25, jupiter: virgo 5, venus: gemini 10, saturn: libra 10, rahu: aries 20}
-      grahas: [jupiter]
+    - why: "Aries rising; Mars occupies Pisces, the 12th, and no malefic aspects it; the 12th lord, Jupiter, is in Scorpio, the 8th"
+      chart: {lagna: aries 10, sun: capricorn 5, moon: gemini 10, mars: pisces 10, mercury: capricorn 20, jupiter: scorpio 20, venus: capricorn 25, saturn: libra 10, rahu: gemini 25}
+      grahas: [jupiter, mars]
+    - why: "Aries rising; Rāhu in Cancer aspects Pisces, the 12th (its 9th), and none occupies it; the 12th lord, Jupiter, is in Scorpio, the 8th"
+      chart: {lagna: aries 10, sun: scorpio 25, moon: capricorn 25, mars: libra 15, mercury: sagittarius 5, jupiter: scorpio 25, venus: libra 25, saturn: aries 25, rahu: cancer 15}
+      grahas: [jupiter, rahu]
   absent:
     - why: no malefic in Pisces, none aspects it (Sun Taurus, Mars Aries, Saturn Libra, Rāhu Aries, Ketu Libra; the Moon waxing), and the 12th lord Jupiter is in Cancer, the 4th
       chart: {lagna: aries 10, sun: taurus 10, moon: cancer 20, mars: aries 15, mercury: taurus 25, jupiter: cancer 5, venus: gemini 10, saturn: libra 10, rahu: aries 20}
+    - why: "Aries rising; Saturn occupies Pisces, the 12th, and no malefic aspects it, but the 12th lord, Jupiter, is in Taurus, the 2nd, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: gemini 15, moon: virgo 25, mars: gemini 5, mercury: gemini 25, jupiter: taurus 20, venus: cancer 25, saturn: pisces 25, rahu: sagittarius 10}
+    - why: "Aries rising; the 12th lord, Jupiter, is in Pisces, the 12th, but no malefic occupies or aspects Pisces, the 12th"
+      chart: {lagna: aries 10, sun: aries 15, moon: cancer 10, mars: cancer 5, mercury: taurus 5, jupiter: pisces 15, venus: pisces 15, saturn: scorpio 5, rahu: libra 5}
 - id: viparita_raja_dusthana_lords_pvr
   present:
     - why: Aries rising; the 6th lord Mercury and the 8th lord Mars together in Gemini

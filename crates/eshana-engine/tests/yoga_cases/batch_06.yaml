@@ -837,15 +837,19 @@
       chart: {lagna: aries 5, sun: gemini 10, moon: leo 10, mars: pisces 10, mercury: gemini 25, jupiter: sagittarius 10, venus: taurus 20, saturn: libra 10, rahu: cancer 10}
 - id: sarala_phaladipika
   present:
-    - why: Aries rising; Saturn in Virgo aspects Scorpio, the 8th, by its 3rd
-      chart: {lagna: aries 5, sun: gemini 10, moon: leo 10, mars: capricorn 10, mercury: gemini 25, jupiter: pisces 10, venus: cancer 10, saturn: virgo 10, rahu: leo 20}
-      grahas: [saturn]
-    - why: no malefic touches Scorpio, but its lord Mars is in Pisces, the 12th
-      chart: {lagna: aries 5, sun: gemini 10, moon: leo 10, mars: pisces 10, mercury: gemini 25, jupiter: sagittarius 10, venus: cancer 10, saturn: libra 10, rahu: leo 20}
-      grahas: [mars]
+    - why: "Aries rising; Saturn occupies Scorpio, the 8th, and no malefic aspects it; the 8th lord, Mars, is in Pisces, the 12th"
+      chart: {lagna: aries 10, sun: pisces 25, moon: taurus 25, mars: pisces 25, mercury: aries 20, jupiter: leo 20, venus: taurus 5, saturn: scorpio 25, rahu: aquarius 15}
+      grahas: [mars, saturn]
+    - why: "Aries rising; The Sun in Taurus aspects Scorpio, the 8th (its 7th), and none occupies it; the 8th lord, Mars, is in Virgo, the 6th"
+      chart: {lagna: aries 10, sun: taurus 20, moon: cancer 5, mars: virgo 10, mercury: gemini 5, jupiter: gemini 25, venus: aries 10, saturn: sagittarius 15, rahu: sagittarius 10}
+      grahas: [mars, sun]
   absent:
     - why: no malefic occupies or aspects Scorpio (the Sun in Gemini, Mars in Capricorn, Saturn in Libra, the waxing Moon, the nodes in Leo and Aquarius), and Mars is in the 10th
       chart: {lagna: aries 5, sun: gemini 10, moon: leo 10, mars: capricorn 10, mercury: gemini 25, jupiter: pisces 10, venus: cancer 10, saturn: libra 10, rahu: leo 20}
+    - why: "Aries rising; The Sun occupies Scorpio, the 8th, and no malefic aspects it, but the 8th lord, Mars, is in Cancer, the 4th, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: scorpio 5, moon: pisces 15, mars: cancer 10, mercury: scorpio 20, jupiter: aries 10, venus: libra 5, saturn: aries 15, rahu: aquarius 20}
+    - why: "Aries rising; the 8th lord, Mars, is in Virgo, the 6th, but no malefic occupies or aspects Scorpio, the 8th"
+      chart: {lagna: aries 10, sun: cancer 5, moon: leo 15, mars: virgo 15, mercury: gemini 25, jupiter: gemini 10, venus: leo 15, saturn: cancer 20, rahu: aquarius 10}
 - id: sarala_dusthana_lord_in_eighth
   present:
     - why: Aries rising; the 6th lord Mercury in Scorpio, the 8th

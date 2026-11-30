@@ -715,18 +715,21 @@
 
 - id: ava
   present:
-    - why: Saturn in Libra aspects the Aries lagna (7th); no other malefic touches it and the lagna lord Mars is in the 3rd
-      chart: {lagna: aries 5, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 25, jupiter: sagittarius 10, venus: virgo 10, saturn: libra 10, rahu: taurus 10}
-      grahas: [saturn]
-    - why: no malefic occupies or aspects the lagna, but the lagna lord Mars is in Scorpio, the 8th
-      chart: {lagna: aries 5, sun: leo 10, moon: taurus 10, mars: scorpio 10, mercury: leo 25, jupiter: sagittarius 10, venus: virgo 10, saturn: gemini 10, rahu: taurus 10}
-      grahas: [mars]
+    - why: "Aries rising; The Sun occupies Aries, the 1st, and no malefic aspects it; the 1st lord, Mars, is in Pisces, the 12th"
+      chart: {lagna: aries 10, sun: aries 5, moon: cancer 5, mars: pisces 10, mercury: pisces 10, jupiter: cancer 15, venus: taurus 15, saturn: leo 5, rahu: scorpio 20}
+      grahas: [mars, sun]
+    - why: "Aries rising; The Sun in Libra aspects Aries, the 1st (its 7th), and none occupies it; the 1st lord, Mars, is in Scorpio, the 8th"
+      chart: {lagna: aries 10, sun: libra 15, moon: aquarius 25, mars: scorpio 10, mercury: virgo 20, jupiter: scorpio 25, venus: virgo 5, saturn: leo 10, rahu: pisces 25}
+      grahas: [mars, sun]
   absent:
     - why: no malefic occupies or aspects Aries (Mars and Saturn in Gemini, Rahu in Taurus, Ketu in Scorpio, waning Moon in Taurus) and Mars is in the 3rd
       chart: {lagna: aries 5, sun: leo 10, moon: taurus 10, mars: gemini 10, mercury: leo 25, jupiter: sagittarius 10, venus: virgo 10, saturn: gemini 20, rahu: taurus 10}
     - why: the Moon in Libra aspects the lagna but is waxing (60° from the Sun), so it is not a malefic
       chart: {lagna: aries 5, sun: leo 10, moon: libra 10, mars: gemini 10, mercury: leo 25, jupiter: sagittarius 10, venus: virgo 10, saturn: gemini 20, rahu: taurus 10}
-
+    - why: "Aries rising; The Sun occupies Aries, the 1st, and no malefic aspects it, but the 1st lord, Mars, is in Taurus, the 2nd, not the 6th, 8th or 12th"
+      chart: {lagna: aries 10, sun: aries 25, moon: virgo 25, mars: taurus 5, mercury: taurus 5, jupiter: leo 15, venus: pisces 25, saturn: gemini 5, rahu: virgo 10}
+    - why: "Aries rising; the 1st lord, Mars, is in Pisces, the 12th, but no malefic occupies or aspects Aries, the 1st"
+      chart: {lagna: aries 10, sun: capricorn 5, moon: taurus 25, mars: pisces 5, mercury: capricorn 20, jupiter: pisces 20, venus: aquarius 15, saturn: sagittarius 25, rahu: capricorn 20}
 - id: balarishta_phaladipika
   present:
     - why: the waning Moon (200° from the Sun) in Scorpio, the 8th

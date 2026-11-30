@@ -23,15 +23,18 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 - "Exalted" in a yoga means the exaltation sign; the Moon in Taurus past 3° counts.
 
 ### Added
-- **Worked cases:** 1,972 cases (920 charts where a rule holds, 1,052 near misses where it does not); every definition
+- **Worked cases:** 1,984 cases (908 charts where a rule holds, 1,076 near misses where it does not); every definition
   has both, and the test suite checks them on every change.
 - **Possible yogas:** a definition with a part no chart can show (a daśā, Māndi, an ārūḍha) is listed as *possible*,
   never as present; 43 rules.
 - **Matching, who this chart matches:** every chart's Matching page scores all 108 nakṣatra padas a partner's Moon can
   occupy (`match_scan`; the role comes from the gender). Each pada has:
-  - Aṣṭakūṭa before and after cancellations;
+  - the Aṣṭakūṭa score;
   - the ten poruthams;
-  - the Nāḍī, Bhakūṭ, Gaṇa, Rajju and Vedha doshas, each with the cancellation rule that applied;
+  - the Nāḍī, Bhakūṭ, Gaṇa, Rajju and Vedha doshas, each with the cancellation rule that applied. Nāḍī is cancelled
+    by the same Moon sign with different nakṣatras, the same nakṣatra in different signs or padas, or different signs
+    with the same lord. A cancellation lifts the dosha's objection but leaves the score as the tables give it: a
+    cancelled Nāḍī still scores 0 of 8;
   - a verdict: not advised while a Nāḍī or Rajju dosha stands or the stars are in Vedha, otherwise graded by score.
 
   The page has a grid, the best matches, and every factor for the pada you open. The two-chart `matching` result
@@ -41,6 +44,9 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 - **No sources shown:** yoga names, rules, notes and the studio no longer show book sources (owner's request). The rule
   files keep them for maintainers.
 - **Strī-dīrgha:** agrees beyond the 9th nakṣatra (supplementary pack 0.2; it was 13), as in the matching notes.
+- **House-affliction yogas** (Ava, Nisswa, Mriti, Kuhu, Pamara, Harsha, Dushkriti, Sarala, Nirbhagya, Duryoga,
+  Daridra and Vimala) need both conditions: a malefic in or aspecting the house, and its lord in the 6th, 8th or 12th.
+  With either alone they were present in 85–89% of births; now 18–27%.
 
 ## [0.5.5] - 2026-11-30
 
