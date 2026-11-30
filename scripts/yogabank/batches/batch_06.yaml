@@ -8,7 +8,7 @@ yogas:
     note: "The Saturn–Rāhu form of the name is reported as Shrapit dosha"
   - id: pranihita_bnn
     name: "Pranihita yoga"
-    category: "bnn"
+    category: learning
     rule: "Mercury and Ketu linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs"
     when: {all_of: [{in_house: {graha: ketu, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, no. 19"
@@ -512,14 +512,14 @@ yogas:
     source: "B. V. Raman, Three Hundred Important Combinations, no. 90; Astrology Group Discussion & Study, Important Yogas, row 49"
   - id: sangeeth_kala_guru_bnn
     name: "Sangeeth Kala Guru yoga"
-    category: "bnn"
+    category: learning
     rule: "Moon – Mercury – Venus – Jupiter – Saturn, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs)"
     when: {all_of: [{in_house: {graha: moon, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: moon, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: jupiter, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: saturn, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 28"
     note: "Also named Grantha Kala Guru yoga"
   - id: sanjeevani_bnn
     name: "Sanjeevani yoga"
-    category: "bnn"
+    category: other
     rule: "Jupiter and Venus linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs"
     when: {all_of: [{in_house: {graha: venus, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: jupiter, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, items 10 and 20"
@@ -564,7 +564,7 @@ yogas:
     source: "Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.57 commentary"
   - id: saraswati_kalanidhi_bnn
     name: "Saraswati or Kalanidhi yoga (Jupiter–Venus–Mercury chain)"
-    category: "bnn"
+    category: learning
     rule: "Jupiter – Venus – Mercury, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs)"
     when: {all_of: [{in_house: {graha: jupiter, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: jupiter, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, no. 4"

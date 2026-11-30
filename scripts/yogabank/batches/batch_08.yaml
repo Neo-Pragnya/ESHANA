@@ -34,7 +34,7 @@ yogas:
     source: "Mantreswara, Phaladipika 6.14, 18"
   - id: vasikara_kalanka_bnn
     name: "Vasikara and Kalanka yogas"
-    category: "bnn"
+    category: other
     rule: "Jupiter or Venus connected with the Moon: the Moon in the 1st, 2nd, 5th, 7th, 9th or 12th from Jupiter or from Venus"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "moon", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "moon", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "Planetary Combinations, BNN appendix, item 12"

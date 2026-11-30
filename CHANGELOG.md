@@ -5,6 +5,18 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-11-30
+
+### Fixed
+- **Chakra hover:** where an upagraha or outer planet falls on one of the nine grahas, the graha's dot and hover target
+  are now drawn on top. Upaketu a degree from Jupiter used to take Jupiter's hover, so Jupiter's aspects could not be
+  shown. The studio journey now points at each of the nine grahas and checks it reaches that graha.
+
+### Changed
+- **Yoga groups by subject:** the "bnn" group is gone. Its 49 combinations of grahas linked by sign are filed by what
+  they are about: learning and the arts, career, wealth, marriage, rāja, spiritual life, children, ariṣṭa or other. A
+  group never names a source; `make yoga-bank` checks categories with the other reader-facing text.
+
 ## [0.5.6] - 2026-11-30
 
 ### Fixed

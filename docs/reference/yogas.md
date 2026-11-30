@@ -17,24 +17,23 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | [Lunar (from the Moon)](#lunar) | 25 | 0 |
 | [Solar (from the Sun)](#solar) | 9 | 0 |
 | [Nābhasa (patterns of the whole chart)](#nabhasa) | 47 | 0 |
-| [Rāja (power and standing)](#raja) | 108 | 0 |
-| [Dhana (wealth)](#dhana) | 39 | 18 |
+| [Rāja (power and standing)](#raja) | 112 | 0 |
+| [Dhana (wealth)](#dhana) | 42 | 18 |
 | [Parivartana (sign exchange)](#parivartana) | 6 | 0 |
 | [Conjunctions](#conjunction) | 8 | 1 |
 | [Bhāva (one house's significations)](#bhava) | 41 | 9 |
-| [Career](#career) | 7 | 3 |
-| [Learning and speech](#learning) | 13 | 1 |
-| [Marriage and partners](#marriage) | 7 | 7 |
-| [Children](#progeny) | 12 | 18 |
-| [Renunciation and the spiritual life](#spiritual) | 17 | 0 |
-| [Bhṛgu Nāḍī and Nāḍī chains](#bnn) | 46 | 3 |
+| [Career](#career) | 19 | 3 |
+| [Learning, speech and the arts](#learning) | 24 | 1 |
+| [Marriage and partners](#marriage) | 10 | 7 |
+| [Children](#progeny) | 12 | 20 |
+| [Renunciation and the spiritual life](#spiritual) | 23 | 0 |
 | [Birth time (tithi, nakshatra, vāra)](#birth-time) | 0 | 7 |
 | [Dignity](#dignity) | 1 | 0 |
-| [Ariṣṭa (danger to health and life)](#arishta) | 1 | 50 |
+| [Ariṣṭa (danger to health and life)](#arishta) | 2 | 51 |
 | [Doshas](#dosha) | 0 | 31 |
 | [Manglik](#manglik) | 0 | 3 |
 | [Nodal doshas](#nodal) | 0 | 3 |
-| [Other](#other) | 18 | 2 |
+| [Other](#other) | 24 | 2 |
 
 <h2 id="pancha-mahapurusha">Pañca Mahāpuruṣa</h2>
 
@@ -155,9 +154,11 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Chandika yoga**<br>`chandika` | A fixed lagna aspected by the 6th lord, and the Sun joined by the navāṃśa lords of the 6th and 9th lords | Associated with forceful initiative, generosity and prominence. | <1% |
 | **Chara karaka raja yoga (atmakaraka and putrakaraka)**<br>`chara_karaka_raja_workbook` | The atmakaraka and putrakaraka together in one sign, or each in the lagna or the 5th house | Traditionally associated with authority, patronage and leadership informed by personal commitment. | 17% |
 | **Chara karaka raja yoga (both pairs joined)**<br>`chara_karaka_raja_pvr` | The atmakaraka and putrakaraka in one sign, and the lagna lord and 5th lord in one sign | Traditionally associated with authority, patronage and leadership informed by personal commitment. | 4% |
+| **Darpa Raja yoga**<br>`darpa_raja` | Venus → Mercury → Sun → Mars, or Venus → Mars → Mercury → Sun (each linked by sign) | Associated with administrative authority, directing work, and acquiring land and vehicles. | 52% |
 | **Devendra yoga**<br>`devendra` | A fixed lagna, with the lagna and 11th lords exchanging signs and the 2nd and 10th lords exchanging signs | Traditionally associated with leadership and prominence. | rare |
 | **Dharma Karmadhipati yoga**<br>`dharma_karmadhipati` | The 9th and 10th lords in one sign, one aspecting the other, or exchanging signs | Traditionally associated with ethical leadership, authority and patronage joining principle with public action. | 31% |
 | **Dharma Karmadhipati yoga (in an auspicious house)**<br>`dharma_karmadhipati_auspicious` | The 9th and 10th lords together in a house other than the 6th, 8th or 12th, or exchanging signs | Traditionally associated with ethical leadership, authority and patronage joining principle with public action. | 13% |
+| **Dharma Karmadhipati yoga (Jupiter linked to Saturn)**<br>`dharma_karmadhipati_bnn` | Jupiter → Saturn (linked by sign) | Traditionally associated with ethical leadership, authority and patronage joining principle with public action. | 52% |
 | **Harsha yoga (6th lord in a dusthāna)**<br>`harsha` | The 6th lord occupies the 6th, 8th or 12th | Traditionally associated with resilience, skill at resolving disputes and mastery over opponents. | 24% |
 | **Harsha yoga (6th lord in the 6th)**<br>`harsha_workbook` | The 6th lord occupies the 6th | Traditionally associated with resilience, skill at resolving disputes and mastery over opponents. | 9% |
 | **Harsha yoga (affliction of the 6th)**<br>`harsha_phaladipika` | The 6th house is occupied or aspected by a malefic, and the 6th lord occupies the 6th, 8th or 12th | Traditionally associated with resilience, skill at resolving disputes and mastery over opponents. | 22% |
@@ -172,6 +173,7 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Lagnadhi yoga**<br>`lagnadhi` | Benefics in the 7th and in the 8th from the lagna, none of them joined or aspected by a malefic | Traditionally associated with learning, contentment and standing. | <1% |
 | **Lagnadhi yoga (each of the 6th to 8th occupied)**<br>`lagnadhi_each_house` | Mercury, Jupiter and Venus all in the 6th, 7th or 8th from the lagna, with each of the three houses holding one of them | Traditionally associated with learning, contentment and standing. | 2% |
 | **Lagnadhi yoga (Mercury, Jupiter and Venus in the 6th to 8th)**<br>`lagnadhi_phaladipika` | Mercury, Jupiter and Venus all in the 6th, 7th or 8th from the lagna, in any distribution | Traditionally associated with learning, contentment and standing. | 5% |
+| **Maharaja yoga (exalted Sun with Jupiter and Ketu)**<br>`maharaja_bnn` | Sun exalted and in the same sign as Jupiter and Ketu | Traditionally associated with the exercise of authority and high standing under a dignified Sun guided by Jupiter. | rare |
 | **Mridanga yoga**<br>`mridanga` | A graha in its own, mūlatrikoṇa or exaltation sign in an angle or trine from the lagna, and the lagna lord strong | Traditionally associated with public standing and comfort. | 28% |
 | **Mridanga yoga (navāṃśa lord)**<br>`mridanga_navamsha` | The navāṃśa lord of an exalted graha in an angle or trine from the lagna, in a friend's, its own or its exaltation sign, and the lagna lord strong | Traditionally associated with public standing and comfort. | 8% |
 | **Nava Panchama yoga**<br>`nava_panchama` | The 5th and 9th lords in mutual 5th/9th signs | Considered a very auspicious combination of the houses of merit and fortune. | 15% |
@@ -246,6 +248,7 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Sarala yoga (8th house afflicted)**<br>`sarala_phaladipika` | The 8th house occupied or aspected by a malefic, and its lord in the 6th, 8th or 12th | Traditionally read as endurance, courage and resourcefulness through disruption. | 19% |
 | **Sarala yoga (a duṣṭhāna lord in the 8th)**<br>`sarala_dusthana_lord_in_eighth` | The lord of the 6th, 8th or 12th in the 8th | Traditionally read as endurance, courage and resourcefulness through disruption. | 26% |
 | **Shiva yoga**<br>`shiva` | 5th lord in the 9th, 9th lord in the 10th and 10th lord in the 5th | Traditionally associated with sound judgment, leadership and enterprise. | rare |
+| **Special Raja yoga**<br>`special_raja_bnn` | Sun -> Mars -> Jupiter -> Mercury, each link by sign (same sign, 2nd/12th, trine or 7th) | Read as authority or a role passing to the native. | 15% |
 | **Srinatha yoga**<br>`srinatha_raman` | The 7th lord exalted in the 10th, and the 9th and 10th lords in the same sign | Traditionally associated with high public standing. | <1% |
 | **Vimala yoga (12th house afflicted)**<br>`vimala_phaladipika` | A malefic in the 12th house or aspecting it, and the 12th lord in the 6th, 8th or 12th | Traditionally associated with frugality, measured spending and independence. | 26% |
 | **Vimala yoga (12th lord in a dusthana)**<br>`vimala_raman` | The 12th lord in the 6th, 8th or 12th house | Traditionally associated with frugality, measured spending and independence. | 29% |
@@ -279,13 +282,16 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Daridra yoga (Moon and Ketu in the lagna) *(dosha)***<br>`daridra_raman_146` | The Moon and Ketu together in the lagna | Traditionally associated with material hardship, debts and obligations exceeding gains. | <1% |
 | **Amaranantha Dhana yoga**<br>`amaranantha_dhana` | Two or more grahas in the 2nd, and Jupiter and the 2nd lord each strong or in its own, moolatrikona or exaltation sign | Associated with enduring, continually renewed resources. | 6% |
 | **Anthya Vayasi Dhana yoga**<br>`anthya_vayasi_dhana` | The 1st and 2nd lords in one sign together with a natural benefic, and the lord of that sign strong in the lagna | Associated with wealth that comes in later life. | <1% |
+| **Ashtalakshmi yoga**<br>`ashtalakshmi_bnn` | Jupiter or Venus connected to Saturn, and Saturn connected to Rahu (same sign, trine, 2nd/12th or 7th) | Associated with abundant resources gained through work. | 37% |
 | **Ayatnadhanalabha yoga**<br>`ayatnadhanalabha` | The 1st and 2nd lords exchange houses (1st lord in the 2nd, 2nd lord in the 1st) | Associated with comparatively effortless acquisition of wealth. | 2% |
 | **Bahudravyarjana yoga**<br>`bahudravyarjana` | The 1st lord in the 2nd, the 2nd lord in the 11th and the 11th lord in the 1st | Associated with the acquisition of abundant wealth. | <1% |
 | **Balya Dhana yoga**<br>`balya_dhana` | The 2nd and 10th lords together in a kendra, aspected by the navamsa lord of the lagna lord | Associated with wealth in childhood. | <1% |
 | **Bhratrumooladdhanaprapti yoga (1st and 2nd lords in the 3rd)**<br>`bhratrumooladdhanaprapti_136` | The 1st and 2nd lords in the 3rd, aspected by a natural benefic | Associated with wealth gained through siblings. | <1% |
 | **Bhratrumooladdhanaprapti yoga (3rd lord with Jupiter in the 2nd)**<br>`bhratrumooladdhanaprapti_137` | The 3rd lord with Jupiter in the 2nd, conjoined with or aspected by the lagna lord, which is in Vaiseshikamsa<br>*possible only: the lagna lord's Vaiseshikamsa standing (good dignity across the divisional charts) is not testable* | Associated with wealth gained through siblings. | <1% |
+| **Biddhi Dravya Dhoortaamsha yoga**<br>`biddhi_dravya_dhoortaamsha` | Venus → Mercury → Sun → Rahu, or Venus → Rahu → Mercury → Sun (each linked by sign) | Associated with commercial intelligence and earning through knowledge, coupled with a capacity to mislead. | 50% |
 | **Brahma yoga (benefics angular to the lords)**<br>`brahma_raman` | Jupiter in a kendra from the 9th lord, Venus in a kendra from the 11th lord, and Mercury in a kendra from the lagna lord or the 10th lord | Traditionally associated with learning, prosperity and continuity of fortune. | 15% |
 | **Brahma yoga (benefics from the lagna lord)**<br>`brahma_lagna_lord` | Benefics in the 4th, 10th and 11th from the lagna lord | Traditionally associated with learning, prosperity and continuity of fortune. | <1% |
+| **Bruhat (Bahu) Dhana yoga**<br>`bruhat_dhana_bnn` | Venus → Rahu (linked by sign) | Associated with large or concealed wealth. | 48% |
 | **Dhana yoga**<br>`dhana` | A lord of the 2nd or 11th in the same sign as a different lord of the 1st, 5th or 9th, from the lagna | A wealth yoga: a lord of the 2nd or 11th (income) joins a lord of the 1st, 5th or 9th. | 50% |
 | **Dhana yoga (5th and 11th, by lagna)**<br>`dhana_pvr_fifth_eleventh` | By lagna, a graha in the 5th and grahas in the 11th: Aries, the Sun; Saturn, Moon, Jupiter. Taurus, Mercury; Jupiter, Moon, Mars. Gemini, Venus; Mars. Cancer, Mars; Venus. Leo, Jupiter; Mercury. Virgo, Saturn; Moon, Sun. Libra, Saturn; Sun, Moon. Scorpio, Jupiter; Mercury. Sagittarius, Mars; Venus. Capricorn, Venus; Mars. Aquarius, Mercury; Jupiter, Moon, Mars. Pisces, the Moon; Saturn | Traditionally associated with accumulation of wealth and gains through trinal and income-house connections. | <1% |
 | **Dhana yoga (lagna lord rising, ten-lagna list)**<br>`dhana_raman_own_lagna` | The lagna lord in its own sign in the lagna, joined or aspected by each graha named for that lagna: Leo, the Sun with Mars and Jupiter; Cancer, the Moon with Jupiter and Mars; Aries or Scorpio, Mars with the Moon, Venus and Saturn; Gemini or Virgo, Mercury with Venus and Saturn; Sagittarius or Pisces, Jupiter with Mars and Mercury; Taurus or Libra, Venus with Saturn and Mercury | Traditionally associated with accumulation of wealth and gains through trinal and income-house connections. | <1% |
@@ -404,26 +410,49 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Apakeerti yoga *(dosha)***<br>`apakeerti` | The Sun and Saturn in the 10th, with a malefic aspect on the 10th | Traditionally associated with loss of esteem or a damaged public name. | <1% |
 | **Duryoga (10th lord in a dusthāna) *(dosha)***<br>`duryoga_raman` | The 10th lord occupies the 6th, 8th or 12th | Traditionally associated with work that receives little public recognition for the effort spent. | 22% |
 | **Duryoga (affliction of the 10th) *(dosha)***<br>`duryoga_phaladipika` | The 10th house is occupied or aspected by a malefic, and the 10th lord occupies the 6th, 8th or 12th | Traditionally associated with work that receives little public recognition for the effort spent. | 18% |
+| **Agni Maruta yoga**<br>`agni_maruta_bnn` | Mars connected to Saturn (Saturn in the same sign, a trine, the 2nd/12th or the 7th from Mars) | Associated with disciplined, repeated application of effort suited to engineering, field work or competition. | 53% |
 | **Amala yoga (a benefic in the 10th)**<br>`amala_raman` | A natural benefic in the 10th from the lagna or from the Moon | Traditionally associated with a spotless reputation and public esteem earned through steady conduct. | 38% |
 | **Amala yoga (only benefics in the 10th)**<br>`amala_rao` | Only natural benefics (at least one) occupy the 10th from the lagna, or only natural benefics occupy the 10th from the Moon | Traditionally associated with a spotless reputation and public esteem earned through steady conduct. | 20% |
+| **Biddhi Dravya Vaibhava Keerthi Karma yoga**<br>`biddhi_dravya_vaibhava_keerthi_karma` | Venus → Mercury → Sun → Saturn, or Venus → Saturn → Mercury → Sun (each linked by sign) | Read as professional reputation built on knowledge and persuasive speech, with income from several sources and commercial mediation. | 50% |
+| **Biddhi Vaibhava Dwaja Keerthi yoga**<br>`biddhi_vaibhava_dwaja_keerthi` | Venus → Mercury → Sun → Ketu, or Venus → Ketu → Mercury → Sun (each linked by sign) | Associated with public distinction for knowledge shown in debate, writing or accounts, often in government work. | 51% |
+| **Brahma Kala Karma Keerthy yoga**<br>`brahma_kala_karma_keerthy` | Venus → Sun → Moon → Saturn, or Venus → Saturn → Sun → Moon (each linked by sign) | Associated with recognition in an artistic profession involving art and light, with travel and work away from home. | 27% |
+| **Buddhi Guru Vaibhava Raja yoga**<br>`buddhi_guru_vaibhava_raja` | Venus → Mercury → Sun → Jupiter, or Venus → Jupiter → Mercury → Sun (each linked by sign) | Associated with standing and income as a preceptor, adviser or mediator through education and dignified speech. | 51% |
+| **Chaya Kala Vanijya Vaibhava yoga**<br>`chaya_kala_vanijya_vaibhava` | Venus → Mercury → Moon → Rahu, or Venus → Rahu → Mercury → Moon (each linked by sign) | Associated with commerce in a 'shadow art' such as computing, combining artistic expertise with trade. | 27% |
+| **Chaya Kirana Vaibhava yoga**<br>`chaya_kirana_vaibhava` | Venus → Sun → Moon → Rahu, or Venus → Rahu → Sun → Moon (each linked by sign) | Associated with artistic distinction and extensive travel within the family's story. | 30% |
 | **Gandharva yoga**<br>`gandharva` | The 10th lord in a kāma trine (the 3rd, 7th or 11th), the lagna lord conjoined with or aspected by Jupiter, the Sun exalted and strong, and the Moon in the 9th | Traditionally associated with skill and reputation in music and the arts. | rare |
+| **Guru Mangala yoga (linked by sign)**<br>`guru_mangala_bnn` | Jupiter → Mars linked by sign: Mars in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it | Traditionally associated with energy directed toward principles, instruction and public responsibility. | 46% |
+| **Guru Tara yoga**<br>`guru_tara_rao` | Venus → Sun → Moon → Jupiter, or Venus → Jupiter → Sun → Moon, each linked to the next by sign (the same sign, or the 2nd, 5th, 7th, 9th or 12th from it) | Associated with persuasive counsel and income alongside tensions of trust in the household. | 30% |
 | **Jaya yoga**<br>`jaya` | The 10th lord in deep exaltation (within 1° of its exact exaltation degree) and the 6th lord debilitated | Traditionally associated with victory and success over obstacles and opponents. | rare |
+| **Kala Bhairava yoga**<br>`kala_bhairava_bnn` | Saturn connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Saturn) | Associated with discipline in unfamiliar work and a long apprenticeship under Saturn's anchoring. | 49% |
 | **Khyati yoga**<br>`khyati` | The 10th house occupied or aspected by a benefic, and its lord uncombust in its own or exaltation sign in a house other than the 6th, 8th or 12th | Associated with fame and recognised public responsibility. | 9% |
 | **Makuta yoga**<br>`makuta` | Jupiter in the 9th from the 9th lord, a benefic in the 9th from Jupiter, and Saturn in the 10th from the lagna | Read through its crown image as authority, leadership and managerial standing. | <1% |
 | **Ravi yoga**<br>`ravi_yoga` | The Sun in the 10th, and Saturn with the 10th lord in the 3rd | Associated with learning, initiative and service to authority. | rare |
+| **Shakti Chalane Vaibhava Vanijya yoga**<br>`shakti_chalane_vaibhava_vanijya` | Venus -> Mercury -> Moon -> Mars, or Venus -> Mars -> Mercury -> Moon, each link by sign (same sign, 2nd/12th, trine or 7th) | Traditionally read as technical skill with machinery, light and power turned into commercial prosperity. | 28% |
+| **Tejo Agni yoga**<br>`tejo_agni_bnn` | Sun -> Mars, linked by sign (same sign, 2nd/12th, trine or 7th) | Read as a father's discipline or uniformed work, or the native's temper in its adverse form. | 56% |
 
-<h2 id="learning">Learning and speech</h2>
+<h2 id="learning">Learning, speech and the arts</h2>
 
 | Name | Rule | Traditional effect | Common |
 |---|---|---|---|
 | **Buddhi Jada yoga *(dosha)***<br>`buddhi_jada` | The lagna lord conjoined or aspected by a malefic, and Saturn in the 5th aspecting the lagna lord | Listed among combinations traditionally associated with slowness in learning. | 2% |
 | **Bharati yoga**<br>`bharati` | The navamsa lord of the 2nd, 5th or 11th lord is exalted and shares a sign with the 9th lord | Associated with learning and scholarly reputation. | 2% |
 | **Bhaskara yoga**<br>`bhaskara` | The Sun 2nd from the Moon, Mercury 2nd from the Sun, and Jupiter 5th or 9th from the Moon | Associated with scholarship in music, texts or astrology. | <1% |
+| **Biddhi Kala Baraha Moksha yoga**<br>`biddhi_kala_baraha_moksha` | Venus → Mercury → Moon → Ketu, or Venus → Ketu → Mercury → Moon (each linked by sign) | Associated with art, literature and writing turned toward publication and devotional or spiritual expression. | 26% |
+| **Biddhi Kala Guru Vaibhava yoga**<br>`biddhi_kala_guru_vaibhava` | Venus → Mercury → Moon → Jupiter, or Venus → Jupiter → Mercury → Moon (each linked by sign) | Read as artistic learning that becomes teachable expertise, guidance and respect as a teacher of the arts. | 28% |
+| **Brammaanda Buddhi yoga**<br>`brammaanda_buddhi_bnn` | Mercury → Rahu (linked by sign) | Associated with learning and credentials whose professional use may be limited. | 52% |
 | **Buddhimaturya yoga**<br>`buddhimaturya` | The 5th lord is a natural benefic and is aspected by another benefic or occupies a benefic's sign | Associated with mature judgment and sound intelligence. | 36% |
+| **Datattreya yoga**<br>`datattreya_bnn` | Jupiter → Mercury → Sun (each linked by sign) | Associated with learning, its communication and recognition. | 53% |
+| **Guru Buddhi Moksha yoga**<br>`guru_buddhi_moksha_rao` | Jupiter → Mercury → Ketu linked by sign: Mercury in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it, and Ketu so placed from Mercury | Read in connection with legal study and inquiry. | 26% |
+| **Jeevaathma yoga (conjunction or opposition)**<br>`jeevaathma` | Jupiter and the Sun in the same sign or in signs seven apart | The Sun–Jupiter pair is associated with knowledge and distinction. | 17% |
+| **Jeevaathma yoga (linked by sign)**<br>`jeevaathma_sign_link` | Jupiter → Sun linked by sign: the Sun in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it | The Sun–Jupiter pair is associated with knowledge and distinction. | 52% |
+| **Kalaikaraka yoga**<br>`kalaikaraka` | A chain Venus - Sun - Moon - Mercury, or Venus - Mercury - Sun - Moon, each link a sign connection (same sign, 2nd/12th, 5th/9th or 7th) | Associated with skill and recognition in the arts, including writing and the ability to teach a technique. | 39% |
 | **Kalanidhi yoga**<br>`kalanidhi` | Jupiter in the 2nd or 5th, joined or aspected by both Mercury and Venus | Traditionally associated with learning, accomplishment in the arts and the patronage of those in authority. | <1% |
 | **Kalanidhi yoga (or in a sign of Mercury or Venus)**<br>`kalanidhi_raman` | Jupiter in the 2nd or 5th, either joined or aspected by both Mercury and Venus, or in a sign owned by Mercury or Venus | Traditionally associated with learning, accomplishment in the arts and the patronage of those in authority. | 6% |
 | **Matsya yoga (benefics in the lagna and 9th)**<br>`matsya` | Benefics in the 1st and 9th, the 5th occupied, and malefics in the 4th and 8th | Traditionally associated with learning, contemplative study and kindness. | rare |
 | **Matsya yoga (malefics in the lagna and 9th)**<br>`matsya_raman` | Malefics in the lagna and the 9th, both a benefic and a malefic in the 5th, and malefics in the 4th and 8th | Traditionally associated with learning, contemplative study and kindness. | rare |
+| **Pranihita yoga**<br>`pranihita_bnn` | Mercury and Ketu linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs | Glossed as concentrated, sustained thought suited to editing, analysis and calculation. | 50% |
+| **Sangeeth Kala Guru yoga**<br>`sangeeth_kala_guru_bnn` | Moon – Mercury – Venus – Jupiter – Saturn, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs) | Glossed as mastery and teaching of music, the fine arts or authorship. | 8% |
+| **Saraswati or Kalanidhi yoga (Jupiter–Venus–Mercury chain)**<br>`saraswati_kalanidhi_bnn` | Jupiter – Venus – Mercury, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs) | Associated with teaching an art precisely, education and counsel. | 38% |
 | **Saraswati yoga**<br>`saraswati` | Mercury, Jupiter and Venus each in a kendra, a trikoṇa or the 2nd, with Jupiter in its own (or mūlatrikoṇa), a friend's or its exaltation sign | Traditionally associated with learning, composition, the arts and the ability to communicate knowledge. | 11% |
 | **Sharada yoga**<br>`sharada` | 10th lord in the 5th, Mercury in a kendra, a strong Sun in Leo, Mercury or Jupiter in a trine from the Moon, and Mars in the 11th | Traditionally associated with scholarship, discipline and patronage. | rare |
 | **Theevrabuddhi yoga**<br>`theevrabuddhi` | The 5th lord is a benefic, and a benefic aspects the lord of the navāṃśa the 5th lord occupies | Traditionally associated with a keen, sharp intellect. | 16% |
@@ -445,8 +474,11 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Bahu Stree yoga**<br>`bahu_stree` | The 1st and 7th lords conjoined, or each aspecting the other | Historically associated with several relationships or marriages. | 19% |
 | **Bahu Stree yoga (9th lord in the 7th)**<br>`bahu_stree_alt` | The 9th lord in the 7th, the 7th lord in the 4th, and the 1st or 11th lord in a kendra | Historically associated with several relationships or marriages. | rare |
 | **Bhaga Chumbana yoga**<br>`bhaga_chumbana` | The 7th lord and Venus together in the 4th | A historical term concerning intimacy and sensual inclination. | 1% |
+| **Brighu Mangala yoga**<br>`brighu_mangala_bnn` | Venus → Mars (linked by sign) | Venus with Mars is read through the spouse's strength and initiative. | 56% |
 | **Dwikalatra yoga (dual signs)**<br>`dwikalatra_phaladipika` | Venus and the 7th lord both occupy dual signs, or both occupy dual signs in the navāṃśa | Traditionally associated with a second marriage or union. | 23% |
+| **Dwikalatra yoga (Venus–Mercury chain)**<br>`dwikalatra_bnn` | Venus linked by sign to Jupiter or to the Sun, and Mercury linked by sign to Venus (Jupiter or Sun → Venus → Mercury); linked means the same sign or the 2nd, 5th, 7th, 9th or 12th from it | Traditionally associated with a second marriage or union. | 70% |
 | **Jara yoga**<br>`jara` | The lords of the 10th, 2nd and 7th all occupy the 10th | Given a historical reading of relationships outside marriage. | <1% |
+| **Maha Bhagya yoga (Venus and Saturn)**<br>`maha_bhagya_bnn` | Venus connected to Saturn (Saturn in the 1st, 2nd, 5th, 7th, 9th or 12th from Venus) | Read as fortune through the wife's earned income, via Venus and Saturn. | 52% |
 | **Satkalatra yoga**<br>`satkalatra_raman` | The 7th lord or Venus is conjoined with or aspected by Jupiter or Mercury | Traditionally read as favourable testimony about the spouse and the quality of married life. | 64% |
 | **Satkalatra yoga (7th lord or 7th-house benefic)**<br>`satkalatra_phaladipika` | A strong benefic 7th lord; or a malefic 7th lord in the 7th, its own sign; or a benefic in the 7th that does not rule the 6th, 8th or 12th | Traditionally read as favourable testimony about the spouse and the quality of married life. | 33% |
 
@@ -456,6 +488,8 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 |---|---|---|---|
 | **Anapathya yoga *(dosha)***<br>`anapathya` | Jupiter and the lords of the 1st, 5th and 7th all weak | Historically associated with difficulty concerning children. | 16% |
 | **Aputra yoga (5th lord in a dusthana) *(dosha)***<br>`aputra_raman` | The 5th lord in the 6th, 8th or 12th | Historically associated with difficulty concerning children. | 23% |
+| **Aputra yoga (Sun with Ketu, Venus with Rahu) *(dosha)***<br>`aputra_bnn_33` | Chain Sun -> Ketu -> Venus -> Rahu, each linked by same sign, trine, 2nd/12th or 7th | A Nadi combination associated with lack of progeny. | 10% |
+| **Aputra yoga (Sun with Rahu, Venus with Ketu) *(dosha)***<br>`aputra_bnn_32` | Chain Sun -> Rahu -> Venus -> Ketu, each linked by same sign, trine, 2nd/12th or 7th | A Nadi combination associated with lack of progeny. | 9% |
 | **Bhratrusapa Sutakshaya yoga *(dosha)***<br>`bhratrusapa_sutakshaya` | The 1st and 5th lords in the 8th, and the 3rd lord with Mars and Rahu in the 5th | Historically read as loss of children attributed to a sibling's curse. | rare |
 | **Kalanirdesat Putranasa yoga (malefics in the 5th from Jupiter and the lagna) *(dosha)***<br>`kalanirdesat_putranasa_230` | A malefic in the 5th from Jupiter and a malefic in the 5th from the lagna | A historical category associated with difficulties or loss concerning children. | 16% |
 | **Kalanirdesat Putranasa yoga (Rāhu in the 5th) *(dosha)***<br>`kalanirdesat_putranasa_229` | Rāhu in the 5th, the 5th lord in the same sign as a malefic, and Jupiter debilitated | A historical category associated with difficulties or loss concerning children. | <1% |
@@ -489,9 +523,15 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 
 | Name | Rule | Traditional effect | Common |
 |---|---|---|---|
+| **Chandra Mouleeswara yoga**<br>`chandra_mouleeswara_bnn` | Jupiter → Moon → Ketu (each linked by sign) | Given a charitable and devotional reading. | 25% |
+| **Chitta Nirodha yoga**<br>`chitta_nirodha_bnn` | Moon → Ketu (linked by sign) | Associated with restraint or control of the mind and quiet concentration. | 46% |
+| **Guru Gangadhara yoga**<br>`guru_gangadhara` | Saturn → Moon → Jupiter linked by sign: the Moon in the same sign as Saturn or in the 2nd, 5th, 7th, 9th or 12th from it, and Jupiter so placed from the Moon | Associated with guiding people in distress and with piety, teaching or counselling. | 27% |
 | **Mana Moksha Atma Gnana yoga**<br>`mana_moksha_atma_gnana_bnn` | Venus connected to Sun, Sun to Moon and Moon to Ketu, or Venus to Ketu, Ketu to Sun and Sun to Moon (by trine, 2/12 or 7th sign, or conjunction) | Read as artistic success away from home turning towards pilgrimage, charity and contemplation. | 29% |
 | **Moksha / ascetic yoga (end of a benefic sign rising)**<br>`pravrajya_benefic_sign_end` | The end of a sign of Mercury, Jupiter or Venus rising, with Jupiter in an angle or trine<br>*possible only: whether the rising degree is at the end of the sign; how near the end is not stated is not testable* | Linked in the text with renunciation, religious vocation and spiritual liberation. | 26% |
 | **Moksha / ascetic yoga (tenth lord with four)**<br>`pravrajya_tenth_lord_phaladipika` | The 10th lord in an angle or trine with four other grahas in the same sign | Linked in the text with renunciation, religious vocation and spiritual liberation. | <1% |
+| **Monk or Nun yoga (Saturn, Moon, Ketu)**<br>`monk_or_nun_bnn` | Saturn connected to the Moon and the Moon to Ketu (trine, 2/12 or 7th sign, or conjunction) | Traditionally associated with a monastic or renunciate vocation. | 23% |
+| **Nun yoga (Saturn, Venus, Ketu)**<br>`nun_bnn_p55` | Saturn connected to Venus and Venus to Ketu (trine, 2/12 or 7th sign, or conjunction) | Traditionally associated with a monastic or renunciate vocation. | 27% |
+| **Padma yoga (Venus and Ketu in water signs)**<br>`padma_bnn` | Venus and Ketu both in water signs | Associated with selective devotion and refined taste. | 6% |
 | **Pravrajya yoga (10th lord with four others)**<br>`pravrajya_tenth_lord_four` | The 10th lord in a kendra or trikona together with at least four other grahas | Traditionally read as an inclination toward renunciation, austerity and contemplative commitment. | <1% |
 | **Pravrajya yoga (four in one sign)**<br>`pravrajya_four_in_sign` | Four or more of the seven grahas in one sign, at least four of them visible (not combust) | Traditionally read as an inclination toward renunciation, austerity and contemplative commitment. | 1% |
 | **Pravrajya yoga (four including the 10th lord)**<br>`pravrajya_tenth_lord_four_total` | Four grahas including the 10th lord together in one sign that is a kendra or trikona | Traditionally read as an inclination toward renunciation, austerity and contemplative commitment. | 3% |
@@ -506,60 +546,6 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Tapaswi yoga**<br>`tapaswi_conjunct_aspect` | Venus, Saturn and Ketu each joined with or aspecting the other two | Traditionally associated with austerity, sustained discipline and dedicated study. | 7% |
 | **Tapaswi yoga (trine form)**<br>`tapaswi_trine` | Venus, Saturn and Ketu in mutual trines (signs of one element) | Traditionally associated with austerity, sustained discipline and dedicated study. | 8% |
 | **Virinchi yoga**<br>`virinchi` | Jupiter, Saturn and the 5th lord each in a kendra or trikona and in an exaltation, mūlatrikoṇa, own or friend's sign | Associated with devotion, learning and Brahma. | 4% |
-
-<h2 id="bnn">Bhṛgu Nāḍī and Nāḍī chains</h2>
-
-| Name | Rule | Traditional effect | Common |
-|---|---|---|---|
-| **Aputra yoga (Sun with Ketu, Venus with Rahu) *(dosha)***<br>`aputra_bnn_33` | Chain Sun -> Ketu -> Venus -> Rahu, each linked by same sign, trine, 2nd/12th or 7th | A Nadi combination associated with lack of progeny. | 10% |
-| **Aputra yoga (Sun with Rahu, Venus with Ketu) *(dosha)***<br>`aputra_bnn_32` | Chain Sun -> Rahu -> Venus -> Ketu, each linked by same sign, trine, 2nd/12th or 7th | A Nadi combination associated with lack of progeny. | 9% |
-| **Evil Spirit combination *(dosha)***<br>`evil_spirit_rao` | Mars and the Moon exchange signs (Mars in Cancer, the Moon in Aries or Scorpio) and Venus is with Mars | A historical label used in a case of fear and distress, tied to a Mars–Moon exchange with Venus. | <1% |
-| **Agni Maruta yoga**<br>`agni_maruta_bnn` | Mars connected to Saturn (Saturn in the same sign, a trine, the 2nd/12th or the 7th from Mars) | Associated with disciplined, repeated application of effort suited to engineering, field work or competition. | 53% |
-| **Arthanariswara yoga**<br>`arthanariswara_bnn` | Sun connected to the Moon (Moon in the same sign, a trine, the 2nd/12th or the 7th from the Sun) | A Nadi pairing of the Sun and Moon, read as joining public duty and household concerns. | 51% |
-| **Ashtalakshmi yoga**<br>`ashtalakshmi_bnn` | Jupiter or Venus connected to Saturn, and Saturn connected to Rahu (same sign, trine, 2nd/12th or 7th) | Associated with abundant resources gained through work. | 37% |
-| **Biddhi Dravya Dhoortaamsha yoga**<br>`biddhi_dravya_dhoortaamsha` | Venus → Mercury → Sun → Rahu, or Venus → Rahu → Mercury → Sun (each linked by sign) | Associated with commercial intelligence and earning through knowledge, coupled with a capacity to mislead. | 50% |
-| **Biddhi Dravya Vaibhava Keerthi Karma yoga**<br>`biddhi_dravya_vaibhava_keerthi_karma` | Venus → Mercury → Sun → Saturn, or Venus → Saturn → Mercury → Sun (each linked by sign) | Read as professional reputation built on knowledge and persuasive speech, with income from several sources and commercial mediation. | 50% |
-| **Biddhi Kala Baraha Moksha yoga**<br>`biddhi_kala_baraha_moksha` | Venus → Mercury → Moon → Ketu, or Venus → Ketu → Mercury → Moon (each linked by sign) | Associated with art, literature and writing turned toward publication and devotional or spiritual expression. | 26% |
-| **Biddhi Kala Guru Vaibhava yoga**<br>`biddhi_kala_guru_vaibhava` | Venus → Mercury → Moon → Jupiter, or Venus → Jupiter → Mercury → Moon (each linked by sign) | Read as artistic learning that becomes teachable expertise, guidance and respect as a teacher of the arts. | 28% |
-| **Biddhi Vaibhava Dwaja Keerthi yoga**<br>`biddhi_vaibhava_dwaja_keerthi` | Venus → Mercury → Sun → Ketu, or Venus → Ketu → Mercury → Sun (each linked by sign) | Associated with public distinction for knowledge shown in debate, writing or accounts, often in government work. | 51% |
-| **Brahma Kala Karma Keerthy yoga**<br>`brahma_kala_karma_keerthy` | Venus → Sun → Moon → Saturn, or Venus → Saturn → Sun → Moon (each linked by sign) | Associated with recognition in an artistic profession involving art and light, with travel and work away from home. | 27% |
-| **Brammaanda Buddhi yoga**<br>`brammaanda_buddhi_bnn` | Mercury → Rahu (linked by sign) | Associated with learning and credentials whose professional use may be limited. | 52% |
-| **Brighu Mangala yoga**<br>`brighu_mangala_bnn` | Venus → Mars (linked by sign) | Venus with Mars is read through the spouse's strength and initiative. | 56% |
-| **Bruhat (Bahu) Dhana yoga**<br>`bruhat_dhana_bnn` | Venus → Rahu (linked by sign) | Associated with large or concealed wealth. | 48% |
-| **Buddhi Guru Vaibhava Raja yoga**<br>`buddhi_guru_vaibhava_raja` | Venus → Mercury → Sun → Jupiter, or Venus → Jupiter → Mercury → Sun (each linked by sign) | Associated with standing and income as a preceptor, adviser or mediator through education and dignified speech. | 51% |
-| **Chandra Mouleeswara yoga**<br>`chandra_mouleeswara_bnn` | Jupiter → Moon → Ketu (each linked by sign) | Given a charitable and devotional reading. | 25% |
-| **Chaya Kala Vanijya Vaibhava yoga**<br>`chaya_kala_vanijya_vaibhava` | Venus → Mercury → Moon → Rahu, or Venus → Rahu → Mercury → Moon (each linked by sign) | Associated with commerce in a 'shadow art' such as computing, combining artistic expertise with trade. | 27% |
-| **Chaya Kirana Vaibhava yoga**<br>`chaya_kirana_vaibhava` | Venus → Sun → Moon → Rahu, or Venus → Rahu → Sun → Moon (each linked by sign) | Associated with artistic distinction and extensive travel within the family's story. | 30% |
-| **Chitta Nirodha yoga**<br>`chitta_nirodha_bnn` | Moon → Ketu (linked by sign) | Associated with restraint or control of the mind and quiet concentration. | 46% |
-| **Darpa Raja yoga**<br>`darpa_raja` | Venus → Mercury → Sun → Mars, or Venus → Mars → Mercury → Sun (each linked by sign) | Associated with administrative authority, directing work, and acquiring land and vehicles. | 52% |
-| **Datattreya yoga**<br>`datattreya_bnn` | Jupiter → Mercury → Sun (each linked by sign) | Associated with learning, its communication and recognition. | 53% |
-| **Dharma Karmadhipati yoga (Jupiter linked to Saturn)**<br>`dharma_karmadhipati_bnn` | Jupiter → Saturn (linked by sign) | Traditionally associated with ethical leadership, authority and patronage joining principle with public action. | 52% |
-| **Dwikalatra yoga (Venus–Mercury chain)**<br>`dwikalatra_bnn` | Venus linked by sign to Jupiter or to the Sun, and Mercury linked by sign to Venus (Jupiter or Sun → Venus → Mercury); linked means the same sign or the 2nd, 5th, 7th, 9th or 12th from it | Traditionally associated with a second marriage or union. | 70% |
-| **Guru Buddhi Moksha yoga**<br>`guru_buddhi_moksha_rao` | Jupiter → Mercury → Ketu linked by sign: Mercury in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it, and Ketu so placed from Mercury | Read in connection with legal study and inquiry. | 26% |
-| **Guru Gangadhara yoga**<br>`guru_gangadhara` | Saturn → Moon → Jupiter linked by sign: the Moon in the same sign as Saturn or in the 2nd, 5th, 7th, 9th or 12th from it, and Jupiter so placed from the Moon | Associated with guiding people in distress and with piety, teaching or counselling. | 27% |
-| **Guru Mangala yoga (linked by sign)**<br>`guru_mangala_bnn` | Jupiter → Mars linked by sign: Mars in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it | Traditionally associated with energy directed toward principles, instruction and public responsibility. | 46% |
-| **Guru Tara yoga**<br>`guru_tara_rao` | Venus → Sun → Moon → Jupiter, or Venus → Jupiter → Sun → Moon, each linked to the next by sign (the same sign, or the 2nd, 5th, 7th, 9th or 12th from it) | Associated with persuasive counsel and income alongside tensions of trust in the household. | 30% |
-| **Jeevaathma yoga (conjunction or opposition)**<br>`jeevaathma` | Jupiter and the Sun in the same sign or in signs seven apart | The Sun–Jupiter pair is associated with knowledge and distinction. | 17% |
-| **Jeevaathma yoga (linked by sign)**<br>`jeevaathma_sign_link` | Jupiter → Sun linked by sign: the Sun in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it | The Sun–Jupiter pair is associated with knowledge and distinction. | 52% |
-| **Kala Bhairava yoga**<br>`kala_bhairava_bnn` | Saturn connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Saturn) | Associated with discipline in unfamiliar work and a long apprenticeship under Saturn's anchoring. | 49% |
-| **Kalaagni (Mars and Rāhu)**<br>`kalaagni_rao` | Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars) | Read as joining Mars's fire with Rahu's time, a capacity for rapid, forceful intervention. | 53% |
-| **Kalaikaraka yoga**<br>`kalaikaraka` | A chain Venus - Sun - Moon - Mercury, or Venus - Mercury - Sun - Moon, each link a sign connection (same sign, 2nd/12th, 5th/9th or 7th) | Associated with skill and recognition in the arts, including writing and the ability to teach a technique. | 39% |
-| **Kandaka yoga**<br>`kandaka_bnn` | Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars) | Associated with excitability and with matters of equipment or vehicles through the Mars-Rahu pair. | 53% |
-| **Kapat yoga**<br>`kapat_bnn` | The Moon connected to Mercury (Mercury in the 1st, 2nd, 5th, 7th, 9th or 12th from the Moon) | Read from the perspective of one who is deceived, through the Moon-Mercury pair. | 50% |
-| **Maha Bhagya yoga (Venus and Saturn)**<br>`maha_bhagya_bnn` | Venus connected to Saturn (Saturn in the 1st, 2nd, 5th, 7th, 9th or 12th from Venus) | Read as fortune through the wife's earned income, via Venus and Saturn. | 52% |
-| **Maharaja yoga (exalted Sun with Jupiter and Ketu)**<br>`maharaja_bnn` | Sun exalted and in the same sign as Jupiter and Ketu | Traditionally associated with the exercise of authority and high standing under a dignified Sun guided by Jupiter. | rare |
-| **Monk or Nun yoga (Saturn, Moon, Ketu)**<br>`monk_or_nun_bnn` | Saturn connected to the Moon and the Moon to Ketu (trine, 2/12 or 7th sign, or conjunction) | Traditionally associated with a monastic or renunciate vocation. | 23% |
-| **Mullu (Thorn) yoga**<br>`mullu_bnn` | Mars connected to Ketu (trine, 2/12 or 7th sign, or conjunction) | Read through the image of a thorn as action meeting obstruction, in work or family matters. | 46% |
-| **Nun yoga (Saturn, Venus, Ketu)**<br>`nun_bnn_p55` | Saturn connected to Venus and Venus to Ketu (trine, 2/12 or 7th sign, or conjunction) | Traditionally associated with a monastic or renunciate vocation. | 27% |
-| **Padma yoga (Venus and Ketu in water signs)**<br>`padma_bnn` | Venus and Ketu both in water signs | Associated with selective devotion and refined taste. | 6% |
-| **Pranihita yoga**<br>`pranihita_bnn` | Mercury and Ketu linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs | Glossed as concentrated, sustained thought suited to editing, analysis and calculation. | 50% |
-| **Sangeeth Kala Guru yoga**<br>`sangeeth_kala_guru_bnn` | Moon – Mercury – Venus – Jupiter – Saturn, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs) | Glossed as mastery and teaching of music, the fine arts or authorship. | 8% |
-| **Sanjeevani yoga**<br>`sanjeevani_bnn` | Jupiter and Venus linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs | Glossed either as restorative judgment or, under the name Athi Kaama, as strong appetite for pleasure. | 50% |
-| **Saraswati or Kalanidhi yoga (Jupiter–Venus–Mercury chain)**<br>`saraswati_kalanidhi_bnn` | Jupiter – Venus – Mercury, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs) | Associated with teaching an art precisely, education and counsel. | 38% |
-| **Shakti Chalane Vaibhava Vanijya yoga**<br>`shakti_chalane_vaibhava_vanijya` | Venus -> Mercury -> Moon -> Mars, or Venus -> Mars -> Mercury -> Moon, each link by sign (same sign, 2nd/12th, trine or 7th) | Traditionally read as technical skill with machinery, light and power turned into commercial prosperity. | 28% |
-| **Special Raja yoga**<br>`special_raja_bnn` | Sun -> Mars -> Jupiter -> Mercury, each link by sign (same sign, 2nd/12th, trine or 7th) | Read as authority or a role passing to the native. | 15% |
-| **Tejo Agni yoga**<br>`tejo_agni_bnn` | Sun -> Mars, linked by sign (same sign, 2nd/12th, trine or 7th) | Read as a father's discipline or uniformed work, or the native's temper in its adverse form. | 56% |
-| **Vasikara and Kalanka yogas**<br>`vasikara_kalanka_bnn` | Jupiter or Venus connected with the Moon: the Moon in the 1st, 2nd, 5th, 7th, 9th or 12th from Jupiter or from Venus | Associated with attraction and influence over others, or with reputational blemish, depending on the branch. | 78% |
 
 <h2 id="birth-time">Birth time (tithi, nakshatra, vāra)</h2>
 
@@ -591,6 +577,7 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Dehakashta yoga *(dosha)***<br>`dehakashta` | A malefic with the lagna lord, or the lagna lord in the 8th | Listed as a traditional indicator of bodily hardship and discomfort. | 52% |
 | **Durmarana yoga *(dosha)***<br>`durmarana` | The Moon in the 6th, 8th or 12th, aspected by the lagna lord and with Saturn or Rahu | Placed in a historical discussion of an untoward manner of death; the chart cannot establish such an outcome. | <1% |
 | **Duryoga (opposing house lords) *(dosha)***<br>`duryoga_lords_phaladipika` | The lords of the 6th, 8th and 12th, each strong, occupy angles or trines, while the lords of the 1st, 4th, 9th and 10th occupy the 6th, 8th or 12th | Read as a whole-chart pattern of adversity when the difficult-house lords prevail over the lords of the lagna, 4th, 9th and 10th. | rare |
+| **Evil Spirit combination *(dosha)***<br>`evil_spirit_rao` | Mars and the Moon exchange signs (Mars in Cancer, the Moon in Aries or Scorpio) and Venus is with Mars | A historical label used in a case of fear and distress, tied to a Mars–Moon exchange with Venus. | <1% |
 | **Galakarna yoga (Mars in the 3rd) *(dosha)***<br>`galakarna_mars` | Mars occupies the 3rd in the Preta Puriha ṣaṣṭyaṃśa<br>*possible only: Mars in the Preta Puriha ṣaṣṭyaṃśa (a named sixtieth part of its sign) is not testable* | Traditionally related to complaints of the ears. | 9% |
 | **Galakarna yoga (Rāhu and Māndi in the 3rd) *(dosha)***<br>`galakarna` | Rāhu and Māndi occupy the 3rd<br>*possible only: Māndi (an upagraha) in the 3rd with Rāhu is not testable* | Traditionally related to complaints of the ears. | 8% |
 | **Guhyaroga yoga *(dosha)***<br>`guhyaroga` | In the navāṃśa, the Moon is in Cancer or Scorpio together with a malefic | Historically related to complaints of the private parts. | 8% |
@@ -634,6 +621,7 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Vrana yoga *(dosha)***<br>`vrana` | The 6th lord, a natural malefic, in the lagna, the 8th or the 10th | Traditionally discussed under wounds and injuries. | 13% |
 | **Yuddhe Marana yoga *(dosha)***<br>`yuddhe_marana` | Mars, as lord of the 6th or 8th, with the 3rd lord and with Rāhu, Saturn or Mandi, in harsh divisions<br>*possible only: the grahas in harsh divisions, and Mandi as the third member is not testable* | A historical war-related category associated with death in battle. | 1% |
 | **Balarishta Bhanga**<br>`balarishta_bhanga_phaladipika` | One of the two tested Balarishta conditions is present, and a benefic aspects the lagna or the Moon, or a benefic occupies a kendra | Credited with averting the early-life adversity of Balarishta through benefic protection. | 12% |
+| **Mullu (Thorn) yoga**<br>`mullu_bnn` | Mars connected to Ketu (trine, 2/12 or 7th sign, or conjunction) | Read through the image of a thorn as action meeting obstruction, in work or family matters. | 46% |
 
 <h2 id="dosha">Doshas</h2>
 
@@ -693,8 +681,12 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 |---|---|---|---|
 | **Gohanta yoga *(dosha)***<br>`gohanta` | A malefic in an angle without any benefic aspect, and Jupiter in the 8th | Given a historical occupational reading tied to the social setting of its text. | 6% |
 | **Vanchana Chora Bheethi yoga *(dosha)***<br>`vanchana_chora_bheethi` | The lagna lord in the same sign as Rāhu, Saturn or Ketu | Associated with apprehension about deception or theft. | 22% |
+| **Arthanariswara yoga**<br>`arthanariswara_bnn` | Sun connected to the Moon (Moon in the same sign, a trine, the 2nd/12th or the 7th from the Sun) | A Nadi pairing of the Sun and Moon, read as joining public duty and household concerns. | 51% |
 | **Chatussagara yoga**<br>`chatussagara` | Each of the four kendras from the lagna holds one of the seven grahas | Traditionally associated with renown and standing that reaches in all four directions. | <1% |
 | **Gauri yoga (navāṃśa lord)**<br>`gauri_raman` | The lord of the navāṃśa sign occupied by the 10th lord is exalted in the 10th house, together with the lagna lord | Traditionally associated with religious observance, family esteem and an honoured position. | rare |
+| **Kalaagni (Mars and Rāhu)**<br>`kalaagni_rao` | Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars) | Read as joining Mars's fire with Rahu's time, a capacity for rapid, forceful intervention. | 53% |
+| **Kandaka yoga**<br>`kandaka_bnn` | Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars) | Associated with excitability and with matters of equipment or vehicles through the Mars-Rahu pair. | 53% |
+| **Kapat yoga**<br>`kapat_bnn` | The Moon connected to Mercury (Mercury in the 1st, 2nd, 5th, 7th, 9th or 12th from the Moon) | Read from the perspective of one who is deceived, through the Moon-Mercury pair. | 50% |
 | **Kurma yoga**<br>`kurma` | Benefics in the 5th, 6th and 7th, each in its own, exaltation or friendly sign; malefics in the 1st, 3rd and 11th, each in its own or exaltation sign | Traditionally associated with stability, service, fame and leadership. | 1% |
 | **Kurma yoga (navāṃśa dignity, or benefics in the 1st, 3rd and 11th)**<br>`kurma_raman` | Benefics in each of the 5th, 6th and 7th, every one in its own, exaltation or friendly navāṃśa; or benefics in each of the 1st, 3rd and 11th, every one in its own, exaltation or friendly sign | Traditionally associated with stability, service, fame and leadership. | rare |
 | **Mahabhagya yoga (day birth, odd signs)**<br>`mahabhagya_day_odd` | For a man born by day, the lagna, the Sun and the Moon all in odd signs<br>*possible only: That the native is male is not testable* | Traditionally indicates great good fortune when birth time, sex and sign parities agree. | 7% |
@@ -704,10 +696,12 @@ The rules are YAML in [`yogas.yaml`](../../crates/eshana-engine/rulesets/yogas.y
 | **Parihasaka yoga**<br>`parihasaka` | The navāṃśa lord of the Sun in the 2nd, attaining Vaiśeṣikāṃśa<br>*possible only: whether the navāṃśa lord of the Sun attains Vaiśeṣikāṃśa (own or exaltation in several divisional charts), which is not computed is not testable* | Traditionally associated with wit and humour in speech. | 8% |
 | **Sada Sanchara yoga**<br>`sada_sanchara` | The lagna lord, or the lord of the sign it occupies, in a movable sign | Read as mobility and frequent travel. | 55% |
 | **Sahodareesangama yoga**<br>`sahodareesangama` | Venus and the 7th lord together in the 4th, conjoined with or aspected by another malefic | A historically stigmatizing label for improper relations. | <1% |
+| **Sanjeevani yoga**<br>`sanjeevani_bnn` | Jupiter and Venus linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs | Glossed either as restorative judgment or, under the name Athi Kaama, as strong appetite for pleasure. | 50% |
 | **Sareera Soukhya yoga**<br>`sareera_soukhya` | The lagna lord, Jupiter or Venus in a kendra | Associated with bodily comfort and physical well-being. | 66% |
 | **Shubha Kartari yoga**<br>`shubha_kartari` | Benefics in both the 2nd and the 12th from the lagna | The scissors image is traditionally read as support and protection from both sides. | 6% |
 | **Shubha yoga**<br>`shubha_rao` | Benefics in the lagna, or benefics in both the 2nd and the 12th from the lagna | Traditionally associated with pleasant speech, gracious conduct and favourable circumstances. | 32% |
 | **Shubhamala yoga (benefics)**<br>`shubhamala_sastri` | All the benefics in the 5th, 6th and 7th houses from the lagna | Read as an auspicious garland of grahas over three adjacent houses, associated with favourable results. | 3% |
 | **Trilochana yoga**<br>`trilochana` | Sun, Moon and Mars in mutual trines (three different signs of one element) | Traditionally associated with achievement and the capacity to overcome opposition. | <1% |
+| **Vasikara and Kalanka yogas**<br>`vasikara_kalanka_bnn` | Jupiter or Venus connected with the Moon: the Moon in the 1st, 2nd, 5th, 7th, 9th or 12th from Jupiter or from Venus | Associated with attraction and influence over others, or with reputational blemish, depending on the branch. | 78% |
 | **Yuddhatpaschaddrudha yoga**<br>`yuddhatpaschaddrudha` | The 3rd lord in a fixed sign and a fixed navāṃśa, its dispositor debilitated, and the 3rd lord in a harsh ṣaṣṭyaṃśa<br>*possible only: the 3rd lord in a harsh ṣaṣṭyaṃśa (D60 division) is not testable* | Associated with resolve that hardens after a confrontation. | <1% |
 | **Yuddhatpoorvadridhachitta yoga**<br>`yuddhatpoorvadridhachitta` | The 3rd lord in its exaltation sign and with a malefic, in a movable sign or a movable navāṃśa | Associated with resolution before a confrontation. | 4% |

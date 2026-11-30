@@ -1,7 +1,7 @@
 yogas:
   - id: maharaja_bnn
     name: "Maharaja yoga (exalted Sun with Jupiter and Ketu)"
-    category: "bnn"
+    category: raja
     rule: "Sun exalted and in the same sign as Jupiter and Ketu"
     when: {all_of: [{dignity: {graha: sun, any_of: [exalted]}}, {same_sign: [sun, jupiter, ketu]}]}
     source: "Planetary Combinations, BNN appendix, item 26"
@@ -93,13 +93,13 @@ yogas:
     partial: "whether the rising degree is at the end of the sign; how near the end is not stated"
   - id: monk_or_nun_bnn
     name: "Monk or Nun yoga (Saturn, Moon, Ketu)"
-    category: "bnn"
+    category: spiritual
     rule: "Saturn connected to the Moon and the Moon to Ketu (trine, 2/12 or 7th sign, or conjunction)"
     when: {all_of: [{in_house: {graha: saturn, from: moon, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 27"
   - id: nun_bnn_p55
     name: "Nun yoga (Saturn, Venus, Ketu)"
-    category: "bnn"
+    category: spiritual
     rule: "Saturn connected to Venus and Venus to Ketu (trine, 2/12 or 7th sign, or conjunction)"
     when: {all_of: [{in_house: {graha: saturn, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: venus, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: ketu, from: venus, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, printed p. 55"
@@ -118,7 +118,7 @@ yogas:
     source: "B. V. Raman, Three Hundred Important Combinations, no. 46"
   - id: mullu_bnn
     name: "Mullu (Thorn) yoga"
-    category: "bnn"
+    category: arishta
     rule: "Mars connected to Ketu (trine, 2/12 or 7th sign, or conjunction)"
     when: {all_of: [{in_house: {graha: ketu, from: mars, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mars, from: ketu, houses: [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 8"
@@ -217,7 +217,7 @@ yogas:
     partial: "whether the lagna lord attains the Parvata or Uttama grade (own or exaltation in several divisional charts), which is not computed"
   - id: padma_bnn
     name: "Padma yoga (Venus and Ketu in water signs)"
-    category: "bnn"
+    category: spiritual
     rule: "Venus and Ketu both in water signs"
     when: {all_of: [{in_sign: {graha: venus, kinds: [water]}}, {in_sign: {graha: ketu, kinds: [water]}}]}
     source: "Planetary Combinations, BNN appendix, no. 17"

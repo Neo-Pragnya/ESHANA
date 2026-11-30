@@ -18,13 +18,13 @@ RULES = ROOT / "crates/eshana-engine/rulesets"
 READ = json.loads((ROOT / "crates/eshana-python/python/eshana/data/reading_reference.json").read_text())["yogas"]
 
 ORDER = ["pancha_mahapurusha", "lunar", "solar", "nabhasa", "raja", "dhana", "parivartana", "conjunction", "bhava",
-         "career", "learning", "marriage", "progeny", "spiritual", "bnn", "birth_time", "dignity", "arishta", "dosha",
+         "career", "learning", "marriage", "progeny", "spiritual", "birth_time", "dignity", "arishta", "dosha",
          "manglik", "nodal", "other"]
 TITLES = {"pancha_mahapurusha": "Pañca Mahāpuruṣa", "lunar": "Lunar (from the Moon)", "solar": "Solar (from the Sun)",
           "nabhasa": "Nābhasa (patterns of the whole chart)", "raja": "Rāja (power and standing)", "dhana": "Dhana (wealth)",
           "parivartana": "Parivartana (sign exchange)", "conjunction": "Conjunctions", "bhava": "Bhāva (one house's significations)",
-          "career": "Career", "learning": "Learning and speech", "marriage": "Marriage and partners", "progeny": "Children",
-          "spiritual": "Renunciation and the spiritual life", "bnn": "Bhṛgu Nāḍī and Nāḍī chains",
+          "career": "Career", "learning": "Learning, speech and the arts", "marriage": "Marriage and partners", "progeny": "Children",
+          "spiritual": "Renunciation and the spiritual life",
           "birth_time": "Birth time (tithi, nakshatra, vāra)", "dignity": "Dignity", "arishta": "Ariṣṭa (danger to health and life)",
           "dosha": "Doshas", "manglik": "Manglik", "nodal": "Nodal doshas", "other": "Other"}
 

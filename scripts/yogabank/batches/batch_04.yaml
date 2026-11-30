@@ -27,21 +27,21 @@ yogas:
     source: "Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.35-36"
   - id: kala_bhairava_bnn
     name: "Kala Bhairava yoga"
-    category: bnn
+    category: career
     rule: "Saturn connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Saturn)"
     when: {in_house: {graha: rahu, from: saturn, houses: [1, 2, 5, 7, 9, 12]}}
     source: "Planetary Combinations, BNN appendix no. 11"
     note: "The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th"
   - id: kalaagni_rao
     name: "Kalaagni (Mars and Rāhu)"
-    category: bnn
+    category: other
     rule: "Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars)"
     when: {in_house: {graha: rahu, from: mars, houses: [1, 2, 5, 7, 9, 12]}}
     source: "R. G. Rao, Essence of Nadi Astrology, p. 203"
     note: "The pair is named without a stated relation; it is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th"
   - id: kalaikaraka
     name: "Kalaikaraka yoga"
-    category: bnn
+    category: learning
     rule: "A chain Venus - Sun - Moon - Mercury, or Venus - Mercury - Sun - Moon, each link a sign connection (same sign, 2nd/12th, 5th/9th or 7th)"
     when: {any_of: [{all_of: [{in_house: {graha: sun, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: mercury, from: moon, houses: [1, 2, 5, 7, 9, 12]}}]}, {all_of: [{in_house: {graha: mercury, from: venus, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: sun, from: mercury, houses: [1, 2, 5, 7, 9, 12]}}, {in_house: {graha: moon, from: sun, houses: [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, p. 94, contents entry 61"
@@ -114,14 +114,14 @@ yogas:
     note: "'Occupy the four angular houses' is read as all four kendras holding a graha; grahas in only two or three kendras form the narrower kendra figures instead"
   - id: kandaka_bnn
     name: "Kandaka yoga"
-    category: bnn
+    category: other
     rule: "Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars)"
     when: {in_house: {graha: rahu, from: mars, houses: [1, 2, 5, 7, 9, 12]}}
     source: "Planetary Combinations, BNN appendix item 23"
     note: "The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th"
   - id: kapat_bnn
     name: "Kapat yoga"
-    category: bnn
+    category: other
     rule: "The Moon connected to Mercury (Mercury in the 1st, 2nd, 5th, 7th, 9th or 12th from the Moon)"
     when: {in_house: {graha: mercury, from: moon, houses: [1, 2, 5, 7, 9, 12]}}
     source: "Planetary Combinations, BNN appendix item 35"
@@ -290,7 +290,7 @@ yogas:
     partial: "The 2nd lord's temporal strength (kāla bala)"
   - id: maha_bhagya_bnn
     name: "Maha Bhagya yoga (Venus and Saturn)"
-    category: bnn
+    category: marriage
     rule: "Venus connected to Saturn (Saturn in the 1st, 2nd, 5th, 7th, 9th or 12th from Venus)"
     when: {in_house: {graha: saturn, from: venus, houses: [1, 2, 5, 7, 9, 12]}}
     source: "Planetary Combinations, BNN appendix item 31"

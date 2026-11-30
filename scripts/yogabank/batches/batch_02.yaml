@@ -1,42 +1,42 @@
 yogas:
   - id: biddhi_dravya_dhoortaamsha
     name: "Biddhi Dravya Dhoortaamsha yoga"
-    category: bnn
+    category: dhana
     rule: "Venus → Mercury → Sun → Rahu, or Venus → Rahu → Mercury → Sun (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "rahu", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 69, printed p. 98"
     note: "Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the order is not tested beyond the links"
   - id: biddhi_dravya_vaibhava_keerthi_karma
     name: "Biddhi Dravya Vaibhava Keerthi Karma yoga"
-    category: bnn
+    category: career
     rule: "Venus → Mercury → Sun → Saturn, or Venus → Saturn → Mercury → Sun (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "saturn", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "saturn", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "saturn", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "saturn", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 68, printed p. 97-98"
     note: "Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the order is not tested beyond the links"
   - id: biddhi_kala_baraha_moksha
     name: "Biddhi Kala Baraha Moksha yoga"
-    category: bnn
+    category: learning
     rule: "Venus → Mercury → Moon → Ketu, or Venus → Ketu → Mercury → Moon (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "ketu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "ketu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "ketu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "ketu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 74, printed p. 101"
     note: "Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the order is not tested beyond the links"
   - id: biddhi_kala_guru_vaibhava
     name: "Biddhi Kala Guru Vaibhava yoga"
-    category: bnn
+    category: learning
     rule: "Venus → Mercury → Moon → Jupiter, or Venus → Jupiter → Mercury → Moon (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "jupiter", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 72, printed p. 100"
     note: "Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the order is not tested beyond the links"
   - id: biddhi_vaibhava_dwaja_keerthi
     name: "Biddhi Vaibhava Dwaja Keerthi yoga"
-    category: bnn
+    category: career
     rule: "Venus → Mercury → Sun → Ketu, or Venus → Ketu → Mercury → Sun (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "ketu", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "ketu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "ketu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "ketu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 70, printed p. 98-99"
     note: "Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the order is not tested beyond the links"
   - id: brahma_kala_karma_keerthy
     name: "Brahma Kala Karma Keerthy yoga"
-    category: bnn
+    category: career
     rule: "Venus → Sun → Moon → Saturn, or Venus → Saturn → Sun → Moon (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "sun", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "saturn", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "saturn", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "saturn", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "saturn", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 63, printed p. 95"
@@ -56,28 +56,28 @@ yogas:
     source: "B. V. Raman, Three Hundred Important Combinations, no. 63; Astrology Group Discussion & Study, Important Yogas, row 88"
   - id: brammaanda_buddhi_bnn
     name: "Brammaanda Buddhi yoga"
-    category: bnn
+    category: learning
     rule: "Mercury → Rahu (linked by sign)"
     when: {"all_of": [{"in_house": {"graha": "rahu", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 22"
     note: "Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first"
   - id: brighu_mangala_bnn
     name: "Brighu Mangala yoga"
-    category: bnn
+    category: marriage
     rule: "Venus → Mars (linked by sign)"
     when: {"all_of": [{"in_house": {"graha": "mars", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mars", "houses": [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 14"
     note: "Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first"
   - id: bruhat_dhana_bnn
     name: "Bruhat (Bahu) Dhana yoga"
-    category: bnn
+    category: dhana
     rule: "Venus → Rahu (linked by sign)"
     when: {"all_of": [{"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 7"
     note: "Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first"
   - id: buddhi_guru_vaibhava_raja
     name: "Buddhi Guru Vaibhava Raja yoga"
-    category: bnn
+    category: career
     rule: "Venus → Mercury → Sun → Jupiter, or Venus → Jupiter → Mercury → Sun (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "jupiter", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 67, printed p. 97"
@@ -144,7 +144,7 @@ yogas:
     note: "The same-sign form alone is reported separately as Chandra-Mangala"
   - id: chandra_mouleeswara_bnn
     name: "Chandra Mouleeswara yoga"
-    category: bnn
+    category: spiritual
     rule: "Jupiter → Moon → Ketu (each linked by sign)"
     when: {"all_of": [{"in_house": {"graha": "moon", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "ketu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 34"
@@ -189,14 +189,14 @@ yogas:
     source: "B. V. Raman, Three Hundred Important Combinations, no. 8"
   - id: chaya_kala_vanijya_vaibhava
     name: "Chaya Kala Vanijya Vaibhava yoga"
-    category: bnn
+    category: career
     rule: "Venus → Mercury → Moon → Rahu, or Venus → Rahu → Mercury → Moon (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "rahu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 73, printed p. 101"
     note: "Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the order is not tested beyond the links"
   - id: chaya_kirana_vaibhava
     name: "Chaya Kirana Vaibhava yoga"
-    category: bnn
+    category: career
     rule: "Venus → Sun → Moon → Rahu, or Venus → Rahu → Sun → Moon (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "sun", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "rahu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "rahu", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "rahu", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 64, printed p. 95"
@@ -210,7 +210,7 @@ yogas:
     note: "An auspicious house for the lord is read as any house but the 6th, 8th and 12th; moolatrikona counts as its own sign"
   - id: chitta_nirodha_bnn
     name: "Chitta Nirodha yoga"
-    category: bnn
+    category: spiritual
     rule: "Moon → Ketu (linked by sign)"
     when: {"all_of": [{"in_house": {"graha": "ketu", "from": "moon", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "moon", "from": "ketu", "houses": [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 13"
@@ -230,14 +230,14 @@ yogas:
     source: "B. V. Raman, Three Hundred Important Combinations, no. 74; Astrology Group Discussion & Study, Important Yogas, row 42"
   - id: darpa_raja
     name: "Darpa Raja yoga"
-    category: bnn
+    category: raja
     rule: "Venus → Mercury → Sun → Mars, or Venus → Mars → Mercury → Sun (each linked by sign)"
     when: {"any_of": [{"all_of": [{"in_house": {"graha": "mercury", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mars", "from": "sun", "houses": [1, 2, 5, 7, 9, 12]}}]}, {"all_of": [{"in_house": {"graha": "mars", "from": "venus", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "venus", "from": "mars", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "mercury", "from": "mars", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}]}
     source: "R. G. Rao, Essence of Nadi Astrology, contents entry 66, printed p. 96"
     note: "Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the order is not tested beyond the links"
   - id: datattreya_bnn
     name: "Datattreya yoga"
-    category: bnn
+    category: learning
     rule: "Jupiter → Mercury → Sun (each linked by sign)"
     when: {"all_of": [{"in_house": {"graha": "mercury", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "sun", "from": "mercury", "houses": [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 3"
@@ -340,7 +340,7 @@ yogas:
     note: "Association read as sharing a sign; an auspicious house is any but the 6th, 8th and 12th; a single graha ruling both houses (Saturn for Taurus rising) does not form it"
   - id: dharma_karmadhipati_bnn
     name: "Dharma Karmadhipati yoga (Jupiter linked to Saturn)"
-    category: bnn
+    category: raja
     rule: "Jupiter → Saturn (linked by sign)"
     when: {"all_of": [{"in_house": {"graha": "saturn", "from": "jupiter", "houses": [1, 2, 5, 7, 9, 12]}}, {"in_house": {"graha": "jupiter", "from": "saturn", "houses": [1, 2, 5, 7, 9, 12]}}]}
     source: "Planetary Combinations, BNN appendix, item 30"

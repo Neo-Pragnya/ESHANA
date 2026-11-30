@@ -57,6 +57,21 @@ yogas:
   source: Mantreswara, Phaladipika 13.12 closing clause (Kapoor pp. 130-133)
   note: Only the two Balarishta conditions tested in Balarishta are covered; the protective benefic aspect on the malefics
     involved is not tested
+- id: mullu_bnn
+  name: Mullu (Thorn) yoga
+  category: arishta
+  rule: Mars connected to Ketu (trine, 2/12 or 7th sign, or conjunction)
+  when:
+    all_of:
+    - in_house:
+        graha: ketu
+        from: mars
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: mars
+        from: ketu
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 8
 - id: annadana
   name: Annadana yoga
   category: bhava
@@ -890,7 +905,7 @@ yogas:
   note: Read as all four in one sign; where a lord is Mars or Saturn itself it counts once
 - id: agni_maruta_bnn
   name: Agni Maruta yoga
-  category: bnn
+  category: career
   rule: Mars connected to Saturn (Saturn in the same sign, a trine, the 2nd/12th or the 7th from Mars)
   when:
     all_of:
@@ -903,1073 +918,6 @@ yogas:
         from: saturn
         houses: [1, 2, 5, 7, 9, 12]
   source: Planetary Combinations, BNN appendix no. 9
-- id: arthanariswara_bnn
-  name: Arthanariswara yoga
-  category: bnn
-  rule: Sun connected to the Moon (Moon in the same sign, a trine, the 2nd/12th or the 7th from the Sun)
-  when:
-    all_of:
-    - in_house:
-        graha: moon
-        from: sun
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: sun
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix item 18
-- id: ashtalakshmi_bnn
-  name: Ashtalakshmi yoga
-  category: bnn
-  rule: Jupiter or Venus connected to Saturn, and Saturn connected to Rahu (same sign, trine, 2nd/12th or 7th)
-  when:
-    all_of:
-    - in_house:
-        graha: rahu
-        from: saturn
-        houses: [1, 2, 5, 7, 9, 12]
-    - any_of:
-      - all_of:
-        - in_house:
-            graha: saturn
-            from: jupiter
-            houses: [1, 2, 5, 7, 9, 12]
-        - in_house:
-            graha: jupiter
-            from: saturn
-            houses: [1, 2, 5, 7, 9, 12]
-      - all_of:
-        - in_house:
-            graha: saturn
-            from: venus
-            houses: [1, 2, 5, 7, 9, 12]
-        - in_house:
-            graha: venus
-            from: saturn
-            houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix item 2
-- id: biddhi_dravya_dhoortaamsha
-  name: Biddhi Dravya Dhoortaamsha yoga
-  category: bnn
-  rule: Venus → Mercury → Sun → Rahu, or Venus → Rahu → Mercury → Sun (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: rahu
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: rahu
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: rahu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: rahu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 69, printed p. 98
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: biddhi_dravya_vaibhava_keerthi_karma
-  name: Biddhi Dravya Vaibhava Keerthi Karma yoga
-  category: bnn
-  rule: Venus → Mercury → Sun → Saturn, or Venus → Saturn → Mercury → Sun (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: saturn
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: saturn
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: saturn
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: saturn
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 68, printed p. 97-98
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: biddhi_kala_baraha_moksha
-  name: Biddhi Kala Baraha Moksha yoga
-  category: bnn
-  rule: Venus → Mercury → Moon → Ketu, or Venus → Ketu → Mercury → Moon (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: ketu
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: ketu
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: ketu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: ketu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 74, printed p. 101
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: biddhi_kala_guru_vaibhava
-  name: Biddhi Kala Guru Vaibhava yoga
-  category: bnn
-  rule: Venus → Mercury → Moon → Jupiter, or Venus → Jupiter → Mercury → Moon (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: jupiter
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: jupiter
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: jupiter
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: jupiter
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 72, printed p. 100
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: biddhi_vaibhava_dwaja_keerthi
-  name: Biddhi Vaibhava Dwaja Keerthi yoga
-  category: bnn
-  rule: Venus → Mercury → Sun → Ketu, or Venus → Ketu → Mercury → Sun (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: ketu
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: ketu
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: ketu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: ketu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 70, printed p. 98-99
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: brahma_kala_karma_keerthy
-  name: Brahma Kala Karma Keerthy yoga
-  category: bnn
-  rule: Venus → Sun → Moon → Saturn, or Venus → Saturn → Sun → Moon (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: sun
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: saturn
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: saturn
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: saturn
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: saturn
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 63, printed p. 95
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: brammaanda_buddhi_bnn
-  name: Brammaanda Buddhi yoga
-  category: bnn
-  rule: Mercury → Rahu (linked by sign)
-  when:
-    all_of:
-    - in_house:
-        graha: rahu
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: mercury
-        from: rahu
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 22
-  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
-- id: brighu_mangala_bnn
-  name: Brighu Mangala yoga
-  category: bnn
-  rule: Venus → Mars (linked by sign)
-  when:
-    all_of:
-    - in_house:
-        graha: mars
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: venus
-        from: mars
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 14
-  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
-- id: bruhat_dhana_bnn
-  name: Bruhat (Bahu) Dhana yoga
-  category: bnn
-  rule: Venus → Rahu (linked by sign)
-  when:
-    all_of:
-    - in_house:
-        graha: rahu
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: venus
-        from: rahu
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 7
-  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
-- id: buddhi_guru_vaibhava_raja
-  name: Buddhi Guru Vaibhava Raja yoga
-  category: bnn
-  rule: Venus → Mercury → Sun → Jupiter, or Venus → Jupiter → Mercury → Sun (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: jupiter
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: jupiter
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: jupiter
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: jupiter
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 67, printed p. 97
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: chandra_mouleeswara_bnn
-  name: Chandra Mouleeswara yoga
-  category: bnn
-  rule: Jupiter → Moon → Ketu (each linked by sign)
-  when:
-    all_of:
-    - in_house:
-        graha: moon
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: jupiter
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: ketu
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 34
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: chaya_kala_vanijya_vaibhava
-  name: Chaya Kala Vanijya Vaibhava yoga
-  category: bnn
-  rule: Venus → Mercury → Moon → Rahu, or Venus → Rahu → Mercury → Moon (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: rahu
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: rahu
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: rahu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: rahu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 73, printed p. 101
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: chaya_kirana_vaibhava
-  name: Chaya Kirana Vaibhava yoga
-  category: bnn
-  rule: Venus → Sun → Moon → Rahu, or Venus → Rahu → Sun → Moon (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: sun
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: rahu
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: rahu
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: rahu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: rahu
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 64, printed p. 95
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: chitta_nirodha_bnn
-  name: Chitta Nirodha yoga
-  category: bnn
-  rule: Moon → Ketu (linked by sign)
-  when:
-    all_of:
-    - in_house:
-        graha: ketu
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: moon
-        from: ketu
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 13
-  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
-- id: darpa_raja
-  name: Darpa Raja yoga
-  category: bnn
-  rule: Venus → Mercury → Sun → Mars, or Venus → Mars → Mercury → Sun (each linked by sign)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mars
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: mars
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: mars
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: mars
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, contents entry 66, printed p. 96
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: datattreya_bnn
-  name: Datattreya yoga
-  category: bnn
-  rule: Jupiter → Mercury → Sun (each linked by sign)
-  when:
-    all_of:
-    - in_house:
-        graha: mercury
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: jupiter
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: sun
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 3
-  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
-    order is not tested beyond the links
-- id: dharma_karmadhipati_bnn
-  name: Dharma Karmadhipati yoga (Jupiter linked to Saturn)
-  category: bnn
-  rule: Jupiter → Saturn (linked by sign)
-  when:
-    all_of:
-    - in_house:
-        graha: saturn
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: jupiter
-        from: saturn
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 30
-  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
-- id: dwikalatra_bnn
-  name: Dwikalatra yoga (Venus–Mercury chain)
-  category: bnn
-  rule: Venus linked by sign to Jupiter or to the Sun, and Mercury linked by sign to Venus (Jupiter or Sun → Venus → Mercury);
-    linked means the same sign or the 2nd, 5th, 7th, 9th or 12th from it
-  when:
-    all_of:
-    - any_of:
-      - all_in:
-          grahas: [jupiter, venus]
-          from: jupiter
-          houses: [1, 2, 5, 7, 9, 12]
-      - all_in:
-          grahas: [sun, venus]
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_in:
-        grahas: [venus, mercury]
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 25
-- id: guru_buddhi_moksha_rao
-  name: Guru Buddhi Moksha yoga
-  category: bnn
-  rule: 'Jupiter → Mercury → Ketu linked by sign: Mercury in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th
-    from it, and Ketu so placed from Mercury'
-  when:
-    all_of:
-    - all_in:
-        grahas: [jupiter, mercury]
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-    - all_in:
-        grahas: [mercury, ketu]
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology (worked case)
-- id: guru_gangadhara
-  name: Guru Gangadhara yoga
-  category: bnn
-  rule: 'Saturn → Moon → Jupiter linked by sign: the Moon in the same sign as Saturn or in the 2nd, 5th, 7th, 9th or 12th
-    from it, and Jupiter so placed from the Moon'
-  when:
-    all_of:
-    - all_in:
-        grahas: [saturn, moon]
-        from: saturn
-        houses: [1, 2, 5, 7, 9, 12]
-    - all_in:
-        grahas: [moon, jupiter]
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix no. 29; R. G. Rao, Essence of Nadi Astrology, pp. 35-38
-- id: guru_mangala_bnn
-  name: Guru Mangala yoga (linked by sign)
-  category: bnn
-  rule: 'Jupiter → Mars linked by sign: Mars in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it'
-  when:
-    all_in:
-      grahas: [jupiter, mars]
-      from: jupiter
-      houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix no. 15
-- id: guru_tara_rao
-  name: Guru Tara yoga
-  category: bnn
-  rule: Venus → Sun → Moon → Jupiter, or Venus → Jupiter → Sun → Moon, each linked to the next by sign (the same sign, or
-    the 2nd, 5th, 7th, 9th or 12th from it)
-  when:
-    any_of:
-    - all_of:
-      - all_in:
-          grahas: [venus, sun]
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - all_in:
-          grahas: [sun, moon]
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-      - all_in:
-          grahas: [moon, jupiter]
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - all_in:
-          grahas: [venus, jupiter]
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - all_in:
-          grahas: [jupiter, sun]
-          from: jupiter
-          houses: [1, 2, 5, 7, 9, 12]
-      - all_in:
-          grahas: [sun, moon]
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, pp. 94-95 (contents entry 62)
-- id: jeevaathma
-  name: Jeevaathma yoga (conjunction or opposition)
-  category: bnn
-  rule: Jupiter and the Sun in the same sign or in signs seven apart
-  when:
-    all_in:
-      grahas: [jupiter, sun]
-      from: jupiter
-      houses: [1, 7]
-  source: R. G. Rao, Essence of Nadi Astrology, p. 156
-- id: jeevaathma_sign_link
-  name: Jeevaathma yoga (linked by sign)
-  category: bnn
-  rule: 'Jupiter → Sun linked by sign: the Sun in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it'
-  when:
-    all_in:
-      grahas: [jupiter, sun]
-      from: jupiter
-      houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix no. 1
-- id: kala_bhairava_bnn
-  name: Kala Bhairava yoga
-  category: bnn
-  rule: Saturn connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Saturn)
-  when:
-    in_house:
-      graha: rahu
-      from: saturn
-      houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix no. 11
-  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
-- id: kalaagni_rao
-  name: Kalaagni (Mars and Rāhu)
-  category: bnn
-  rule: Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars)
-  when:
-    in_house:
-      graha: rahu
-      from: mars
-      houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, p. 203
-  note: 'The pair is named without a stated relation; it is read as connected by sign: the same sign, 2nd/12th, 5th/9th or
-    7th'
-- id: kalaikaraka
-  name: Kalaikaraka yoga
-  category: bnn
-  rule: A chain Venus - Sun - Moon - Mercury, or Venus - Mercury - Sun - Moon, each link a sign connection (same sign, 2nd/12th,
-    5th/9th or 7th)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: sun
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: mercury
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: sun
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: sun
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, p. 94, contents entry 61
-- id: kandaka_bnn
-  name: Kandaka yoga
-  category: bnn
-  rule: Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars)
-  when:
-    in_house:
-      graha: rahu
-      from: mars
-      houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix item 23
-  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
-- id: kapat_bnn
-  name: Kapat yoga
-  category: bnn
-  rule: The Moon connected to Mercury (Mercury in the 1st, 2nd, 5th, 7th, 9th or 12th from the Moon)
-  when:
-    in_house:
-      graha: mercury
-      from: moon
-      houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix item 35
-  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
-- id: maha_bhagya_bnn
-  name: Maha Bhagya yoga (Venus and Saturn)
-  category: bnn
-  rule: Venus connected to Saturn (Saturn in the 1st, 2nd, 5th, 7th, 9th or 12th from Venus)
-  when:
-    in_house:
-      graha: saturn
-      from: venus
-      houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix item 31
-  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
-- id: maharaja_bnn
-  name: Maharaja yoga (exalted Sun with Jupiter and Ketu)
-  category: bnn
-  rule: Sun exalted and in the same sign as Jupiter and Ketu
-  when:
-    all_of:
-    - dignity:
-        graha: sun
-        any_of: [exalted]
-    - same_sign: [sun, jupiter, ketu]
-  source: Planetary Combinations, BNN appendix, item 26
-- id: monk_or_nun_bnn
-  name: Monk or Nun yoga (Saturn, Moon, Ketu)
-  category: bnn
-  rule: Saturn connected to the Moon and the Moon to Ketu (trine, 2/12 or 7th sign, or conjunction)
-  when:
-    all_of:
-    - in_house:
-        graha: saturn
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: moon
-        from: saturn
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: ketu
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 27
-- id: mullu_bnn
-  name: Mullu (Thorn) yoga
-  category: bnn
-  rule: Mars connected to Ketu (trine, 2/12 or 7th sign, or conjunction)
-  when:
-    all_of:
-    - in_house:
-        graha: ketu
-        from: mars
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: mars
-        from: ketu
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 8
-- id: nun_bnn_p55
-  name: Nun yoga (Saturn, Venus, Ketu)
-  category: bnn
-  rule: Saturn connected to Venus and Venus to Ketu (trine, 2/12 or 7th sign, or conjunction)
-  when:
-    all_of:
-    - in_house:
-        graha: saturn
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: venus
-        from: saturn
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: ketu
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, printed p. 55
-- id: padma_bnn
-  name: Padma yoga (Venus and Ketu in water signs)
-  category: bnn
-  rule: Venus and Ketu both in water signs
-  when:
-    all_of:
-    - in_sign:
-        graha: venus
-        kinds: [water]
-    - in_sign:
-        graha: ketu
-        kinds: [water]
-  source: Planetary Combinations, BNN appendix, no. 17
-- id: pranihita_bnn
-  name: Pranihita yoga
-  category: bnn
-  rule: 'Mercury and Ketu linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs'
-  when:
-    all_of:
-    - in_house:
-        graha: ketu
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: mercury
-        from: ketu
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, no. 19
-- id: sangeeth_kala_guru_bnn
-  name: Sangeeth Kala Guru yoga
-  category: bnn
-  rule: Moon – Mercury – Venus – Jupiter – Saturn, each linked to the next by sign (the same sign, a trine, adjacent or opposite
-    signs)
-  when:
-    all_of:
-    - in_house:
-        graha: moon
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: mercury
-        from: moon
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: venus
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: jupiter
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: saturn
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 28
-  note: Also named Grantha Kala Guru yoga
-- id: sanjeevani_bnn
-  name: Sanjeevani yoga
-  category: bnn
-  rule: 'Jupiter and Venus linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs'
-  when:
-    all_of:
-    - in_house:
-        graha: venus
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: jupiter
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, items 10 and 20
-  note: Also named Athi Kaama yoga
-- id: saraswati_kalanidhi_bnn
-  name: Saraswati or Kalanidhi yoga (Jupiter–Venus–Mercury chain)
-  category: bnn
-  rule: Jupiter – Venus – Mercury, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs)
-  when:
-    all_of:
-    - in_house:
-        graha: jupiter
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: venus
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: mercury
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, no. 4
-- id: shakti_chalane_vaibhava_vanijya
-  name: Shakti Chalane Vaibhava Vanijya yoga
-  category: bnn
-  rule: Venus -> Mercury -> Moon -> Mars, or Venus -> Mars -> Mercury -> Moon, each link by sign (same sign, 2nd/12th, trine
-    or 7th)
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: venus
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mars
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mars
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: venus
-          from: mars
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mars
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: mercury
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: moon
-          from: mercury
-          houses: [1, 2, 5, 7, 9, 12]
-  source: R. G. Rao, Essence of Nadi Astrology, pp. 99-100, contents entry 71
-- id: special_raja_bnn
-  name: Special Raja yoga
-  category: bnn
-  rule: Sun -> Mars -> Jupiter -> Mercury, each link by sign (same sign, 2nd/12th, trine or 7th)
-  when:
-    all_of:
-    - in_house:
-        graha: sun
-        from: mars
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: mars
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: jupiter
-        from: mercury
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: mercury
-        from: jupiter
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 24
-- id: tejo_agni_bnn
-  name: Tejo Agni yoga
-  category: bnn
-  rule: Sun -> Mars, linked by sign (same sign, 2nd/12th, trine or 7th)
-  when:
-    all_of:
-    - in_house:
-        graha: mars
-        from: sun
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: sun
-        from: mars
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 5
-- id: vasikara_kalanka_bnn
-  name: Vasikara and Kalanka yogas
-  category: bnn
-  rule: 'Jupiter or Venus connected with the Moon: the Moon in the 1st, 2nd, 5th, 7th, 9th or 12th from Jupiter or from Venus'
-  when:
-    any_of:
-    - all_of:
-      - in_house:
-          graha: moon
-          from: jupiter
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: jupiter
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-    - all_of:
-      - in_house:
-          graha: moon
-          from: venus
-          houses: [1, 2, 5, 7, 9, 12]
-      - in_house:
-          graha: venus
-          from: moon
-          houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix, item 12
-  note: The two names are not assigned one to each pair, so one definition covers both; a connection is the same sign, a trine,
-    the 2nd/12th or the 7th
 - id: amala_raman
   name: Amala yoga (a benefic in the 10th)
   category: career
@@ -2020,6 +968,264 @@ yogas:
           max: 0
   source: 'Astrology Group Discussion & Study, Important Yogas, row 53; P. V. R. Narasimha Rao, Vedic Astrology: An Integrated
     Approach, p. 125'
+- id: biddhi_dravya_vaibhava_keerthi_karma
+  name: Biddhi Dravya Vaibhava Keerthi Karma yoga
+  category: career
+  rule: Venus → Mercury → Sun → Saturn, or Venus → Saturn → Mercury → Sun (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: saturn
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: saturn
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: saturn
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: saturn
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 68, printed p. 97-98
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: biddhi_vaibhava_dwaja_keerthi
+  name: Biddhi Vaibhava Dwaja Keerthi yoga
+  category: career
+  rule: Venus → Mercury → Sun → Ketu, or Venus → Ketu → Mercury → Sun (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: ketu
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: ketu
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: ketu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: ketu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 70, printed p. 98-99
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: brahma_kala_karma_keerthy
+  name: Brahma Kala Karma Keerthy yoga
+  category: career
+  rule: Venus → Sun → Moon → Saturn, or Venus → Saturn → Sun → Moon (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: sun
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: saturn
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: saturn
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: saturn
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: saturn
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 63, printed p. 95
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: buddhi_guru_vaibhava_raja
+  name: Buddhi Guru Vaibhava Raja yoga
+  category: career
+  rule: Venus → Mercury → Sun → Jupiter, or Venus → Jupiter → Mercury → Sun (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: jupiter
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: jupiter
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: jupiter
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: jupiter
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 67, printed p. 97
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: chaya_kala_vanijya_vaibhava
+  name: Chaya Kala Vanijya Vaibhava yoga
+  category: career
+  rule: Venus → Mercury → Moon → Rahu, or Venus → Rahu → Mercury → Moon (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: rahu
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: rahu
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: rahu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: rahu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 73, printed p. 101
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: chaya_kirana_vaibhava
+  name: Chaya Kirana Vaibhava yoga
+  category: career
+  rule: Venus → Sun → Moon → Rahu, or Venus → Rahu → Sun → Moon (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: sun
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: rahu
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: rahu
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: rahu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: rahu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 64, printed p. 95
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
 - id: gandharva
   name: Gandharva yoga
   category: career
@@ -2047,6 +1253,50 @@ yogas:
   source: B. V. Raman, Three Hundred Important Combinations, no. 60; Astrology Group Discussion & Study, Important Yogas,
     row 106
   note: When Jupiter is itself the lagna lord (Sagittarius or Pisces rising) the Jupiter link cannot be met
+- id: guru_mangala_bnn
+  name: Guru Mangala yoga (linked by sign)
+  category: career
+  rule: 'Jupiter → Mars linked by sign: Mars in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it'
+  when:
+    all_in:
+      grahas: [jupiter, mars]
+      from: jupiter
+      houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix no. 15
+- id: guru_tara_rao
+  name: Guru Tara yoga
+  category: career
+  rule: Venus → Sun → Moon → Jupiter, or Venus → Jupiter → Sun → Moon, each linked to the next by sign (the same sign, or
+    the 2nd, 5th, 7th, 9th or 12th from it)
+  when:
+    any_of:
+    - all_of:
+      - all_in:
+          grahas: [venus, sun]
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - all_in:
+          grahas: [sun, moon]
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+      - all_in:
+          grahas: [moon, jupiter]
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - all_in:
+          grahas: [venus, jupiter]
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - all_in:
+          grahas: [jupiter, sun]
+          from: jupiter
+          houses: [1, 2, 5, 7, 9, 12]
+      - all_in:
+          grahas: [sun, moon]
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, pp. 94-95 (contents entry 62)
 - id: jaya
   name: Jaya yoga
   category: career
@@ -2125,6 +1375,17 @@ yogas:
     row 78
   note: 'Exact exaltation degrees: Sun 10° Aries, Moon 3° Taurus, Mars 28° Capricorn, Mercury 15° Virgo, Jupiter 5° Cancer,
     Venus 27° Pisces, Saturn 20° Libra'
+- id: kala_bhairava_bnn
+  name: Kala Bhairava yoga
+  category: career
+  rule: Saturn connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Saturn)
+  when:
+    in_house:
+      graha: rahu
+      from: saturn
+      houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix no. 11
+  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
 - id: khyati
   name: Khyati yoga
   category: career
@@ -2196,6 +1457,63 @@ yogas:
   source: B. V. Raman, Three Hundred Important Combinations, no. 65; Astrology Group Discussion & Study, Important Yogas,
     row 103
   note: 'Saturn and the 10th lord are two grahas: when Saturn rules the 10th (Aries or Taurus rising) it does not form'
+- id: shakti_chalane_vaibhava_vanijya
+  name: Shakti Chalane Vaibhava Vanijya yoga
+  category: career
+  rule: Venus -> Mercury -> Moon -> Mars, or Venus -> Mars -> Mercury -> Moon, each link by sign (same sign, 2nd/12th, trine
+    or 7th)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mars
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mars
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: venus
+          from: mars
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mars
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, pp. 99-100, contents entry 71
+- id: tejo_agni_bnn
+  name: Tejo Agni yoga
+  category: career
+  rule: Sun -> Mars, linked by sign (same sign, 2nd/12th, trine or 7th)
+  when:
+    all_of:
+    - in_house:
+        graha: mars
+        from: sun
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: sun
+        from: mars
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 5
 - id: guru_mangala
   name: Guru Mangala yoga (conjunction or opposition)
   category: conjunction
@@ -2298,6 +1616,36 @@ yogas:
     - strong: {graha: 'dispositor:lord:1'}
   source: B. V. Raman, Three Hundred Important Combinations, no. 134
   note: The benefic must be a third graha, not the 1st or 2nd lord itself
+- id: ashtalakshmi_bnn
+  name: Ashtalakshmi yoga
+  category: dhana
+  rule: Jupiter or Venus connected to Saturn, and Saturn connected to Rahu (same sign, trine, 2nd/12th or 7th)
+  when:
+    all_of:
+    - in_house:
+        graha: rahu
+        from: saturn
+        houses: [1, 2, 5, 7, 9, 12]
+    - any_of:
+      - all_of:
+        - in_house:
+            graha: saturn
+            from: jupiter
+            houses: [1, 2, 5, 7, 9, 12]
+        - in_house:
+            graha: jupiter
+            from: saturn
+            houses: [1, 2, 5, 7, 9, 12]
+      - all_of:
+        - in_house:
+            graha: saturn
+            from: venus
+            houses: [1, 2, 5, 7, 9, 12]
+        - in_house:
+            graha: venus
+            from: saturn
+            houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix item 2
 - id: ayatnadhanalabha
   name: Ayatnadhanalabha yoga
   category: dhana
@@ -2385,6 +1733,49 @@ yogas:
         or_conjunct: true
   source: B. V. Raman, Three Hundred Important Combinations, no. 137
   partial: the lagna lord's Vaiseshikamsa standing (good dignity across the divisional charts)
+- id: biddhi_dravya_dhoortaamsha
+  name: Biddhi Dravya Dhoortaamsha yoga
+  category: dhana
+  rule: Venus → Mercury → Sun → Rahu, or Venus → Rahu → Mercury → Sun (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: rahu
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: rahu
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: rahu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: rahu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 69, printed p. 98
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
 - id: brahma_lagna_lord
   name: Brahma yoga (benefics from the lagna lord)
   category: dhana
@@ -2434,6 +1825,22 @@ yogas:
           houses: [1, 4, 7, 10]
   source: B. V. Raman, Three Hundred Important Combinations, no. 63; Astrology Group Discussion & Study, Important Yogas,
     row 88
+- id: bruhat_dhana_bnn
+  name: Bruhat (Bahu) Dhana yoga
+  category: dhana
+  rule: Venus → Rahu (linked by sign)
+  when:
+    all_of:
+    - in_house:
+        graha: rahu
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: venus
+        from: rahu
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 7
+  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
 - id: dhana_pvr_fifth_eleventh
   name: Dhana yoga (5th and 11th, by lagna)
   category: dhana
@@ -3698,6 +3105,108 @@ yogas:
   source: B. V. Raman, Three Hundred Important Combinations, no. 159; workbook row 104
   note: 'The other wording, ''the Moon 11th from Mercury'' with Mercury 2nd from the Sun, places the Sun 2nd from the Moon:
     the two are the same test'
+- id: biddhi_kala_baraha_moksha
+  name: Biddhi Kala Baraha Moksha yoga
+  category: learning
+  rule: Venus → Mercury → Moon → Ketu, or Venus → Ketu → Mercury → Moon (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: ketu
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: ketu
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: ketu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: ketu
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 74, printed p. 101
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: biddhi_kala_guru_vaibhava
+  name: Biddhi Kala Guru Vaibhava yoga
+  category: learning
+  rule: Venus → Mercury → Moon → Jupiter, or Venus → Jupiter → Mercury → Moon (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: jupiter
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: jupiter
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: jupiter
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: jupiter
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 72, printed p. 100
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: brammaanda_buddhi_bnn
+  name: Brammaanda Buddhi yoga
+  category: learning
+  rule: Mercury → Rahu (linked by sign)
+  when:
+    all_of:
+    - in_house:
+        graha: rahu
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: mercury
+        from: rahu
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 22
+  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
 - id: buddhimaturya
   name: Buddhimaturya yoga
   category: learning
@@ -3728,6 +3237,97 @@ yogas:
   source: B. V. Raman, Three Hundred Important Combinations, no. 231
   note: The 5th lord is a benefic for Taurus, Gemini, Leo, Scorpio, Capricorn and Aquarius rising, and for Pisces rising when
     the Moon is waxing; a benefic's sign is one ruled by Jupiter, Venus or Mercury, or Cancer when the Moon is waxing
+- id: datattreya_bnn
+  name: Datattreya yoga
+  category: learning
+  rule: Jupiter → Mercury → Sun (each linked by sign)
+  when:
+    all_of:
+    - in_house:
+        graha: mercury
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: jupiter
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: sun
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 3
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: guru_buddhi_moksha_rao
+  name: Guru Buddhi Moksha yoga
+  category: learning
+  rule: 'Jupiter → Mercury → Ketu linked by sign: Mercury in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th
+    from it, and Ketu so placed from Mercury'
+  when:
+    all_of:
+    - all_in:
+        grahas: [jupiter, mercury]
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+    - all_in:
+        grahas: [mercury, ketu]
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology (worked case)
+- id: jeevaathma
+  name: Jeevaathma yoga (conjunction or opposition)
+  category: learning
+  rule: Jupiter and the Sun in the same sign or in signs seven apart
+  when:
+    all_in:
+      grahas: [jupiter, sun]
+      from: jupiter
+      houses: [1, 7]
+  source: R. G. Rao, Essence of Nadi Astrology, p. 156
+- id: jeevaathma_sign_link
+  name: Jeevaathma yoga (linked by sign)
+  category: learning
+  rule: 'Jupiter → Sun linked by sign: the Sun in the same sign as Jupiter or in the 2nd, 5th, 7th, 9th or 12th from it'
+  when:
+    all_in:
+      grahas: [jupiter, sun]
+      from: jupiter
+      houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix no. 1
+- id: kalaikaraka
+  name: Kalaikaraka yoga
+  category: learning
+  rule: A chain Venus - Sun - Moon - Mercury, or Venus - Mercury - Sun - Moon, each link a sign connection (same sign, 2nd/12th,
+    5th/9th or 7th)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: sun
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: moon
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, p. 94, contents entry 61
 - id: kalanidhi
   name: Kalanidhi yoga
   category: learning
@@ -3834,6 +3434,50 @@ yogas:
         houses: [8]
         min: 1
   source: B. V. Raman, Three Hundred Important Combinations, no. 53
+- id: pranihita_bnn
+  name: Pranihita yoga
+  category: learning
+  rule: 'Mercury and Ketu linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs'
+  when:
+    all_of:
+    - in_house:
+        graha: ketu
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: mercury
+        from: ketu
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, no. 19
+- id: sangeeth_kala_guru_bnn
+  name: Sangeeth Kala Guru yoga
+  category: learning
+  rule: Moon – Mercury – Venus – Jupiter – Saturn, each linked to the next by sign (the same sign, a trine, adjacent or opposite
+    signs)
+  when:
+    all_of:
+    - in_house:
+        graha: moon
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: mercury
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: venus
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: jupiter
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: saturn
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 28
+  note: Also named Grantha Kala Guru yoga
 - id: saraswati
   name: Saraswati yoga
   category: learning
@@ -3850,6 +3494,25 @@ yogas:
         any_of: [own, moolatrikona, friend, exalted]
   source: B. V. Raman, Three Hundred Important Combinations, no. 161; Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.26-27;
     Astrology Group Discussion & Study, Important Yogas, row 99
+- id: saraswati_kalanidhi_bnn
+  name: Saraswati or Kalanidhi yoga (Jupiter–Venus–Mercury chain)
+  category: learning
+  rule: Jupiter – Venus – Mercury, each linked to the next by sign (the same sign, a trine, adjacent or opposite signs)
+  when:
+    all_of:
+    - in_house:
+        graha: jupiter
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: venus
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: mercury
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, no. 4
 - id: sharada
   name: Sharada yoga
   category: learning
@@ -4512,6 +4175,43 @@ yogas:
         houses: [4]
   source: B. V. Raman, Three Hundred Important Combinations, no. 240
   note: 'Venus and the 7th lord are two grahas: when Venus rules the 7th (Aries or Scorpio rising) it does not form'
+- id: brighu_mangala_bnn
+  name: Brighu Mangala yoga
+  category: marriage
+  rule: Venus → Mars (linked by sign)
+  when:
+    all_of:
+    - in_house:
+        graha: mars
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: venus
+        from: mars
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 14
+  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
+- id: dwikalatra_bnn
+  name: Dwikalatra yoga (Venus–Mercury chain)
+  category: marriage
+  rule: Venus linked by sign to Jupiter or to the Sun, and Mercury linked by sign to Venus (Jupiter or Sun → Venus → Mercury);
+    linked means the same sign or the 2nd, 5th, 7th, 9th or 12th from it
+  when:
+    all_of:
+    - any_of:
+      - all_in:
+          grahas: [jupiter, venus]
+          from: jupiter
+          houses: [1, 2, 5, 7, 9, 12]
+      - all_in:
+          grahas: [sun, venus]
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_in:
+        grahas: [venus, mercury]
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 25
 - id: dwikalatra_phaladipika
   name: Dwikalatra yoga (dual signs)
   category: marriage
@@ -4675,6 +4375,17 @@ yogas:
         from: lagna
         houses: [10]
   source: B. V. Raman, Three Hundred Important Combinations, no. 236
+- id: maha_bhagya_bnn
+  name: Maha Bhagya yoga (Venus and Saturn)
+  category: marriage
+  rule: Venus connected to Saturn (Saturn in the 1st, 2nd, 5th, 7th, 9th or 12th from Venus)
+  when:
+    in_house:
+      graha: saturn
+      from: venus
+      houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix item 31
+  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
 - id: satkalatra_phaladipika
   name: Satkalatra yoga (7th lord or 7th-house benefic)
   category: marriage
@@ -5644,6 +5355,21 @@ yogas:
       houses: [1, 2, 3, 4]
   source: 'B. V. Raman, Three Hundred Important Combinations, no. 71; Astrology Group Discussion & Study, Important Yogas,
     row 39; P.V.R. Narasimha Rao, Vedic Astrology: An Integrated Approach, pp. 118-119'
+- id: arthanariswara_bnn
+  name: Arthanariswara yoga
+  category: other
+  rule: Sun connected to the Moon (Moon in the same sign, a trine, the 2nd/12th or the 7th from the Sun)
+  when:
+    all_of:
+    - in_house:
+        graha: moon
+        from: sun
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: sun
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix item 18
 - id: chatussagara
   name: Chatussagara yoga
   category: other
@@ -5686,6 +5412,40 @@ yogas:
     row 92
   note: 'The navāṃśa lord and the lagna lord are two grahas: when the navāṃśa lord is itself the lagna lord it does not join
     itself'
+- id: kalaagni_rao
+  name: Kalaagni (Mars and Rāhu)
+  category: other
+  rule: Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars)
+  when:
+    in_house:
+      graha: rahu
+      from: mars
+      houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, p. 203
+  note: 'The pair is named without a stated relation; it is read as connected by sign: the same sign, 2nd/12th, 5th/9th or
+    7th'
+- id: kandaka_bnn
+  name: Kandaka yoga
+  category: other
+  rule: Mars connected to Rāhu (Rāhu in the 1st, 2nd, 5th, 7th, 9th or 12th from Mars)
+  when:
+    in_house:
+      graha: rahu
+      from: mars
+      houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix item 23
+  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
+- id: kapat_bnn
+  name: Kapat yoga
+  category: other
+  rule: The Moon connected to Mercury (Mercury in the 1st, 2nd, 5th, 7th, 9th or 12th from the Moon)
+  when:
+    in_house:
+      graha: mercury
+      from: moon
+      houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix item 35
+  note: 'The pair is read as connected by sign: the same sign, 2nd/12th, 5th/9th or 7th'
 - id: kurma
   name: Kurma yoga
   category: other
@@ -5940,6 +5700,22 @@ yogas:
   source: B. V. Raman, Three Hundred Important Combinations, no. 201
   note: Venus and the 7th lord are two grahas (it does not form for Aries or Scorpio rising), and the malefic is a third graha.
     The alternative affliction by harsh ṣaṣṭyaṃśas is not applied
+- id: sanjeevani_bnn
+  name: Sanjeevani yoga
+  category: other
+  rule: 'Jupiter and Venus linked by sign: the same sign, a trine (5th/9th), adjacent signs (2nd/12th) or opposite signs'
+  when:
+    all_of:
+    - in_house:
+        graha: venus
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: jupiter
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, items 10 and 20
+  note: Also named Athi Kaama yoga
 - id: sareera_soukhya
   name: Sareera Soukhya yoga
   category: other
@@ -6032,6 +5808,33 @@ yogas:
         from: sun
         houses: [5, 9]
   source: B. V. Raman, Three Hundred Important Combinations, no. 69; workbook Important Yogas, row 91
+- id: vasikara_kalanka_bnn
+  name: Vasikara and Kalanka yogas
+  category: other
+  rule: 'Jupiter or Venus connected with the Moon: the Moon in the 1st, 2nd, 5th, 7th, 9th or 12th from Jupiter or from Venus'
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: moon
+          from: jupiter
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: jupiter
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: moon
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: moon
+          houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 12
+  note: The two names are not assigned one to each pair, so one definition covers both; a connection is the same sign, a trine,
+    the 2nd/12th or the 7th
 - id: yuddhatpaschaddrudha
   name: Yuddhatpaschaddrudha yoga
   category: other
@@ -6753,6 +6556,49 @@ yogas:
     Approach, pp. 137-138 (items 1 and 2)'
   note: Seven-kāraka scheme; 'in the 1st/5th' read as the lagna or the 5th house; the variant with the father's kāraka needs
     the eight-kāraka scheme and is not encoded
+- id: darpa_raja
+  name: Darpa Raja yoga
+  category: raja
+  rule: Venus → Mercury → Sun → Mars, or Venus → Mars → Mercury → Sun (each linked by sign)
+  when:
+    any_of:
+    - all_of:
+      - in_house:
+          graha: mercury
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mars
+          from: sun
+          houses: [1, 2, 5, 7, 9, 12]
+    - all_of:
+      - in_house:
+          graha: mars
+          from: venus
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: venus
+          from: mars
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: mercury
+          from: mars
+          houses: [1, 2, 5, 7, 9, 12]
+      - in_house:
+          graha: sun
+          from: mercury
+          houses: [1, 2, 5, 7, 9, 12]
+  source: R. G. Rao, Essence of Nadi Astrology, contents entry 66, printed p. 96
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
 - id: devendra
   name: Devendra yoga
   category: raja
@@ -6834,6 +6680,22 @@ yogas:
   source: Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.37-38 and 7.9; 'auspicious house' per 1.17
   note: Association read as sharing a sign; an auspicious house is any but the 6th, 8th and 12th; a single graha ruling both
     houses (Saturn for Taurus rising) does not form it
+- id: dharma_karmadhipati_bnn
+  name: Dharma Karmadhipati yoga (Jupiter linked to Saturn)
+  category: raja
+  rule: Jupiter → Saturn (linked by sign)
+  when:
+    all_of:
+    - in_house:
+        graha: saturn
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: jupiter
+        from: saturn
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 30
+  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
 - id: harsha
   name: Harsha yoga (6th lord in a dusthāna)
   category: raja
@@ -7155,6 +7017,17 @@ yogas:
       from: lagna
       houses: [6, 7, 8]
   source: Mantreswara, Phala Deepika, trans. G. S. Kapoor, 6.42-43
+- id: maharaja_bnn
+  name: Maharaja yoga (exalted Sun with Jupiter and Ketu)
+  category: raja
+  rule: Sun exalted and in the same sign as Jupiter and Ketu
+  when:
+    all_of:
+    - dignity:
+        graha: sun
+        any_of: [exalted]
+    - same_sign: [sun, jupiter, ketu]
+  source: Planetary Combinations, BNN appendix, item 26
 - id: mridanga
   name: Mridanga yoga
   category: raja
@@ -10633,6 +10506,29 @@ yogas:
         from: lagna
         houses: [5]
   source: B. V. Raman, Three Hundred Important Combinations, no. 61; workbook Important Yogas, row 90
+- id: special_raja_bnn
+  name: Special Raja yoga
+  category: raja
+  rule: Sun -> Mars -> Jupiter -> Mercury, each link by sign (same sign, 2nd/12th, trine or 7th)
+  when:
+    all_of:
+    - in_house:
+        graha: sun
+        from: mars
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: mars
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: jupiter
+        from: mercury
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: mercury
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 24
 - id: srinatha_raman
   name: Srinatha yoga
   category: raja
@@ -10935,6 +10831,59 @@ yogas:
         exclude: [moon, rahu, ketu]
   source: B. V. Raman, Three Hundred Important Combinations, no. 17; Phaladipika 6.8-10, 13; Astrology Group Discussion &
     Study, Important Yogas, row 9
+- id: chandra_mouleeswara_bnn
+  name: Chandra Mouleeswara yoga
+  category: spiritual
+  rule: Jupiter → Moon → Ketu (each linked by sign)
+  when:
+    all_of:
+    - in_house:
+        graha: moon
+        from: jupiter
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: jupiter
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: ketu
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 34
+  note: Each link read as the next graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the one before; the
+    order is not tested beyond the links
+- id: chitta_nirodha_bnn
+  name: Chitta Nirodha yoga
+  category: spiritual
+  rule: Moon → Ketu (linked by sign)
+  when:
+    all_of:
+    - in_house:
+        graha: ketu
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: moon
+        from: ketu
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 13
+  note: Linked read as the second graha in the same sign, a trine, or the 2nd, 12th or 7th sign from the first
+- id: guru_gangadhara
+  name: Guru Gangadhara yoga
+  category: spiritual
+  rule: 'Saturn → Moon → Jupiter linked by sign: the Moon in the same sign as Saturn or in the 2nd, 5th, 7th, 9th or 12th
+    from it, and Jupiter so placed from the Moon'
+  when:
+    all_of:
+    - all_in:
+        grahas: [saturn, moon]
+        from: saturn
+        houses: [1, 2, 5, 7, 9, 12]
+    - all_in:
+        grahas: [moon, jupiter]
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix no. 29; R. G. Rao, Essence of Nadi Astrology, pp. 35-38
 - id: mana_moksha_atma_gnana_bnn
   name: Mana Moksha Atma Gnana yoga
   category: spiritual
@@ -10977,6 +10926,57 @@ yogas:
           from: sun
           houses: [1, 2, 5, 7, 9, 12]
   source: R. G. Rao, Essence of Nadi Astrology, contents entry 65, pp. 95-96
+- id: monk_or_nun_bnn
+  name: Monk or Nun yoga (Saturn, Moon, Ketu)
+  category: spiritual
+  rule: Saturn connected to the Moon and the Moon to Ketu (trine, 2/12 or 7th sign, or conjunction)
+  when:
+    all_of:
+    - in_house:
+        graha: saturn
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: moon
+        from: saturn
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: ketu
+        from: moon
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix, item 27
+- id: nun_bnn_p55
+  name: Nun yoga (Saturn, Venus, Ketu)
+  category: spiritual
+  rule: Saturn connected to Venus and Venus to Ketu (trine, 2/12 or 7th sign, or conjunction)
+  when:
+    all_of:
+    - in_house:
+        graha: saturn
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: venus
+        from: saturn
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: ketu
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, printed p. 55
+- id: padma_bnn
+  name: Padma yoga (Venus and Ketu in water signs)
+  category: spiritual
+  rule: Venus and Ketu both in water signs
+  when:
+    all_of:
+    - in_sign:
+        graha: venus
+        kinds: [water]
+    - in_sign:
+        graha: ketu
+        kinds: [water]
+  source: Planetary Combinations, BNN appendix, no. 17
 - id: pravrajya_benefic_sign_end
   name: Moksha / ascetic yoga (end of a benefic sign rising)
   category: spiritual
@@ -11916,6 +11916,22 @@ doshas:
   source: Mantreswara, Phaladipika (trans. G. S. Kapoor), 6.70
   note: 'The lords of the 1st, 4th, 9th and 10th count as weak there: a graha in the 6th, 8th or 12th is never counted as
     strong'
+- id: evil_spirit_rao
+  name: Evil Spirit combination
+  category: arishta
+  rule: Mars and the Moon exchange signs (Mars in Cancer, the Moon in Aries or Scorpio) and Venus is with Mars
+  when:
+    all_of:
+    - in_sign:
+        graha: mars
+        signs: [cancer]
+    - in_sign:
+        graha: moon
+        signs: [aries, scorpio]
+    - same_sign: [mars, venus]
+  source: R. G. Rao, Essence of Nadi Astrology, p. 235
+  note: Taken from a single worked case; the activating transit of Rāhu and the easing effect of Jupiter in Cancer are not
+    applied
 - id: galakarna
   name: Galakarna yoga (Rāhu and Māndi in the 3rd)
   category: arishta
@@ -14499,68 +14515,6 @@ doshas:
   source: Mantreswara, Phala Deepika 13.8, commentary table (trans. G. S. Kapoor), as tabulated in Phaladipika 13 - Arishta
     and longevity
   note: Ghaṭīs are read as a share of the Moon's arc through its star (60 to a star), not as clock time
-- id: aputra_bnn_32
-  name: Aputra yoga (Sun with Rahu, Venus with Ketu)
-  category: bnn
-  rule: Chain Sun -> Rahu -> Venus -> Ketu, each linked by same sign, trine, 2nd/12th or 7th
-  when:
-    all_of:
-    - in_house:
-        graha: rahu
-        from: sun
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: sun
-        from: rahu
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: venus
-        from: rahu
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: ketu
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix item 32
-- id: aputra_bnn_33
-  name: Aputra yoga (Sun with Ketu, Venus with Rahu)
-  category: bnn
-  rule: Chain Sun -> Ketu -> Venus -> Rahu, each linked by same sign, trine, 2nd/12th or 7th
-  when:
-    all_of:
-    - in_house:
-        graha: ketu
-        from: sun
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: sun
-        from: ketu
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: venus
-        from: ketu
-        houses: [1, 2, 5, 7, 9, 12]
-    - in_house:
-        graha: rahu
-        from: venus
-        houses: [1, 2, 5, 7, 9, 12]
-  source: Planetary Combinations, BNN appendix item 33
-- id: evil_spirit_rao
-  name: Evil Spirit combination
-  category: bnn
-  rule: Mars and the Moon exchange signs (Mars in Cancer, the Moon in Aries or Scorpio) and Venus is with Mars
-  when:
-    all_of:
-    - in_sign:
-        graha: mars
-        signs: [cancer]
-    - in_sign:
-        graha: moon
-        signs: [aries, scorpio]
-    - same_sign: [mars, venus]
-  source: R. G. Rao, Essence of Nadi Astrology, p. 235
-  note: Taken from a single worked case; the activating transit of Rāhu and the easing effect of Jupiter in Cancer are not
-    applied
 - id: apakeerti
   name: Apakeerti yoga
   category: career
@@ -15884,6 +15838,52 @@ doshas:
   source: B. V. Raman, Three Hundred Important Combinations, no. 211
   note: '''Weak'' read as failing the strength test (debilitated, combust, in the 6th, 8th or 12th, or with none of exaltation,
     moolatrikona, own or friend''s sign, a kendra or vargottama)'
+- id: aputra_bnn_32
+  name: Aputra yoga (Sun with Rahu, Venus with Ketu)
+  category: progeny
+  rule: Chain Sun -> Rahu -> Venus -> Ketu, each linked by same sign, trine, 2nd/12th or 7th
+  when:
+    all_of:
+    - in_house:
+        graha: rahu
+        from: sun
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: sun
+        from: rahu
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: venus
+        from: rahu
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: ketu
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix item 32
+- id: aputra_bnn_33
+  name: Aputra yoga (Sun with Ketu, Venus with Rahu)
+  category: progeny
+  rule: Chain Sun -> Ketu -> Venus -> Rahu, each linked by same sign, trine, 2nd/12th or 7th
+  when:
+    all_of:
+    - in_house:
+        graha: ketu
+        from: sun
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: sun
+        from: ketu
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: venus
+        from: ketu
+        houses: [1, 2, 5, 7, 9, 12]
+    - in_house:
+        graha: rahu
+        from: venus
+        houses: [1, 2, 5, 7, 9, 12]
+  source: Planetary Combinations, BNN appendix item 33
 - id: aputra_raman
   name: Aputra yoga (5th lord in a dusthana)
   category: progeny
