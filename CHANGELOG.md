@@ -5,7 +5,15 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
-## [0.5.8] - 2026-11-30
+## [0.5.9] - 2026-11-30
+
+### Changed
+- **Matching: Bhakūṭ and Gaṇa have no cancellation.** Once formed, a Bhakūṭ or Gaṇa dosha stands. Neither blocks a
+  match; each lowers the score by what its kūṭa table gives. Only Nāḍī and Rajju can be cancelled. Until now a Bhakūṭ
+  was cancelled by common or friendly sign lords, and a Gaṇa by the same sign or the same star. This changes no score
+  or verdict: since 0.5.8 those cancellations kept the table score, and neither dosha blocks. The pack is
+  `vedic.matching.poruthams@0.2`, and it now refuses a cancellation condition the engine does not evaluate.
+ - 2026-11-30
 
 ### Fixed
 - **Matching: a cancelled Nāḍī counts in full.** When the Nāḍī dosha is cancelled, its kūṭa now scores 8 of 8, and

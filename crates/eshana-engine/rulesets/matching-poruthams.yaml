@@ -1,10 +1,10 @@
-# Rule pack: vedic.matching.poruthams@0.1
+# Rule pack: vedic.matching.poruthams@0.2
 # The ten poruthams of South Indian matching, the doshas a match is screened for, the stated cancellations of those
 # doshas, and how a match is graded. Read with the Ashtakoota pack (vedic.matching.ashtakoota) and the supplementary
 # pack (Rajju groups, Vedha pairs, Mahendra counts). Counts are inclusive along the 27 nakshatras, from the bride's
 # Moon nakshatra to the groom's; signs are counted the same way from the bride's Moon sign.
 id: vedic.matching.poruthams
-version: "0.1"
+version: "0.2"
 
 poruthams:
   dina:
@@ -36,7 +36,7 @@ poruthams:
 
 # Doshas and the stated conditions that cancel them. A cancelled dosha is shown with the rule that cancelled it, and it
 # no longer objects. Only a dosha listed under restore_kuta also gets its kuta's points back: a cancelled Nadi scores 8
-# of 8 (the table's 0 is kept beside it). A cancelled Bhakoot or Gana keeps the score its table gives.
+# of 8 (the table's 0 is kept beside it). Only Nadi and Rajju can be cancelled.
 doshas:
   nadi:
     rule: "Both Moon nakshatras in the same nadi (Adi, Madhya or Antya)"
@@ -49,20 +49,15 @@ doshas:
         rule: "The same nakshatra in different padas"
       - id: same_sign_lord
         rule: "Different Moon signs ruled by the same graha (Gemini and Virgo by Mercury, Taurus and Libra by Venus)"
+  # Bhakoot and Gana have no cancellations: once formed they stand. Neither blocks a match; each lowers the score by
+  # what its kuta table gives (0.2; 0.1 cancelled Bhakoot by common or friendly sign lords and Gana by the same sign
+  # or the same star).
   bhakoot:
     rule: "The Moon signs 2/12, 5/9 or 6/8 from each other"
-    cancellations:
-      - id: same_sign_lord
-        rule: "Both Moon signs ruled by the same graha"
-      - id: friendly_sign_lords
-        rule: "The two Moon-sign lords are natural friends of each other"
+    cancellations: []
   gana:
     rule: "Rakshasa with Deva or Manushya (an Ashtakoota gana score of 1 or 0)"
-    cancellations:
-      - id: same_sign_different_nakshatra
-        rule: "The same Moon sign, with different nakshatras"
-      - id: same_nakshatra_different_sign
-        rule: "The same nakshatra falling in different Moon signs"
+    cancellations: []
   rajju:
     rule: "Both Moon nakshatras in the same rajju"
     cancellations:

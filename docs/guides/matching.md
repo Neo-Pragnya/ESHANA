@@ -49,10 +49,10 @@ ChartEngine().match_scan(ctx, role="bride")   # or "groom"; without a role, both
 **Matching** page: a grid of the 27 nakṣatras by their four padas, each cell the Aṣṭakūṭa total and the dosha
 that blocks it, a list of the best matches, and every factor for the pada you open.
 
-For each pada (pack `vedic.matching.poruthams@0.1`, with the Aṣṭakūṭa and supplementary packs):
+For each pada (pack `vedic.matching.poruthams@0.2`, with the Aṣṭakūṭa and supplementary packs):
 
-- **Aṣṭakūṭa**: the 36-point total, with a cancelled Nāḍī counted in full: 8 of 8. A cancelled Bhakūṭ or Gaṇa no
-  longer objects but keeps the score its table gives. The score the tables give is kept beside the total:
+- **Aṣṭakūṭa**: the 36-point total, with a cancelled Nāḍī counted in full: 8 of 8. Bhakūṭ and Gaṇa have no
+  cancellation: they lower the score by what their tables give, and never block. The score the tables give is kept beside the total:
   `table_total` for the whole, `table` on each dosha's kūṭa, and `restored` lists the kūṭas counted in full. The
   pack's `restore_kuta` names the doshas whose kūṭa comes back (Nāḍī).
 - **The ten poruthams**: Dina, Gaṇa, Mahendra, Strī-dīrgha, Yoni, Rāśi, Rāśi adhipati, Vaśya, Rajju and Vedha, each
@@ -62,8 +62,8 @@ For each pada (pack `vedic.matching.poruthams@0.1`, with the Aṣṭakūṭa and
 | Dosha | Formed when | Cancelled when |
 |---|---|---|
 | Nāḍī | both nakṣatras in the same nāḍī | the same Moon sign with different nakṣatras; the same nakṣatra in different signs; the same nakṣatra in different padas; different signs with the same lord (Gemini and Virgo, Taurus and Libra, Aries and Scorpio, Sagittarius and Pisces, Capricorn and Aquarius) |
-| Bhakūṭ | the Moon signs 2/12, 5/9 or 6/8 | the same sign lord; the sign lords mutual friends |
-| Gaṇa | Rākṣasa with Deva or Manuṣya | the same Moon sign with different nakṣatras; the same nakṣatra in different signs |
+| Bhakūṭ | the Moon signs 2/12, 5/9 or 6/8 | no cancellation (it lowers the score; it never blocks) |
+| Gaṇa | Rākṣasa with Deva or Manuṣya | no cancellation (it lowers the score; it never blocks) |
 | Rajju | both nakṣatras in the same rajju (foot, waist, navel, neck, head) | Rāśi adhipati, Rāśi, Dina and Mahendra poruthams all agree |
 | Vedha | the two nakṣatras are a vedha pair | no stated cancellation |
 

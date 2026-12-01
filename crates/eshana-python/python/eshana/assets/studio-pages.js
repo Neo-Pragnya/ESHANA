@@ -1130,7 +1130,7 @@ page('numerology', () => 'Numerology', 'Traditions', (b) => {
 /* Matching: with a partner, the pair; always, who this chart matches across the 108 nakṣatra padas a partner's Moon
    can occupy (engine op match_scan): the Aṣṭakūṭa score, the ten poruthams, the doshas with the rule that cancelled
    each, and a verdict with its reasons. A cancelled dosha no longer objects; a cancelled Nāḍī also counts in full (the
-   table's 0 is shown beside it), while a cancelled Bhakūṭ or Gaṇa keeps its table score. A match is not advised while a Nāḍī or Rajju dosha stands, or the stars are in Vedha. */
+   table's 0 is shown beside it). Bhakūṭ and Gaṇa have no cancellation: they lower the score but never block. A match is not advised while a Nāḍī or Rajju dosha stands, or the stars are in Vedha. */
 const VERDICT = { excellent: 'Excellent', good: 'Good', average: 'Average', low: 'Low score', not_advised: 'Not advised' };
 const PORU = { dina: 'Dina', gana: 'Gaṇa', mahendra: 'Mahendra', stree_deergha: 'Strī-dīrgha', yoni: 'Yoni', rasi: 'Rāśi', rasi_adhipati: 'Rāśi adhipati', vasya: 'Vaśya', rajju: 'Rajju', vedha: 'Vedha' };
 const DOSHA_T = { nadi: 'Nāḍī', bhakoot: 'Bhakūṭ', gana: 'Gaṇa', rajju: 'Rajju', vedha: 'Vedha' };
@@ -1162,7 +1162,7 @@ function pairDetail(r, rules, poruRules) {
       (d.present ? 'yes' : 'no') + (d.detail ? ': ' + d.detail : ''),
       kutaText(d.kuta), cancelText(d),
       !d.present ? ok('absent') : d.stands ? bad('stands') : ok('cancelled')]))),
-    note('* blocks the match while it stands. A cancelled dosha no longer objects. A cancelled Nāḍī also counts in full, with the table\'s 0 beside it; a cancelled Bhakūṭ or Gaṇa keeps its table score. Bride ', moonText(r.bride_moon), ', groom ', moonText(r.groom_moon), '.'),
+    note('* blocks the match while it stands. A cancelled dosha no longer objects. A cancelled Nāḍī also counts in full, with the table\'s 0 beside it. Bhakūṭ and Gaṇa have no cancellation; they lower the score but do not block. Bride ', moonText(r.bride_moon), ', groom ', moonText(r.groom_moon), '.'),
     r.eka_nakshatra ? note('Both Moons are in the same nakṣatra. Different padas or signs cancel the Nāḍī dosha (applied above); the star-specific exceptions some texts give for a shared star are not applied.') : null,
     h('details', {}, h('summary', {}, 'Aṣṭakūṭa and the ten poruthams'),
       table(['Kūṭa', 'Score', 'Max'], Object.entries(a.kootas).map(([k, v]) => [k.replace('_', ' '), restored.includes(k) ? `${v} (cancelled ${DOSHA_T[k]}; table ${r.doshas.find(d => d.id === k).kuta.table})` : v, KOOTA_MAX[k]])),
@@ -1184,7 +1184,7 @@ function matchFinder(scans) {
         scans.length > 1 ? tabs(scans.map((x, i) => [i, x.role === 'bride' ? 'As the bride' : 'As the groom']), M.role, k => { M.role = k; M.sel = null; re(); }) : null,
         facts([['This Moon', moonText(sc.moon)], ['Partner', `each of the 108 nakṣatra padas the ${other}'s Moon can occupy`],
           ['Not advised', 'while a Nāḍī or Rajju dosha stands (after its cancellations), or the two stars are in Vedha'],
-          ['Cancelled dosha', 'no longer objects; a cancelled Nāḍī also counts in full (8 of 8), a cancelled Bhakūṭ or Gaṇa keeps its table score']]),
+          ['Cancelled dosha', 'no longer objects; a cancelled Nāḍī also counts in full (8 of 8). Only Nāḍī and Rajju can be cancelled; Bhakūṭ and Gaṇa lower the score but never block']]),
         h('div', { class: 'stats' }, ['excellent', 'good', 'average', 'low', 'not_advised'].map(k => h('div', { class: 'stat mv-' + k }, h('div', { class: 'stat-l' }, VERDICT[k]), h('div', { class: 'stat-v' }, sc.summary[k]), h('div', { class: 'stat-s' }, 'padas'))))),
       card('Best matches', best.length ? h('ol', { class: 'mbest' }, best.map(r => h('li', {}, h('button', { class: 'linklike', onclick: () => pick(rows.indexOf(r)) }, `${cand(r).nakshatra} pada ${cand(r).pada}`),
         ` · ${SIGN_SKT[cand(r).sign]} · ${r.ashtakoota.total}/36 · ${r.poruthams.agree}/10 poruthams · ${VERDICT[r.verdict]}`))) : note('No pada clears the blocking doshas with 18 or more points.')),

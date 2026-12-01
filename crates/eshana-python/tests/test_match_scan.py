@@ -46,8 +46,9 @@ def test_cancellations_follow_the_stated_rules():
     assert dosha(v1, "nadi")["kuta"] == {"score": 8.0, "max": 8.0, "table": 0.0}
     assert v1["ashtakoota"]["kootas"]["nadi"] == 8 and "nadi" in v1["ashtakoota"]["restored"]
     assert v1["ashtakoota"]["total"] == v1["ashtakoota"]["table_total"] + 8 and v1["ashtakoota"]["restored"] == ["nadi"]
-    # the Gana is cancelled too (Deva with Rakshasa, same sign), but keeps its table score
-    assert not dosha(v1, "gana")["stands"] and dosha(v1, "gana")["kuta"]["score"] == dosha(v1, "gana")["kuta"]["table"]
+    # the Gana (Deva with Rakshasa) has no cancellation: it stands, keeps its table score, and does not block
+    assert dosha(v1, "gana")["stands"] and dosha(v1, "gana")["checks"] == []
+    assert dosha(v1, "gana")["kuta"]["score"] == dosha(v1, "gana")["kuta"]["table"] and "gana" not in v1["blocking"]
     assert v1["reasons"][0].startswith("No blocking dosha stands")
     # Vishakha 4 is in Scorpio: no relief applies, the nadi dosha stands and blocks, and the reason says why
     v4 = find(sc, "Vishakha", 4)
@@ -61,12 +62,12 @@ def test_cancellations_follow_the_stated_rules():
     assert s2["reasons"][0].startswith("Rajju dosha stands")
     # Rohini and Swati are a vedha pair
     assert "vedha" in find(sc, "Rohini", 1)["blocking"]
-    # Punarvasu (Gemini) is 5/9 from Libra, but Mercury and Venus are mutual friends: bhakoot cancelled
+    # Punarvasu (Gemini) is 5/9 from Libra: Bhakoot has no cancellation, so it stands (Mercury and Venus being friends
+    # does not lift it), scores 0 of 7 and does not block
     p1 = find(sc, "Punarvasu", 1)
-    assert dosha(p1, "bhakoot")["cancelled_by"] == ["friendly_sign_lords"]
-    # a cancelled Bhakoot no longer objects but keeps its table score, 0 of 7
+    assert dosha(p1, "bhakoot")["stands"] and dosha(p1, "bhakoot")["cancelled_by"] == []
     assert dosha(p1, "bhakoot")["kuta"] == {"score": 0.0, "max": 7.0, "table": 0.0}
-    assert p1["ashtakoota"]["total"] == p1["ashtakoota"]["table_total"]
+    assert p1["ashtakoota"]["total"] == p1["ashtakoota"]["table_total"] and p1["verdict"] != "not_advised"
     # Krittika 2 is in Taurus, ruled by Venus like Libra: the shared Antya nadi is cancelled by the common lord
     assert dosha(find(sc, "Krittika", 2), "nadi")["cancelled_by"] == ["same_sign_lord"]
     # Shravana 1 is in Capricorn: Saturn and Venus are friends, which does not cancel Nadi, so it stands
