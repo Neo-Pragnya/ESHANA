@@ -1820,9 +1820,9 @@ await journey("matching: who this chart matches across all 108 nakṣatra padas,
   expect(d && d.doshas === 5, "the detail does not list the five doshas: " + JSON.stringify(d));
   expect(d.poruthams === 10, "the detail does not list the ten poruthams");
   expect(d.cancelled.every(t => t.length > 12 && !/_/.test(t)), "a cancellation is not named by its rule: " + d.cancelled);
-  // a cancelled Nāḍī counts in full with the table's 0 beside it; a cancelled Bhakūṭ or Gaṇa keeps its table score
+  // a cancelled Nāḍī counts in full with the table's 0 beside it; nothing else that can be cancelled has a kūṭa (Rajju)
   expect(d.kept.every(([k, v]) => !/^Nāḍī/.test(k) || v === '8 / 8 (table 0)'), "a cancelled Nāḍī does not count 8 of 8: " + JSON.stringify(d.kept));
-  expect(d.kept.every(([k, v]) => /^Nāḍī/.test(k) || /^\d+(\.\d+)? \/ \d+$|^—$/.test(v)), "a cancelled Bhakūṭ or Gaṇa does not keep its table score: " + JSON.stringify(d.kept));
+  expect(d.kept.every(([k, v]) => /^Nāḍī/.test(k) || /^\d+(\.\d+)? \/ \d+$|^—$/.test(v)), "a cancelled dosha other than Nāḍī changed a kūṭa: " + JSON.stringify(d.kept));
   expect(d.why.length > 0 && /^No blocking dosha stands/.test(d.why[0]), "the best match does not say why it is graded: " + JSON.stringify(d.why));
   expect(/^\d+(\.\d+)? \/ 36$/.test(d.stat), "the Aṣṭakūṭa total is not shown out of 36: " + d.stat);
   // a pada whose Nāḍī is cancelled (the person's own star in another pada always is): the objection is lifted, the
