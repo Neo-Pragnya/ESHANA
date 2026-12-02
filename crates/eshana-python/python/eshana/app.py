@@ -154,53 +154,17 @@ def _esc(v: Any) -> str:
     return html.escape("" if v is None else str(v), quote=True)
 
 
-_CSS = """:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070a1c;color:#eef0ff;font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
-main{max-width:980px;margin:0 auto;padding:28px 22px 60px}h1{letter-spacing:.14em;font-size:20px;margin:0 0 4px}h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#9aa1c7;margin:28px 0 10px}
-p.lead{color:#9aa1c7;margin:0 0 18px}.card{background:#141838;border:1px solid rgba(160,170,230,.18);border-radius:16px;padding:14px 16px;margin-bottom:12px}
-.person{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.person b{font-size:17px}.person .meta{color:#9aa1c7;font-size:13px;flex:1;min-width:200px}
-a.btn,button{border:1px solid rgba(160,170,230,.3);background:#1b2152;color:#eef0ff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
-a.btn.primary,button.primary{background:#f2a33a;border-color:#f2a33a;color:#1b1205;font-weight:700}a.btn:hover,button:hover{border-color:#f2a33a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}label{display:block;font-size:12.5px;color:#9aa1c7;margin-bottom:3px}
-label.check{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#eef0ff;margin:0 0 6px;cursor:pointer}label.check input{width:auto;margin:0;accent-color:#f2a33a}
-.person select.with{width:auto;border-radius:999px;padding:6px 12px;font-size:13px}#compare-hint{margin:0 0 12px}
-input,select{width:100%;background:#0d1230;border:1px solid rgba(160,170,230,.3);border-radius:10px;padding:7px 9px;color:#eef0ff;font:inherit}
-.wide{grid-column:1/-1}.err{color:#ff8a8a;min-height:1.4em;margin:8px 0}.hint{color:#9aa1c7;font-size:12.5px;margin:6px 0 0}code{background:#0d1230;border-radius:6px;padding:1px 6px}
-footer{color:#9aa1c7;font-size:12.5px;margin-top:26px}"""
+def _asset(name: str) -> str:
+    """A file of the home page (its styles or its script), kept beside the studio's assets."""
+    from importlib import resources
 
-_JS = """const base = location.pathname.replace(/\\/$/, ''), $ = (q) => document.querySelector(q);
-async function api(path, body) { const r = await fetch(base + '/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}); return [r.ok, await r.json()]; }
-function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-// comparing two people is asked for, not offered by default; the choice is kept in this browser
-const comparing = () => $('#compare').checked;
-try { $('#compare').checked = localStorage.getItem('eshana-studio-compare') === '1'; } catch (e) { /* private mode */ }
-$('#compare').addEventListener('change', () => { try { localStorage.setItem('eshana-studio-compare', comparing() ? '1' : '0'); } catch (e) { /* ignore */ } people(); });
-async function people() {
-  const [, list] = await api('people'), box = $('#people');
-  if (!list.length) { box.innerHTML = '<p class="hint">Nobody yet. Add a birth below.</p>'; return; }
-  box.innerHTML = list.map(p => { const f = p.fields, u = base + '/chart/' + encodeURIComponent(p.name), others = list.filter(o => o.name !== p.name);
-    return `<div class="card person" data-name="${esc(p.name)}"><b>${esc(p.name)}</b><span class="meta">${esc(f.date)} ${esc(f.time || '(time unknown)')} · ${esc(f.timezone || (f.utc_offset_minutes != null ? 'UTC' + (f.utc_offset_minutes >= 0 ? '+' : '') + f.utc_offset_minutes + ' min' : ''))}${f.place_label ? ' · ' + esc(f.place_label) : ''} · revision ${p.revision}</span>
-      <a class="btn primary" href="${u}">Open studio</a><a class="btn" href="${u}#/human-design-3d">Human Design in 3D</a>
-      ${comparing() && others.length ? `<select class="with" aria-label="Compare ${esc(p.name)} with" onchange="if (this.value) location.href = '${u}?partner=' + encodeURIComponent(this.value) + '#/matching'"><option value="">Compare with…</option>${others.map(o => `<option>${esc(o.name)}</option>`).join('')}</select>` : ''}</div>`; }).join('');
-  $('#compare-hint').hidden = !comparing(); $('#compare-hint').textContent = list.length < 2 ? 'Add a second person to compare two charts.' : 'Choose who to compare with on a person’s row. The studio opens on Matching; the connection chart is under Human Design in 3D, Overlay.';
-}
-$('#add').addEventListener('submit', async (e) => {
-  e.preventDefault(); const d = Object.fromEntries(new FormData(e.target).entries()); for (const k in d) if (d[k] === '') delete d[k];
-  const [ok, res] = await api('people', d); $('#err').textContent = ok ? '' : (res.code ? res.code + ': ' : '') + res.message;
-  if (ok) { e.target.reset(); people(); }
-});
-let timer = 0;
-$('#place_search').addEventListener('input', (e) => { clearTimeout(timer); const q = e.target.value.trim(); if (q.length < 2) return;
-  timer = setTimeout(async () => { const r = await fetch(base + '/places?q=' + encodeURIComponent(q)), hits = await r.json(); window.hits = hits;
-    $('#place_hits').innerHTML = hits.map(h => `<option value="${esc(h.label)}"></option>`).join(''); const hit = hits.find(h => h.label === e.target.value);
-    if (hit) { const f = $('#add'); f.latitude.value = hit.latitude; f.longitude.value = hit.longitude; f.timezone.value = hit.timezone; f.place_label.value = hit.label; } }, 150); });
-$('#place_search').addEventListener('change', (e) => { const hit = (window.hits || []).find(h => h.label === e.target.value); if (hit) { const f = $('#add'); f.latitude.value = hit.latitude; f.longitude.value = hit.longitude; f.timezone.value = hit.timezone; f.place_label.value = hit.label; } });
-people();"""
+    return resources.files("eshana").joinpath(f"assets/{name}").read_text(encoding="utf-8")
 
 
 def render_home(state: _State) -> str:
     """The home page: who is in the library, and a form for a new birth."""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ESHANA Studio</title><style>{_CSS}</style></head><body><main>
+<title>ESHANA Studio</title><style>{_asset("app-home.css")}</style></head><body><main>
 <h1>ESHANA STUDIO</h1><p class="lead">Charts for the people in your library, computed on this machine. Library: <code>{_esc(state.library.path)}</code></p>
 <h2>People</h2>
 <label class="check"><input type="checkbox" id="compare"> Compare two people (matching and synastry)</label>
@@ -219,7 +183,7 @@ def render_home(state: _State) -> str:
 </div><p class="err" id="err" role="alert"></p><button class="primary" type="submit">Save and list</button>
 <p class="hint">The engine checks the civil time (a clock time that never happened, or happened twice, is refused with its reason). Human Design needs the birth time; houses need the place.</p></form>
 <footer>Served only to this machine (127.0.0.1). Stop it with Ctrl-C in the terminal. The same engine answers <code>POST {_esc('/' + state.token)}/api/execute</code>.</footer>
-</main><script>{_JS}</script></body></html>"""
+</main><script>{_asset("app-home.js")}</script></body></html>"""
 
 
 def _handler(state: _State) -> type:

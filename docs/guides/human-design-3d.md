@@ -228,6 +228,9 @@ An engine refusal is status 422 with `{"code": "ESH-…", "message": "…"}`, a 
 or note 404, and a body over 256 KiB 413. From Python, `eshana.app.serve(library, port=0, open_browser=True)` runs
 the same server until its `stop` event is set and returns the address it served.
 
+The home page's styles and script are the files `assets/app-home.css` and `assets/app-home.js` in the package;
+`eshana/app.py` holds the server and inlines them into the page.
+
 ## Staying light
 
 The stage draws at most 30 frames a second while something moves and none when nothing does. Its canvas is capped
