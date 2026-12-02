@@ -14,3 +14,14 @@ review_by = "2027-05-31"
 reason = "the local eshana new and eshana studio servers read their HTTP request body (self.rfile.read), not a file"
 paths = ["eshana/intake.py", "python/eshana/intake.py",   # the file in the wheel, and in the sdist
          "eshana/app.py", "python/eshana/app.py"]
+
+# GuardDog matches the text "fetch(" in any script. The hit is the `eshana studio` home page (a browser script) calling
+# the local server that sent it, on 127.0.0.1 behind a random token; nothing in the package reaches the network.
+# GuardDog's own risk score for the package is 0.0. Accepted by the owner on 2026-12-02, scoped to this one file.
+[heuristics.capability-network-download]
+reason = "the eshana studio home page calls its own local server (fetch to the same origin), in the browser"
+paths = ["eshana/assets/app-home.js", "python/eshana/assets/app-home.js"]   # the file in the wheel, and in the sdist
+
+[heuristics.capability-network-outbound]
+reason = "the eshana studio home page calls its own local server (fetch to the same origin), in the browser"
+paths = ["eshana/assets/app-home.js", "python/eshana/assets/app-home.js"]

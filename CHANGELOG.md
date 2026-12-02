@@ -5,7 +5,7 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
-## [0.5.10] - 2026-12-01
+## [0.5.10] - 2026-12-02
 
 ### Added
 - **Human Design in 3D.** The studio's Human Design page has two views, **Chart** and **3D BodyGraph**. The 3D view
