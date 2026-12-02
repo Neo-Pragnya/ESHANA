@@ -8,7 +8,9 @@ same notes can be used from a page, a notebook or a script on this machine.
 What runs where:
 
 - **Front end.** The studio itself (every page of ``eshana report``, with the 3D Human Design page) and a home page
-  that lists the people in the library and takes a new birth.
+  that lists the people in the library and takes a new birth. Comparing two people is not offered by default: the
+  home page has a checkbox, *Compare two people (matching and synastry)*, and only when it is ticked does each row
+  offer *Compare with…*, which opens the first person's studio with the second as the partner.
 - **Back end.** A server bound to ``127.0.0.1`` only. It runs the engine in this process, reads and appends to the
   library file, and serves the notes. Every URL carries a random token, and a request with another ``Host`` or
   ``Origin`` is refused, so other sites and other users of the machine cannot use it.
@@ -159,6 +161,8 @@ p.lead{color:#9aa1c7;margin:0 0 18px}.card{background:#141838;border:1px solid r
 a.btn,button{border:1px solid rgba(160,170,230,.3);background:#1b2152;color:#eef0ff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
 a.btn.primary,button.primary{background:#f2a33a;border-color:#f2a33a;color:#1b1205;font-weight:700}a.btn:hover,button:hover{border-color:#f2a33a}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}label{display:block;font-size:12.5px;color:#9aa1c7;margin-bottom:3px}
+label.check{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#eef0ff;margin:0 0 6px;cursor:pointer}label.check input{width:auto;margin:0;accent-color:#f2a33a}
+.person select.with{width:auto;border-radius:999px;padding:6px 12px;font-size:13px}#compare-hint{margin:0 0 12px}
 input,select{width:100%;background:#0d1230;border:1px solid rgba(160,170,230,.3);border-radius:10px;padding:7px 9px;color:#eef0ff;font:inherit}
 .wide{grid-column:1/-1}.err{color:#ff8a8a;min-height:1.4em;margin:8px 0}.hint{color:#9aa1c7;font-size:12.5px;margin:6px 0 0}code{background:#0d1230;border-radius:6px;padding:1px 6px}
 footer{color:#9aa1c7;font-size:12.5px;margin-top:26px}"""
@@ -166,13 +170,18 @@ footer{color:#9aa1c7;font-size:12.5px;margin-top:26px}"""
 _JS = """const base = location.pathname.replace(/\\/$/, ''), $ = (q) => document.querySelector(q);
 async function api(path, body) { const r = await fetch(base + '/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}); return [r.ok, await r.json()]; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+// comparing two people is asked for, not offered by default; the choice is kept in this browser
+const comparing = () => $('#compare').checked;
+try { $('#compare').checked = localStorage.getItem('eshana-studio-compare') === '1'; } catch (e) { /* private mode */ }
+$('#compare').addEventListener('change', () => { try { localStorage.setItem('eshana-studio-compare', comparing() ? '1' : '0'); } catch (e) { /* ignore */ } people(); });
 async function people() {
   const [, list] = await api('people'), box = $('#people');
   if (!list.length) { box.innerHTML = '<p class="hint">Nobody yet. Add a birth below.</p>'; return; }
   box.innerHTML = list.map(p => { const f = p.fields, u = base + '/chart/' + encodeURIComponent(p.name), others = list.filter(o => o.name !== p.name);
     return `<div class="card person" data-name="${esc(p.name)}"><b>${esc(p.name)}</b><span class="meta">${esc(f.date)} ${esc(f.time || '(time unknown)')} · ${esc(f.timezone || (f.utc_offset_minutes != null ? 'UTC' + (f.utc_offset_minutes >= 0 ? '+' : '') + f.utc_offset_minutes + ' min' : ''))}${f.place_label ? ' · ' + esc(f.place_label) : ''} · revision ${p.revision}</span>
       <a class="btn primary" href="${u}">Open studio</a><a class="btn" href="${u}#/human-design-3d">Human Design in 3D</a>
-      ${others.length ? `<select aria-label="Compare ${esc(p.name)} with" onchange="if (this.value) location.href = '${u}?partner=' + encodeURIComponent(this.value) + '#/human-design-3d'"><option value="">Lay over…</option>${others.map(o => `<option>${esc(o.name)}</option>`).join('')}</select>` : ''}</div>`; }).join('');
+      ${comparing() && others.length ? `<select class="with" aria-label="Compare ${esc(p.name)} with" onchange="if (this.value) location.href = '${u}?partner=' + encodeURIComponent(this.value) + '#/matching'"><option value="">Compare with…</option>${others.map(o => `<option>${esc(o.name)}</option>`).join('')}</select>` : ''}</div>`; }).join('');
+  $('#compare-hint').hidden = !comparing(); $('#compare-hint').textContent = list.length < 2 ? 'Add a second person to compare two charts.' : 'Choose who to compare with on a person’s row. The studio opens on Matching; the connection chart is under Human Design in 3D, Overlay.';
 }
 $('#add').addEventListener('submit', async (e) => {
   e.preventDefault(); const d = Object.fromEntries(new FormData(e.target).entries()); for (const k in d) if (d[k] === '') delete d[k];
@@ -193,7 +202,10 @@ def render_home(state: _State) -> str:
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESHANA Studio</title><style>{_CSS}</style></head><body><main>
 <h1>ESHANA STUDIO</h1><p class="lead">Charts for the people in your library, computed on this machine. Library: <code>{_esc(state.library.path)}</code></p>
-<h2>People</h2><div id="people"></div>
+<h2>People</h2>
+<label class="check"><input type="checkbox" id="compare"> Compare two people (matching and synastry)</label>
+<p class="hint" id="compare-hint" hidden></p>
+<div id="people"></div>
 <h2>Add a birth</h2>
 <form id="add" class="card" autocomplete="off"><div class="grid">
 <div><label for="name">Name</label><input id="name" name="name" required maxlength="80"></div>

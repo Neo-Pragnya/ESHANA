@@ -33,7 +33,8 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
   it. Searching the body notes lights an entry's chakras, marma sites, channel and point, always with the caution that
   a correspondence is not a diagnosis.
 - **`eshana studio`: the studio as a local app.** It keeps a library of people in one JSON file, opens anyone's studio
-  with the engine embedded, lays one person's chart over another's, and answers a JSON API for the engine and the
+  with the engine embedded, compares two people when asked (a checkbox on the home page; off by default), and
+  answers a JSON API for the engine and the
   notes. It serves only this machine: a random token in every address, other hosts and origins refused.
 
 ### Changed

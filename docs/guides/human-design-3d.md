@@ -194,7 +194,7 @@ eshana studio --library ~/people.json --no-browser
 |---|---|
 | Home page | lists the people in the library and takes a new birth (a place finder fills coordinates and zone) |
 | A person's studio | every studio page, with the engine embedded, so any date or second birth can be computed |
-| Lay over… | one person's chart with another's: the connection chart on the 3D page, and the matching pages |
+| Compare two people | off by default. Tick **Compare two people (matching and synastry)** and each row offers **Compare with…**: the first person's studio opens on Matching with the second as the partner, and the connection chart is on the 3D page under **Overlay** |
 | JSON API | the engine and the notes, for a script or notebook on the same machine |
 
 | Option | Default | Meaning |

@@ -70,6 +70,8 @@ def test_a_person_s_studio_has_the_three_d_page_and_is_live_when_the_engine_is_b
     assert call(url + "chart/Nobody")[0] == 404
     home = call(url)[1]
     assert "ESHANA STUDIO" in home and "people.json" in home
+    # comparing two people is a choice: an unticked checkbox on the page, and the row offers it only when ticked
+    assert '<input type="checkbox" id="compare">' in home and "comparing() && others.length" in home
 
 
 def test_the_api_answers_with_the_engine_and_the_notes(served):
