@@ -114,8 +114,9 @@ The command's last line on standard output is the path, so a script can use it:
 ### A library of people: `eshana studio`
 
 `eshana report` writes one file and `eshana new` asks once and stops. `eshana studio` keeps running: it holds a
-library of people in one JSON file, opens anyone's studio with the engine embedded, lays one person's chart over
-another's, and answers a JSON API on `127.0.0.1`. Its options and addresses are in
+library of people in one JSON file, opens anyone's studio with the engine embedded, and answers a JSON API on
+`127.0.0.1`. Comparing two people (matching, synastry and the Human Design connection chart) is off by default: tick
+**Compare two people (matching and synastry)** on its home page and each person's row offers **Compare with…**. Its options and addresses are in
 [Human Design in 3D](human-design-3d.md#the-studio-as-a-local-app-eshana-studio).
 
 ```bash
