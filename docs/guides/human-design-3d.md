@@ -113,9 +113,12 @@ both of the two is `ESH-INPUT`. The sky is computed with the base chart's node a
 request are in the [request reference](../reference/request.md#human-design-overlay-fields) and those of the result
 in the [envelope reference](../reference/envelope.md#human-design).
 
-In the studio, the **Overlay** tab shows the sky of the file's reference instant and, when the file was made with
-`--partner`, the second chart. With `--live` you can pick any moment, step through time, or enter another birth: the
-engine embedded in the file recomputes it.
+In the studio, the **Overlay** tab shows the sky of the file's reference instant. With `--live` you can pick any
+moment and step through time: the engine embedded in the file recomputes it.
+
+**A second chart** is offered only where comparing was asked for: in a file made with `--partner`, or in the app
+after ticking **Compare two people (matching and synastry)** on its home page. There, with `--live`, another birth
+can also be typed in.
 
 In Python:
 
@@ -193,8 +196,8 @@ eshana studio --library ~/people.json --no-browser
 | Part | What it does |
 |---|---|
 | Home page | lists the people in the library and takes a new birth (a place finder fills coordinates and zone) |
-| A person's studio | every studio page, with the engine embedded, so any date or second birth can be computed |
-| Compare two people | off by default. Tick **Compare two people (matching and synastry)** and each row offers **Compare with…**: the first person's studio opens on Matching with the second as the partner, and the connection chart is on the 3D page under **Overlay** |
+| A person's studio | every studio page, with the engine embedded, so any date can be computed |
+| Compare two people | off by default. Tick **Compare two people (matching and synastry)** and each row offers **Compare with…**: the first person's studio opens on Matching with the second as the partner, and the connection chart is on the 3D page under **Overlay**. Without the tick, the 3D page offers no second chart either |
 | JSON API | the engine and the notes, for a script or notebook on the same machine |
 
 | Option | Default | Meaning |

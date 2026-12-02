@@ -1906,13 +1906,22 @@ await journey("Human Design in 3D: the sky of a moment and a second chart are la
     expect(Date.parse(at2) - Date.parse(t.at) === 864e5, `+1 day moved the sky from ${t.at} to ${at2}`); stepped = `, stepped to ${at2.slice(0, 10)}`;
   }
   await shot("hd3d-transit");
-  await evaluate(`[...document.querySelectorAll('.hd3-pane .tab')].find(t => /second chart/.test(t.textContent)).click(), 1`); await sleep(500);
-  if (!await evaluate(`!!(D.hd_overlays && D.hd_overlays.connection)`)) { // a file made without a partner says how to get one, and draws the chart alone
-    const says = await evaluate(`({ text: document.querySelector('.hd3-pane').textContent, overlay: eshanaHd3d.state().overlay })`);
-    expect(says.overlay === null && /--partner|Lay over/.test(says.text), "without a second chart the panel does not say how to add one");
+  const tabNames = () => evaluate(`[...document.querySelectorAll('.hd3-pane .tab')].map(t => t.textContent)`);
+  if (!await evaluate(`!!(D.hd_overlays && D.hd_overlays.connection)`)) { // comparing was not asked for: no second chart is offered
+    expect(!(await tabNames()).some(n => /second chart/.test(n)), "a file made without a second person offers 'A second chart'");
+    // ticking "Compare two people" in the app (kept in this browser) brings the choice back, and it says how to add a person
+    await evaluate(`(localStorage.setItem('eshana-studio-compare', '1'), hd3Panel(), 1)`); await sleep(200);
+    try {
+      expect((await tabNames()).some(n => /second chart/.test(n)), "the compare choice does not bring 'A second chart' back");
+      await evaluate(`[...document.querySelectorAll('.hd3-pane .tab')].find(t => /second chart/.test(t.textContent)).click(), 1`); await sleep(300);
+      const says = await evaluate(`({ text: document.querySelector('.hd3-pane').textContent, overlay: eshanaHd3d.state().overlay, form: document.querySelectorAll('.hd3-pane input[type=date]').length })`);
+      expect(says.overlay === null && (says.form === 1 || /--partner|Compare with/.test(says.text)), "with comparing on and no second chart, the panel neither takes a birth nor says how to add one");
+    } finally { await evaluate(`(localStorage.removeItem('eshana-studio-compare'), 1)`); }
     await evaluate(`[...document.querySelectorAll('.hd3-pane .tab')].find(t => /chart alone/.test(t.textContent)).click(), 1`); await sleep(300);
-    return `transit ${t.at.slice(0, 10)}: ${t.n} channels${stepped}; no second chart in this file`;
+    expect(!(await tabNames()).some(n => /second chart/.test(n)), "'A second chart' stays after comparing is switched off");
+    return `transit ${t.at.slice(0, 10)}: ${t.n} channels${stepped}; no second chart offered until comparing is chosen`;
   }
+  await evaluate(`[...document.querySelectorAll('.hd3-pane .tab')].find(t => /second chart/.test(t.textContent)).click(), 1`); await sleep(500);
   const c = await evaluate(`(() => { if (!HD3.overlay) return null; const v = HD3.overlay.derived_attributes[0].value; return { mode: v.mode, cats: v.categories, n: v.channels.length,
     bad: v.channels.filter(x => !['electromagnetic', 'compromise', 'dominance', 'companionship'].includes(x.category)).length, by: v.centers.map(x => x.defined_by) }; })()`);
   expect(c && c.mode === 'connection' && c.bad === 0 && Object.values(c.cats).reduce((a, b) => a + b, 0) === c.n, "the connection chart is not classified: " + JSON.stringify(c));

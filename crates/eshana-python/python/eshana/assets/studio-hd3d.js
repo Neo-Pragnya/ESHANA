@@ -375,12 +375,21 @@ function hd3RunOverlay(extra) {
   if (env.kind === 'error') HD3.overlayErr = `${env.error.code}: ${env.error.message}`; else HD3.overlay = env;
   HD3.focus = null; hd3Apply(); hd3Panel();
 }
+/* comparing two people is a choice, not a default: true when the file was made with a second person, or when the
+   reader ticked "Compare two people" on the app's home page (kept in this browser) */
+function hd3Comparing() {
+  if ((D.hd_overlays || {}).connection) return true;
+  try { return localStorage.getItem('eshana-studio-compare') === '1'; } catch (e) { return false; }
+}
 function hd3OverlayTab(M) {
   const pre = D.hd_overlays || {}, ov = M.ov, mode = ov ? ov.mode : 'none';
   const pick = (m) => { HD3.overlayErr = null; HD3.focus = null;
     if (m === 'none') HD3.overlay = null; else if (pre[m]) HD3.overlay = pre[m]; else if (m === 'transit') return hd3RunOverlay({ transit: { utc: (REF_UTC || new Date().toISOString()).slice(0, 19) + 'Z' } }); else { HD3.overlay = null; HD3.wantOther = true; }
     hd3Apply(); hd3Panel(); };
-  const out = [tabs([['none', 'The chart alone'], ['transit', 'The sky of a moment'], ['connection', 'A second chart']], HD3.wantOther && mode === 'none' ? 'connection' : mode, v => { HD3.wantOther = v === 'connection'; pick(v); })];
+  // a second chart is offered only where comparing was asked for: the file carries one, or the reader ticked the app's checkbox
+  const comparing = hd3Comparing(); if (!comparing) HD3.wantOther = false;
+  const choices = [['none', 'The chart alone'], ['transit', 'The sky of a moment']].concat(comparing ? [['connection', 'A second chart']] : []);
+  const out = [tabs(choices, HD3.wantOther && mode === 'none' ? 'connection' : mode, v => { HD3.wantOther = v === 'connection'; pick(v); })];
   if (HD3.overlayErr) out.push(h('p', { class: 'note na' }, HD3.overlayErr));
   if (mode === 'transit') {
     const at = HD3.overlay.positions.transit.instant_utc, input = h('input', { type: 'datetime-local', value: at.slice(0, 16), 'aria-label': 'Moment (UTC)' });
@@ -392,7 +401,7 @@ function hd3OverlayTab(M) {
   if (mode === 'connection' || HD3.wantOther) {
     if (LIVE.ready) { const d = h('input', { type: 'date', 'aria-label': 'Birth date' }), t = h('input', { type: 'time', 'aria-label': 'Birth time' }), z = h('input', { type: 'text', placeholder: 'Time zone, e.g. Asia/Kolkata', 'aria-label': 'Time zone', value: (HD.input || {}).civil_zone || '' });
       out.push(h('div', { class: 'hd3-row' }, d, t, z, h('button', { class: 'btn', type: 'button', onclick: () => hd3RunOverlay({ other: { when: { date: d.value, time: t.value, timezone: z.value } } }) }, 'Lay over'))); }
-    else if (!pre.connection) out.push(note('Give the second birth when making the file (--partner), or make the file with --live to enter one here.'));
+    else if (!pre.connection) out.push(note('Give the second birth when making the file (--partner), or choose Compare with… on the app’s home page.'));
   }
   if (ov) {
     const comp = ov.composite, who = ov.mode === 'transit' ? ['this chart', 'the sky'] : ['this chart', 'the other chart'];
