@@ -14,8 +14,8 @@ Status words are used exactly: **proposed** (designed, not built), **implemented
 Verified: time and civil-zone resolution, two ephemeris providers measured against JPL DE440s, ayanāṃśa, houses
 and Ascendant against the Swiss Ephemeris as an offline oracle, Vedic and Western rule packs, the Human Design solver
 and tables, numerology, uncertainty windows, comparison, graph export, the Python facade, the capability
-acceptance gate (74 scenarios). **Not yet released**: nothing is on crates.io or PyPI; names are not reserved
-([ADR-007](adr/007-naming-and-scope.md)).
+acceptance gate (74 scenarios). Published on PyPI since 0.1.0 (each version is in the changelog); nothing is on
+crates.io yet ([ADR-007](adr/007-naming-and-scope.md)).
 
 ## Next (0.2)
 

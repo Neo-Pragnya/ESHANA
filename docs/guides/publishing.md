@@ -46,6 +46,13 @@ make scan              # dist scan of the wheel and sdist: secrets, licences, ma
 make docs-check        # docs front matter, links, ADR index
 ```
 
+The scan blocks on any malware-scanner heuristic nobody has reviewed. Reviewed ones are listed in `.scan-dist.toml`,
+each with its reason and scoped to the files it covers, so the same pattern anywhere else still blocks. Three are
+accepted: reading an HTTP request body in the two local servers (`eshana/intake.py`, `eshana/app.py`), and the
+`eshana studio` home page calling its own server (`eshana/assets/app-home.js`). Adding one is the maintainers'
+decision, recorded with its date. The vulnerability step cannot install Linux wheels on macOS, so scan a folder
+holding the macOS wheel and the sdist, and compare the Linux wheels' contents with them.
+
 A failing security check is a bug to fix, not a warning to dismiss.
 
 ## 2. Build
