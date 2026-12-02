@@ -9,6 +9,12 @@ Factor ids are the engine's own: a derived attribute id (``vedic.ashtakavarga``)
 (``vedic.yogas#gaja_kesari``, ``vedic.points#indu_lagna``). :func:`known_factor_ids` lists them from the engine's rule
 packs, so a pack that refers to something the engine does not compute is refused.
 
+Human Design has its own ids, for the things a chart is made of: a gate (``human_design.gates#41``), a channel
+(``human_design.channels#30-41``, lower gate first, as the engine prints it) and a centre
+(``human_design.centers#root``). :func:`from_human_design_atlas` is the bundled pack of study notes keyed by them, and
+:func:`body_atlas` is the bundled body notes (chakras, marma sites, channels and a searchable register), which are
+looked up by name with :func:`body_lookup` because they describe experiences, not chart factors.
+
 A **naming adapter** maps the engine's ids to display names (IAST, English, Devanāgarī) and back, one-to-one.
 """
 from __future__ import annotations
@@ -39,10 +45,19 @@ POINT_SOURCES = {
 }
 
 
+def human_design_factor_ids() -> set:
+    """Every Human Design factor id: the 64 gates, the 36 channels and the nine centres, from the structure the
+    engine publishes in ``info`` (never from a copy kept here)."""
+    st = ChartEngine.info()["human_design_structure"]
+    return ({f"human_design.gates#{g}" for c in st["centers"] for g in c["gates"]}
+            | {f"human_design.channels#{c['id']}" for c in st["channels"]}
+            | {f"human_design.centers#{c['id']}" for c in st["centers"]})
+
+
 def known_factor_ids() -> set:
-    """Every rule-level factor id the engine can produce: yogas and doshas from the yogas pack, plus the attribute
-    ids of a full Vedic chart."""
-    ids = set()
+    """Every rule-level factor id the engine can produce: yogas and doshas from the yogas pack, the attribute
+    ids of a full Vedic chart, and the Human Design gates, channels and centres."""
+    ids = human_design_factor_ids()
     for p in ChartEngine.rulesets()["packs"]:
         if p["file"] in ("yogas.yaml", "yoga-bank.yaml"):
             for yid in re.findall(r"^\s*- id: ([a-z0-9_]+)", p["yaml"], re.M):
@@ -87,11 +102,47 @@ def from_reading_reference() -> Dict[str, Any]:
             "epistemic": ref["meta"].get("epistemic", "interpretation"), "entries": entries}
 
 
+def from_human_design_atlas() -> Dict[str, Any]:
+    """The bundled Human Design study notes as a content pack: an entry for each gate (a scene, six line questions),
+    channel and centre, written for ESHANA's documentation and labelled as interpretation. Its ``tables`` hold the
+    line lenses, the seven circuits, the eight practice chakras beside the nine centres and the 108-quarter
+    concordance of marma sites, points and portals. See scripts/build_hd_atlas.py."""
+    return json.loads(resources.files("eshana").joinpath("data/human_design_atlas.json").read_text(encoding="utf-8"))
+
+
+def body_atlas() -> Dict[str, Any]:
+    """The bundled body notes: seven chakra guides, the 107 marma sites, fourteen channels, the internal portals, a
+    nerve-region chart and a register of experiences with the chakra, marma, channel, point, bhāvas and grahas the
+    notes read beside each. An interpretation layer with its own ``caution``; see scripts/build_body_atlas.py."""
+    return json.loads(resources.files("eshana").joinpath("data/body_atlas.json").read_text(encoding="utf-8"))
+
+
+def body_lookup(query: str, limit: int = 20) -> List[Dict[str, Any]]:
+    """Entries of the body notes whose name contains ``query`` (case-insensitive), names that start with it first.
+    Each result is the register row with readable keys and the pack's caution."""
+    atlas = body_atlas()
+    q = query.strip().casefold()
+    if not q:
+        return []
+    hits = [m for m in atlas["manifestations"] if q in m["n"].casefold()]
+    hits.sort(key=lambda m: (not m["n"].casefold().startswith(q), m["n"].casefold()))
+    keys = {"n": "name", "q": "situation", "c": "chakras", "m": "marmas", "ch": "channels", "p": "points", "h": "houses",
+            "g": "grahas", "r": "nerve_regions"}
+    return [dict({keys[k]: v for k, v in m.items() if k in keys}, epistemic=atlas["epistemic"], caution=atlas["caution"])
+            for m in hits[:max(0, limit)]]
+
+
 def facts_in(env: Dict[str, Any]) -> List[str]:
-    """The factor ids present in an envelope: attribute ids, and the yogas and doshas whose conditions hold."""
+    """The factor ids present in an envelope: attribute ids, the yogas and doshas whose conditions hold, and, for a
+    Human Design chart, its active gates, complete channels and defined centres."""
     out = []
     for a in env.get("derived_attributes", []):
         out.append(a["id"])
+        if a["id"] == "human_design.bodygraph":
+            v = a["value"]
+            out += [f"human_design.gates#{g}" for g in v.get("active_gates", [])]
+            out += [f"human_design.channels#{c}" for c in v.get("channels", [])]
+            out += [f"human_design.centers#{c}" for c in v.get("defined_centers", [])]
         if a["id"] == "vedic.yogas":
             for group in ("yogas", "doshas"):
                 for y in a["value"].get(group, []):

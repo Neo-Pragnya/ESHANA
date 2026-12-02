@@ -83,6 +83,15 @@ TOOLS: Dict[str, Tuple[str, Dict[str, Any], Callable[[Dict[str, Any]], Dict[str,
         _schema({**_WHEN}, ["date", "time", "timezone"]),
         lambda a: {"op": "human_design", "when": _when(a)},
     ),
+    "human_design_overlay": (
+        "A Human Design chart with a second birth (a connection chart: electromagnetic, compromise, dominance and "
+        "companionship channels) or the sky of a UTC instant (a transit) laid over it. Give `other` or `transit_utc`.",
+        _schema({**_WHEN, "other": {"type": "object", "description": "the second birth: {date, time, timezone}"},
+                 "transit_utc": {"type": "string", "description": "UTC instant, e.g. 2026-12-01T00:00:00Z"}}, ["date", "time", "timezone"]),
+        lambda a: {k: v for k, v in {"op": "human_design_overlay", "base": {"when": _when(a)},
+                                     "other": {"when": _when(a["other"])} if a.get("other") else None,
+                                     "transit": {"utc": a["transit_utc"]} if a.get("transit_utc") else None}.items() if v is not None},
+    ),
     "compute_numerology": (
         "Name and birth-date numerology under a named school (pythagorean, chaldean; hebrew_gematria or abjad for names in Hebrew or Arabic letters).",
         _schema({"name": {"type": "string"}, "date_of_birth": {"type": "string"}, "school": {"type": "string", "default": "pythagorean"}}, []),

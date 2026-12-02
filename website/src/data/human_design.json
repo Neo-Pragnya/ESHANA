@@ -61,6 +61,875 @@
      "spleen"
     ]
    }
+  },
+  {
+   "derived_from": [
+    "personality",
+    "design"
+   ],
+   "epistemic": "tradition_rule",
+   "id": "human_design.flow",
+   "rule_version": "human_design.flow@0.1",
+   "tradition_id": "human_design",
+   "value": {
+    "bridges": [
+     {
+      "center": "sacral",
+      "centers": [
+       "sacral",
+       "g"
+      ],
+      "circuit": "understanding",
+      "effect": "joins_islands",
+      "from_center": "g",
+      "from_gate": 15,
+      "gate": 5,
+      "gates": [
+       5,
+       15
+      ],
+      "group": "collective",
+      "id": "5-15",
+      "islands": [
+       1,
+       3
+      ]
+     },
+     {
+      "center": "g",
+      "centers": [
+       "g",
+       "heart"
+      ],
+      "circuit": "centering",
+      "effect": "joins_islands",
+      "from_center": "heart",
+      "from_gate": 51,
+      "gate": 25,
+      "gates": [
+       25,
+       51
+      ],
+      "group": "individual",
+      "id": "25-51",
+      "islands": [
+       1,
+       2
+      ]
+     },
+     {
+      "center": "sacral",
+      "centers": [
+       "g",
+       "sacral"
+      ],
+      "circuit": "centering",
+      "effect": "joins_islands",
+      "from_center": "g",
+      "from_gate": 10,
+      "gate": 34,
+      "gates": [
+       10,
+       34
+      ],
+      "group": "individual",
+      "id": "10-34",
+      "islands": [
+       1,
+       3
+      ]
+     },
+     {
+      "center": "sacral",
+      "centers": [
+       "throat",
+       "sacral"
+      ],
+      "circuit": "integration",
+      "effect": "joins_islands",
+      "from_center": "throat",
+      "from_gate": 20,
+      "gate": 34,
+      "gates": [
+       20,
+       34
+      ],
+      "group": "integration",
+      "id": "20-34",
+      "islands": [
+       1,
+       3
+      ]
+     },
+     {
+      "center": "throat",
+      "centers": [
+       "throat",
+       "solar_plexus"
+      ],
+      "circuit": "sensing",
+      "effect": "joins_islands",
+      "from_center": "solar_plexus",
+      "from_gate": 36,
+      "gate": 35,
+      "gates": [
+       35,
+       36
+      ],
+      "group": "collective",
+      "id": "35-36",
+      "islands": [
+       1,
+       2
+      ]
+     },
+     {
+      "center": "solar_plexus",
+      "centers": [
+       "root",
+       "solar_plexus"
+      ],
+      "circuit": "ego",
+      "effect": "joins_islands",
+      "from_center": "root",
+      "from_gate": 19,
+      "gate": 49,
+      "gates": [
+       19,
+       49
+      ],
+      "group": "tribal",
+      "id": "19-49",
+      "islands": [
+       2,
+       3
+      ]
+     }
+    ],
+    "centers": [
+     {
+      "gate_count": 3,
+      "gates": [],
+      "id": "head",
+      "island": null,
+      "roles": [
+       "pressure"
+      ],
+      "state": "open"
+     },
+     {
+      "gate_count": 6,
+      "gates": [
+       {
+        "gate": 43,
+        "hanging": true,
+        "layer": "both"
+       }
+      ],
+      "id": "ajna",
+      "island": null,
+      "roles": [
+       "awareness"
+      ],
+      "state": "undefined"
+     },
+     {
+      "gate_count": 11,
+      "gates": [
+       {
+        "gate": 20,
+        "hanging": false,
+        "layer": "personality"
+       },
+       {
+        "gate": 16,
+        "hanging": true,
+        "layer": "personality"
+       }
+      ],
+      "id": "throat",
+      "island": 1,
+      "roles": [
+       "expression"
+      ],
+      "state": "defined"
+     },
+     {
+      "gate_count": 8,
+      "gates": [
+       {
+        "gate": 13,
+        "hanging": true,
+        "layer": "personality"
+       },
+       {
+        "gate": 15,
+        "hanging": true,
+        "layer": "personality"
+       },
+       {
+        "gate": 10,
+        "hanging": false,
+        "layer": "personality"
+       }
+      ],
+      "id": "g",
+      "island": 1,
+      "roles": [
+       "identity"
+      ],
+      "state": "defined"
+     },
+     {
+      "gate_count": 4,
+      "gates": [
+       {
+        "gate": 40,
+        "hanging": false,
+        "layer": "both"
+       },
+       {
+        "gate": 51,
+        "hanging": true,
+        "layer": "personality"
+       }
+      ],
+      "id": "heart",
+      "island": 2,
+      "roles": [
+       "motor"
+      ],
+      "state": "defined"
+     },
+     {
+      "gate_count": 7,
+      "gates": [],
+      "id": "spleen",
+      "island": null,
+      "roles": [
+       "awareness"
+      ],
+      "state": "open"
+     },
+     {
+      "gate_count": 7,
+      "gates": [
+       {
+        "gate": 36,
+        "hanging": true,
+        "layer": "design"
+       },
+       {
+        "gate": 37,
+        "hanging": false,
+        "layer": "design"
+       }
+      ],
+      "id": "solar_plexus",
+      "island": 2,
+      "roles": [
+       "motor",
+       "awareness"
+      ],
+      "state": "defined"
+     },
+     {
+      "gate_count": 9,
+      "gates": [
+       {
+        "gate": 9,
+        "hanging": false,
+        "layer": "personality"
+       },
+       {
+        "gate": 42,
+        "hanging": true,
+        "layer": "personality"
+       }
+      ],
+      "id": "sacral",
+      "island": 3,
+      "roles": [
+       "motor"
+      ],
+      "state": "defined"
+     },
+     {
+      "gate_count": 9,
+      "gates": [
+       {
+        "gate": 52,
+        "hanging": false,
+        "layer": "design"
+       },
+       {
+        "gate": 19,
+        "hanging": true,
+        "layer": "design"
+       },
+       {
+        "gate": 58,
+        "hanging": true,
+        "layer": "design"
+       },
+       {
+        "gate": 54,
+        "hanging": true,
+        "layer": "both"
+       }
+      ],
+      "id": "root",
+      "island": 3,
+      "roles": [
+       "pressure",
+       "motor"
+      ],
+      "state": "defined"
+     }
+    ],
+    "channels": [
+     {
+      "centers": [
+       "sacral",
+       "root"
+      ],
+      "circuit": "understanding",
+      "composition": "mixed",
+      "gates": [
+       9,
+       52
+      ],
+      "group": "collective",
+      "id": "9-52",
+      "island": 3,
+      "layers": [
+       "personality",
+       "design"
+      ]
+     },
+     {
+      "centers": [
+       "g",
+       "throat"
+      ],
+      "circuit": "integration",
+      "composition": "personality",
+      "gates": [
+       10,
+       20
+      ],
+      "group": "integration",
+      "id": "10-20",
+      "island": 1,
+      "layers": [
+       "personality",
+       "personality"
+      ]
+     },
+     {
+      "centers": [
+       "solar_plexus",
+       "heart"
+      ],
+      "circuit": "ego",
+      "composition": "design",
+      "gates": [
+       37,
+       40
+      ],
+      "group": "tribal",
+      "id": "37-40",
+      "island": 2,
+      "layers": [
+       "design",
+       "both"
+      ]
+     }
+    ],
+    "circuits": {
+     "by_circuit": {
+      "centering": 0,
+      "defense": 0,
+      "ego": 1,
+      "integration": 1,
+      "knowing": 0,
+      "sensing": 0,
+      "understanding": 1
+     },
+     "by_group": {
+      "collective": 1,
+      "individual": 0,
+      "integration": 1,
+      "tribal": 1
+     }
+    },
+    "definition": "triple_split",
+    "hanging_gates": [
+     {
+      "center": "g",
+      "center_state": "defined",
+      "gate": 13,
+      "layer": "personality",
+      "partners": [
+       33
+      ]
+     },
+     {
+      "center": "g",
+      "center_state": "defined",
+      "gate": 15,
+      "layer": "personality",
+      "partners": [
+       5
+      ]
+     },
+     {
+      "center": "throat",
+      "center_state": "defined",
+      "gate": 16,
+      "layer": "personality",
+      "partners": [
+       48
+      ]
+     },
+     {
+      "center": "root",
+      "center_state": "defined",
+      "gate": 19,
+      "layer": "design",
+      "partners": [
+       49
+      ]
+     },
+     {
+      "center": "solar_plexus",
+      "center_state": "defined",
+      "gate": 36,
+      "layer": "design",
+      "partners": [
+       35
+      ]
+     },
+     {
+      "center": "sacral",
+      "center_state": "defined",
+      "gate": 42,
+      "layer": "personality",
+      "partners": [
+       53
+      ]
+     },
+     {
+      "center": "ajna",
+      "center_state": "undefined",
+      "gate": 43,
+      "layer": "both",
+      "partners": [
+       23
+      ]
+     },
+     {
+      "center": "heart",
+      "center_state": "defined",
+      "gate": 51,
+      "layer": "personality",
+      "partners": [
+       25
+      ]
+     },
+     {
+      "center": "root",
+      "center_state": "defined",
+      "gate": 54,
+      "layer": "both",
+      "partners": [
+       32
+      ]
+     },
+     {
+      "center": "root",
+      "center_state": "defined",
+      "gate": 58,
+      "layer": "design",
+      "partners": [
+       18
+      ]
+     }
+    ],
+    "islands": [
+     {
+      "centers": [
+       "throat",
+       "g"
+      ],
+      "channels": [
+       "10-20"
+      ],
+      "id": 1
+     },
+     {
+      "centers": [
+       "heart",
+       "solar_plexus"
+      ],
+      "channels": [
+       "37-40"
+      ],
+      "id": 2
+     },
+     {
+      "centers": [
+       "sacral",
+       "root"
+      ],
+      "channels": [
+       "9-52"
+      ],
+      "id": 3
+     }
+    ],
+    "layers": {
+     "both": 3,
+     "design_only": 5,
+     "personality_only": 8
+    },
+    "motor_routes": [
+     {
+      "centers": [
+       "heart"
+      ],
+      "hops": [],
+      "motor": "heart",
+      "reaches_throat": false
+     },
+     {
+      "centers": [
+       "solar_plexus"
+      ],
+      "hops": [],
+      "motor": "solar_plexus",
+      "reaches_throat": false
+     },
+     {
+      "centers": [
+       "sacral"
+      ],
+      "hops": [],
+      "motor": "sacral",
+      "reaches_throat": false
+     },
+     {
+      "centers": [
+       "root"
+      ],
+      "hops": [],
+      "motor": "root",
+      "reaches_throat": false
+     }
+    ],
+    "openings": [
+     {
+      "center": "sacral",
+      "centers": [
+       "sacral",
+       "g"
+      ],
+      "circuit": "understanding",
+      "effect": "joins_islands",
+      "from_center": "g",
+      "from_gate": 15,
+      "gate": 5,
+      "gates": [
+       5,
+       15
+      ],
+      "group": "collective",
+      "id": "5-15",
+      "islands": [
+       1,
+       3
+      ]
+     },
+     {
+      "center": "spleen",
+      "centers": [
+       "spleen",
+       "root"
+      ],
+      "circuit": "understanding",
+      "effect": "extends_island",
+      "from_center": "root",
+      "from_gate": 58,
+      "gate": 18,
+      "gates": [
+       18,
+       58
+      ],
+      "group": "collective",
+      "id": "18-58",
+      "islands": [
+       3
+      ]
+     },
+     {
+      "center": "throat",
+      "centers": [
+       "throat",
+       "ajna"
+      ],
+      "circuit": "knowing",
+      "effect": "extends_island",
+      "from_center": "ajna",
+      "from_gate": 43,
+      "gate": 23,
+      "gates": [
+       23,
+       43
+      ],
+      "group": "individual",
+      "id": "23-43",
+      "islands": [
+       1
+      ]
+     },
+     {
+      "center": "g",
+      "centers": [
+       "g",
+       "heart"
+      ],
+      "circuit": "centering",
+      "effect": "joins_islands",
+      "from_center": "heart",
+      "from_gate": 51,
+      "gate": 25,
+      "gates": [
+       25,
+       51
+      ],
+      "group": "individual",
+      "id": "25-51",
+      "islands": [
+       1,
+       2
+      ]
+     },
+     {
+      "center": "spleen",
+      "centers": [
+       "spleen",
+       "root"
+      ],
+      "circuit": "ego",
+      "effect": "extends_island",
+      "from_center": "root",
+      "from_gate": 54,
+      "gate": 32,
+      "gates": [
+       32,
+       54
+      ],
+      "group": "tribal",
+      "id": "32-54",
+      "islands": [
+       3
+      ]
+     },
+     {
+      "center": "throat",
+      "centers": [
+       "g",
+       "throat"
+      ],
+      "circuit": "sensing",
+      "effect": "adds_channel",
+      "from_center": "g",
+      "from_gate": 13,
+      "gate": 33,
+      "gates": [
+       13,
+       33
+      ],
+      "group": "collective",
+      "id": "13-33",
+      "islands": [
+       1
+      ]
+     },
+     {
+      "center": "sacral",
+      "centers": [
+       "g",
+       "sacral"
+      ],
+      "circuit": "centering",
+      "effect": "joins_islands",
+      "from_center": "g",
+      "from_gate": 10,
+      "gate": 34,
+      "gates": [
+       10,
+       34
+      ],
+      "group": "individual",
+      "id": "10-34",
+      "islands": [
+       1,
+       3
+      ]
+     },
+     {
+      "center": "sacral",
+      "centers": [
+       "throat",
+       "sacral"
+      ],
+      "circuit": "integration",
+      "effect": "joins_islands",
+      "from_center": "throat",
+      "from_gate": 20,
+      "gate": 34,
+      "gates": [
+       20,
+       34
+      ],
+      "group": "integration",
+      "id": "20-34",
+      "islands": [
+       1,
+       3
+      ]
+     },
+     {
+      "center": "throat",
+      "centers": [
+       "throat",
+       "solar_plexus"
+      ],
+      "circuit": "sensing",
+      "effect": "joins_islands",
+      "from_center": "solar_plexus",
+      "from_gate": 36,
+      "gate": 35,
+      "gates": [
+       35,
+       36
+      ],
+      "group": "collective",
+      "id": "35-36",
+      "islands": [
+       1,
+       2
+      ]
+     },
+     {
+      "center": "spleen",
+      "centers": [
+       "throat",
+       "spleen"
+      ],
+      "circuit": "understanding",
+      "effect": "extends_island",
+      "from_center": "throat",
+      "from_gate": 16,
+      "gate": 48,
+      "gates": [
+       16,
+       48
+      ],
+      "group": "collective",
+      "id": "16-48",
+      "islands": [
+       1
+      ]
+     },
+     {
+      "center": "solar_plexus",
+      "centers": [
+       "root",
+       "solar_plexus"
+      ],
+      "circuit": "ego",
+      "effect": "joins_islands",
+      "from_center": "root",
+      "from_gate": 19,
+      "gate": 49,
+      "gates": [
+       19,
+       49
+      ],
+      "group": "tribal",
+      "id": "19-49",
+      "islands": [
+       2,
+       3
+      ]
+     },
+     {
+      "center": "root",
+      "centers": [
+       "sacral",
+       "root"
+      ],
+      "circuit": "sensing",
+      "effect": "adds_channel",
+      "from_center": "sacral",
+      "from_gate": 42,
+      "gate": 53,
+      "gates": [
+       42,
+       53
+      ],
+      "group": "collective",
+      "id": "42-53",
+      "islands": [
+       3
+      ]
+     },
+     {
+      "center": "spleen",
+      "centers": [
+       "g",
+       "spleen"
+      ],
+      "circuit": "integration",
+      "effect": "extends_island",
+      "from_center": "g",
+      "from_gate": 10,
+      "gate": 57,
+      "gates": [
+       10,
+       57
+      ],
+      "group": "integration",
+      "id": "10-57",
+      "islands": [
+       1
+      ]
+     },
+     {
+      "center": "spleen",
+      "centers": [
+       "throat",
+       "spleen"
+      ],
+      "circuit": "knowing",
+      "effect": "extends_island",
+      "from_center": "throat",
+      "from_gate": 20,
+      "gate": 57,
+      "gates": [
+       20,
+       57
+      ],
+      "group": "individual",
+      "id": "20-57",
+      "islands": [
+       1
+      ]
+     }
+    ]
+   }
   }
  ],
  "input": {
@@ -382,13 +1251,14 @@
    "UTC is used as UT1 (differs by under 0.9 s)",
    "Human Design gate numbering and the centre/channel structure are implemented from public structure only; branded terminology, text and diagrams are not included; legal review pending (ADR-009)"
   ],
-  "engine_version": "0.5.9",
+  "engine_version": "0.5.10",
   "provider": "analytic",
   "provider_accuracy": "Arc-second level for the Sun and planets (VSOP87), about 10 arc-seconds for the Moon; Pluto arc-minutes. Measured against JPL DE440s in benchmarks/golden/accuracy.md.",
   "provider_data": "VSOP87B (IMCCE, truncated at 1e-7) for the Sun and Mercury to Neptune; JPL approximate Keplerian elements (Standish, Table 1) for Pluto; Meeus ch. 47 lunar series; no data files",
   "provider_version": "0.2.0",
   "rulesets": [
-   "human_design.basic@0.1"
+   "human_design.basic@0.1",
+   "human_design.flow@0.1"
   ],
   "time_model": "leap-seconds-1972-2017+37s-to-2027",
   "tzdb_version": "2026f"

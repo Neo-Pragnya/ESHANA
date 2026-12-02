@@ -34,6 +34,7 @@ Other clients take the same command in their stdio server settings, for example:
 | `create_western_chart` | `chart`, tropical, optional dignities | `date`, `timezone` |
 | `compare_charts` | `compare` | `date`, `timezone`, `a`, `b` |
 | `compute_human_design` | `human_design` | `date`, `time`, `timezone` |
+| `human_design_overlay` | `human_design_overlay` (give `other` or `transit_utc`) | `date`, `time`, `timezone` |
 | `compute_numerology` | `numerology` (pythagorean, chaldean, hebrew_gematria, abjad) | none |
 | `panchanga` | `panchanga` | `date`, `timezone`, `latitude`, `longitude` |
 | `find_eclipses` | `eclipses` | `start_utc`, `end_utc` |

@@ -215,3 +215,24 @@ def test_gender_picks_the_kua_and_is_validated():
     assert (kua["number"], kua["group"]) == (8, "west")
     with pytest.raises(eshana.EshanaError):
         e.numerology(name="X", date_of_birth="1990-05-15", extended=True, gender="other")
+
+
+def test_three_d_human_design_page_carries_its_facts_and_notes(page):
+    d = data_of(page)
+    assert 'id="human-design-3d"' in page
+    flow = next(a for a in d["envelopes"]["human_design"]["derived_attributes"] if a["id"] == "human_design.flow")
+    assert flow["value"]["centers"] and flow["rule_version"].startswith("human_design.flow@")
+    assert len(d["hd_atlas"]["entries"]) == 109 and d["body_atlas"]["caution"]
+    # the sky of the reference instant and the partner, computed by the engine, for a file without the live engine
+    assert d["hd_overlays"]["transit"]["positions"]["transit"]["instant_utc"].startswith(REF[:10])
+    assert d["hd_overlays"]["connection"]["mode"] == "connection"
+    # the 3D kit is ESHANA's own: no library, nothing fetched
+    for name in ("studio-gl.js", "studio-body3d.js", "studio-hd3d.js"):
+        assert name in R.ASSETS
+    assert "three.module" not in page and "cdn" not in page.lower().split("eshana-data")[0]
+
+
+def test_notes_are_left_out_when_the_three_d_page_is():
+    page = R.birth_report(CTX, reference_utc=REF, sections=["overview", "human-design"], transit_days=0, progression_years=0)
+    d = data_of(page)
+    assert "hd_atlas" not in d and "body_atlas" not in d

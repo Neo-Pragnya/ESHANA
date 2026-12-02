@@ -19,10 +19,10 @@ eshana-cli` builds the Rust CLI alone, which has every command except those thre
 
 | Group | Commands |
 |---|---|
-| Charts | `eshana chart`, `eshana positions`, `eshana compare`, `eshana synastry`, `eshana matching`, `eshana human-design`, `eshana numerology`, `eshana graph` |
+| Charts | `eshana chart`, `eshana positions`, `eshana compare`, `eshana synastry`, `eshana matching`, `eshana human-design`, `eshana human-design-overlay`, `eshana numerology`, `eshana graph` |
 | Time, calendars and events | `eshana panchanga`, `eshana calendar`, `eshana pair-calendar`, `eshana muhurta`, `eshana rise-set`, `eshana returns`, `eshana gochara`, `eshana eclipses`, `eshana ingresses`, `eshana stations`, `eshana crossings`, `eshana ephemeris`, `eshana progress`, `eshana ashtakavarga-transits` |
 | KP | `eshana kp-table`, `eshana kp-horary` |
-| Studio and assistants | `eshana report` (the HTML studio, see [HTML chart reports](../guides/html-report.md)), `eshana new` (a guided form that writes the studio file), `eshana mcp` (see [MCP server](../guides/mcp.md)) |
+| Studio and assistants | `eshana report` (the HTML studio, see [HTML chart reports](../guides/html-report.md)), `eshana new` (a guided form that writes the studio file), `eshana studio` (the studio as a local app with a library of people, see [Human Design in 3D](../guides/human-design-3d.md#the-studio-as-a-local-app-eshana-studio)), `eshana mcp` (see [MCP server](../guides/mcp.md)) |
 | Setup and reference | `eshana places` (a birth place's coordinates and time zone, offline), `eshana doctor`, `eshana methods`, `eshana rulesets`, `eshana schema`, `eshana explain`, `eshana kernel`, `eshana request` |
 
 ### Moving from the old command names
@@ -81,7 +81,8 @@ sends a JSON request through the engine's single entry point; `eshana request` l
 | `eshana report … [--city NAME --country C] [-o FILE]` | the HTML studio ([guide](../guides/html-report.md)); `--city` fills coordinates, zone and label |
 | `eshana positions` | apparent geocentric positions only |
 | `eshana chart vedic\|western` | a chart with houses and derived attributes |
-| `eshana human-design` | design instant, activations, BodyGraph |
+| `eshana human-design` | design instant, activations, BodyGraph and the structure of the chart (`human_design.flow`) |
+| `eshana human-design-overlay --a D,T,TZ[,LAT,LON] (--b D,T,TZ[,LAT,LON] \| --transit UTC) [--node N]` | a second birth (a connection chart) or the sky of an instant (a transit) laid over a chart ([guide](../guides/human-design-3d.md#overlays-the-sky-of-a-moment-or-a-second-chart)) |
 | `eshana numerology --name N --dob D [--school S] [--no-master] [--y-vowel] [--life-path-method M] [--year Y]` | name and date numbers |
 | `eshana compare vedic\|western ... --a KEY=VAL --b KEY=VAL` | the same input under two configurations (keys: `provider`, `zodiac`, `ayanamsha`, `house_system`, `node_model`) |
 | `eshana graph vedic\|western ... --format json\|mermaid\|graphml\|svg\|drawio\|chitkala` | a typed symbolic graph; mermaid, graphml, svg and drawio print raw text |

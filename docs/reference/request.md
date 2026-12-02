@@ -27,6 +27,7 @@ meaning).
 | `positions` | a chart request without `system` |
 | `chart` | a chart request with `system`: `vedic` or `western` |
 | `human_design` | a chart request (exact time required) |
+| `human_design_overlay` | `base` (a chart request, exact time) and exactly one of `other` (a second chart request: a connection chart) or `transit` (a `when`, exact: the sky of that instant) |
 | `numerology` | `name`, `date_of_birth`, `school` (`pythagorean`, `chaldean`; `hebrew_gematria` or `abjad` with the name in Hebrew or Arabic letters), `keep_master_numbers`, `y_policy`, `life_path_method`, `reference_year` |
 | `compare` | `base` (a chart request), `a` and `b` (config overrides) |
 | `graph` | `chart` (a chart request with `system`), `format` |

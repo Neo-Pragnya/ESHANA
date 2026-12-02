@@ -578,3 +578,158 @@ fn graph_exports_svg_drawio_and_chitkala() {
         assert!(ck.get(k).is_some(), "{k}");
     }
 }
+
+/// HD-04: a whole chart against an independent computation. The reference is the worked chart of the Human Design
+/// Atlas study notes, made with the Swiss Ephemeris 2.10.03 (Moshier, apparent geocentric longitudes of date, true
+/// node, UT): 1 January 2000, 12:00 UTC. All 26 gate.line entries, the design instant (to within 10 s), the four
+/// channels, the two islands and the derived attributes are compared.
+#[test]
+fn human_design_agrees_with_an_independent_reference_chart() {
+    let r = run(json!({"op": "human_design", "when": {"utc": "2000-01-01T12:00:00Z"}}));
+    let want = [
+        ("sun", "48.4", "38.1"),
+        ("earth", "21.4", "39.1"),
+        ("north_node", "33.4", "31.3"),
+        ("south_node", "19.4", "41.3"),
+        ("moon", "59.2", "1.1"),
+        ("mercury", "50.6", "10.4"),
+        ("venus", "29.5", "34.2"),
+        ("mars", "26.6", "30.4"),
+        ("jupiter", "27.1", "42.5"),
+        ("saturn", "2.3", "24.3"),
+        ("uranus", "19.6", "13.2"),
+        ("neptune", "60.6", "41.2"),
+        ("pluto", "9.3", "5.1"),
+    ];
+    let at = |side: &str, body: &str| -> String {
+        let a = r["positions"][side]["activations"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|a| a["body"] == body)
+            .unwrap();
+        format!("{}.{}", a["gate"], a["line"])
+    };
+    for (body, design, personality) in want {
+        assert_eq!(at("design", body), design, "design {body}");
+        assert_eq!(at("personality", body), personality, "personality {body}");
+    }
+    let design_jd = r["positions"]["design"]["jd_ut"].as_f64().unwrap();
+    assert!(
+        (design_jd - 2_451_457.575_611).abs() * 86_400.0 < 10.0,
+        "design instant {design_jd}"
+    );
+    let bg = &r["derived_attributes"][0]["value"];
+    assert_eq!(bg["channels"], json!(["10-34", "13-33", "27-50", "30-41"]));
+    assert_eq!(bg["type"], "manifesting_generator");
+    assert_eq!(bg["authority"], "emotional");
+    assert_eq!(bg["definition"], "split");
+    assert_eq!(bg["profile"], "1/4");
+    assert_eq!(bg["active_gates"].as_array().unwrap().len(), 24);
+    let flow = r["derived_attributes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|a| a["id"] == "human_design.flow")
+        .unwrap();
+    assert_eq!(flow["rule_version"], "human_design.flow@0.1");
+    let f = &flow["value"];
+    assert_eq!(
+        f["islands"][0]["centers"],
+        json!(["throat", "g", "spleen", "sacral"])
+    );
+    assert_eq!(f["islands"][1]["centers"], json!(["solar_plexus", "root"]));
+    let state = |id: &str| {
+        f["centers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == id)
+            .unwrap()["state"]
+            .clone()
+    };
+    assert_eq!(state("head"), "open");
+    assert_eq!(state("ajna"), "undefined");
+    assert_eq!(state("heart"), "undefined");
+    // the Root's hanging 60 meets a transiting 3 and the two islands join
+    assert!(f["bridges"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|b| b["gate"] == 3 && b["id"] == "3-60"));
+    let sacral = f["motor_routes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|m| m["motor"] == "sacral")
+        .unwrap();
+    assert_eq!(sacral["centers"], json!(["sacral", "g", "throat"]));
+}
+
+#[test]
+fn human_design_overlay_needs_one_overlay_and_an_exact_instant() {
+    let base = json!({"when": {"utc": "2000-01-01T12:00:00Z"}});
+    let none = run(json!({"op": "human_design_overlay", "base": base}));
+    assert_eq!(code(&none), "ESH-INPUT");
+    let both = run(
+        json!({"op": "human_design_overlay", "base": base, "other": {"when": kolkata()},
+        "transit": {"utc": "2000-01-14T00:00:00Z"}}),
+    );
+    assert_eq!(code(&both), "ESH-INPUT");
+    let vague = run(json!({"op": "human_design_overlay", "base": base,
+        "transit": {"date": "2000-01-14", "timezone": "UTC"}}));
+    assert_eq!(code(&vague), "ESH-TIME-UNCERTAIN");
+    let unknown_birth = run(json!({"op": "human_design_overlay", "base": base,
+        "other": {"when": {"date": "1992-05-28", "timezone": "Asia/Kolkata"}}}));
+    assert_eq!(code(&unknown_birth), "ESH-TIME-UNCERTAIN");
+}
+
+#[test]
+fn human_design_overlays_complete_channels_across_charts() {
+    let base = json!({"when": {"utc": "2000-01-01T12:00:00Z"}});
+    // a chart laid over itself: every channel is shared whole, nothing new is defined
+    let same = run(json!({"op": "human_design_overlay", "base": base, "other": base}));
+    assert_eq!(same["kind"], "human_design_overlay");
+    assert_eq!(same["mode"], "connection");
+    let v = &same["derived_attributes"][0]["value"];
+    assert_eq!(v["categories"]["companionship"], 4);
+    assert_eq!(v["composite"]["channels"], v["a"]["channels"]);
+    // the sky of the birth instant over the chart: the personality side again, so no channel needs the transit
+    let now =
+        run(json!({"op": "human_design_overlay", "base": base, "transit": {"utc": "2000-01-01T12:00:00Z"}}));
+    let v = &now["derived_attributes"][0]["value"];
+    assert_eq!(v["mode"], "transit");
+    assert_eq!(v["categories"]["transit_completes"], 0);
+    assert_eq!(
+        now["positions"]["transit"]["activations"]
+            .as_array()
+            .unwrap()
+            .len(),
+        13
+    );
+    // sweep the Moon through a day in January 2000: gate 3 arrives, completes 3-60 and joins the two islands
+    let mut joined = false;
+    for hour in 0..48 {
+        let utc = format!("2000-01-{:02}T{:02}:00:00Z", 14 + hour / 24, hour % 24);
+        let t = run(json!({"op": "human_design_overlay", "base": base, "transit": {"utc": utc}}));
+        let v = &t["derived_attributes"][0]["value"];
+        if v["channels"].as_array().unwrap().iter().any(|c| {
+            c["id"] == "3-60"
+                && c["category"] == "transit_completes"
+                && c["transit_bodies"][0]["bodies"] == json!(["moon"])
+        }) {
+            // the Root and the Sacral were on different islands; the sky may add an island of its own elsewhere
+            assert_eq!(v["islands_joined"], true);
+            assert_eq!(v["natal"]["definition"], "split");
+            let with_root = v["composite"]["islands"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|i| i.as_array().unwrap().contains(&json!("root")))
+                .unwrap();
+            assert!(with_root.as_array().unwrap().contains(&json!("sacral")));
+            joined = true;
+        }
+    }
+    assert!(joined, "the Moon did not pass gate 3 on 14 or 15 January 2000");
+}

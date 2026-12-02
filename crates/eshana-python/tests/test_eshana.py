@@ -141,3 +141,20 @@ def test_cli_numerology_matches_python():
 def test_cli_error_exits_2_with_an_envelope():
     code, out = cli("positions", "--utc", "1500-01-01T00:00:00Z")
     assert code == 2 and out["error"]["code"] == "ESH-RANGE"
+
+
+def test_human_design_flow_and_overlays():
+    eng = ChartEngine()
+    base = Context.from_utc("2000-01-01T12:00:00Z")
+    hd = eng.human_design(base)
+    flow = next(a for a in hd["derived_attributes"] if a["id"] == "human_design.flow")
+    assert flow["rule_version"] == "human_design.flow@0.1" and flow["value"]["definition"] == "split"
+    transit = eng.human_design_overlay(base, transit_utc="2026-11-21T00:00:00Z")
+    assert transit["kind"] == "human_design_overlay" and transit["mode"] == "transit"
+    assert len(transit["positions"]["transit"]["activations"]) == 13
+    pair = eng.human_design_overlay(base, other=CTX)
+    v = pair["derived_attributes"][0]["value"]
+    assert pair["mode"] == "connection" and sum(v["categories"].values()) == len(v["channels"])
+    with pytest.raises(EshanaError) as e:
+        eng.human_design_overlay(base)
+    assert e.value.code == "ESH-INPUT"

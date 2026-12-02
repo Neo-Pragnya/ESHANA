@@ -47,6 +47,7 @@ except EshanaError as e:
 | `engine.vedic_chart(ctx, ayanamsha, houses, node_model, divisions, dasha, year_convention)` | `Chart` |
 | `engine.western_chart(ctx, zodiac, houses, node_model, aspects, orb_scale)` | `Chart` |
 | `engine.human_design(ctx, node_model=None)` | dict envelope |
+| `engine.human_design_overlay(ctx, other=None, transit_utc=None, node_model=None)` | dict envelope: a connection chart (`other`) or a transit overlay (`transit_utc`) |
 | `engine.numerology(name, date_of_birth, school, keep_master_numbers, y_policy, life_path_method, reference_year)` | dict envelope |
 | `engine.compare(ctx, system, a, b, **base_cfg)` | dict envelope |
 | `engine.graph(ctx, system, fmt="json"|"mermaid"|"graphml", **cfg)` | dict or text |

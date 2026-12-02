@@ -454,13 +454,15 @@ SECTION_TITLES = {
     "progressions": "Progressions",
     "western": "Western chart (tropical)",
     "human-design": "Human Design",
+    "human-design-3d": "Human Design in 3D",
     "numerology": "Numerology",
     "matching": "Matching: who this chart matches",
     "data": "Provenance and data",
 }
 SECTIONS = tuple(SECTION_TITLES)
 ASSETS = ("studio-core.js", "studio-charts.js", "studio-pages.js", "studio-dashas.js", "studio-maitri.js", "studio-analysis.js",
-          "studio-live.js", "studio-chakras.js", "studio-annual.js", "studio-locale.js", "studio-export.js", "studio-boot.js")
+          "studio-live.js", "studio-chakras.js", "studio-annual.js", "studio-locale.js", "studio-export.js",
+          "studio-gl.js", "studio-body3d.js", "studio-hd3d.js", "studio-boot.js")
 
 
 def _asset(name: str) -> str:
@@ -503,6 +505,15 @@ def _energetics() -> Optional[Dict[str, Any]]:
         return None
 
 
+def _pack(name: str) -> Optional[Dict[str, Any]]:
+    """A bundled knowledge pack (attributed study notes, an interpretation layer beside the engine's facts): the
+    Human Design notes (scripts/build_hd_atlas.py) or the body notes (scripts/build_body_atlas.py)."""
+    try:
+        return json.loads(resources.files("eshana").joinpath(f"data/{name}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):  # pragma: no cover - data files are part of the wheel
+        return None
+
+
 def _kind(env: Dict[str, Any]) -> Optional[str]:
     kind = env.get("kind")
     system = (env.get("calculation") or {}).get("system")
@@ -529,13 +540,15 @@ def render_html(envelopes: Dict[str, Dict[str, Any]], title: str = "ESHANA chart
                 theme: str = "auto", transits: Optional[Dict[str, Any]] = None,
                 progressions: Optional[Dict[str, Any]] = None, reference_utc: Optional[str] = None,
                 errors: Optional[Dict[str, str]] = None, defaults: Optional[Dict[str, Any]] = None,
-                revolutions: Optional[Dict[str, Any]] = None, live: bool = False, locale: str = "en") -> str:
+                revolutions: Optional[Dict[str, Any]] = None, live: bool = False, locale: str = "en",
+                hd_overlays: Optional[Dict[str, Any]] = None) -> str:
     """Render engine envelopes as ESHANA Studio: one self-contained, multi-page, animated HTML app.
 
     ``envelopes`` maps labels to envelopes; their kinds are recognised from the envelopes themselves. ``transits`` and
     ``progressions`` are ``ephemeris`` envelopes. ``sections`` limits the app to pages named in :data:`SECTIONS`;
-    ``defaults`` presets viewer settings (icons, chart style, chakra centre, layers). Everything renders in the browser
-    from the embedded data; nothing is fetched.
+    ``defaults`` presets viewer settings (icons, chart style, chakra centre, layers). ``hd_overlays`` holds
+    ``human_design_overlay`` envelopes for the 3D Human Design page (``transit``, ``connection``). Everything renders in
+    the browser from the embedded data; nothing is fetched.
     """
     want = list(sections or SECTIONS)
     unknown = set(want) - set(SECTIONS)
@@ -561,6 +574,9 @@ def render_html(envelopes: Dict[str, Dict[str, Any]], title: str = "ESHANA chart
         "defaults": defaults or {}, "pages": want, "generator": "eshana.report", "locale": _locale(locale),
         "locales": {c: _locale(c) for c in LOCALES},
     }
+    if "human_design" in by_kind and "human-design-3d" in want:
+        # the 3D page reads the notes beside what it shows; they travel with the file, like the reading notes
+        data["hd_atlas"], data["body_atlas"], data["hd_overlays"] = _pack("human_design_atlas"), _pack("body_atlas"), hd_overlays or {}
     first = next(iter(by_kind.values()), {})
     version = (first.get("provenance") or {}).get("engine_version", "")
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -814,13 +830,25 @@ def birth_report(ctx: Any, *, name: Optional[str] = None, gender: Optional[str] 
         progressions = _series(eng, birth_utc[:19] + "Z", 1.0, progression_years + 1, "tropical", None)
         if "vedic" in envs:
             revolutions = _revolutions(eng, birth_utc[:19] + "Z", ayan, max(progression_years, 1))
+    hd_overlays: Dict[str, Any] = {}
+    if "human_design" in envs:
+        # what the 3D page can lay over the chart without the live engine: the sky of the reference instant, the partner
+        from . import EshanaError
+        for label, extra in (("transit", {"transit_utc": ref}), ("connection", {"other": kw.get("partner")})):
+            if label == "connection" and kw.get("partner") is None:
+                continue
+            try:
+                hd_overlays[label] = eng.human_design_overlay(ctx, **extra)
+            except EshanaError:
+                pass  # refused (for example a partner without a birth time): the page offers what there is
     local = " ".join(str(ctx.when.get(k)) for k in ("date", "time") if ctx.when.get(k)) or ctx.when.get("utc", "")
     if ctx.when.get("timezone"):
         local += f' ({ctx.when["timezone"]})'
     return render_html(envs, title=title or (f"{name} · birth chart" if name else "Birth chart"),
                        subject={"name": name, "gender": gender, "place_label": place_label, "local": local}, sections=sections,
                        theme=theme, transits=transits, progressions=progressions, reference_utc=ref,
-                       errors=(errs or {}).get("errors"), defaults=defaults, revolutions=revolutions, live=live, locale=locale)
+                       errors=(errs or {}).get("errors"), defaults=defaults, revolutions=revolutions, live=live, locale=locale,
+                       hd_overlays=hd_overlays)
 
 
 def _parser() -> argparse.ArgumentParser:

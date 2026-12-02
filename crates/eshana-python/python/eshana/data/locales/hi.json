@@ -35,6 +35,7 @@
   "progressions": "प्रगति",
   "western": "पाश्चात्य",
   "human-design": "ह्यूमन डिज़ाइन",
+  "human-design-3d": "ह्यूमन डिज़ाइन 3D",
   "numerology": "अंक ज्योतिष",
   "matching": "मिलान",
   "data": "डेटा"
@@ -68,6 +69,7 @@
   "ui.download_aria",
   "ui.download_error",
   "ui.download_group",
-  "ui.download_title"
+  "ui.download_title",
+  "pages.human-design-3d"
  ]
 }

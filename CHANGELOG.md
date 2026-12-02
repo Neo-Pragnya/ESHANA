@@ -5,6 +5,43 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 
 ## [Unreleased]
 
+## [0.5.10] - 2026-12-01
+
+### Added
+- **Human Design in 3D.** A new studio page draws the BodyGraph inside a standing figure: defined centres as coloured
+  solids, undefined and open centres as glass and outline, complete channels with a moving pulse, hanging gates as
+  half channels. Colour by centre, by Personality and Design, by circuit or by island. Click a gate, channel or centre
+  for what the chart puts there. The renderer is ESHANA's own WebGL2 code: no library is added and nothing is fetched.
+  It draws at most 30 frames a second, caps its canvas at 1.7 million pixels and stops when the page is left.
+- **The structure of a chart: `human_design.flow`** (rule pack `human_design.flow@0.1`), a second attribute of every
+  Human Design result. Each centre is defined, undefined or open, with its role. It lists the islands of definition,
+  the hanging gates, every channel one more gate would complete and what that would change (the bridges join two
+  islands), the route from each motor to the Throat, the circuit of each complete channel, and which layer holds each
+  end. `info` publishes the fixed tables as `human_design_structure`.
+- **Overlays: `human_design_overlay`** (`eshana human-design-overlay`, `ChartEngine.human_design_overlay`, an MCP tool).
+  A second birth gives a connection chart: every shared channel is electromagnetic, a compromise, a dominance or a
+  companionship. An instant gives a transit overlay: which channels the sky completes, with the transiting bodies, and
+  whether two natal islands are joined. The 3D page shows both, and recomputes for any moment or person in a file
+  made with `--live`.
+- **Study notes beside the chart.** Two attributed packs ship with the package: Human Design notes for all 64 gates
+  (a scene and six line questions each), 36 channels and nine centres (`content.from_human_design_atlas()`), and body
+  notes with seven chakra guides, the 107 marma sites, fourteen channels and a register of 1,335 experiences
+  (`content.body_atlas()`, `content.body_lookup()`). They are interpretation, kept beside the engine's results with
+  their attribution; the engine still returns no text.
+- **The body beside the BodyGraph.** The 3D page can show the eight practice chakras, the three nāḍīs, the spine by
+  region, the organs, the marma sites and the fourteen channels. Selecting a centre lights what the notes place beside
+  it. Searching the body notes lights an entry's chakras, marma sites, channel and point, always with the caution that
+  a correspondence is not a diagnosis.
+- **`eshana studio`: the studio as a local app.** It keeps a library of people in one JSON file, opens anyone's studio
+  with the engine embedded, lays one person's chart over another's, and answers a JSON API for the engine and the
+  notes. It serves only this machine: a random token in every address, other hosts and origins refused.
+
+### Changed
+- **Human Design is checked against an independent chart (`HD-04`).** The chart of 1 January 2000, 12:00 UTC agrees
+  with a Swiss Ephemeris computation in all 26 gate and line entries, the design instant (to 4 seconds), the four
+  channels, the type, the authority and the profile.
+- The body notes leave out every entry whose title is a historical named pair, a reservoir label or a person's name.
+
 ## [0.5.9] - 2026-11-30
 
 ### Changed
@@ -13,7 +50,7 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
   was cancelled by common or friendly sign lords, and a Gaṇa by the same sign or the same star. This changes no score
   or verdict: since 0.5.8 those cancellations kept the table score, and neither dosha blocks. The pack is
   `vedic.matching.poruthams@0.2`, and it now refuses a cancellation condition the engine does not evaluate.
- - 2026-11-30
+## [0.5.8] - 2026-11-30
 
 ### Fixed
 - **Matching: a cancelled Nāḍī counts in full.** When the Nāḍī dosha is cancelled, its kūṭa now scores 8 of 8, and

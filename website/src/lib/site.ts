@@ -58,6 +58,7 @@ export const DOC_NAV: { section: string; items: string[]; sigil: SigilName; tint
       "guides/vedic",
       "guides/western",
       "guides/human-design",
+      "guides/human-design-3d",
       "guides/numerology",
       "guides/uncertain-birth-time",
       "guides/method-comparison",

@@ -463,6 +463,19 @@ class ChartEngine:
         cfg = self._cfg(node_model=node_model)
         return execute({"op": "human_design", **self._base(ctx, None, cfg)})
 
+    def human_design_overlay(self, ctx: Context, other: Optional[Context] = None, transit_utc: Optional[str] = None,
+                             node_model: Optional[str] = None) -> Dict[str, Any]:
+        """A Human Design chart with a second birth (``other``: a connection chart) or the sky of an instant
+        (``transit_utc``) laid over it: the channels the two complete together and what that defines. Give exactly
+        one of the two."""
+        cfg = self._cfg(node_model=node_model)
+        req: Dict[str, Any] = {"op": "human_design_overlay", "base": self._base(ctx, None, cfg)}
+        if other is not None:
+            req["other"] = self._base(other, None, cfg)
+        if transit_utc is not None:
+            req["transit"] = {"utc": transit_utc}
+        return execute(req)
+
     def numerology(
         self,
         name: Optional[str] = None,

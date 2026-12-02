@@ -1,6 +1,6 @@
 {
  "accuracy_test_functions": 9,
- "adrs": 14,
+ "adrs": 15,
  "ayanamshas": [
   "lahiri",
   "raman",
@@ -18,27 +18,28 @@
   "true_mula"
  ],
  "capabilities": 25,
- "doc_pages": 71,
+ "doc_pages": 73,
  "error_codes": 14,
  "expansion": "Extensible Spatiotemporal Hypersystem for Astroinformatics, Natural Cycles & Associations",
- "python_tests": 86,
+ "python_tests": 99,
  "reference_charts": 44,
  "rulesets": [
   "vedic.parashari@0.3",
   "western.basic@0.1",
   "human_design.basic@0.1",
+  "human_design.flow@0.1",
   "numerology.pythagorean@0.1",
   "numerology.chaldean@0.1"
  ],
- "rust_tests": 296,
- "scenarios": 149,
- "tasks": 266,
+ "rust_tests": 310,
+ "scenarios": 156,
+ "tasks": 271,
  "tasks_by_status": {
   "implemented": 12,
-  "proposed": 14,
+  "proposed": 13,
   "released": 1,
-  "verified": 239
+  "verified": 245
  },
  "tzdb_version": "2026f",
- "version": "0.5.9"
+ "version": "0.5.10"
 }
