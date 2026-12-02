@@ -5,8 +5,7 @@ description: "Human Design and body study notes travel with the package as an in
 
 # ADR-015: The author's study notes ship as attributed content packs
 
-**Status:** Proposed. Implemented in 0.5.10 at the owner's request of 2026-12-01 to embed these notes; the rules
-below await the owner's confirmation. · **Tasks:** HD-09, REP-27
+**Status:** Accepted (owner decision, 2026-12-02). Implemented in 0.5.10. · **Tasks:** HD-09, REP-27
 
 ## Context
 

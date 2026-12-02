@@ -18,7 +18,7 @@ State on 2026-11-22; the 0.5.10 entry was added on 2026-12-01. The ledger of eve
 - A whole chart checked against an independent computation (`HD-04`). The gate-boundary golden set with `spk`
   (`HD-06`) is still open.
 - The [Human Design in 3D](guides/human-design-3d.md) studio page (`REP-27`), with the author's study notes beside it
-  as attributed content packs (`HD-09`, [ADR-015](adr/015-study-notes-as-content-packs.md), proposed).
+  as attributed content packs (`HD-09`, [ADR-015](adr/015-study-notes-as-content-packs.md)).
 - `eshana studio` (`APP-09`): the studio as a local app with a library of people and a JSON API.
 
 **0.4.0 (2026-11-24): capability expansion**
@@ -106,6 +106,6 @@ Open differences found while matching the screenshots:
 
 ## Decisions still open
 
-One: [ADR-015](adr/015-study-notes-as-content-packs.md), which says what the author's study notes may ship, is
-proposed and awaits the owner's confirmation. The rule-pack format was settled as YAML (ADR-012), and the studio
-offers a detailed and a schematic BodyGraph.
+None. What the author's study notes may ship was settled on 2026-12-02
+([ADR-015](adr/015-study-notes-as-content-packs.md)), the rule-pack format was settled as YAML (ADR-012), and the
+studio offers a detailed and a schematic BodyGraph.

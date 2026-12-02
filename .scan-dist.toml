@@ -8,6 +8,9 @@ review_by = "2027-05-31"
 # GuardDog matches the text ".read(" in a file it judges as a whole. The hit is the `eshana new` form server reading
 # its own HTTP request body (self.rfile.read(n), at most 64 KiB, on 127.0.0.1 behind a random token); no file is read
 # there. Accepted on 2026-11-30, scoped to this one file: the same rule anywhere else still blocks.
+# The `eshana studio` app server does the same (self.rfile.read(n), at most 256 KiB, on 127.0.0.1 behind a random
+# token). Accepted by the owner on 2026-12-02, scoped to that file as well.
 [heuristics.capability-filesystem-read]
-reason = "the local eshana new form server reads its HTTP request body (self.rfile.read), not a file"
-paths = ["eshana/intake.py", "python/eshana/intake.py"]   # the file in the wheel, and in the sdist
+reason = "the local eshana new and eshana studio servers read their HTTP request body (self.rfile.read), not a file"
+paths = ["eshana/intake.py", "python/eshana/intake.py",   # the file in the wheel, and in the sdist
+         "eshana/app.py", "python/eshana/app.py"]

@@ -115,7 +115,7 @@ description: "Everything ESHANA computes and shows today, and what is planned, a
 | Human Design: design instant, gates and lines, channels, centres, type, authority, profile; detailed or schematic BodyGraph | verified (a whole chart against an independent computation, `HD-04`; gate-boundary cases with `spk` are planned, `HD-06`) |
 | Human Design structure of a chart (`human_design.flow`): centre states and roles, islands, hanging gates, openings and bridges, motor routes, circuits, layers | verified (unit tests, the reference chart) |
 | Human Design overlays (`human_design_overlay`): a connection chart with electromagnetic, compromise, dominance and companionship channels; a transit overlay with the channels the sky completes | verified (unit tests, acceptance scenarios) |
-| Study notes as attributed content packs: Human Design notes for 64 gates, 36 channels and nine centres; body notes with a register of 1,335 entries and a caution | verified (Python tests; [ADR-015](../adr/015-study-notes-as-content-packs.md) is proposed) |
+| Study notes as attributed content packs: Human Design notes for 64 gates, 36 channels and nine centres; body notes with a register of 1,335 entries and a caution | verified (Python tests; [ADR-015](../adr/015-study-notes-as-content-packs.md)) |
 | Numerology: Pythagorean and Chaldean, extended numbers, Indian (mulank, bhagyank), Lo Shu | verified |
 | Numerology: Kua by gender, Chaldean compounds 10–52, growth, intensity, letter transits and essence by year | verified (engine tests, studio journeys) |
 | Ephemeris tables at any step; sign ingresses including retrograde re-entries | verified |
