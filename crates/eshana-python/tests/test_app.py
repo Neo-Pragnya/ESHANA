@@ -58,12 +58,13 @@ def test_people_are_kept_in_the_library_file_and_checked_by_the_engine(served):
     assert code == 400 and "both" in err["message"]
 
 
-def test_a_person_s_studio_is_live_and_has_the_three_d_page(served):
+def test_a_person_s_studio_has_the_three_d_page_and_is_live_when_the_engine_is_built(served):
     url, _ = served
     call(url + "api/people", ASHA)
     call(url + "api/people", RAVI)
     code, page = call(url + "chart/Asha")
-    assert code == 200 and page.startswith("<!doctype html>") and 'id="eshana-engine"' in page and 'id="human-design-3d"' in page
+    assert code == 200 and page.startswith("<!doctype html>") and 'id="human-design-3d"' in page
+    assert ('id="eshana-engine"' in page) == A.has_engine()  # live when the build carries the browser engine (make wasm)
     code, both = call(url + "chart/Asha?partner=Ravi")
     assert code == 200 and '"connection"' in both and "Asha · with Ravi" in both
     assert call(url + "chart/Nobody")[0] == 404

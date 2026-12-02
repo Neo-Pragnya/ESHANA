@@ -114,7 +114,8 @@ def _context(state: _State, name: str) -> Tuple[Any, Dict[str, Any]]:
 
 
 def studio_page(state: _State, name: str, partner: Optional[str] = None) -> bytes:
-    """A person's studio, with the engine embedded and, when a partner is named, the two charts compared."""
+    """A person's studio, with the engine embedded (when this build has it) and, when a partner is named, the two
+    charts compared."""
     from .report import birth_report
 
     with state.lock:
@@ -128,12 +129,23 @@ def studio_page(state: _State, name: str, partner: Optional[str] = None) -> byte
             if partner:
                 opts["partner"] = pctx
             f = rev["fields"]
-            page = birth_report(ctx, name=name, place_label=f.get("place_label"), live=True,
+            page = birth_report(ctx, name=name, place_label=f.get("place_label"), live=has_engine(),
                                 title=f"{name} · with {partner}" if partner else None, **opts)
             if len(state.cache) > 24:
                 state.cache.clear()
             state.cache[key] = page.encode("utf-8")
         return state.cache[key]
+
+
+def has_engine() -> bool:
+    """Whether this build carries the engine for the browser (every wheel does; a source checkout has it after
+    ``make wasm``). Without it a studio is served as a plain report: it shows what was computed and cannot recompute."""
+    from importlib import resources
+
+    try:
+        return resources.files("eshana").joinpath("data/eshana_engine.wasm").is_file()
+    except (OSError, ModuleNotFoundError):  # pragma: no cover
+        return False
 
 
 def _esc(v: Any) -> str:
@@ -384,4 +396,4 @@ def main(argv: Optional[List[str]] = None) -> int:
     return 0
 
 
-__all__ = ["serve", "save_person", "studio_page", "render_home", "main"]
+__all__ = ["serve", "save_person", "studio_page", "render_home", "has_engine", "main"]

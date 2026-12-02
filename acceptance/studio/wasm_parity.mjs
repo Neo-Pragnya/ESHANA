@@ -37,7 +37,9 @@ let bad = 0;
 for (const r of requests) {
   const w = execute(r);
   let n;
-  try { n = execFileSync(bin, ["--compact", "request", "-"], { input: JSON.stringify(r), stdio: ["pipe", "pipe", "ignore"] }).toString(); }
+  // a full Vedic chart is over 1 MiB, Node's default limit for a child's output: past it the envelope arrives cut short
+  // (whole on some systems, truncated on others), so the limit is set well above any envelope
+  try { n = execFileSync(bin, ["--compact", "request", "-"], { input: JSON.stringify(r), stdio: ["pipe", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 }).toString(); }
   catch (e) { n = e.stdout.toString(); } // an error envelope exits 2 and still prints the envelope
   n = n.trimEnd();
   const close = (a, b, path) => {
