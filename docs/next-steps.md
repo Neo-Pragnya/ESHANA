@@ -5,10 +5,21 @@ description: "What is done, what was decided, and the ordered list of what to bu
 
 # Next steps
 
-State on 2026-11-22. The ledger of every task is [`planning/TRACKING.md`](../planning/TRACKING.md), generated from
+State on 2026-11-22; the 0.5.10 entry was added on 2026-12-01. The ledger of every task is [`planning/TRACKING.md`](../planning/TRACKING.md), generated from
 `planning/backlog.json`. This page is the readable order of work.
 
 ## Done
+
+**0.5.10 (2026-12-01): Human Design in 3D**
+- The structure of a chart, `human_design.flow` (`HD-07`): centre states, islands, hanging gates, openings and bridges,
+  motor routes, circuits and layers, in every Human Design result.
+- Overlays, `human_design_overlay` (`HD-08`): a second birth as a connection chart, or the sky of an instant as a
+  transit; from the CLI, Python and the MCP server.
+- A whole chart checked against an independent computation (`HD-04`). The gate-boundary golden set with `spk`
+  (`HD-06`) is still open.
+- The [Human Design in 3D](guides/human-design-3d.md) studio page (`REP-27`), with the author's study notes beside it
+  as attributed content packs (`HD-09`, [ADR-015](adr/015-study-notes-as-content-packs.md), proposed).
+- `eshana studio` (`APP-09`): the studio as a local app with a library of people and a JSON API.
 
 **0.4.0 (2026-11-24): capability expansion**
 - Timing: stations and crossings, dated Aṣṭakavarga, muhūrta windows with versioned profiles, personal and pair calendars (JSON, CSV, ICS).
@@ -90,9 +101,11 @@ gallery entry on the website (`CHK-22`).
 
 Open differences found while matching the screenshots:
 - Jupiter's special aspects and the node aspects in one reference program (`CHK-23`);
-- Human Design cross names and exaltation and detriment arrows (`CHK-24`).
+- Human Design cross names and exaltation and detriment arrows (`CHK-24`);
+- a sub-arc-minute Human Design gate-boundary golden set with the `spk` provider (`HD-06`).
 
 ## Decisions still open
 
-None. The rule-pack format was settled as YAML (ADR-012), and the studio now offers a detailed and a schematic
-BodyGraph.
+One: [ADR-015](adr/015-study-notes-as-content-packs.md), which says what the author's study notes may ship, is
+proposed and awaits the owner's confirmation. The rule-pack format was settled as YAML (ADR-012), and the studio
+offers a detailed and a schematic BodyGraph.

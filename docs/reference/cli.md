@@ -10,8 +10,9 @@ eshana [--compact] <command> [options]
 ```
 
 `pip install eshana` installs this one command (`python -m eshana` is the same). The computing commands are the Rust
-CLI compiled into the wheel; `report`, `new` and `mcp` come from the Python package. `cargo build --release -p
-eshana-cli` builds the Rust CLI alone, which has every command except those three.
+CLI compiled into the wheel; `report`, `new`, `studio`, `mcp` and `places` come from the Python package. `cargo build
+--release -p eshana-cli` builds the Rust CLI alone, which has every command except those five (it names the package
+to install when one of them is asked for).
 
 ## Command map
 
@@ -62,7 +63,7 @@ sends a JSON request through the engine's single entry point; `eshana request` l
 | `--zodiac` | `tropical`, `sidereal` | tropical (sidereal for `chart vedic`) |
 | `--ayanamsha` | `lahiri`, `raman`, `krishnamurti`, `fagan_bradley`, `yukteshwar`, `jn_bhasin`, `ushashashi`, `sassanian`, `deluce`, `djwhal_khul`, `true_citra`, `true_revati`, `true_pushya`, `true_mula` | **required** with sidereal; only `chart vedic` defaults to `lahiri` and records it |
 | `--houses` | `whole_sign`, `equal`, `placidus`, `porphyry`, `sripati`, `koch`, `regiomontanus`, `campanus`, `alcabitius`, `topocentric`, `morinus`, `meridian` | `whole_sign` (recorded) |
-| `--node` | `mean`, `true` | `mean` (recorded); `true` for `human-design` |
+| `--node` | `mean`, `true` | `mean` (recorded); `true` for `human-design` and `human-design-overlay` |
 | `--bodies a,b,c` | body ids | ten planets + the node |
 | `--divisions 1,9,10` | 1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60 | none |
 | `--dasha`, `--year-convention` | `365.25`, `365.2425`, `360`, `365.25636` | `365.25` |
@@ -79,10 +80,11 @@ sends a JSON request through the engine's single entry point; `eshana request` l
 |---|---|
 | `eshana places NAME [--country C] [--json] [--countries]` | a birth place's coordinates and IANA time zone from the offline gazetteer (every place with 5,000+ people, GeoNames CC BY 4.0); historic names of large cities match (Madras → Chennai) |
 | `eshana report … [--city NAME --country C] [-o FILE]` | the HTML studio ([guide](../guides/html-report.md)); `--city` fills coordinates, zone and label |
+| `eshana studio [--library FILE] [--port N] [--no-browser] [--ayanamsha A] [--transit-days N] [--progression-years N]` | the studio as a local app on `127.0.0.1`: a library of people (default `eshana-library.json`), each one's studio with the engine embedded, charts laid over each other and a JSON API; runs until Ctrl-C ([guide](../guides/human-design-3d.md#the-studio-as-a-local-app-eshana-studio)) |
 | `eshana positions` | apparent geocentric positions only |
 | `eshana chart vedic\|western` | a chart with houses and derived attributes |
 | `eshana human-design` | design instant, activations, BodyGraph and the structure of the chart (`human_design.flow`) |
-| `eshana human-design-overlay --a D,T,TZ[,LAT,LON] (--b D,T,TZ[,LAT,LON] \| --transit UTC) [--node N]` | a second birth (a connection chart) or the sky of an instant (a transit) laid over a chart ([guide](../guides/human-design-3d.md#overlays-the-sky-of-a-moment-or-a-second-chart)) |
+| `eshana human-design-overlay --a D,T,TZ[,LAT,LON] (--b D,T,TZ[,LAT,LON] \| --transit UTC) [--node N] [--provider P] [--spk PATH]` | a second birth (a connection chart) or the sky of an instant (a transit) laid over a chart; exactly one of `--b` and `--transit`, each birth with its time ([guide](../guides/human-design-3d.md#overlays-the-sky-of-a-moment-or-a-second-chart)) |
 | `eshana numerology --name N --dob D [--school S] [--no-master] [--y-vowel] [--life-path-method M] [--year Y]` | name and date numbers |
 | `eshana compare vedic\|western ... --a KEY=VAL --b KEY=VAL` | the same input under two configurations (keys: `provider`, `zodiac`, `ayanamsha`, `house_system`, `node_model`) |
 | `eshana graph vedic\|western ... --format json\|mermaid\|graphml\|svg\|drawio\|chitkala` | a typed symbolic graph; mermaid, graphml, svg and drawio print raw text |

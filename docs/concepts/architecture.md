@@ -1,6 +1,6 @@
 ---
 title: "Architecture"
-description: "Six crates, one JSON entry point, thin bindings. How a request becomes an envelope."
+description: "Seven crates, one JSON entry point, thin bindings. How a request becomes an envelope."
 ---
 
 # Architecture
@@ -25,8 +25,8 @@ flowchart TD
   G --> X
   X --> CLI[eshana CLI]
   X --> PY[Python via PyO3]
-  X -.-> JS[Node / WASM: planned]
-  X -.-> MCP[MCP server: planned]
+  X --> JS[Browsers and Node via WebAssembly]
+  X --> MCP[MCP server]
 ```
 
 ## Crates
@@ -39,9 +39,11 @@ flowchart TD
 | `eshana-engine` | houses and geometry, Vedic, Western, Human Design and numerology rule packs, graph, comparison, and the JSON API |
 | `eshana-cli` | the `eshana` binary; a thin shell over the engine's JSON entry point |
 | `eshana-python` | the PyO3 module `eshana._native` (one function) and the `eshana` Python package |
+| `eshana-wasm` | the engine compiled to WebAssembly behind three exported functions, with no imports; the studio's `--live` mode and the JavaScript package load it |
 
-The master plan sketches sixteen crates; 0.1 deliberately starts with six and keeps traditions as modules inside
-`eshana-engine` until their APIs stabilise ([ADR-006](../adr/006-api-shape.md)).
+The master plan sketches sixteen crates; 0.1 deliberately started with six and keeps traditions as modules inside
+`eshana-engine` until their APIs stabilise ([ADR-006](../adr/006-api-shape.md)). `eshana-wasm` came with
+[ADR-013](../adr/013-local-engine-adapter.md).
 
 ## One entry point
 

@@ -14,6 +14,7 @@ numbers are identical whichever one you use.
 |---|---|---|
 | look at one chart quickly | `eshana chart vedic …` (JSON) or `eshana report … -o chart.html` | `pip install eshana` (or `uv tool install eshana`) |
 | read or share a complete chart | [HTML report](html-report.md) | `pip install eshana` |
+| keep several people and open anyone's chart | [`eshana studio`](human-design-3d.md#the-studio-as-a-local-app-eshana-studio), a local app | `pip install eshana` |
 | compute from code | Python: `ChartEngine`, `Context`, `Chart` | `pip install eshana` |
 | explore in a notebook | a `Chart` renders inline in Jupyter; [cookbook notebooks](cookbook.md) | `pip install eshana` |
 | feed another system | JSON envelopes ([schema](../reference/envelope.md)) | either |
@@ -60,8 +61,12 @@ See the [Python guide](python.md).
 eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 -o chart.html
 ```
 
-The file holds the Panchang chakra, South and North Indian charts, vargas, daśā, the Western wheel, Human Design,
-numerology and full provenance. See [HTML chart reports](html-report.md).
+The file holds the Panchang chakra, South and North Indian charts, vargas, daśā, the Western wheel, Human Design
+(the standard chart and the [3D page](human-design-3d.md)), numerology and full provenance. See
+[HTML chart reports](html-report.md).
+
+`eshana studio` serves the same studio as a local app on `127.0.0.1`: a library of people in one JSON file, each
+one's studio with the engine embedded, one chart laid over another, and a JSON API for the engine and the notes.
 
 ## 4. Notebooks and apps
 

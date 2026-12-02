@@ -37,6 +37,22 @@ rows = [(e["max_utc"], e["kind"], e["type"]) for e in ChartEngine().eclipses("20
 days = ChartEngine().rise_set(28.6139, 77.209, "2027-01-01", "Asia/Kolkata", days=365, bodies=["sun"])["days"]
 ```
 
+**Which single gates would join the islands of a Human Design chart?**
+
+```python
+eng, ctx = ChartEngine(), Context.from_utc("2000-01-01T12:00:00Z")
+flow = next(a["value"] for a in eng.human_design(ctx)["derived_attributes"] if a["id"] == "human_design.flow")
+[(b["gate"], b["id"]) for b in flow["bridges"]]   # [(3, '3-60'), (6, '6-59'), (28, '28-38'), (52, '9-52'), (53, '42-53')]
+```
+
+**Which channels does the sky of a moment complete in that chart, and with which bodies?**
+
+```python
+sky = eng.human_design_overlay(ctx, transit_utc="2026-12-01T00:00:00Z")["derived_attributes"][0]["value"]
+{c["id"]: [b for t in c["transit_bodies"] for b in t["bodies"]] for c in sky["channels"] if c["category"] == "transit_completes"}
+# {'10-20': ['uranus'], '16-48': ['earth'], '19-49': ['north_node'], '20-34': ['uranus']}
+```
+
 **A thousand charts** (D1, D9 and the daśā) take about 0.75 s on an Apple M3 Ultra with the built-in ephemeris
 (measure your own machine with `make perf`); the
 [ways to use](ways-to-use.md) page has a CSV-to-HTML batch job.

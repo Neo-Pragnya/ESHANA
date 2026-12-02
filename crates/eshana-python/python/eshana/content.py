@@ -119,7 +119,7 @@ def body_atlas() -> Dict[str, Any]:
 
 def body_lookup(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     """Entries of the body notes whose name contains ``query`` (case-insensitive), names that start with it first.
-    Each result is the register row with readable keys and the pack's caution."""
+    Each result is the register row with readable keys, and the pack's attribution and caution."""
     atlas = body_atlas()
     q = query.strip().casefold()
     if not q:
@@ -128,7 +128,8 @@ def body_lookup(query: str, limit: int = 20) -> List[Dict[str, Any]]:
     hits.sort(key=lambda m: (not m["n"].casefold().startswith(q), m["n"].casefold()))
     keys = {"n": "name", "q": "situation", "c": "chakras", "m": "marmas", "ch": "channels", "p": "points", "h": "houses",
             "g": "grahas", "r": "nerve_regions"}
-    return [dict({keys[k]: v for k, v in m.items() if k in keys}, epistemic=atlas["epistemic"], caution=atlas["caution"])
+    return [dict({keys[k]: v for k, v in m.items() if k in keys}, epistemic=atlas["epistemic"], attribution=atlas["attribution"],
+                 caution=atlas["caution"])
             for m in hits[:max(0, limit)]]
 
 

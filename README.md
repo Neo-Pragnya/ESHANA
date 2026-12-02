@@ -153,8 +153,8 @@ chart.to_html("chart.html")                      # the studio, from Python
 ## 🪐 ESHANA Studio
 
 `eshana report` writes **one self-contained HTML file** that works as a multi-page app: no server, no network,
-prints cleanly. With `--live` it carries the engine itself, compiled to WebAssembly, so the compare workspace and the
-playground recompute offline with exactly the same rules as Python and the CLI.
+prints cleanly. With `--live` it carries the engine itself, compiled to WebAssembly, so the compare workspace, the
+playground and the Human Design overlays recompute offline with exactly the same rules as Python and the CLI.
 
 <table>
 <tr>
@@ -191,6 +191,9 @@ playground recompute offline with exactly the same rules as Python and the CLI.
 </details>
 
 **Also in the studio:**
+- 🧬 **Human Design in 3D**: the BodyGraph inside a standing figure, with its islands, bridges and motor routes, the
+  sky of a moment or a second chart laid over it, and attributed study notes beside a selection
+  ([guide](docs/guides/human-design-3d.md)).
 - 🖼️ **Download any chart as PNG or SVG**, exactly as shown: your layers, filters, rotation, theme and language. The PNG
   is print-sized with a caption, and the SVG opens in any editor.
 - 🌐 **Interface language** as a reader setting: English by default, Hindi included. Labels only, never values.
@@ -381,7 +384,7 @@ flowchart LR
         WASM["🕸️ eshana-wasm<br/>in the browser"]
     end
     subgraph engine["⚙️ eshana-engine"]
-        API["Engine::execute_json<br/>24 operations"]
+        API["Engine::execute_json<br/>31 operations"]
         RULES[("📜 rule packs<br/>YAML, versioned")]
         METH["📐 method registry<br/>13 families"]
     end
@@ -608,8 +611,8 @@ eshana --help                   # every command, grouped: charts, time and event
 ```
 
 Everything is a subcommand of `eshana`: `eshana chart …` for JSON, `eshana report …` for the HTML studio,
-`eshana new` for the guided form, `eshana mcp` for AI assistants (`python -m eshana` works too). The computing
-commands are the Rust CLI compiled into the wheel.
+`eshana new` for the guided form, `eshana studio` for the studio as a local app, `eshana mcp` for AI assistants
+(`python -m eshana` works too). The computing commands are the Rust CLI compiled into the wheel.
 Prebuilt wheels cover macOS on Apple silicon and Linux x86_64 and aarch64 (abi3, CPython 3.9 and later); other
 platforms build from the sdist, which needs a Rust toolchain. More in [ways to use ESHANA](docs/guides/ways-to-use.md).
 
@@ -695,7 +698,7 @@ defaults to `krishnamurti` and Placidus, as KP defines it.
 <summary><b>Does anything leave my machine?</b></summary>
 
 No. The engine has no network code, a chart writes nothing to disk unless you ask it to, the studio is an offline file,
-and `eshana new` listens on 127.0.0.1 only. Tests check that the studio file loads nothing from the network,
+and `eshana new` and `eshana studio` listen on 127.0.0.1 only. Tests check that the studio file loads nothing from the network,
 and release-gate scenarios check that a chart writes nothing to your project or home folder and that birth data is not
 echoed to the terminal.
 </details>

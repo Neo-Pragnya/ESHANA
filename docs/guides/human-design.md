@@ -14,7 +14,7 @@ eshana human-design --date 1992-05-28 --time 20:05 --tz Asia/Kolkata --lat 17.38
 1. **Personality** instant: the birth instant.
 2. **Design** instant: the moment the Sun's apparent longitude was exactly **88°** less than at birth, solved numerically.
    It is **not** "88 days earlier": for this birth it is 89.76 days (the Sun's apparent speed varies through the year). The result reports
-   `design_arc_deg_achieved` (88.0000000001) so the solve is auditable.
+   `design_arc_deg_achieved` (87.9999999998 for this birth) so the solve is auditable.
 3. **13 activations per side**: Sun, Earth, Moon, north node, south node, Mercury–Pluto, each mapped to
    `gate`, `line`, `color`, `tone`, `base` (since schema 0.3.1) and the owning `center`.
 4. **BodyGraph** (`human_design.bodygraph`): active gates, defined channels, defined and undefined centres, `type`,
@@ -23,6 +23,8 @@ eshana human-design --date 1992-05-28 --time 20:05 --tz Asia/Kolkata --lat 17.38
    the islands of definition, hanging gates, the single gates that would complete a channel and what each would
    change, how each motor reaches the Throat, and the circuit of every complete channel. See
    [Human Design in 3D](human-design-3d.md#the-structure-of-a-chart).
+
+Both attributes are in every result, `human_design.bodygraph` first, and `provenance.rulesets` names both packs.
 
 A second chart or the sky of an instant can be laid over a chart with `eshana human-design-overlay`; see
 [overlays](human-design-3d.md#overlays-the-sky-of-a-moment-or-a-second-chart).
@@ -55,6 +57,7 @@ bridges, motor routes and overlays: see [Human Design in 3D](human-design-3d.md)
   `--node mean` to change it.
 - **Zodiac**: tropical only; a sidereal request is `ESH-CONFIG`.
 - **Exact time required**: gate lines change within minutes. An unknown or approximate time is `ESH-TIME-UNCERTAIN`.
+  The same holds for both births of a connection chart and for the instant of a transit overlay.
 - **Boundaries**: a longitude within a few arc-minutes of a gate, line or colour edge can fall either side at the
   `analytic` provider's accuracy. Use `--provider spk` and treat a value near an edge as uncertain.
 

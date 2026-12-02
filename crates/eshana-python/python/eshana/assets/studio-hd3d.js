@@ -173,7 +173,7 @@ function hd3Points(time) {
   const st = HD3.stage, it = HD3.items, M = HD3.model, o = hd3S(), out = [], hx = GL3.hex, sel = HD3.sel, H = HD3.hit || {}; if (!M) return;
   const beat = .5 + .5 * Math.sin(time * 2.4);
   if (o.show.graph) {
-    for (const g of M.all) { const col = hd3GateColours(M, g)[0], p = hd3At(HD3.layout.gates[g].at), n = (M.bodiesAt[g] || []).length + (M.natal.has(g) ? 1 : 0); out.push([p[0], p[1], p[2], col[0], col[1], col[2], .5, .034 + .008 * Math.min(3, n)]); }
+    for (const g of M.all) { const col = hd3GateColours(M, g)[0], p = hd3At(HD3.layout.gates[g].at), n = (M.bodiesAt[g] || []).length + M.acts.personality.filter(a => a.gate === g).length + M.acts.design.filter(a => a.gate === g).length; out.push([p[0], p[1], p[2], col[0], col[1], col[2], .5, .034 + .008 * Math.min(3, n)]); }
     for (const c in M.centers) if (M.centers[c].state === 'defined') { const col = hx(HD3_COL.center[c]), p = hd3At(HD3.layout.centers[c].at); out.push([p[0], p[1], p[2] + .02, col[0], col[1], col[2], .16 + .08 * beat, .26]); }
     if (o.flow) for (const id in M.complete) { const ch = HD3.layout.channels[id], t = it.channels[id]; if (!t.visible || t.level < .5) continue;
       for (let k = 0; k < 2; k++) { let u = (time * Math.abs(t.flow || .3) * .8 + k / 2 + ch.a * .013) % 1; if (t.flow < 0 || (t.bi && k)) u = 1 - u; const q = hd3At(ch.path[Math.round(u * (ch.path.length - 1))]); out.push([q[0], q[1], q[2], 1, .96, .86, .75, .03]); } }

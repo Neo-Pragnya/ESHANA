@@ -28,6 +28,9 @@ const env = eshana.execute({
 - Every [operation](../reference/request.md) works with the built-in `analytic` provider (VSOP87, arc-second level).
   The `spk` provider needs a kernel file, which the module cannot open, so it answers `ESH-PROVIDER`.
 - The module has no imports: no network, no file system, no clock (give `utc` or a local date and zone).
+- Requests and envelopes are plain objects (`Request` and `Envelope` in `index.d.ts` type only `op`,
+  `schema_version` and `kind`), so the binding has no call of its own for each operation. `human_design_overlay` is
+  requested like any other `op`, and `human_design.flow` is read from `derived_attributes` like any other attribute.
 
 Build it from the repository with `make js`, which compiles the module, copies it into `bindings/js` and runs the
 parity test against the native CLI.

@@ -27,7 +27,8 @@ eshana chart western --date 1992-05-28 --time 20:05 --tz Asia/Kolkata \
 - **Ascendant and houses are omitted** when the window is wider than 30 minutes (the Ascendant moves more than 7° in
   that time) and a `warnings` entry with code `ESH-TIME-UNCERTAIN` says why. At ±5 minutes they are kept.
 - **Daśā is withheld** for any non-exact time: its dates depend on the Moon's exact longitude.
-- **Human Design is refused** (`ESH-TIME-UNCERTAIN`): gate lines move within minutes.
+- **Human Design is refused** (`ESH-TIME-UNCERTAIN`): gate lines move within minutes. So is an overlay when either
+  birth, or the transit instant, is not exact.
 
 ## Assumption
 

@@ -76,5 +76,25 @@ meaning).
 | `spk_path` | string | kernel for the `spk` provider: a path, or a catalogue name such as `de440` (see `eshana kernel list`) |
 | `assume_defaults` | bool | let the engine default a missing ayanāṃśa to Lahiri and **record** that; off by default |
 
+## Human Design overlay fields
+
+| Field | Type | Notes |
+|---|---|---|
+| `base` | chart request | the chart everything is laid over. An exact time; tropical only (a sidereal `config.zodiac` is `ESH-CONFIG`); `config.node_model` defaults to `true` and the default is recorded |
+| `other` | chart request | a second birth with an exact time, under its own `config`: a connection chart (`mode: connection`) |
+| `transit` | a `when` object | an exact instant, as `utc` or as `date`, `time` and a zone: a transit overlay (`mode: transit`). The sky is computed with `base`'s node model and provider |
+
+Give exactly one of `other` and `transit`: neither, or both, is `ESH-INPUT`. A birth without an exact time, or a
+transit without one, is `ESH-TIME-UNCERTAIN`. The result is described in the
+[envelope reference](envelope.md#human-design).
+
+```json
+{
+  "op": "human_design_overlay",
+  "base": { "when": { "utc": "2000-01-01T12:00:00Z" } },
+  "transit": { "utc": "2026-12-01T00:00:00Z" }
+}
+```
+
 From Python: `eshana.execute(request_dict)` returns the envelope dict (or raises `EshanaError`). From the shell:
 `eshana request req.json`.

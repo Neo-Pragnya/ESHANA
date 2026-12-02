@@ -27,7 +27,7 @@ const diff = (c: Any) => (c.changes as Any[]).filter((x) => x.kind === "position
 const interval = (uncertain.positions as Any[]).map((p) => ({ id: p.id, iv: p.longitude_interval_deg as number[], sign: p.sign.name }));
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const reports = [
-  ["example-birth-chart.html", "Chart studio", "Panchang Chakra with every point placed, drishti and transit layers, South/North Indian charts for D1–D60, daśā timelines, pañcāṅga, KP, Jaimini, yogas, aṣṭakavarga, Western, BodyGraph."],
+  ["example-birth-chart.html", "Chart studio", "Panchang Chakra with every point placed, drishti and transit layers, South/North Indian charts for D1–D60, daśā timelines, pañcāṅga, KP, Jaimini, yogas, aṣṭakavarga, Western, BodyGraph, Human Design in 3D."],
   ["example-compatibility.html", "Compatibility", "Two births: aṣṭakūṭa out of 36 with Manglik flags, glyph icons."],
   ["example-unknown-time.html", "Unknown birth time", "Date only: what stays fixed all day is shown; the Ascendant, houses and Human Design are listed as not computed."],
   ["example-western.html", "Western + numerology", "Tropical wheel with Placidus houses and aspect lines, light theme."],
@@ -88,6 +88,7 @@ const uncertainAttrs = (uncertain.derived_attributes as Any[]).filter((a) => /ra
       <li>Design instant: <code>{hd.positions.design.instant_utc}</code>, which is <b>{hd.calculation.design_offset_days.toFixed(2)} days</b> earlier, not 88.</li>
       <li>13 bodies on each side mapped onto the 64-gate wheel that starts at {hd.calculation.wheel_start_deg}° (2°00′ Aquarius).</li>
       <li>Channels from active gate pairs, then centres, type, authority, profile, definition.</li>
+      <li>The structure of the chart as a second attribute, <code>human_design.flow</code>: islands of definition, hanging gates, the single gates that would join two islands, and the route from each motor to the Throat.</li>
     </ol>
     <div class="table-wrap" data-reveal>
       <table class="dtable">

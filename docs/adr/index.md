@@ -1,6 +1,6 @@
 ---
 title: "Architecture decision records"
-description: "The twelve ADRs from the master plan, their current status and what each decided."
+description: "The architecture decision records, their current status and what each decided."
 ---
 
 # Architecture decision records

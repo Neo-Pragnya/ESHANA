@@ -113,5 +113,6 @@ def test_body_notes_are_consistent_and_cautioned():
 def test_body_lookup_finds_by_name_and_carries_the_caution():
     hits = C.body_lookup("vertigo")
     assert hits and hits[0]["name"] == "Vertigo" and hits[0]["chakras"] and hits[0]["caution"]
+    assert hits[0]["attribution"]["source"] and hits[0]["attribution"]["license"]
     assert C.body_lookup("") == [] and C.body_lookup("zzzz-no-such") == []
     assert len(C.body_lookup("a", limit=5)) == 5
