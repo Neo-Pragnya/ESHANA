@@ -48,7 +48,7 @@ The geometry is ESHANA's own. The studio derives strategy, signature and not-sel
 variables from the colour and tone of the Sun and nodes, using small labelled tables. **Detailed** and **Schematic**
 views remain.
 
-The **Human Design in 3D** page draws the same chart as a lit structure inside a standing figure, with its islands,
+The page's second view, **3D BodyGraph**, draws the same chart as a lit structure inside a standing figure, with its islands,
 bridges, motor routes and overlays: see [Human Design in 3D](human-design-3d.md).
 
 ## Settings that matter
@@ -69,7 +69,7 @@ Since 0.3.1 the studio also shows the system's conventional labels: strategy, si
 variable names, in small labelled tables. It shows no third-party readings or artwork and no incarnation-cross name
 table.
 
-Since 0.5.10 the 3D page shows the author's own study notes beside a selection, marked as a reading and kept apart
+Since 0.5.10 the 3D view shows the author's own study notes beside a selection, marked as a reading and kept apart
 from the engine's result. What may ship in those notes is set out in
 [ADR-015](../adr/015-study-notes-as-content-packs.md).
 Whether the arrangement or the nomenclature is protectable in a given jurisdiction is an open question tracked as

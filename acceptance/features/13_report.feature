@@ -106,8 +106,8 @@ Feature: Self-contained HTML chart reports
     And the output contains "usage: eshana studio"
     And the output contains "--library"
 
-  Scenario: The report carries the 3D Human Design page with its notes and overlays
-    When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --systems human_design --sections overview,human-design-3d -o hd3d.html"
+  Scenario: The Human Design page carries the 3D view with its notes and overlays
+    When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --systems human_design --sections overview,human-design -o hd3d.html"
     Then it succeeds
     And the file "hd3d.html" contains ""hd_overlays":{"transit""
     And the file "hd3d.html" contains "human_design.flow@0.1"

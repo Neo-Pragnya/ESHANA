@@ -191,7 +191,7 @@ playground and the Human Design overlays recompute offline with exactly the same
 </details>
 
 **Also in the studio:**
-- 🧬 **Human Design in 3D**: the BodyGraph inside a standing figure, with its islands, bridges and motor routes, the
+- 🧬 **Human Design in 3D** (the second view of the Human Design page): the BodyGraph inside a standing figure, with its islands, bridges and motor routes, the
   sky of a moment or a second chart laid over it, and attributed study notes beside a selection
   ([guide](docs/guides/human-design-3d.md)).
 - 🖼️ **Download any chart as PNG or SVG**, exactly as shown: your layers, filters, rotation, theme and language. The PNG

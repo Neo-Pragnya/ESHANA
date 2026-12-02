@@ -446,11 +446,9 @@ function hd3Legend() {
   put(el, rows);
 }
 
-/* ── the page ── */
-SIGIL['human-design-3d'] = '<path d="M12 2.5L15 7H9Z" class="ring"/><path d="M12 9L15.5 12.5L12 16L8.5 12.5Z" class="ring"/><rect x="9.5" y="17.5" width="5" height="4" class="ring"/><path d="M12 7V9M12 16V17.5" class="ray"/><ellipse cx="12" cy="12.5" rx="9.5" ry="3.4" class="ring" opacity=".55"/>';
-page('human-design-3d', () => 'Human Design in 3D', 'Traditions', (b) => {
-  if (!HD) return put(b, missing('Human Design in 3D', 'It needs an exact birth time.'));
-  const o = hd3S(), bg = (attrsOf(HD)['human_design.bodygraph'] || {}).value || {};
+/* ── the 3D view of the Human Design page: `head` is the page's heading, summary and view tabs ── */
+function hd3Render(b, head) {
+  const o = hd3S();
   const canvas = h('canvas', { class: 'hd3-canvas', tabindex: '0', 'aria-label': 'The BodyGraph in three dimensions: drag or use the arrow keys to turn, plus and minus to zoom' }), labels = h('canvas', { class: 'hd3-labels', 'aria-hidden': 'true' });
   const legend = h('div', { class: 'hd3-legend' }), panel = h('div', { class: 'hd3-panel' }), stageBox = h('div', { class: 'hd3-stage' }, canvas, labels, legend);
   const view = (theta, phi, dist, target) => () => { const c = HD3.stage.cam; c.theta = theta; c.phi = phi; if (dist) { c.dist = dist; c.target = target; } HD3.stage.touch(); };
@@ -463,14 +461,13 @@ page('human-design-3d', () => 'Human Design in 3D', 'Traditions', (b) => {
     h('span', { class: 'hd3-views' }, h('button', { class: 'btn', type: 'button', onclick: view(.0, .08) }, 'Front'), h('button', { class: 'btn', type: 'button', onclick: view(Math.PI / 2, .08) }, 'Side'), h('button', { class: 'btn', type: 'button', onclick: view(Math.PI, .08) }, 'Back'),
       h('button', { class: 'btn', type: 'button', onclick: view(.35, .1, 2.35, [0, 1.27, 0]) }, 'BodyGraph'), h('button', { class: 'btn', type: 'button', onclick: view(.35, .06, 4.1, [0, .9, 0]) }, 'Whole body'),
       h('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom in', onclick: () => HD3.stage.zoom(.8) }, '+'), h('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom out', onclick: () => HD3.stage.zoom(1.25) }, '−')));
-  put(b, pageHead('human_design', 'Human Design in 3D', 'The BodyGraph inside the body: definition, flow, bridges and what sits beside each centre.'),
-    h('div', { class: 'stats' }, ['type', 'authority', 'profile', 'definition'].map(k => stat(k, String(bg[k] || '—').replace(/_/g, ' ')))),
+  put(b, head, h('p', { class: 'note hd3-lead' }, 'The BodyGraph inside the body: definition, flow, bridges and what sits beside each centre.'),
     bar, h('div', { class: 'hd3-wrap' }, stageBox, panel),
     note('Drag (or the arrow keys) to turn, Shift-drag to move, pinch, Ctrl-scroll or + and − to zoom, click anything to select it. The pulse on a complete channel runs from the pressure centres toward the Throat: a convention of this drawing.'));
   HD3.canvas = canvas; HD3.labels = labels; HD3.legend = legend; HD3.panel = panel; HD3.focus = null; HD3.ghost = null;
   let st = null; HD3.failed = null;
   try { st = hd3Build(canvas); if (!st) HD3.failed = 'the browser gave no WebGL2 context'; } catch (e) { HD3.failed = String(e && e.message || e); }
-  const flat = why => put(stageBox, h('div', { class: 'hd3-nogl' }, h('p', {}, why + ' The flat chart shows the same BodyGraph.'), h('a', { class: 'btn', href: '#/human-design' }, 'Open the flat chart')));
+  const flat = why => put(stageBox, h('div', { class: 'hd3-nogl' }, h('p', {}, why + ' The flat chart shows the same BodyGraph.'), h('a', { class: 'btn', href: '#/human-design/chart' }, 'Open the flat chart')));
   if (!st) { HD3.stage = null; flat('This browser cannot draw the 3D view (WebGL2 is not available).'); HD3.model = hd3Model(); hd3Panel(); return; }
   st.onLost = () => { HD3.failed = 'the browser took the graphics context away'; st.dispose(); HD3.stage = null; flat('The browser stopped the 3D view (its graphics were restarted). Open this page again to redraw it.'); };
   if (!HD3.overlay && o.tab === 'overlay') o.tab = 'structure';
@@ -484,4 +481,6 @@ page('human-design-3d', () => 'Human Design in 3D', 'Traditions', (b) => {
     state: () => ({ sel: HD3.sel && { kind: HD3.sel.kind, id: HD3.sel.id }, overlay: HD3.overlay ? HD3.overlay.mode : null, complete: Object.keys(HD3.model.complete), active: [...HD3.model.all],
       centers: Object.fromEntries(Object.entries(HD3.model.centers).map(([k, v]) => [k, v.state])), lit: HD3.hit ? { chakras: [...HD3.hit.chakras], marmas: [...HD3.hit.marmas], points: HD3.hit.points.map(x => x.id), courses: [...HD3.hit.courses] } : null }) };
   onLeave(() => { st.dispose(); HD3.stage = null; HD3.items = null; untip(); });
-}, { blurb: 'the BodyGraph in the body: flow, bridges, overlays', section: 'human-design-3d' });
+}
+/* the address the 3D view had as a page of its own still opens it */
+page('human-design-3d', () => 'Human Design', 'Traditions', (b) => PAGES['human-design'].render(b, '3d'), { hidden: true, section: 'human-design' });

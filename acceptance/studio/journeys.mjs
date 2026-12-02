@@ -1858,18 +1858,19 @@ await journey("matching: who this chart matches across all 108 nakṣatra padas,
 
 await journey("Human Design in 3D: the BodyGraph is drawn in the body with the chart's own channels; a real click selects a gate and opens its notes", async () => {
   await viewport(1500, 1000); await send("Emulation.setFocusEmulationEnabled", { enabled: true });
-  await go("#/human-design-3d", 1800);
+  await go("#/human-design/3d", 1800);
   const ok = await evaluate(`!!window.eshanaHd3d && !!document.querySelector('.hd3-canvas')`);
-  expect(ok, "the 3D stage did not start: " + await evaluate(`String(HD3.failed) + ' · ' + (document.querySelector('#human-design-3d .body') || {}).textContent.slice(0, 120)`));
+  expect(ok, "the 3D stage did not start: " + await evaluate(`String(HD3.failed) + ' · ' + (document.querySelector('#human-design .body') || {}).textContent.slice(0, 120)`));
   const r = await evaluate(`(() => { const bg = (attrsOf(HD)['human_design.bodygraph'] || {}).value, st = eshanaHd3d.state();
     return { want: bg.channels.slice().sort(), got: st.complete.slice().sort(), defined: bg.defined_centers.slice().sort(), drawn: Object.keys(st.centers).filter(c => st.centers[c] === 'defined').sort(),
       gates: Object.keys(HD3.layout.gates).length, channels: Object.keys(HD3.layout.channels).length, centers: Object.keys(HD3.layout.centers).length, active: st.active.length, coverage: eshanaHd3d.coverage(),
-      nav: !!document.querySelector('nav.side a[href="#/human-design-3d"]'), stats: document.querySelectorAll('#human-design-3d .stat').length }; })()`);
+      nav: document.querySelectorAll('nav.side a[href^="#/human-design"]').length === 1, views: [...document.querySelectorAll('#human-design .hd-views .tab')].map(t => t.textContent + ':' + t.getAttribute('aria-selected')).join(' '), stats: document.querySelectorAll('#human-design .stat').length }; })()`);
   expect(r.gates === 64 && r.channels === 36 && r.centers === 9, `the layout has ${r.centers} centres, ${r.gates} gates, ${r.channels} channels`);
   expect(JSON.stringify(r.want) === JSON.stringify(r.got), `complete channels drawn ${r.got} differ from the engine's ${r.want}`);
   expect(JSON.stringify(r.defined) === JSON.stringify(r.drawn), `defined centres drawn ${r.drawn} differ from the engine's ${r.defined}`);
   expect(r.coverage > .03, `only ${(r.coverage * 100).toFixed(1)}% of the stage is drawn`);
-  expect(r.nav && r.stats === 4, "the page is not in the navigation or has no summary");
+  expect(r.nav && r.stats === 4, "Human Design is not one entry in the navigation, or the page has no summary");
+  expect(r.views === 'Chart:false 3D BodyGraph:true', "the page does not offer its two views, Chart and 3D BodyGraph: " + r.views);
   // a real click on an active gate selects it and shows the chart's activation and the notes
   await evaluate(`document.querySelector('.hd3-stage').scrollIntoView({ block: 'center' }), 1`); await sleep(400);
   const gate = await evaluate(`eshanaHd3d.state().active[0]`), [x, y] = await evaluate(`eshanaHd3d.where(${gate})`);
@@ -1887,11 +1888,23 @@ await journey("Human Design in 3D: the BodyGraph is drawn in the body with the c
   const st = await evaluate(`({ text: document.querySelector('.hd3-pane').textContent, chips: document.querySelectorAll('.hd3-pane .hd3-chip').length })`);
   expect(/Islands of definition/.test(st.text) && /Motors and the Throat/.test(st.text) && /Circuits/.test(st.text) && st.chips >= 3, "the structure tab is incomplete");
   await shot("hd3d-structure");
+  // the two views are one page: Chart shows the flat chart and releases the stage, 3D BodyGraph draws it again; the
+  // address the 3D view had as a page of its own still opens it
+  await evaluate(`[...document.querySelectorAll('#human-design .hd-views .tab')].find(t => t.textContent === 'Chart').click(), 1`); await sleep(700);
+  const flat = await evaluate(`({ hash: location.hash, svg: !!document.querySelector('#human-design svg.hdgraph'), stage: HD3.stage === null, canvas: document.querySelectorAll('.hd3-canvas').length })`);
+  expect(flat.hash === '#/human-design/chart' && flat.svg && flat.stage && flat.canvas === 0, "the Chart view does not replace the 3D view: " + JSON.stringify(flat));
+  await evaluate(`[...document.querySelectorAll('#human-design .hd-views .tab')].find(t => t.textContent === '3D BodyGraph').click(), 1`); await sleep(1200);
+  expect(await evaluate(`location.hash === '#/human-design/3d' && !!HD3.stage && document.querySelectorAll('.hd3-canvas').length === 1`), "the 3D BodyGraph view did not come back");
+  await evaluate(`(S.hdView = 'chart', save(), 1)`); // leave the reader's choice as it was
+  await go("#/human-design-3d", 1200);
+  expect(await evaluate(`!!HD3.stage && !document.querySelector('#human-design[hidden]') && !document.getElementById('human-design-3d')`), "the old address of the 3D view no longer opens it");
+  await go("#/human-design", 800);
+  expect(await evaluate(`!!document.querySelector('#human-design svg.hdgraph') && HD3.stage === null`), "Human Design does not open on the chart by default");
   return `${r.got.length} complete channels, ${r.drawn.length} defined centres, ${r.active} active gates; ${(r.coverage * 100).toFixed(0)}% of the stage drawn; gate ${gate} picked by click`;
 });
 
 await journey("Human Design in 3D: the sky of a moment and a second chart are laid over by the engine, and every shared channel is classified", async () => {
-  await go("#/human-design-3d", 1500);
+  await go("#/human-design/3d", 1500);
   await evaluate(`[...document.querySelectorAll('.hd3-panel .tab')].find(t => t.textContent === 'Overlay').click(), 1`); await sleep(200);
   await evaluate(`[...document.querySelectorAll('.hd3-pane .tab')].find(t => /sky/.test(t.textContent)).click(), 1`); await sleep(500);
   const t = await evaluate(`(() => { const v = HD3.overlay.derived_attributes[0].value; return { mode: eshanaHd3d.state().overlay, at: HD3.overlay.positions.transit.instant_utc, n: v.channels.length, sum: Object.values(v.categories).reduce((a, b) => a + b, 0),
@@ -1932,7 +1945,7 @@ await journey("Human Design in 3D: the sky of a moment and a second chart are la
 });
 
 await journey("Human Design in 3D: the body notes light an entry's chakras, marma sites and point on the figure, with the caution beside them", async () => {
-  await go("#/human-design-3d", 1500);
+  await go("#/human-design/3d", 1500);
   await evaluate(`[...document.querySelectorAll('.hd3-panel .tab')].find(t => t.textContent === 'Body').click(), 1`); await sleep(200);
   const toggles = await evaluate(`document.querySelectorAll('.hd3-pane .hd3-toggle input').length`);
   expect(toggles === 8, `${toggles} layer switches, expected 8`);
@@ -1954,7 +1967,7 @@ await journey("Human Design in 3D stays light: one loop at 30 fps or less, a cap
   try {
     await send("Emulation.setDeviceMetricsOverride", { width: 2400, height: 1500, deviceScaleFactor: 2, mobile: false });
     await send("Emulation.setFocusEmulationEnabled", { enabled: true });
-    await go("#/human-design-3d", 1800);
+    await go("#/human-design/3d", 1800);
     await evaluate(`document.querySelector('.hd3-stage').scrollIntoView({ block: 'center' }), 1`);
     const wiggle = async (ms) => { const t0 = Date.now(); let k = 0; while (Date.now() - t0 < ms) { await mouse(700 + (k++ % 40) * 6, 500); await sleep(80); } };
     await wiggle(500);
@@ -1964,7 +1977,7 @@ await journey("Human Design in 3D stays light: one loop at 30 fps or less, a cap
     expect(fps <= 34, `the stage draws ${fps.toFixed(0)} frames a second (the cap is 30)`);
     const size = await evaluate(`eshanaHd3d.size()`), pixels = size[2] * size[3], cap = await evaluate(`eshanaHd3d.maxPixels`);
     expect(pixels <= cap * 1.02, `the canvas holds ${(pixels / 1e6).toFixed(2)} million pixels at ${size[0].toFixed(0)}×${size[1].toFixed(0)} CSS pixels and 2x density (the cap is ${(cap / 1e6).toFixed(1)} million)`);
-    const blurred = await evaluate(`[...document.querySelectorAll('#human-design-3d *')].filter(e => getComputedStyle(e).backdropFilter !== 'none').length`);
+    const blurred = await evaluate(`[...document.querySelectorAll('#human-design *')].filter(e => getComputedStyle(e).backdropFilter !== 'none').length`);
     expect(blurred === 0, `${blurred} elements with backdrop-filter on the 3D page`);
     // with flow off nothing moves, so no frames are drawn while the pointer rests
     await evaluate(`(S.hd3.flow = false, hd3Apply(), 1)`); await sleep(600);
@@ -1978,7 +1991,7 @@ await journey("Human Design in 3D stays light: one loop at 30 fps or less, a cap
     const later = await evaluate(`window.__hd3.frames()`);
     expect(!after.running && after.stage && later === after.f, "the 3D stage keeps drawing after the page is left: " + JSON.stringify({ after, later }));
     // coming back builds one stage, not two
-    await go("#/human-design-3d", 1500); await go("#/human-design-3d", 600);
+    await go("#/human-design/3d", 1500); await go("#/human-design/3d", 600);
     expect(await evaluate(`document.querySelectorAll('.hd3-canvas').length === 1 && eshanaHd3d.frames() > 0`), "returning to the page did not rebuild one stage");
     return `${fps.toFixed(0)} fps; ${(pixels / 1e6).toFixed(2)} M pixels on a 2400×1500 2x screen; still when flow is off; stopped on leaving`;
   } finally { await viewport(1280, 900); }

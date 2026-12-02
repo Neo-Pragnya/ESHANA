@@ -14,7 +14,7 @@ copied descriptive text, artwork or third-party tables. Until now the Human Desi
 conventional labels and no reading at all.
 
 The owner has written two sets of study notes: a Human Design atlas (an essay for each gate, channel and centre) and
-a body atlas (chakra guides, marma sites, channels and a register of experiences). The 3D Human Design page is far
+a body atlas (chakra guides, marma sites, channels and a register of experiences). The 3D view of the Human Design page is far
 more useful with those notes beside what it shows. The engine's doctrine (Compute → Derive → Interpret) already has
 a place for such text: content packs keyed by factor ids, kept outside the engine
 ([content](../guides/human-design-3d.md#the-notes-from-python)).
@@ -45,7 +45,7 @@ The notes ship as two generated, attributed packs in the Python package: `human_
 
 - ADR-011's rule stands as written: nothing copied ships. This ADR says what the author's own notes may add.
 - The engine's Human Design assumption (structure only; no text or diagrams in the result) stays true and unchanged.
-- The wheel grows by about 650 KB of JSON. A studio file carries the packs only when it has the 3D page.
+- The wheel grows by about 650 KB of JSON. A studio file carries the packs only when it has the Human Design page.
 - The packs are generated from notes kept outside the repository. `--check` on each script passes when that folder
   is absent, so CI does not need it; a change to the notes is a deliberate rebuild and a reviewed diff.
 - Tests hold the rules: no pack string contains a link or markup, every Human Design entry agrees with the engine's

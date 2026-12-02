@@ -13,9 +13,9 @@ async function people() {
   if (!list.length) { box.innerHTML = '<p class="hint">Nobody yet. Add a birth below.</p>'; return; }
   box.innerHTML = list.map(p => { const f = p.fields, u = base + '/chart/' + encodeURIComponent(p.name), others = list.filter(o => o.name !== p.name);
     return `<div class="card person" data-name="${esc(p.name)}"><b>${esc(p.name)}</b><span class="meta">${esc(f.date)} ${esc(f.time || '(time unknown)')} · ${esc(f.timezone || (f.utc_offset_minutes != null ? 'UTC' + (f.utc_offset_minutes >= 0 ? '+' : '') + f.utc_offset_minutes + ' min' : ''))}${f.place_label ? ' · ' + esc(f.place_label) : ''} · revision ${p.revision}</span>
-      <a class="btn primary" href="${u}">Open studio</a><a class="btn" href="${u}#/human-design-3d">Human Design in 3D</a>
+      <a class="btn primary" href="${u}">Open studio</a><a class="btn" href="${u}#/human-design/3d">Human Design in 3D</a>
       ${comparing() && others.length ? `<select class="with" aria-label="Compare ${esc(p.name)} with" onchange="if (this.value) location.href = '${u}?partner=' + encodeURIComponent(this.value) + '#/matching'"><option value="">Compare with…</option>${others.map(o => `<option>${esc(o.name)}</option>`).join('')}</select>` : ''}</div>`; }).join('');
-  $('#compare-hint').hidden = !comparing(); $('#compare-hint').textContent = list.length < 2 ? 'Add a second person to compare two charts.' : 'Choose who to compare with on a person’s row. The studio opens on Matching; the connection chart is under Human Design in 3D, Overlay.';
+  $('#compare-hint').hidden = !comparing(); $('#compare-hint').textContent = list.length < 2 ? 'Add a second person to compare two charts.' : 'Choose who to compare with on a person’s row. The studio opens on Matching; the connection chart is under Human Design, 3D BodyGraph, Overlay.';
 }
 $('#add').addEventListener('submit', async (e) => {
   e.preventDefault(); const d = Object.fromEntries(new FormData(e.target).entries()); for (const k in d) if (d[k] === '') delete d[k];

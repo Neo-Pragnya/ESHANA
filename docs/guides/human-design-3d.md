@@ -5,17 +5,21 @@ description: "The BodyGraph inside a standing figure: definition, flow, bridges,
 
 # Human Design in 3D
 
-The flat BodyGraph shows which gates are on. This page shows what that makes: which centres hold together as one
+The studio's **Human Design** page has two views, chosen by the tabs under its summary: **Chart** (the flat chart)
+and **3D BodyGraph**. The flat BodyGraph shows which gates are on. The 3D view shows what that makes: which centres hold together as one
 island, how a motor reaches the Throat, which single gate would join two islands, and what the sky or another person
 adds. It draws the BodyGraph as a lit structure inside a standing figure, and can show what other maps place in the
 same body.
 
 ```bash
 eshana report --date 1992-05-28 --time 20:05 --tz Asia/Kolkata --lat 17.385 --lon 78.487 --live -o chart.html
-# open chart.html and choose "Human Design in 3D", or go straight to chart.html#/human-design-3d
+# open chart.html, choose Human Design, then the 3D BodyGraph tab; or go straight to chart.html#/human-design/3d
 ```
 
-Every fact on the page comes from the engine: `human_design.bodygraph`, `human_design.flow` and, for overlays,
+The page opens on Chart unless you chose 3D BodyGraph last time; `#/human-design/3d` and `#/human-design/chart` open
+a view directly.
+
+Every fact in the 3D view comes from the engine: `human_design.bodygraph`, `human_design.flow` and, for overlays,
 `human_design.overlay`. The words beside a selection come from study notes that travel with the file and are marked
 **Reading · study notes**. The geometry and the colours are ESHANA's own.
 
@@ -197,7 +201,7 @@ eshana studio --library ~/people.json --no-browser
 |---|---|
 | Home page | lists the people in the library and takes a new birth (a place finder fills coordinates and zone) |
 | A person's studio | every studio page, with the engine embedded, so any date can be computed |
-| Compare two people | off by default. Tick **Compare two people (matching and synastry)** and each row offers **Compare with…**: the first person's studio opens on Matching with the second as the partner, and the connection chart is on the 3D page under **Overlay**. Without the tick, the 3D page offers no second chart either |
+| Compare two people | off by default. Tick **Compare two people (matching and synastry)** and each row offers **Compare with…**: the first person's studio opens on Matching with the second as the partner, and the connection chart is on the 3D view under **Overlay**. Without the tick, the 3D view offers no second chart either |
 | JSON API | the engine and the notes, for a script or notebook on the same machine |
 
 | Option | Default | Meaning |
@@ -259,7 +263,7 @@ in this order and inlined into the file like the rest of the studio:
 |---|---|
 | `studio-gl.js` (`GL3`) | a small WebGL2 scene kit: lit meshes (solid, see-through, glass), tubes that carry a pulse, glowing points, thin lines, an orbit camera, and the one drawing loop with its limits (30 frames a second, the pixel cap, the idle pause, `dispose`) |
 | `studio-body3d.js` (`BODY3`) | the standing figure as a distance function, and what is placed in it: chakras, nāḍīs, spine, organs, marma sites, channel courses, points and portals; `bodygraph()` gives the flat chart's geometry (`studio-charts.js`) height and depth |
-| `studio-hd3d.js` | the page: the model read from the envelopes (`hd3Model`), the scene (`hd3Build`, `hd3Apply`), picking, the four tabs, and overlays through the embedded engine |
+| `studio-hd3d.js` | the 3D view (`hd3Render`, called by the Human Design page in `studio-pages.js` when its 3D BodyGraph tab is chosen): the model read from the envelopes (`hd3Model`), the scene (`hd3Build`, `hd3Apply`), picking, the four tabs, and overlays through the embedded engine |
 
 No library is loaded and nothing is fetched. Centre states, islands, routes, bridges and overlay categories are
 read from `human_design.bodygraph`, `human_design.flow` and `human_design.overlay`. The circuit table in
@@ -268,7 +272,7 @@ an activation (see above), and each centre's state in a file made by an older en
 `human_design.flow`.
 
 `render_html` embeds the notes (`hd_atlas`, `body_atlas`) and the overlays computed in advance (`hd_overlays`)
-only when the file has a Human Design chart and the `human-design-3d` section. `birth_report` computes those
+only when the file has a Human Design chart and the `human-design` section. `birth_report` computes those
 overlays: the sky of the reference instant, and the partner's chart when one is given.
 
 For tests the page sets `window.eshanaHd3d` while it is open:

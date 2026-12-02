@@ -454,7 +454,6 @@ SECTION_TITLES = {
     "progressions": "Progressions",
     "western": "Western chart (tropical)",
     "human-design": "Human Design",
-    "human-design-3d": "Human Design in 3D",
     "numerology": "Numerology",
     "matching": "Matching: who this chart matches",
     "data": "Provenance and data",
@@ -547,7 +546,7 @@ def render_html(envelopes: Dict[str, Dict[str, Any]], title: str = "ESHANA chart
     ``envelopes`` maps labels to envelopes; their kinds are recognised from the envelopes themselves. ``transits`` and
     ``progressions`` are ``ephemeris`` envelopes. ``sections`` limits the app to pages named in :data:`SECTIONS`;
     ``defaults`` presets viewer settings (icons, chart style, chakra centre, layers). ``hd_overlays`` holds
-    ``human_design_overlay`` envelopes for the 3D Human Design page (``transit``, ``connection``). Everything renders in
+    ``human_design_overlay`` envelopes for the 3D view of the Human Design page (``transit``, ``connection``). Everything renders in
     the browser from the embedded data; nothing is fetched.
     """
     want = list(sections or SECTIONS)
@@ -574,8 +573,8 @@ def render_html(envelopes: Dict[str, Dict[str, Any]], title: str = "ESHANA chart
         "defaults": defaults or {}, "pages": want, "generator": "eshana.report", "locale": _locale(locale),
         "locales": {c: _locale(c) for c in LOCALES},
     }
-    if "human_design" in by_kind and "human-design-3d" in want:
-        # the 3D page reads the notes beside what it shows; they travel with the file, like the reading notes
+    if "human_design" in by_kind and "human-design" in want:
+        # the Human Design page's 3D view reads the notes beside what it shows; they travel with the file, like the reading notes
         data["hd_atlas"], data["body_atlas"], data["hd_overlays"] = _pack("human_design_atlas"), _pack("body_atlas"), hd_overlays or {}
     first = next(iter(by_kind.values()), {})
     version = (first.get("provenance") or {}).get("engine_version", "")
@@ -832,7 +831,7 @@ def birth_report(ctx: Any, *, name: Optional[str] = None, gender: Optional[str] 
             revolutions = _revolutions(eng, birth_utc[:19] + "Z", ayan, max(progression_years, 1))
     hd_overlays: Dict[str, Any] = {}
     if "human_design" in envs:
-        # what the 3D page can lay over the chart without the live engine: the sky of the reference instant, the partner
+        # what the 3D view can lay over the chart without the live engine: the sky of the reference instant, the partner
         from . import EshanaError
         for label, extra in (("transit", {"transit_utc": ref}), ("connection", {"other": kw.get("partner")})):
             if label == "connection" and kw.get("partner") is None:

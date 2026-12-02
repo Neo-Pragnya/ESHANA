@@ -888,4 +888,5 @@ background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,transparent) cal
 .hd3-search{width:100%}.hd3-hits{max-height:150px;overflow:auto}.hd3-caution{border-left:3px solid var(--bad);padding-left:10px}
 .hd3-pane details{margin:8px 0}.hd3-pane summary{cursor:pointer;color:var(--muted);font-size:13px}
 @media (max-width:980px){.hd3-wrap{grid-template-columns:1fr}.hd3-stage{height:70vh}.hd3-panel{max-height:none}.hd3-views{margin-left:0}}
+.hd-views .tabs{margin:0 0 12px}.hd-views .tab{font-weight:600}.hd3-lead{margin:0 0 10px}
 @media print{.hd3-bar-top{display:none}}

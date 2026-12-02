@@ -219,7 +219,8 @@ def test_gender_picks_the_kua_and_is_validated():
 
 def test_three_d_human_design_page_carries_its_facts_and_notes(page):
     d = data_of(page)
-    assert 'id="human-design-3d"' in page
+    assert 'id="human-design"' in page and 'id="human-design-3d"' not in page  # one page, two views
+    assert "human-design-3d" not in R.SECTIONS and "3D BodyGraph" in page
     flow = next(a for a in d["envelopes"]["human_design"]["derived_attributes"] if a["id"] == "human_design.flow")
     assert flow["value"]["centers"] and flow["rule_version"].startswith("human_design.flow@")
     assert len(d["hd_atlas"]["entries"]) == 109 and d["body_atlas"]["caution"]
@@ -232,7 +233,7 @@ def test_three_d_human_design_page_carries_its_facts_and_notes(page):
     assert "three.module" not in page and "cdn" not in page.lower().split("eshana-data")[0]
 
 
-def test_notes_are_left_out_when_the_three_d_page_is():
-    page = R.birth_report(CTX, reference_utc=REF, sections=["overview", "human-design"], transit_days=0, progression_years=0)
+def test_notes_are_left_out_when_the_human_design_page_is():
+    page = R.birth_report(CTX, reference_utc=REF, sections=["overview", "western"], transit_days=0, progression_years=0)
     d = data_of(page)
     assert "hd_atlas" not in d and "body_atlas" not in d

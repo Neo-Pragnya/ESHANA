@@ -7,7 +7,7 @@ same notes can be used from a page, a notebook or a script on this machine.
 
 What runs where:
 
-- **Front end.** The studio itself (every page of ``eshana report``, with the 3D Human Design page) and a home page
+- **Front end.** The studio itself (every page of ``eshana report``, with the 3D view of the Human Design page) and a home page
   that lists the people in the library and takes a new birth. Comparing two people is not offered by default: the
   home page has a checkbox, *Compare two people (matching and synastry)*, and only when it is ticked does each row
   offer *Compare with…*, which opens the first person's studio with the second as the partner.

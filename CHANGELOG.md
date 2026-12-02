@@ -8,7 +8,8 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 ## [0.5.10] - 2026-12-01
 
 ### Added
-- **Human Design in 3D.** A new studio page draws the BodyGraph inside a standing figure: defined centres as coloured
+- **Human Design in 3D.** The studio's Human Design page has two views, **Chart** and **3D BodyGraph**. The 3D view
+  draws the BodyGraph inside a standing figure: defined centres as coloured
   solids, undefined and open centres as glass and outline, complete channels with a moving pulse, hanging gates as
   half channels. Colour by centre, by Personality and Design, by circuit or by island. Click a gate, channel or centre
   for what the chart puts there. The renderer is ESHANA's own WebGL2 code: no library is added and nothing is fetched.
@@ -21,14 +22,14 @@ result envelope is versioned separately (see `docs/concepts/provenance.md`).
 - **Overlays: `human_design_overlay`** (`eshana human-design-overlay`, `ChartEngine.human_design_overlay`, an MCP tool).
   A second birth gives a connection chart: every shared channel is electromagnetic, a compromise, a dominance or a
   companionship. An instant gives a transit overlay: which channels the sky completes, with the transiting bodies, and
-  whether two natal islands are joined. The 3D page shows both, and recomputes for any moment or person in a file
+  whether two natal islands are joined. The 3D view shows both, and recomputes for any moment or person in a file
   made with `--live`.
 - **Study notes beside the chart.** Two attributed packs ship with the package: Human Design notes for all 64 gates
   (a scene and six line questions each), 36 channels and nine centres (`content.from_human_design_atlas()`), and body
   notes with seven chakra guides, the 107 marma sites, fourteen channels and a register of 1,335 experiences
   (`content.body_atlas()`, `content.body_lookup()`). They are interpretation, kept beside the engine's results with
   their attribution; the engine still returns no text.
-- **The body beside the BodyGraph.** The 3D page can show the eight practice chakras, the three nāḍīs, the spine by
+- **The body beside the BodyGraph.** The 3D view can show the eight practice chakras, the three nāḍīs, the spine by
   region, the organs, the marma sites and the fourteen channels. Selecting a centre lights what the notes place beside
   it. Searching the body notes lights an entry's chakras, marma sites, channel and point, always with the caution that
   a correspondence is not a diagnosis.
