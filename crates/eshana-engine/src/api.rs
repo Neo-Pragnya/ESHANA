@@ -3,7 +3,7 @@
 //! cross-language parity a property of the design rather than something to re-test per language.
 
 use crate::astro::{self, RASHIS, SIGNS};
-use crate::{graph, hd, numerology, numerology_ext, vedic};
+use crate::{graph, hd, hd_flow, numerology, numerology_ext, vedic};
 use eshana_core::{
     angular_diff, dms_in_sign, norm360, Ayanamsha, Body, CalculationConfig, DerivedAttribute, Epistemic,
     EshanaError, HouseSystem, NodeModel, Provenance, Result, ZodiacSystem, FRAME_APPARENT_ECLIPTIC_OF_DATE,
@@ -136,10 +136,11 @@ pub struct ChartRequest {
 }
 
 /// Every operation (`op`) a request may name. A unit test keeps this list and the [`Request`] enum in step.
-pub const OPERATIONS: [&str; 30] = [
+pub const OPERATIONS: [&str; 31] = [
     "positions",
     "chart",
     "human_design",
+    "human_design_overlay",
     "numerology",
     "compare",
     "graph",
@@ -375,6 +376,18 @@ pub enum Request {
     Chart(ChartRequest),
     /// Human Design calculation.
     HumanDesign(ChartRequest),
+    /// A Human Design chart with a second chart (`other`: a connection) or the sky of an instant (`transit`) laid
+    /// over it: the channels the two complete together, and what that defines.
+    HumanDesignOverlay {
+        /// The chart everything is laid over (an exact birth time).
+        base: ChartRequest,
+        /// A second birth, for a connection chart.
+        #[serde(default)]
+        other: Option<ChartRequest>,
+        /// An instant, for a transit overlay.
+        #[serde(default)]
+        transit: Option<When>,
+    },
     /// Name and date numerology.
     Numerology(NumerologyRequest),
     /// The same input under two configurations.
@@ -781,6 +794,51 @@ fn attr(id: &str, tradition: &str, rule: &str, e: Epistemic, value: Value, from:
     .expect("serialisable")
 }
 
+/// The thirteen Human Design activations at an instant (Sun, Earth, Moon, the nodes, Mercury to Pluto), with the
+/// Sun's line and the set of gates.
+fn hd_activations(
+    provider: &dyn EphemerisProvider,
+    inst: &Instant,
+    node: Body,
+) -> Result<(Vec<Value>, u8, BTreeSet<u8>)> {
+    let order: [(&str, Option<Body>); 13] = [
+        ("sun", Some(Body::Sun)),
+        ("earth", None),
+        ("moon", Some(Body::Moon)),
+        ("north_node", Some(node)),
+        ("south_node", None),
+        ("mercury", Some(Body::Mercury)),
+        ("venus", Some(Body::Venus)),
+        ("mars", Some(Body::Mars)),
+        ("jupiter", Some(Body::Jupiter)),
+        ("saturn", Some(Body::Saturn)),
+        ("uranus", Some(Body::Uranus)),
+        ("neptune", Some(Body::Neptune)),
+        ("pluto", Some(Body::Pluto)),
+    ];
+    let (mut acts, mut gates) = (vec![], BTreeSet::new());
+    let (mut sun_lon, mut node_lon, mut sun_line) = (0.0, 0.0, 0);
+    for (name, body) in order {
+        let lon = match (name, body) {
+            (_, Some(b)) => provider.apparent(inst.jd_tt, b)?.0,
+            ("earth", None) => norm360(sun_lon + 180.0),
+            _ => norm360(node_lon + 180.0),
+        };
+        let a = hd::activation_at(lon);
+        if name == "sun" {
+            sun_lon = lon;
+            sun_line = a.line;
+        }
+        if name == "north_node" {
+            node_lon = lon;
+        }
+        gates.insert(a.gate);
+        acts.push(json!({"body": name, "longitude_deg": lon, "gate": a.gate, "line": a.line, "color": a.color, "tone": a.tone, "base": a.base,
+                         "center": hd::center_of(a.gate), "epistemic": Epistemic::TraditionRule}));
+    }
+    Ok((acts, sun_line, gates))
+}
+
 impl Engine {
     /// New engine with an empty provider cache.
     #[must_use]
@@ -833,6 +891,9 @@ impl Engine {
                 self.chart(r, Some(s), "computed_chart")
             }
             Request::HumanDesign(r) => self.human_design(r),
+            Request::HumanDesignOverlay { base, other, transit } => {
+                self.human_design_overlay(base, other.as_ref(), transit.as_ref())
+            }
             Request::Numerology(r) => numerology_run(r),
             Request::Compare { base, a, b } => self.compare(base, a, b),
             Request::Graph { chart, format } => {
@@ -1001,9 +1062,10 @@ impl Engine {
             "vedic_features": FEATURES,
             "dasha_systems": ["vimshottari", "yogini"],
             "numerology_schools": ["pythagorean", "chaldean"],
-            "rulesets": [vedic::RULESET, WESTERN_RULESET, hd::RULESET,
+            "rulesets": [vedic::RULESET, WESTERN_RULESET, hd::RULESET, hd_flow::RULESET,
                          numerology::School::Pythagorean.ruleset(), numerology::School::Chaldean.ruleset()],
             "operations": OPERATIONS,
+            "human_design_structure": hd_flow::structure(),
             "method_families": crate::methods::registry().iter().map(|(f, _)| *f).collect::<Vec<_>>(),
             "error_codes": eshana_core::EshanaError::catalog().iter()
                 .map(|(c, m)| json!({"code": c, "meaning": m})).collect::<Vec<_>>(),
@@ -3176,8 +3238,12 @@ impl Engine {
         )
     }
 
-    fn human_design(&self, r: &ChartRequest) -> Result<Value> {
-        let mut assumptions: Vec<String> = vec![];
+    /// Settings and provider for a Human Design request: tropical only, the true node unless one is named.
+    fn hd_setup(
+        &self,
+        r: &ChartRequest,
+        assumptions: &mut Vec<String>,
+    ) -> Result<(CalculationConfig, Arc<dyn EphemerisProvider>)> {
         let mut c = r.config.clone();
         if c.zodiac.as_deref().is_some_and(|z| z != "tropical") {
             return Err(EshanaError::Config(
@@ -3191,8 +3257,14 @@ impl Engine {
                 "node_model not given; the true node is used for Human Design (the usual convention)".into(),
             );
         }
-        let cfg = build_config(&c, None, r.assume_defaults, &mut assumptions)?;
+        let cfg = build_config(&c, None, r.assume_defaults, assumptions)?;
         let provider = self.provider(&cfg.provider, r.spk_path.as_deref())?;
+        Ok((cfg, provider))
+    }
+
+    fn human_design(&self, r: &ChartRequest) -> Result<Value> {
+        let mut assumptions: Vec<String> = vec![];
+        let (cfg, provider) = self.hd_setup(r, &mut assumptions)?;
         let mo = resolve_when(&r.when)?;
         if mo.quality != "exact" {
             return Err(EshanaError::TimeUncertain(
@@ -3203,49 +3275,16 @@ impl Engine {
         let birth = mo.center;
         let sun = |i: &Instant| -> Result<f64> { Ok(provider.apparent(i.jd_tt, Body::Sun)?.0) };
         let design = hd::design_instant(&birth, &sun)?;
-        let order: Vec<(&str, Option<Body>)> = vec![
-            ("sun", Some(Body::Sun)),
-            ("earth", None),
-            ("moon", Some(Body::Moon)),
-            ("north_node", Some(cfg.node_model.body())),
-            ("south_node", None),
-            ("mercury", Some(Body::Mercury)),
-            ("venus", Some(Body::Venus)),
-            ("mars", Some(Body::Mars)),
-            ("jupiter", Some(Body::Jupiter)),
-            ("saturn", Some(Body::Saturn)),
-            ("uranus", Some(Body::Uranus)),
-            ("neptune", Some(Body::Neptune)),
-            ("pluto", Some(Body::Pluto)),
-        ];
         let mut gates: BTreeSet<u8> = BTreeSet::new();
+        let mut layers: BTreeMap<&str, BTreeSet<u8>> = BTreeMap::new();
         let mut sides = Map::new();
         let mut sun_lines = BTreeMap::new();
         for (label, inst) in [("personality", &birth), ("design", &design)] {
-            let mut acts = vec![];
-            let mut sun_lon = 0.0;
-            let mut node_lon = 0.0;
-            for (name, body) in &order {
-                let lon = match (name, body) {
-                    (_, Some(b)) => provider.apparent(inst.jd_tt, *b)?.0,
-                    (&"earth", None) => norm360(sun_lon + 180.0),
-                    (&"south_node", None) => norm360(node_lon + 180.0),
-                    _ => unreachable!(),
-                };
-                if *name == "sun" {
-                    sun_lon = lon;
-                }
-                if *name == "north_node" {
-                    node_lon = lon;
-                }
-                let a = hd::activation_at(lon);
-                gates.insert(a.gate);
-                if *name == "sun" {
-                    sun_lines.insert(label, a.line);
-                }
-                acts.push(json!({"body": name, "longitude_deg": lon, "gate": a.gate, "line": a.line, "color": a.color, "tone": a.tone, "base": a.base,
-                                 "center": hd::center_of(a.gate), "epistemic": Epistemic::TraditionRule}));
-            }
+            let (acts, sun_line, side_gates) =
+                hd_activations(provider.as_ref(), inst, cfg.node_model.body())?;
+            sun_lines.insert(label, sun_line);
+            gates.extend(side_gates.iter().copied());
+            layers.insert(label, side_gates);
             sides.insert(
                 label.to_string(),
                 json!({"instant_utc": inst.utc, "jd_ut": inst.jd_ut, "activations": acts}),
@@ -3254,12 +3293,14 @@ impl Engine {
         let design_sun = provider.apparent(design.jd_tt, Body::Sun)?.0;
         let birth_sun = provider.apparent(birth.jd_tt, Body::Sun)?.0;
         let bg = hd::bodygraph(&gates, sun_lines["personality"], sun_lines["design"]);
+        let flow = hd_flow::flow(&layers["personality"], &layers["design"]);
         assumptions.push("UTC is used as UT1 (differs by under 0.9 s)".into());
         assumptions.push(
             "Human Design gate numbering and the centre/channel structure are implemented from public structure only; \
              branded terminology, text and diagrams are not included; legal review pending (ADR-009)"
                 .into(),
         );
+        let from = ["personality".to_string(), "design".to_string()];
         let info = provider.info();
         Ok(json!({
             "schema_version": SCHEMA_VERSION,
@@ -3275,15 +3316,102 @@ impl Engine {
                 "wheel_start_deg": hd::WHEEL_START_DEG,
             },
             "positions": sides,
-            "derived_attributes": [attr("human_design.bodygraph", "human_design", hd::RULESET, Epistemic::TraditionRule, bg, &["personality".into(), "design".into()])],
+            "derived_attributes": [
+                attr("human_design.bodygraph", "human_design", hd::RULESET, Epistemic::TraditionRule, bg, &from),
+                attr("human_design.flow", "human_design", hd_flow::RULESET, Epistemic::TraditionRule, flow, &from),
+            ],
             "interpretations": [],
             "warnings": [],
             "provenance": Provenance {
                 engine_version: ENGINE_VERSION.into(), provider: info.id, provider_version: info.version,
                 provider_data: info.data, provider_accuracy: info.accuracy,
                 tzdb_version: birth.zone.as_ref().map(|_| eshana_time::tzdb_version().to_string()),
-                time_model: birth.time_model.into(), rulesets: vec![hd::RULESET.into()], assumptions,
+                time_model: birth.time_model.into(), rulesets: vec![hd::RULESET.into(), hd_flow::RULESET.into()], assumptions,
             },
+        }))
+    }
+
+    /// A Human Design chart with a second chart or the sky of an instant laid over it.
+    fn human_design_overlay(
+        &self,
+        base: &ChartRequest,
+        other: Option<&ChartRequest>,
+        transit: Option<&When>,
+    ) -> Result<Value> {
+        let gates_of = |env: &Value| -> BTreeSet<u8> {
+            ["personality", "design"]
+                .iter()
+                .flat_map(|side| {
+                    env["positions"][side]["activations"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                })
+                .filter_map(|a| a["gate"].as_u64().and_then(|g| u8::try_from(g).ok()))
+                .collect()
+        };
+        let eb = self.human_design(base)?;
+        let mut provenance = eb["provenance"].clone();
+        let (mode, value, input, positions, from) = match (other, transit) {
+            (Some(o), None) => {
+                let eo = self.human_design(o)?;
+                // one list of assumptions for both charts, each said once
+                let mut seen: Vec<Value> = provenance["assumptions"].as_array().cloned().unwrap_or_default();
+                for a in eo["provenance"]["assumptions"].as_array().into_iter().flatten() {
+                    if !seen.contains(a) {
+                        seen.push(a.clone());
+                    }
+                }
+                provenance["assumptions"] = json!(seen);
+                (
+                    "connection",
+                    hd_flow::overlay_connection(&gates_of(&eb), &gates_of(&eo)),
+                    json!({"base": eb["input"], "other": eo["input"]}),
+                    json!({"base": eb["positions"], "other": eo["positions"]}),
+                    ["base".to_string(), "other".to_string()],
+                )
+            }
+            (None, Some(w)) => {
+                let mo = resolve_when(w)?;
+                if mo.quality != "exact" {
+                    return Err(EshanaError::TimeUncertain(
+                        "a transit overlay needs an exact instant: the Moon changes gate about every ten hours".into(),
+                    ));
+                }
+                let (cfg, provider) = self.hd_setup(base, &mut vec![])?;
+                let (acts, _, sky) = hd_activations(provider.as_ref(), &mo.center, cfg.node_model.body())?;
+                let mut bodies: BTreeMap<u8, Vec<String>> = BTreeMap::new();
+                for a in &acts {
+                    if let (Some(g), Some(b)) = (a["gate"].as_u64().and_then(|g| u8::try_from(g).ok()), a["body"].as_str()) {
+                        bodies.entry(g).or_default().push(b.to_string());
+                    }
+                }
+                (
+                    "transit",
+                    hd_flow::overlay_transit(&gates_of(&eb), &sky, &bodies),
+                    json!({"base": eb["input"], "transit": {"instant_utc": mo.center.utc, "jd_ut": mo.center.jd_ut}}),
+                    json!({"base": eb["positions"],
+                           "transit": {"instant_utc": mo.center.utc, "jd_ut": mo.center.jd_ut, "activations": acts}}),
+                    ["base".to_string(), "transit".to_string()],
+                )
+            }
+            _ => {
+                return Err(EshanaError::Input(
+                    "human_design_overlay needs exactly one of `other` (a second birth) or `transit` (an instant)".into(),
+                ))
+            }
+        };
+        Ok(json!({
+            "schema_version": SCHEMA_VERSION,
+            "kind": "human_design_overlay",
+            "mode": mode,
+            "input": input,
+            "calculation": eb["calculation"],
+            "positions": positions,
+            "derived_attributes": [attr("human_design.overlay", "human_design", hd_flow::RULESET, Epistemic::TraditionRule, value, &from)],
+            "interpretations": [],
+            "warnings": [],
+            "provenance": provenance,
         }))
     }
 

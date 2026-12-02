@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 SOURCE = pathlib.Path(__file__).resolve().parent.parent / "crates" / "eshana-python" / "python"
-COMMANDS = (["--version"], ["--help"], ["report", "--help"], ["new", "--help"], ["mcp", "--help"],
+COMMANDS = (["--version"], ["--help"], ["report", "--help"], ["new", "--help"], ["studio", "--help"], ["mcp", "--help"],
             ["places", "madras", "--limit", "1"])
 
 

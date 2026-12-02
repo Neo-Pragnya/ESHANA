@@ -27,6 +27,7 @@ description: "Everything ESHANA computes and shows today, and what is planned, a
 | Aspects on houses, house + lord, on and from grahas, to Śrīpati cusps, D1 and D9, as percent charts | verified (browser journeys); Jupiter and node conventions differ from one reference program (`CHK-23`) |
 | Progression by completed revolutions with overlay, date picker and life timeline | verified (browser journeys) |
 | Human Design standard chart: columns, BodyGraph over a silhouette, variables, properties | verified (browser journeys) |
+| Human Design in 3D: the BodyGraph inside a standing figure, complete channels with a pulse, islands, motor routes and bridges, transit and connection overlays, the body's chakras, nāḍīs, spine, organs, marma sites and channels, study notes beside a selection ([guide](../guides/human-design-3d.md)) | verified (browser journeys, Python tests) |
 | Numerology: Pythagorean, Chaldean, Indian and Lo Shu numbers with meanings and filters | verified (unit tests, browser journeys) |
 | Jyotish Chakra wheel: nakshatra, pada/navāṃśa, dreshkāṇa, rāśi and bhāva rings; exact-degree needles; drill-down | verified (HTML studio) |
 | Layers: graha drishti, rāśi drishti, Western aspects, ārūḍha padas, SAV bindus, transits | verified (HTML studio) |
@@ -111,7 +112,10 @@ description: "Everything ESHANA computes and shows today, and what is planned, a
 | Secondary progressions as an engine operation: explicit fractional age and year length, angles by solar arc, Naibod or quotidian | verified (method identities) |
 | Further vargas by method id: cyclic D2, D3, D81, D108 and D144 (D12 of D12) | verified (every boundary) |
 | Solar arc and other progressions, returns | planned (`WES-05`) |
-| Human Design: design instant, gates and lines, channels, centres, type, authority, profile; detailed or schematic BodyGraph | verified |
+| Human Design: design instant, gates and lines, channels, centres, type, authority, profile; detailed or schematic BodyGraph | verified (a whole chart against an independent computation, `HD-04`; gate-boundary cases with `spk` are planned, `HD-06`) |
+| Human Design structure of a chart (`human_design.flow`): centre states and roles, islands, hanging gates, openings and bridges, motor routes, circuits, layers | verified (unit tests, the reference chart) |
+| Human Design overlays (`human_design_overlay`): a connection chart with electromagnetic, compromise, dominance and companionship channels; a transit overlay with the channels the sky completes | verified (unit tests, acceptance scenarios) |
+| Study notes as attributed content packs: Human Design notes for 64 gates, 36 channels and nine centres; body notes with a register of 1,335 entries and a caution | verified (Python tests; [ADR-015](../adr/015-study-notes-as-content-packs.md)) |
 | Numerology: Pythagorean and Chaldean, extended numbers, Indian (mulank, bhagyank), Lo Shu | verified |
 | Numerology: Kua by gender, Chaldean compounds 10–52, growth, intensity, letter transits and essence by year | verified (engine tests, studio journeys) |
 | Ephemeris tables at any step; sign ingresses including retrograde re-entries | verified |
@@ -123,5 +127,6 @@ description: "Everything ESHANA computes and shows today, and what is planned, a
 | Pair calendar: windows that suit both people and the event, explained per window | verified |
 | Studio as a local application: live engine (WebAssembly), compare workspace, keyboard playground, profile library, interface catalogues | verified (ADR-013 accepted; Hindi catalogue reviewed; language is a reader setting, English by default) |
 | Guided chart creation: `eshana new` opens a local form, waits, refuses invalid details with the engine's code, writes the chart and stops | verified (Python tests, browser journey) |
+| The studio as a local app: `eshana studio` keeps a library of people, opens each one's studio with the engine embedded, lays one chart over another and answers a JSON API on `127.0.0.1` | verified (Python tests over real HTTP) |
 | Download any chart drawing as PNG (captioned, ≥ 1600 px) or standalone SVG, as currently shown | verified (browser journeys) |
 | Eclipses, returns as a search | planned (`AST-06`) |

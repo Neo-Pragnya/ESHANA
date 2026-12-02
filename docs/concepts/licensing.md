@@ -34,8 +34,14 @@ allow-list in CI; a copyleft or unknown licence fails the build. See `THIRD_PART
 | Item | Reason | Status |
 |---|---|---|
 | Swiss Ephemeris | AGPL-3.0: linking it would make the combined work AGPL | optional **separate** `eshana-swisseph` adapter (AGPL-3.0) planned, `PROV-03` (ADR-011) |
-| Human Design descriptive text, bodygraph art, third-party tables | copyright in the expression, whatever our licence | not included; the calculation itself is implemented in full and published |
+| Human Design descriptive text, bodygraph art, third-party tables | copyright in the expression, whatever our licence | not included; the calculation itself is implemented in full and published. The author's own study notes are a separate case, below |
 | Third-party interpretation text | rights per source | not included; every rule pack cites its source |
 
 The Nakshatra reference attributes shown in HTML reports come from the author's own Panchang Chakra table and ship as
 `eshana/data/nakshatra_reference.json` under the project licence.
+
+Since 0.5.10 the author's own Human Design and body study notes ship as two attributed content packs,
+`eshana/data/human_design_atlas.json` and `eshana/data/body_atlas.json`. Each names its source and licence in the
+file and is labelled `interpretation`. The build scripts leave out links to outside sites, clinical text and the
+wording of the older catalogue the body notes grew from; [ADR-015](../adr/015-study-notes-as-content-packs.md)
+(proposed) sets out the rules.

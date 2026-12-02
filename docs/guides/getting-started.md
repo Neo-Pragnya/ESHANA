@@ -6,8 +6,9 @@ description: "Install, make a first chart, and read the result. About five minut
 # Getting started
 
 Install the package; it brings one command, `eshana`, with everything as a subcommand: `eshana chart` and the other
-computing commands (JSON from the engine), `eshana report` (the HTML studio), `eshana new` (a guided form) and
-`eshana mcp` (the server for AI assistants). `eshana --help` lists them by group.
+computing commands (JSON from the engine), `eshana report` (the HTML studio), `eshana new` (a guided form),
+`eshana studio` (the studio as a local app with a library of people) and `eshana mcp` (the server for AI
+assistants). `eshana --help` lists them by group.
 
 ```bash
 pip install eshana            # into the current environment
@@ -89,4 +90,4 @@ Exit status is 2 and stdout holds an error envelope. `eshana explain ESH-LATITUD
 ## Next
 
 [Python](python.md) · [Vedic](vedic.md) · [Western](western.md) · [Human Design](human-design.md) ·
-[Numerology](numerology.md) · [Uncertain birth time](uncertain-birth-time.md)
+[Human Design in 3D](human-design-3d.md) · [Numerology](numerology.md) · [Uncertain birth time](uncertain-birth-time.md)

@@ -38,7 +38,8 @@ Read [The epistemic model](concepts/epistemic-model.md) first; everything else f
 - **Western**: tropical zodiac, whole-sign, equal and Placidus houses (refused where undefined), Ptolemaic aspects with
   orb and applying/separating state.
 - **Human Design**: the design instant as a numerical solve of the 88° solar arc, 13 activations per side, channels,
-  centres, type, authority, profile and definition. Rights review is pending ([ADR-009](adr/009-human-design-rights.md)).
+  centres, type, authority, profile and definition, the structure of the chart and connection and transit overlays, shown
+  [in 3D](guides/human-design-3d.md). Rights review is pending ([ADR-009](adr/009-human-design-rights.md)).
 - **Numerology**: Pythagorean and Chaldean as separate schemas, explicit normalisation, life path, personal year.
 - **Uncertain birth time**: intervals and stability flags; the Ascendant and houses are never invented.
 - **Method comparison** and a **symbolic graph** (JSON, Mermaid, GraphML) with relation classes and no causal edges.

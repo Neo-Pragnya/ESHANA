@@ -40,6 +40,10 @@ A result you cannot reproduce is an anecdote. Every ESHANA result carries a `pro
 `schema_version` is independent of `engine_version`: a new release that does not change the shape keeps the same
 `schema_version`, so consumers can pin the contract rather than the build.
 
+A result lists every pack that produced one of its attributes. A Human Design result names two,
+`human_design.basic@0.1` and `human_design.flow@0.1`. A Human Design overlay carries the base chart's provenance;
+for a connection chart its `assumptions` are those of both charts, each listed once.
+
 ## Rule versions are behaviour contracts
 
 A rule pack's version changes when its output for the same input could change: a corrected table, a different

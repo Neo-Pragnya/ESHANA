@@ -152,8 +152,8 @@ chart.to_html("chart.html")                      # the studio, from Python
 ## 🪐 ESHANA Studio
 
 `eshana report` writes **one self-contained HTML file** that works as a multi-page app: no server, no network,
-prints cleanly. With `--live` it carries the engine itself, compiled to WebAssembly, so the compare workspace and the
-playground recompute offline with exactly the same rules as Python and the CLI.
+prints cleanly. With `--live` it carries the engine itself, compiled to WebAssembly, so the compare workspace, the
+playground and the Human Design overlays recompute offline with exactly the same rules as Python and the CLI.
 
 <table>
 <tr>
@@ -190,6 +190,9 @@ playground recompute offline with exactly the same rules as Python and the CLI.
 </details>
 
 **Also in the studio:**
+- 🧬 **Human Design in 3D** (the second view of the Human Design page): the BodyGraph inside a standing figure, with its islands, bridges and motor routes, the
+  sky of a moment or a second chart laid over it, and attributed study notes beside a selection
+  ([guide](https://github.com/Neo-Pragnya/ESHANA/blob/main/docs/guides/human-design-3d.md)).
 - 🖼️ **Download any chart as PNG or SVG**, exactly as shown: your layers, filters, rotation, theme and language. The PNG
   is print-sized with a caption, and the SVG opens in any editor.
 - 🌐 **Interface language** as a reader setting: English by default, Hindi included. Labels only, never values.
@@ -227,7 +230,7 @@ web form on your machine, waits, and stops as soon as one valid chart is written
 | 🎯 **KP** | sub-lords and significators; **horary numbers 1–249** with Placidus cusps; cusp-occupancy methods named, the natal default unchanged |
 | 💞 **Matching** | the 36-point aṣṭakūṭa, unchanged byte for byte; rajju, vedha, mahendra, strī-dīrgha and Maṅgala doṣa with every cancellation listed; cross-chart factors |
 | ♈ **Western** | tropical; whole-sign, equal and Placidus (refused where undefined); aspects with the applying state; **secondary progressions** with named angle methods |
-| 🧬 **Human Design** | the design instant by solving the 88° solar arc (not "88 days"), gates, lines, channels, centres, type, authority and profile |
+| 🧬 **Human Design** | the design instant by solving the 88° solar arc (not "88 days"), gates, lines, channels, centres, type, authority and profile; the structure of the chart (islands, bridges, motor routes, circuits); connection and transit overlays; a [3D BodyGraph](https://neo-pragnya.github.io/ESHANA/docs/guides/human-design-3d/) inside a standing figure |
 | 🔢 **Numerology** | Pythagorean and Chaldean as separate schemas, Lo Shu and Kua, compound numbers, letter transits |
 | 🧪 **Research (experimental)** | each score is written up first (factors, weights, worked examples); one window-ranking model, labelled experimental |
 
@@ -407,13 +410,14 @@ The Swiss Ephemeris is used **only** as an offline test oracle: never bundled, n
 
 <!-- REFERENCE:START -->
 <details>
-<summary><b>⚙️ All 30 operations</b> (the <code>op</code> of a request)</summary>
+<summary><b>⚙️ All 31 operations</b> (the <code>op</code> of a request)</summary>
 
 | | `op` | What it answers |
 |---|---|---|
 | 🌍 | `positions` | apparent geocentric positions only |
 | 🪐 | `chart` | a Vedic (sidereal) or Western (tropical) chart, with the requested features |
-| 🧬 | `human_design` | design instant by the 88° solar arc, gates, lines, channels, type, authority, profile |
+| 🧬 | `human_design` | design instant by the 88° solar arc, gates, lines, channels, type, authority, profile, and the structure of the chart |
+| 🧬 | `human_design_overlay` | a second birth (a connection chart) or the sky of an instant (a transit) laid over a Human Design chart |
 | 🔢 | `numerology` | name and birth-date numerology under a named school |
 | 🔁 | `compare` | the same input under two configurations, with a diff of what changed |
 | 🕸️ | `graph` | a symbolic graph of a chart: JSON, Mermaid or GraphML, no causal edges |
@@ -446,7 +450,7 @@ Fields of each: [docs/reference/request.md](https://github.com/Neo-Pragnya/ESHAN
 </details>
 
 <details>
-<summary><b>🧰 All 35 commands of <code>eshana</code></b>, by group (<code>eshana --help</code>)</summary>
+<summary><b>🧰 All 37 commands of <code>eshana</code></b>, by group (<code>eshana --help</code>)</summary>
 
 | Group | Command | What it does |
 |---|---|---|
@@ -456,6 +460,7 @@ Fields of each: [docs/reference/request.md](https://github.com/Neo-Pragnya/ESHAN
 |  | `eshana synastry` | Synastry of two births: inter-aspects, house overlays, a midpoint composite and a Davison chart |
 |  | `eshana matching` | Ashtakoota compatibility of two births: a = the role classical tables give the groom, b = the bride |
 |  | `eshana human-design` | Human Design: design instant, gates, lines, channels, type, authority, profile |
+|  | `eshana human-design-overlay` | Human Design overlay: a second birth (a connection chart) or the sky of an instant (a transit) over a chart |
 |  | `eshana numerology` | Name and birth-date numerology |
 |  | `eshana graph` | Symbolic graph of a chart: json, mermaid, graphml, svg, drawio or chitkala |
 | Time, calendars and events | `eshana panchanga` | Panchanga and day divisions (sunrise, tithi, nakshatra, yoga, karana, hora, choghadiya, rahu kalam) |
@@ -476,6 +481,7 @@ Fields of each: [docs/reference/request.md](https://github.com/Neo-Pragnya/ESHAN
 |  | `eshana kp-horary` | KP horary chart: the number fixes the Ascendant; the moment and place are those of judgement |
 | Studio and assistants | `eshana report` | Write the interactive HTML chart studio for a birth (`eshana report --help`) |
 |  | `eshana new` | Open a form in the browser, take birth details, write the studio file and stop |
+|  | `eshana studio` | Run the studio as a local app: a library of people, live charts, overlays and a JSON API |
 |  | `eshana mcp` | Serve the engine to AI assistants over the Model Context Protocol (stdio) |
 | Setup and reference | `eshana places` | Find a birth place by name: coordinates and time zone from an offline gazetteer (`eshana places --help`) |
 |  | `eshana doctor` | Show the environment, providers, rule packs and error codes |
@@ -543,6 +549,7 @@ Codes are stable across versions: [docs/reference/errors.md](https://github.com/
 |---|---|---|
 | 🪐 a chart to read, offline | `eshana report` | `eshana report --date … --tz … --lat … --lon … --live -o chart.html` |
 | 📝 to type details, not flags | `eshana new` | a local form on 127.0.0.1 that writes the chart and stops |
+| 👥 a library of people, as an app | `eshana studio` | a local app on 127.0.0.1: people in one file, each one's studio, charts laid over each other, a JSON API |
 | 🐍 numbers in Python | `eshana` | `eshana.execute({"op": "muhurta_windows", …})` or `ChartEngine()` |
 | 🧰 JSON from a shell | `eshana` (installed with the package) | `eshana chart vedic …`, `eshana muhurta …`, `eshana kp-horary …` |
 | 🗓️ a calendar file | `personal_calendar` | `format: "ics"` for any calendar app |
@@ -556,8 +563,8 @@ eshana --help                   # every command, grouped: charts, time and event
 ```
 
 Everything is a subcommand of `eshana`: `eshana chart …` for JSON, `eshana report …` for the HTML studio,
-`eshana new` for the guided form, `eshana mcp` for AI assistants (`python -m eshana` works too). The computing
-commands are the Rust CLI compiled into the wheel.
+`eshana new` for the guided form, `eshana studio` for the studio as a local app, `eshana mcp` for AI assistants
+(`python -m eshana` works too). The computing commands are the Rust CLI compiled into the wheel.
 Prebuilt wheels cover macOS on Apple silicon and Linux x86_64 and aarch64 (abi3, CPython 3.9 and later); other
 platforms build from the sdist, which needs a Rust toolchain. More in [ways to use ESHANA](https://github.com/Neo-Pragnya/ESHANA/blob/main/docs/guides/ways-to-use.md).
 
@@ -628,7 +635,7 @@ defaults to `krishnamurti` and Placidus, as KP defines it.
 <summary><b>Does anything leave my machine?</b></summary>
 
 No. The engine has no network code, a chart writes nothing to disk unless you ask it to, the studio is an offline file,
-and `eshana new` listens on 127.0.0.1 only. Tests check that the studio file loads nothing from the network,
+and `eshana new` and `eshana studio` listen on 127.0.0.1 only. Tests check that the studio file loads nothing from the network,
 and release-gate scenarios check that a chart writes nothing to your project or home folder and that birth data is not
 echoed to the terminal.
 </details>

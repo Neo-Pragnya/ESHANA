@@ -20,6 +20,7 @@ names its pack as `id@version`. Tables and conditions are **YAML** ([ADR-012](..
 | `vedic.matching.ashtakoota@0.2` | aṣṭakūṭa (8 kūṭas, 36 points) | `matching.yaml` |
 | `western.basic@0.1` | signs, house placement, Ptolemaic aspects | code |
 | `human_design.basic@0.1` | design instant, wheel, channels, centres, type, authority, profile, definition | code |
+| `human_design.flow@0.1` | the structure of a chart (centre states and roles, islands, hanging gates, openings and bridges, motor routes, circuits, layers) and connection and transit overlays ([guide](../guides/human-design-3d.md)); the fixed tables are published in `info` as `human_design_structure` | code (`hd_flow.rs`) |
 | `numerology.pythagorean@0.1`, `numerology.chaldean@0.1` | letter tables, reductions, life path, personal year | code |
 | `numerology.extended@0.1` | every Pythagorean and Chaldean number: core, karmic, planes, pinnacles, challenges, cycles ([guide](../guides/numerology.md)) | code (`numerology_ext.rs`) |
 | `numerology.vedic@0.1`, `numerology.lo_shu@0.1` | mulank, bhagyank, name number, planets and number friendships; the Lo Shu grid and arrows | code (`numerology_ext.rs`) |

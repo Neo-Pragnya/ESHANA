@@ -1004,11 +1004,18 @@ page('western', () => 'Western', 'Traditions', (b) => {
       (WA[`western.${g === 'rahu' ? 'mean_node' : g === 'ketu' ? 'south_node' : g}.house`] || { value: {} }).value.house || '—', wgr[g].retro ? 'R' : '', fix(wgr[g].lat, 4)]))));
 }, { blurb: 'tropical wheel and aspect grid' });
 
-page('human-design', () => 'Human Design', 'Traditions', (b) => {
+/* One page, two views: the flat chart and the BodyGraph in 3D (studio-hd3d.js). #/human-design/3d and #/human-design/chart
+   open a view directly without changing the reader's own choice, which the view tabs keep. */
+function hdView(arg) { return arg === '3d' ? '3d' : arg === 'chart' ? 'chart' : S.hdView === '3d' ? '3d' : 'chart'; }
+page('human-design', () => 'Human Design', 'Traditions', (b, arg) => {
   if (!HD) return put(b, missing('Human Design', 'It needs an exact birth time.'));
   const bg = (attrsOf(HD)['human_design.bodygraph'] || {}).value || {}, pers = HD.positions.personality.activations, des = HD.positions.design.activations;
   const byBody = {}; for (const a of pers) byBody[a.body] = { p: a }; for (const a of des) (byBody[a.body] = byBody[a.body] || {}).d = a;
-  put(b, pageHead('human_design', 'Human Design', 'Design instant by the 88° solar arc.'), h('div', { class: 'stats' }, ['type', 'authority', 'profile', 'definition'].map(k => stat(k, bg[k] || '—'))),
+  const view = hdView(arg);
+  const head = [pageHead('human_design', 'Human Design', 'Design instant by the 88° solar arc.'), h('div', { class: 'stats' }, ['type', 'authority', 'profile', 'definition'].map(k => stat(k, String(bg[k] || '—').replace(/_/g, ' ')))),
+    h('div', { class: 'hd-views' }, tabs([['chart', 'Chart'], ['3d', '3D BodyGraph']], view, v => { S.hdView = v; save(); go('#/human-design/' + v); }))];
+  if (view === '3d') return hd3Render(b, head);
+  put(b, head,
     tabs([['standard', 'Standard chart'], ['detailed', 'Detailed BodyGraph']], S.hd === 'detailed' ? 'detailed' : 'standard', v => { S.hd = v; save(); route(); }),
     S.hd !== 'detailed' ? card(null, hdChart()) : null,
     h('div', { class: 'grid2' }, S.hd !== 'detailed' ? null : h('div', { class: 'figure narrow' }, bodygraph()), h('div', {}, card('', facts([['Personality (UTC)', HD.positions.personality.instant_utc], ['Design (UTC)', HD.positions.design.instant_utc], ['Channels', (bg.channels || []).join(', ')], ['Defined', (bg.defined_centers || []).join(', ')], ['Undefined', (bg.undefined_centers || []).join(', ')]])),

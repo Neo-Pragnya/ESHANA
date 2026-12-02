@@ -47,7 +47,7 @@ guessed.
 | `--name`, `--place`, `--title` | none | display only; `--name` also feeds name numerology |
 | `--gender male\|female` | none | shown with the name in the header; picks the person's own Kua number (both are still listed) |
 | `--ayanamsha` | `lahiri` | `lahiri`, `raman`, `krishnamurti`, `fagan_bradley`, `yukteshwar`, `jn_bhasin`, `ushashashi`, `sassanian`, `deluce`, `djwhal_khul`, `true_citra`, `true_revati`, `true_pushya`, `true_mula` |
-| `--houses` | `whole_sign` | Vedic houses: `whole_sign`, `equal`, `placidus` |
+| `--houses` | `whole_sign` | Vedic houses: `whole_sign`, `equal`, `placidus`, `porphyry`, `sripati`, `koch`, `regiomontanus`, `campanus`, `alcabitius`, `topocentric`, `morinus`, `meridian` |
 | `--western-houses` | `placidus` | Western houses |
 | `--node` | `mean` | `mean` or `true` lunar node |
 | `--divisions` | all nineteen | vargas to include (D1 … D60) |
@@ -61,13 +61,13 @@ guessed.
 | `--transit-start`, `--transit-end`, `--transit-step-days` | a year before to two years after `--reference`, `1` | the transit series the chakra's date picker and animation use (dates `YYYY-MM-DD`) |
 | `--transit-days`, `--progression-years` | none, `90` | centre a transit span of N days on the reference instead (0 = no transits); span of progressions |
 | `--sunrise` | `upper_limb_refracted` | sunrise convention for the pañcāṅga |
-| `--partner` | none | second birth (`date,time,tz,lat,lon`) for compatibility |
-| `--live` | off | embed the engine as WebAssembly (~4 MB): the compare workspace and the playground recompute offline (ADR-013) |
+| `--partner` | none | second birth (`date,time,tz,lat,lon`) for compatibility and, on the Human Design page's 3D view, the connection chart |
+| `--live` | off | embed the engine as WebAssembly (~4 MB): the compare workspace, the playground and the overlays of the Human Design page's 3D view recompute offline (ADR-013) |
 | `--locale` | `en` | the file's default interface language: `en` or `hi`. Readers can switch it under **Settings → Interface language**; their choice is kept in their browser. Labels only; values, numbers and dates are identical |
 | `--calendar-days N` | none | a personal calendar of N days (≤ 62) from the reference date; `--calendar-profile`, `--event-lat`, `--event-lon`, `--event-tz` |
 | `--kp-number N` | none | a KP horary page for number N (1–249) judged at `--kp-at` (default the reference instant) |
 | `--icons`, `--chart-style`, `--centre` | `sphere`, `south`, `south` | default planet icons, chart style and chakra centre (viewers can change them) |
-| `--sections` | all | any of `overview,chakra,charts,vargas,planets,planet,houses,house,aspects,strength,ashtakavarga,dasha,panchanga,special,yogas,kp,nadi,energetics,transits,progressions,western,human-design,numerology,matching,data` |
+| `--sections` | all | any of `overview,chakra,charts,vargas,planets,planet,houses,house,aspects,strength,ashtakavarga,dasha,panchanga,special,point,maitri,yogas,yoga,kp,horary,playground,nadi,aux,chakras,annual,pakshi,energetics,transits,calendar,compare,progressions,western,human-design,numerology,matching,data` |
 | `--theme` | `auto` | `light`, `dark` or follow the reader's system |
 | `-o` | `<name>-<date>.html` in a terminal, stdout in a pipe | output file, or `-` for stdout |
 
@@ -111,6 +111,17 @@ eshana new -o charts/ --library ~/eshana-profiles.json
 The command's last line on standard output is the path, so a script can use it:
 `open "$(eshana new --timeout 600)"`.
 
+### A library of people: `eshana studio`
+
+`eshana report` writes one file and `eshana new` asks once and stops. `eshana studio` keeps running: it holds a
+library of people in one JSON file, opens anyone's studio with the engine embedded, lays one person's chart over
+another's, and answers a JSON API on `127.0.0.1`. Its options and addresses are in
+[Human Design in 3D](human-design-3d.md#the-studio-as-a-local-app-eshana-studio).
+
+```bash
+eshana studio --library ~/people.json
+```
+
 ### From JSON saved by the Rust CLI
 
 When you use the Rust binary, or saved envelopes earlier, render them without re-computing:
@@ -144,6 +155,11 @@ In Jupyter a `Chart` renders itself: put `chart` on the last line of a cell.
 The SVG builders are public too, for apps that want only a picture: `chakra_svg(env)`, `south_indian_svg(...)`,
 `north_indian_svg(...)`, `western_wheel_svg(env)` and `bodygraph_svg(hd_env)` in `eshana.report`.
 
+`birth_report` computes what the Human Design page's 3D view lays over the chart: the sky of the reference instant and,
+with `partner=`, the second chart. `render_html` takes the same as
+`hd_overlays={"transit": envelope, "connection": envelope}`, each a `human_design_overlay` envelope. The page's
+study notes are embedded only when the file has a Human Design chart and the `human-design` section.
+
 ## What is in the file: ESHANA Studio
 
 The file is a small app, not a long page. A side rail lists the pages; each page opens with its own animation over a
@@ -170,7 +186,8 @@ holds the viewer's choices (planet icons, chart style, chakra centre, layers, an
 | **Nadi** | the [direction matrix](nadi.md): signs as a spiral through North, East, South and West in three rounds. Each graha sits in its sign with its degree; click one to see its links | positions |
 | **Energetics** | the twelve houses as body, dimension and question; quadrants, trikoṇas, energy bands and temperatures ([guide](nadi.md#astroenergetics)) | positions, reference table |
 | **Progressions** | two methods. **By completed revolutions** (`report.revolutions@0.1`): every sidereal return after birth moves a graha one sign on (the nodes backwards). It is shown as an inner ring in the South Indian chart or a circle, with the signs it aspects, a date picker, play at a week, month, quarter or year per tick, a table of where each graha has moved and when it moves next, and a life timeline you can click. **Secondary progressions** (a day for a year) | `revolutions`, ephemeris |
-| **Human Design** | the standard chart: Design and Personality columns, the BodyGraph over a silhouette, variable arrows and properties ([guide](human-design.md)); detailed and schematic views | Human Design |
+| **Human Design**, 3D BodyGraph view | the second view of the Human Design page (tabs **Chart** and **3D BodyGraph**): the BodyGraph inside a standing figure: defined, undefined and open centres, complete channels with a moving pulse, islands, motor routes, bridges, transit and connection overlays, and the body's chakras, spine, organs, marma sites and channels beside it ([guide](human-design-3d.md)) | `human_design.flow`, `human_design.overlay`, study notes |
+| **Human Design**, Chart view | the standard chart: Design and Personality columns, the BodyGraph over a silhouette, variable arrows and properties ([guide](human-design.md)); detailed and schematic views | Human Design |
 | **Numerology** | every school (Pythagorean, Chaldean, Indian, Lo Shu), filtered. Each number is a tile that opens its meaning, including growth, intensity, the current letter transits and essence, and a year-by-year transit table; the Kua card highlights the person's own Kua when a gender is given. Shown alongside the pinnacles, challenges and life-cycles timeline, the inclusion and planes charts, and the Lo Shu grid with its arrows ([guide](numerology.md)) | `numerology.*` |
 | **Maitri and dignities** | compound relationships, the tārā matrix and the dignities in the 16 vargas. The kinds above each grid (Great friend, Friend, each tārā, Exalted, Own…) are **filters** with their counts: click one to show only those cells, click more to add them, **Show all** to clear | `vedic.maitri.*` |
 | **Calendar** | the personal calendar: windows with tārā and candra bala for each day; arrow keys move between days. The example reports carry 14 days (`--calendar-days 14`) | `personal_calendar` |
@@ -192,6 +209,12 @@ covers what it is, what it is associated with, how it is judged and what weakens
 `eshana/data/reading_reference.json`, built by `scripts/build_reading_reference.py`. The engine still only computes
 whether a condition holds and the values around it.
 
+The Human Design page's 3D view shows two more sets of notes beside a selection, marked **Reading · study notes**: the
+Human Design notes (`eshana/data/human_design_atlas.json`, built by `scripts/build_hd_atlas.py`) and the body notes
+(`eshana/data/body_atlas.json`, built by `scripts/build_body_atlas.py`). They are interpretation too, with their
+attribution, and the body notes carry a caution that the page shows with them. What may ship in them is set out in
+[ADR-015](../adr/015-study-notes-as-content-packs.md); from Python they are [content packs](python.md#content-packs).
+
 ### Tested in a real browser
 
 `make studio-journeys` drives the generated file in headless Chrome ([`acceptance/studio/journeys.mjs`](../../acceptance/studio/journeys.mjs)),
@@ -210,7 +233,10 @@ with no extra dependency. The checks:
 - the Nadi matrix holds every graha and draws links;
 - the command palette jumps to a bhāva;
 - the theme is remembered;
-- nothing scrolls sideways at phone width.
+- nothing scrolls sideways at phone width;
+- the Human Design page's 3D view draws the channels and centres the engine gives, a click on the stage selects a gate
+  and opens its notes, the overlays equal the engine's result, a body-notes entry lights its places with the caution
+  beside it, and the stage keeps to its frame and pixel limits and stops when the page is left.
 
 CI runs it on every pull request.
 
@@ -239,7 +265,7 @@ wheel's rotation and transit date, the theme and the interface language.
   editor.
 
 The images are made in your browser; nothing is uploaded. They contain the birth data shown on screen, so check them
-before you share one.
+before you share one. The Human Design in 3D stage is a canvas, not an SVG drawing, and has no download buttons.
 
 ### Text in the charts
 
@@ -273,6 +299,10 @@ page; icons animate a few cycles and on hover. To switch the sky off, untick **L
 style*; with the system setting *Reduce motion* (macOS) or *Animation effects* off (Windows), nothing moves at all.
 A browser journey checks this on every change, in Chrome on Linux and on Windows. Files made before 0.5.4 keep the
 old behaviour until they are made again.
+
+The Human Design in 3D stage has its own loop under the same rules: at most 30 frames a second, a canvas of at most
+1.7 million pixels, a pause after 45 seconds without input, and nothing left running when you leave the page
+([details](human-design-3d.md#staying-light)).
 
 ## Privacy
 

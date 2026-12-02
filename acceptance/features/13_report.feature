@@ -100,6 +100,19 @@ Feature: Self-contained HTML chart reports
     And the output contains "usage: eshana new"
     And the output contains "--no-browser"
 
+  Scenario: eshana studio explains the local app
+    When I run "eshana studio --help"
+    Then it succeeds
+    And the output contains "usage: eshana studio"
+    And the output contains "--library"
+
+  Scenario: The Human Design page carries the 3D view with its notes and overlays
+    When I run "eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --systems human_design --sections overview,human-design -o hd3d.html"
+    Then it succeeds
+    And the file "hd3d.html" contains ""hd_overlays":{"transit""
+    And the file "hd3d.html" contains "human_design.flow@0.1"
+    And the file "hd3d.html" contains "eshana.human_design_atlas"
+
   Scenario: The old eshana-report name still runs, and says where it moved
     When I run "eshana-report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 --systems numerology -o old.html"
     Then it succeeds

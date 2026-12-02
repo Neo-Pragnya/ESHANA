@@ -79,6 +79,36 @@ TAI−UTC = 37 s until 2027 and a forecast after; earlier instants use ΔT polyn
 - **Type**, **authority**, **profile** and **definition** are derived from the defined channels. These are the standard
   published rules, labelled `tradition_rule`.
 
+## Human Design structure rule pack `human_design.flow@0.1`
+
+Graph facts about a set of active gates, in a second attribute of every Human Design result (`human_design.flow`)
+and in overlays (`human_design.overlay`). All of it is labelled `tradition_rule`; none of it is a reading.
+
+- **Centre state**: `defined` when one of the centre's channels is complete, `undefined` when a gate is active and no
+  channel is complete, `open` when no gate is active.
+- **Roles**: pressure (Head, Root), awareness (Ajna, Spleen, Solar Plexus), motor (Heart, Solar Plexus, Sacral, Root),
+  identity (G), expression (Throat).
+- **Islands**: defined centres joined by complete channels, numbered from 1 in head-to-root order of each island's
+  first centre. Their number names the definition: `none`, `single`, `split`, `triple_split`, `quadruple_split`.
+- **Openings**: every channel that has one gate active and one missing, with the effect of adding the missing gate:
+  `joins_islands`, `extends_island`, `adds_channel` (both centres already on one island) or `new_island`. The
+  **bridges** are the openings that join two islands.
+- **Motor routes**: for each defined motor, the route to the Throat through complete channels with the fewest
+  centres, or the statement that there is none.
+- **Circuits**: the 36 channels in seven circuits (Knowing 9, Centering 2, Integration 4, Understanding 7, Sensing 7,
+  Ego 5, Defense 2) and four groups (individual, integration, collective, tribal).
+- **Layers**: each active gate is Personality only, Design only or both. A complete channel is `personality`,
+  `design` or `both` when a layer holds both of its gates, and `mixed` otherwise.
+- **Connection chart** (two births): each channel the two complete together is `companionship` (both have the whole
+  channel), `dominance` (one has it, the other neither gate), `compromise` (one has it, the other one gate) or
+  `electromagnetic` (each has one end).
+- **Transit overlay** (a chart and an instant): a channel is `natal` when the chart completes it alone, `transit`
+  when the sky alone does, and `transit_completes` when one end is in each. The sky uses the chart's node model and
+  provider. `islands_joined` says whether two natal islands end up on one island.
+- The fixed tables (wheel, centres with gates and roles, channels with circuits) are published by `info` as
+  `human_design_structure`, and tests keep them whole: every channel has a circuit, the counts above hold, and the
+  roles cover the nine centres with four motors.
+
 ## Numerology
 
 - **Pythagorean**: A=1 … I=9, repeating. **Chaldean**: values 1–8 (never 9): A1 B2 C3 D4 E5 F8 G3 H5 I1 J1 K2 L3 M4

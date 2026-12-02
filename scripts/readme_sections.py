@@ -27,7 +27,8 @@ EXE = os.environ.get("ESHANA_BIN") or str(ROOT / "target" / "release" / "eshana"
 OPS = {
     "positions": ("🌍", "apparent geocentric positions only"),
     "chart": ("🪐", "a Vedic (sidereal) or Western (tropical) chart, with the requested features"),
-    "human_design": ("🧬", "design instant by the 88° solar arc, gates, lines, channels, type, authority, profile"),
+    "human_design": ("🧬", "design instant by the 88° solar arc, gates, lines, channels, type, authority, profile, and the structure of the chart"),
+    "human_design_overlay": ("🧬", "a second birth (a connection chart) or the sky of an instant (a transit) laid over a Human Design chart"),
     "numerology": ("🔢", "name and birth-date numerology under a named school"),
     "compare": ("🔁", "the same input under two configurations, with a diff of what changed"),
     "graph": ("🕸️", "a symbolic graph of a chart: JSON, Mermaid or GraphML, no causal edges"),

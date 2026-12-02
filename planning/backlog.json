@@ -609,9 +609,14 @@
       "id": "HD-04",
       "area": "hd",
       "title": "Validate against an external reference chart with documented conventions",
-      "status": "proposed",
+      "status": "verified",
       "track": "primary",
-      "note": "No external reference yet; structure is verified, whole-chart agreement is not."
+      "evidence": "The chart of 1 January 2000, 12:00 UTC against the worked chart of the author's Human Design study notes, made with the Swiss Ephemeris 2.10.03 (Moshier, apparent geocentric longitudes of date, true node, UT): all 26 gate.line entries agree, the design instant to within 4 s (1999-10-06 01:48:49 UTC against 01:48:53), the four channels (10-34, 13-33, 27-50, 30-41), manifesting generator, emotional authority, split definition, profile 1/4, the two islands, the open Head and the hanging gates. One chart, analytic provider; gate-boundary cases remain HD-06.",
+      "evidence_paths": [
+        "crates/eshana-engine/tests/behaviour.rs",
+        "acceptance/features/06_human_design.feature",
+        "docs/guides/human-design.md"
+      ]
     },
     {
       "id": "HD-05",
@@ -632,6 +637,61 @@
       "source": "master plan 6.1",
       "depends_on": [
         "HD-04"
+      ]
+    },
+    {
+      "id": "HD-07",
+      "area": "hd",
+      "title": "Structure of a chart: human_design.flow (centre states and roles, islands, hanging gates, openings and bridges, motor routes, circuits, layers)",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-12-01: analyse the energy and flow of a chart fully",
+      "evidence": "Rule pack human_design.flow@0.1 (hd_flow.rs), a second derived attribute of every human_design result; the fixed tables are published in info as human_design_structure. Unit tests (11): every channel has a circuit and the seven circuits hold 9/2/4/7/7/5/2 channels; gates 10, 20, 34, 57 pair in all six ways; roles cover the nine centres with four motors; a split and its one-gate bridge; open against undefined centres; the motor route to the Throat; channel composition by layer. Behaviour test on the reference chart: two islands, open Head, bridge at gate 3, Sacral reaches the Throat through G. Acceptance scenario in 06_human_design.feature.",
+      "evidence_paths": [
+        "crates/eshana-engine/src/hd_flow.rs",
+        "crates/eshana-engine/tests/behaviour.rs",
+        "acceptance/features/06_human_design.feature",
+        "docs/guides/human-design-3d.md"
+      ]
+    },
+    {
+      "id": "HD-08",
+      "area": "hd",
+      "title": "Connection and transit overlays: human_design_overlay (electromagnetic, compromise, dominance, companionship; channels the sky completes)",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-12-01",
+      "depends_on": [
+        "HD-07"
+      ],
+      "evidence": "Operation human_design_overlay (base plus exactly one of other or transit), CLI eshana human-design-overlay, ChartEngine.human_design_overlay, MCP tool human_design_overlay; envelope kind in the schema. Unit tests: all sixteen ownerships of one channel give the right category; a connection defines a centre neither person has; a transit gate joins two islands. Behaviour tests: neither or both overlays is ESH-INPUT, a date-only transit or a second birth without a time is ESH-TIME-UNCERTAIN; a chart over itself is all companionship; a sweep of 14-15 January 2000 finds the Moon in gate 3 completing 3-60 and joining the islands. Three acceptance scenarios; Python and MCP tests.",
+      "evidence_paths": [
+        "crates/eshana-engine/src/hd_flow.rs",
+        "crates/eshana-engine/src/api.rs",
+        "crates/eshana-engine/tests/behaviour.rs",
+        "crates/eshana-cli/src/lib.rs",
+        "crates/eshana-python/tests/test_eshana.py",
+        "acceptance/features/06_human_design.feature"
+      ]
+    },
+    {
+      "id": "HD-09",
+      "area": "hd",
+      "title": "Study notes beside the chart: Human Design notes (64 gates, 36 channels, 9 centres) and body notes (chakras, marma sites, channels, a register) as attributed content packs",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-12-01: embed the Human Design and body study notes",
+      "depends_on": [
+        "HD-07"
+      ],
+      "evidence": "data/human_design_atlas.json (184 KB; scripts/build_hd_atlas.py) and data/body_atlas.json (465 KB; scripts/build_body_atlas.py), both generated from the author's notes with --check; content.from_human_design_atlas, body_atlas, body_lookup, human_design_factor_ids (from the engine's published structure) and facts_in for a Human Design chart. Interpretation layer only: the engine's interpretations stay empty. Shipped: the notes' own scenes, questions and reading choices; never links, clinical text or the old catalogue's wording; 71 of 1,406 register notes left out (named pairs, reservoir labels, personal names). test_content.py (6 new): the pack validates and covers every factor; each gate sits in the engine's centre and each channel in its circuit; notes attach only to a chart's own factors; no links or markup anywhere; body notes are consistent with the Human Design notes and carry the caution.",
+      "evidence_paths": [
+        "scripts/build_hd_atlas.py",
+        "scripts/build_body_atlas.py",
+        "crates/eshana-python/python/eshana/content.py",
+        "crates/eshana-python/python/eshana/data/human_design_atlas.json",
+        "crates/eshana-python/python/eshana/data/body_atlas.json",
+        "crates/eshana-python/tests/test_content.py"
       ]
     },
     {
@@ -2881,6 +2941,25 @@
       ]
     },
     {
+      "id": "APP-09",
+      "area": "app",
+      "title": "The studio as a local app: `eshana studio` (a library of people, live studio per person, charts laid over each other, a JSON API)",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-12-01: a full-stack app with a front end and a back end",
+      "depends_on": [
+        "APP-07",
+        "REP-27"
+      ],
+      "acceptance": "One command serves a home page listing the people in a library file and taking a new birth; opens any person's studio with the engine embedded; lays a second person over the first; answers JSON for people, engine requests and the notes; only this machine and this token are answered; a refused civil time returns the engine's code.",
+      "evidence": "eshana.app (eshana studio): ThreadingHTTPServer on 127.0.0.1, random URL token, Host and Origin checked, CSP default-src 'none' on its own pages, 256 KiB body limit; storage is the revisioned profile library (one JSON file). test_app.py (4, real HTTP): people saved as revisions and a DST-gap time refused with ESH-TIME-NONEXISTENT; a person's studio is live and has the 3D view, with a partner it carries the connection overlay; execute, the Human Design notes, the body notes, info and places answer; a wrong token is 404, a foreign Host or Origin 403, an oversized body 413.",
+      "evidence_paths": [
+        "crates/eshana-python/python/eshana/app.py",
+        "crates/eshana-python/tests/test_app.py",
+        "docs/guides/human-design-3d.md"
+      ]
+    },
+    {
       "id": "REP-20",
       "area": "app",
       "title": "Chart text hierarchy: grahas primary, ārūḍha and aspect marks secondary, flags as superscripts, crowded signs managed",
@@ -3206,6 +3285,29 @@
         "scripts/build_places.py",
         "crates/eshana-python/tests/test_places.py",
         "acceptance/studio/new_chart.mjs"
+      ]
+    },
+    {
+      "id": "REP-27",
+      "area": "docs",
+      "title": "Human Design in 3D: the BodyGraph inside a standing figure, with flow, bridges, overlays and the body's maps beside it (own WebGL2 renderer)",
+      "status": "verified",
+      "track": "primary",
+      "source": "owner request 2026-12-01: centres, gates and channels colourful and in 3D, with the internal aspects of the body",
+      "depends_on": [
+        "HD-07",
+        "HD-08",
+        "HD-09"
+      ],
+      "evidence": "The 3D BodyGraph view of the studio's Human Design page (#/human-design/3d; one page with two views, Chart and 3D BodyGraph). studio-gl.js: a small WebGL2 scene kit (lit meshes, tubes with a travelling pulse, glowing points, lines; surface nets; orbit camera), no library added and nothing fetched. studio-body3d.js: the figure as a distance function, eight chakras, three nāḍīs, 26 spine segments, organs, the 107 marma sites, fourteen channel courses and points, and the BodyGraph's flat geometry given height and depth. studio-hd3d.js: the scene, picking, the Structure, Selected, Overlay and Body tabs. Browser journeys (4, real Chrome): the drawn channels and centres equal the engine's and a real click selects a gate with its six lines; transit and connection overlays equal the engine's composite and +1 day recomputes in the live engine; a body-notes entry lights its chakras, marma sites and point with the caution; one loop at 30 fps, 1.70 M pixels on a 2400x1500 2x screen, no backdrop blur, no frames with flow off, stopped and released on leaving. test_report.py: the page carries its facts, notes and precomputed overlays, and the notes are left out when the page is.",
+      "evidence_paths": [
+        "crates/eshana-python/python/eshana/assets/studio-gl.js",
+        "crates/eshana-python/python/eshana/assets/studio-body3d.js",
+        "crates/eshana-python/python/eshana/assets/studio-hd3d.js",
+        "crates/eshana-python/python/eshana/report.py",
+        "acceptance/studio/journeys.mjs",
+        "crates/eshana-python/tests/test_report.py",
+        "docs/guides/human-design-3d.md"
       ]
     },
     {

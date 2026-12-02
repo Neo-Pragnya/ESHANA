@@ -217,6 +217,27 @@ enum Cmd {
     },
     /// Human Design: design instant, gates, lines, channels, type, authority, profile
     HumanDesign(ChartOpts),
+    /// Human Design overlay: a second birth (a connection chart) or the sky of an instant (a transit) over a chart
+    HumanDesignOverlay {
+        /// The chart: date,time,zone[,lat,lon] (e.g. 1990-05-15,14:30,Asia/Kolkata)
+        #[arg(long, allow_hyphen_values = true)]
+        a: String,
+        /// A second birth, same format: a connection chart
+        #[arg(long, allow_hyphen_values = true)]
+        b: Option<String>,
+        /// An instant in UTC (e.g. 2026-12-01T00:00:00Z): a transit overlay
+        #[arg(long)]
+        transit: Option<String>,
+        /// mean or true (default true, recorded)
+        #[arg(long)]
+        node: Option<String>,
+        /// Ephemeris provider: analytic (default) or spk
+        #[arg(long)]
+        provider: Option<String>,
+        /// Path to a JPL SPK kernel (or set ESHANA_SPK)
+        #[arg(long)]
+        spk: Option<String>,
+    },
     /// Name and birth-date numerology
     Numerology {
         /// Name to analyse
@@ -580,6 +601,13 @@ enum Cmd {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         args: Vec<String>,
     },
+    /// Run the studio as a local app: a library of people, live charts, overlays and a JSON API
+    #[command(disable_help_flag = true)]
+    Studio {
+        /// Options for the app (see `eshana studio --help`)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
     /// Serve the engine to AI assistants over the Model Context Protocol (stdio)
     #[command(disable_help_flag = true)]
     Mcp {
@@ -608,6 +636,7 @@ pub const GROUPS: &[(&str, &[&str])] = &[
             "synastry",
             "matching",
             "human-design",
+            "human-design-overlay",
             "numerology",
             "graph",
         ],
@@ -632,7 +661,7 @@ pub const GROUPS: &[(&str, &[&str])] = &[
         ],
     ),
     ("KP", &["kp-table", "kp-horary"]),
-    ("Studio and assistants", &["report", "new", "mcp"]),
+    ("Studio and assistants", &["report", "new", "studio", "mcp"]),
     (
         "Setup and reference",
         &[
@@ -642,7 +671,7 @@ pub const GROUPS: &[(&str, &[&str])] = &[
 ];
 
 /// The commands served by the Python package (`pip install eshana`); the cargo-built binary points there.
-pub const PYTHON_COMMANDS: [&str; 4] = ["report", "new", "mcp", "places"];
+pub const PYTHON_COMMANDS: [&str; 5] = ["report", "new", "studio", "mcp", "places"];
 
 /// The clap command with the grouped command list as its help.
 #[must_use]
@@ -816,7 +845,9 @@ where
             return if e.use_stderr() { 2 } else { 0 };
         }
     };
-    if let Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } | Cmd::Places { .. } = &cli.cmd {
+    if let Cmd::Report { .. } | Cmd::New { .. } | Cmd::Studio { .. } | Cmd::Mcp { .. } | Cmd::Places { .. } =
+        &cli.cmd
+    {
         // The Python package's `eshana` runs these itself before it reaches here; this is the cargo-built binary.
         eprintln!(
             "eshana: this command comes with the Python package. Install it with `pip install eshana` \
@@ -840,6 +871,23 @@ where
             let mut c = chart_json(o, None, false);
             c["op"] = json!("human_design");
             c
+        }
+        Cmd::HumanDesignOverlay {
+            a,
+            b,
+            transit,
+            node,
+            provider,
+            spk,
+        } => {
+            let side = |spec: &str| {
+                let mut v = person_json(spec, "lahiri");
+                v["config"] = json!({"node_model": node, "provider": provider});
+                v["spk_path"] = json!(spk);
+                v
+            };
+            json!({"op": "human_design_overlay", "base": side(a), "other": b.as_deref().map(side),
+                   "transit": transit.as_ref().map(|u| json!({"utc": u}))})
         }
         Cmd::Numerology {
             name,
@@ -1073,7 +1121,7 @@ where
             return 0;
         }
         Cmd::Kernel { action, target } => return kernel_cmd(action, target.as_deref(), cli.compact),
-        Cmd::Report { .. } | Cmd::New { .. } | Cmd::Mcp { .. } | Cmd::Places { .. } => {
+        Cmd::Report { .. } | Cmd::New { .. } | Cmd::Studio { .. } | Cmd::Mcp { .. } | Cmd::Places { .. } => {
             unreachable!("handled above")
         }
     };

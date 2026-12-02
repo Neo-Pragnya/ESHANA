@@ -5,11 +5,12 @@ Every capability is a subcommand of `eshana` (`eshana --help` lists them by grou
     eshana chart vedic --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090
     eshana report --date 1990-05-15 --time 14:30 --tz Asia/Kolkata --lat 28.6139 --lon 77.2090 -o chart.html
     eshana new                      # a form in the browser, then the chart file
+    eshana studio                   # the studio as a local app: a library of people, live charts, a JSON API
     eshana mcp                      # the MCP server for AI assistants (stdio)
     eshana places madurai           # a birth place's coordinates and time zone (offline gazetteer)
 
 The computing commands are the Rust CLI compiled into the extension module, so their output and exit status are the
-binary's own. `report`, `new`, `mcp` and `places` are served here, in Python. `python -m eshana` is the same command.
+binary's own. `report`, `new`, `studio`, `mcp` and `places` are served here, in Python. `python -m eshana` is the same command.
 """
 from __future__ import annotations
 
@@ -29,6 +30,12 @@ def _new(args: List[str]) -> int:
     return main(args)
 
 
+def _studio(args: List[str]) -> int:
+    from .app import main
+
+    return main(args)
+
+
 def _mcp(args: List[str]) -> int:
     from .mcp import main
 
@@ -41,7 +48,8 @@ def _places(args: List[str]) -> int:
     return main(args)
 
 
-PYTHON_COMMANDS: Dict[str, Callable[[List[str]], int]] = {"report": _report, "new": _new, "mcp": _mcp, "places": _places}
+PYTHON_COMMANDS: Dict[str, Callable[[List[str]], int]] = {"report": _report, "new": _new, "studio": _studio, "mcp": _mcp,
+                                                          "places": _places}
 
 
 def main(argv: Optional[List[str]] = None) -> int:

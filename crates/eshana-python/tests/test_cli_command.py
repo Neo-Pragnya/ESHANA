@@ -56,6 +56,7 @@ def test_one_command_lists_every_group_and_runs_the_studio_and_mcp(tmp_path):
     assert "usage: eshana report" in run("report", "--help").stdout
     assert "usage: eshana report" in run("help", "report").stdout
     assert "usage: eshana new" in run("new", "--help").stdout
+    assert "usage: eshana studio" in run("studio", "--help").stdout
     ping = subprocess.run([sys.executable, "-m", "eshana", "mcp"], input='{"jsonrpc":"2.0","id":1,"method":"ping"}\n',
                           capture_output=True, text=True, timeout=60)
     assert ping.returncode == 0 and '"result": {}' in ping.stdout

@@ -1,0 +1,13 @@
+/* ESHANA Studio app: the home page of `eshana studio` (styles). Inlined into the page by eshana/app.py. */
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070a1c;color:#eef0ff;font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 22px 60px}h1{letter-spacing:.14em;font-size:20px;margin:0 0 4px}h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#9aa1c7;margin:28px 0 10px}
+p.lead{color:#9aa1c7;margin:0 0 18px}.card{background:#141838;border:1px solid rgba(160,170,230,.18);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.person{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.person b{font-size:17px}.person .meta{color:#9aa1c7;font-size:13px;flex:1;min-width:200px}
+a.btn,button{border:1px solid rgba(160,170,230,.3);background:#1b2152;color:#eef0ff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+a.btn.primary,button.primary{background:#f2a33a;border-color:#f2a33a;color:#1b1205;font-weight:700}a.btn:hover,button:hover{border-color:#f2a33a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}label{display:block;font-size:12.5px;color:#9aa1c7;margin-bottom:3px}
+label.check{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#eef0ff;margin:0 0 6px;cursor:pointer}label.check input{width:auto;margin:0;accent-color:#f2a33a}
+.person select.with{width:auto;border-radius:999px;padding:6px 12px;font-size:13px}#compare-hint{margin:0 0 12px}
+input,select{width:100%;background:#0d1230;border:1px solid rgba(160,170,230,.3);border-radius:10px;padding:7px 9px;color:#eef0ff;font:inherit}
+.wide{grid-column:1/-1}.err{color:#ff8a8a;min-height:1.4em;margin:8px 0}.hint{color:#9aa1c7;font-size:12.5px;margin:6px 0 0}code{background:#0d1230;border-radius:6px;padding:1px 6px}
+footer{color:#9aa1c7;font-size:12.5px;margin-top:26px}

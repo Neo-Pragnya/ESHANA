@@ -1,6 +1,6 @@
 ---
 title: "Architecture decision records"
-description: "The twelve ADRs from the master plan, their current status and what each decided."
+description: "The architecture decision records, their current status and what each decided."
 ---
 
 # Architecture decision records
@@ -21,5 +21,6 @@ description: "The twelve ADRs from the master plan, their current status and wha
 | [012](012-yaml-rule-packs.md) | Data-driven rule packs are YAML | Accepted (2026-11-21) |
 | [013](013-local-engine-adapter.md) | The studio's engine adapter is the engine compiled to WebAssembly | Accepted (2026-11-23) |
 | [014](014-javascript-binding.md) | One WebAssembly package for browsers and Node | Accepted (2026-11-24) |
+| [015](015-study-notes-as-content-packs.md) | The author's study notes ship as attributed content packs | Accepted (2026-12-02) |
 
 Format: context, decision, consequences, status. An ADR is amended by a new ADR, not edited in place, once accepted.

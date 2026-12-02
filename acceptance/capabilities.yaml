@@ -13,7 +13,7 @@ capabilities:
   - { id: config-discipline, title: "Tropical vs sidereal is never merged; an ayanamsha is never chosen silently; defaults are recorded", dimension: core, blocker: true }
   - { id: vedic, title: "Vedic chart: rashi, nakshatra and pada, whole-sign bhava, divisional charts, Vimshottari dasha, each naming its rule", dimension: core, blocker: true }
   - { id: western, title: "Western chart: houses, Ptolemaic aspects with orb and applying state; polar Placidus is refused, not extrapolated", dimension: core, blocker: true }
-  - { id: human-design, title: "Human Design: design instant is the 88-degree solar arc, 13 activations per side, derived type and authority, exact time required", dimension: core, blocker: true }
+  - { id: human-design, title: "Human Design: design instant is the 88-degree solar arc, 13 activations per side, derived type and authority, exact time required; the structure of a chart (islands, open centres, bridges, motor routes, circuits) and connection and transit overlays", dimension: core, blocker: true }
   - { id: numerology, title: "Numerology under a named school, with normalisation reported and schools never merged", dimension: core, blocker: true }
   - { id: uncertain-time, title: "An unknown or approximate birth time gives intervals and flags; the Ascendant and houses are never invented", dimension: safety, blocker: true }
   - { id: compare, title: "Method comparison explains differences as configuration, not defects", dimension: core, blocker: true }
@@ -38,6 +38,7 @@ surface:
   - eshana positions
   - eshana chart
   - eshana human-design
+  - eshana human-design-overlay
   - eshana numerology
   - eshana compare
   - eshana graph
@@ -68,5 +69,6 @@ surface:
   - eshana synastry
   - eshana report
   - eshana new
+  - eshana studio
   - eshana mcp
   - eshana places
